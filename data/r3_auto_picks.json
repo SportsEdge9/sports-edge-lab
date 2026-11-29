@@ -890,9 +890,42 @@
       "quoteObservedAtUtc": "2026-11-28T15:02:19Z",
       "quoteVerification": "API_RECEIVED_PREKICKOFF",
       "source": "OddsPapi v4 / odds"
+    },
+    {
+      "away": "CAR",
+      "awaySpreadPrice": 112,
+      "bookmaker": "fanduel",
+      "bookmakerQuoteTimeAway": "2026-11-29T01:17:49.355Z",
+      "bookmakerQuoteTimeHome": "2026-11-29T01:17:49.355Z",
+      "fixtureId": "id1400003171516082",
+      "frozenAtUtc": "2026-11-29T15:55:32Z",
+      "home": "TB",
+      "homeSpread": -2.5,
+      "homeSpreadPrice": -143,
+      "kickoffUtc": "2026-12-01T01:15:00Z",
+      "modelOutput": {
+        "certifiedEdge": false,
+        "coverProbabilityConditional": 0.529562,
+        "estimatedEVPerUnit": 0.12267,
+        "marketHomeMargin": 2.5,
+        "model": "R3_OPS_RECON_V0.1_2026_ONLY",
+        "passesResearchThreshold": false,
+        "pickPrice": 112,
+        "pickSpread": 2.5,
+        "pickTeam": "CAR",
+        "projectedHomeMargin": 1.499,
+        "pushProbability": 0.0,
+        "residualHomePoints": -1.001,
+        "side": "AWAY",
+        "trainingGames": 149
+      },
+      "provenance": "R3 reconstructed; prospective GitHub Actions capture",
+      "quoteObservedAtUtc": "2026-11-29T15:55:32Z",
+      "quoteVerification": "API_RECEIVED_PREKICKOFF",
+      "source": "OddsPapi v4 / odds"
     }
   ],
-  "generatedAtUtc": "2026-11-28T15:02:19Z",
+  "generatedAtUtc": "2026-11-29T15:55:33Z",
   "model": "R3_OPS_RECON_V0.1_2026_ONLY",
   "notes": "Frozen picks never overwritten; no postkickoff inference; sample is not a validated profitable model.",
   "schema": "sel.r3.pregame.v1",
@@ -903,69 +936,76 @@
       "fixtureId": "id1400003171516062",
       "home": "CIN",
       "kickoffUtc": "2026-11-29T18:00:00Z",
-      "status": "FROZEN"
+      "status": "ALREADY_FROZEN"
     },
     {
       "away": "BAL",
       "fixtureId": "id1400003171516066",
       "home": "HOU",
       "kickoffUtc": "2026-11-29T18:00:00Z",
-      "status": "FROZEN"
+      "status": "ALREADY_FROZEN"
     },
     {
       "away": "NYG",
       "fixtureId": "id1400003171516068",
       "home": "IND",
       "kickoffUtc": "2026-11-29T18:00:00Z",
-      "status": "FROZEN"
+      "status": "ALREADY_FROZEN"
     },
     {
       "away": "NYJ",
       "fixtureId": "id1400003171516070",
       "home": "MIA",
       "kickoffUtc": "2026-11-29T18:00:00Z",
-      "status": "FROZEN"
+      "status": "ALREADY_FROZEN"
     },
     {
       "away": "ATL",
       "fixtureId": "id1400003171516072",
       "home": "MIN",
       "kickoffUtc": "2026-11-29T18:00:00Z",
-      "status": "FROZEN"
+      "status": "ALREADY_FROZEN"
     },
     {
       "away": "TEN",
       "fixtureId": "id1400003171516074",
       "home": "JAX",
       "kickoffUtc": "2026-11-29T18:00:00Z",
-      "status": "FROZEN"
+      "status": "ALREADY_FROZEN"
     },
     {
       "away": "NE",
       "fixtureId": "id1400003171516080",
       "home": "LAC",
       "kickoffUtc": "2026-11-29T21:05:00Z",
-      "status": "FROZEN"
+      "status": "ALREADY_FROZEN"
     },
     {
       "away": "WAS",
       "fixtureId": "id1400003171516076",
       "home": "ARI",
       "kickoffUtc": "2026-11-29T21:25:00Z",
-      "status": "FROZEN"
+      "status": "ALREADY_FROZEN"
     },
     {
       "away": "SEA",
       "fixtureId": "id1400003171516078",
       "home": "SF",
       "kickoffUtc": "2026-11-29T21:25:00Z",
-      "status": "FROZEN"
+      "status": "ALREADY_FROZEN"
     },
     {
       "away": "LV",
       "fixtureId": "id1400003171516064",
       "home": "CLE",
       "kickoffUtc": "2026-11-30T01:20:00Z",
+      "status": "ALREADY_FROZEN"
+    },
+    {
+      "away": "CAR",
+      "fixtureId": "id1400003171516082",
+      "home": "TB",
+      "kickoffUtc": "2026-12-01T01:15:00Z",
       "status": "FROZEN"
     }
   ]
