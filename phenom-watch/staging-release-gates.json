@@ -1,0 +1,25 @@
+{
+  "schema": "phenom-watch-release-gates-v1",
+  "release": "034",
+  "productionEnabled": false,
+  "providerRequestsEnabled": false,
+  "baseline": {
+    "ref": "main",
+    "commit": "a3d466a70d6a737901e525adc77a7c1beeeeefc0",
+    "indexBlob": "a1e5224cbd279993eb7d2247dd794ff5da6319ff"
+  },
+  "visualAuthority": "Master 028",
+  "requiredBeforeActivation": [
+    "approved public-safe artwork and exact interface verification",
+    "authorized zero-cost hosting and persistent single writer",
+    "permitted live game-state feed and pregame favorite verification",
+    "verified free odds entitlement and permitted snapshot display",
+    "independent model validation and owner authentication",
+    "real staged live acceptance and reviewed release"
+  ],
+  "limits": {
+    "additionalOperatingCost": 0,
+    "openAiApiCalls": 0
+  },
+  "note": "Staging inventory only. This file is not an active runtime configuration. No production route or external feed is enabled."
+}
