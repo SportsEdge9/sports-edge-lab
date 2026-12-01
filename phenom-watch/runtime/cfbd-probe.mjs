@@ -42,6 +42,40 @@ export class CfbdProbe {
   constructor(ctx,env){this.storage=ctx.storage;this.env=env;}
   async fetch(req){
     const path=new URL(req.url).pathname;
+    // NFL WATCH: isolated one-attempt credential and schema probe. No live or odds calls from public requests.
+    if(path==='/nfl-provider-status'&&req.method==='GET'){
+      return Response.json((await this.storage.get('nfl-datasports-003'))||{status:'not_attempted',providerRequests:0,liveBoundaryValidated:false},{headers:{'cache-control':'no-store'}});
+    }
+    if(path==='/nfl-provider-probe'&&req.method==='POST'){
+      const key=this.env.DATASPORTS_API_KEY;
+      const now=Date.now();
+      const id='nfl-datasports-003';
+      if(now>=Date.parse('2026-12-02T00:00:00Z'))return Response.json({status:'expired',liveBoundaryValidated:false});
+      if(typeof key!=='string'||!key.trim())return Response.json({status:'credential_missing',providerRequests:0,liveBoundaryValidated:false});
+      const reserved=await this.storage.transaction(async tx=>{
+        if(await tx.get(id))return null;
+        const row={status:'reserved',providerRequests:1,attemptedAt:new Date(now).toISOString(),liveBoundaryValidated:false};
+        await tx.put(id,row);return row;
+      });
+      if(!reserved)return Response.json(await this.storage.get(id));
+      const result={...reserved,status:'request_failed'};
+      try{
+        const r=await fetch('https://api.datasportsapi.com/v2/livescores?sport=american-football',{headers:{authorization:'Bearer '+key.trim(),accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)});
+        result.httpStatus=r.status;
+        if(r.status===200){
+          const body=await r.json();
+          if(Array.isArray(body?.data)){
+            const games=body.data.filter(x=>x?.league?.id===201295);
+            result.status=games.length?'nfl_live_payload_received':'authenticated_no_nfl_live_games';
+            result.recordCount=games.length;
+            result.withPossession=games.filter(x=>['home','away'].includes(x?.downAndDistance?.possession)).length;
+            result.withFieldPosition=games.filter(x=>Number.isInteger(x?.downAndDistance?.yardLine)).length;
+          }else result.status='unrecognized_payload';
+        }else result.status=[401,403].includes(r.status)?'access_denied':r.status===429?'rate_limited':'provider_error';
+      }catch(e){result.errorCategory=['TypeError','TimeoutError','AbortError','SyntaxError'].includes(e?.name)?e.name:'OtherError';}
+      await this.storage.put(id,result);
+      return Response.json(result,{headers:{'cache-control':'no-store'}});
+    }
     if(path==='/status'&&req.method==='GET')return Response.json((await this.storage.get(PROBE_KEY))||pending(),{headers:{'cache-control':'no-store'}});
     if(path==='/observation-status'&&req.method==='GET')return Response.json(publicStatus(await this.storage.get('cfbd-observation-041')),{headers:{'cache-control':'no-store'}});
     if(path==='/tier2-status'&&req.method==='GET')return Response.json((await this.storage.get('cfbd-tier2-043'))||{status:'awaiting_live_game',providerRequests:0},{headers:{'cache-control':'no-store'}});
