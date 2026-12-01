@@ -14,7 +14,9 @@ function renderRadar(v){
   add(article,'h2',g.away+' '+num(g.awayScore)+' — '+g.home+' '+num(g.homeScore));
   add(article,'p','Q3 · '+clock+' · Possession: '+(g.possession||'N/V'));
   const x=g.situation;add(article,'p',x?'Down '+num(x.down)+' · Distance '+num(x.distance)+' · '+num(x.yardsToGoal)+' yards to goal':'Down, distance and field position: N/V');
-  add(article,'p','Pregame favorite / opening boundary: pending verification');
+  add(article,'p',g.favorite&&Number.isFinite(g.pregameSpread)?'Observed pregame favorite: '+g.favorite+' '+g.pregameSpread+' · CFBD (book not identified) · Deficit: '+num(g.deficit):'Pregame favorite: pending');
+  if(g.grades&&Number.isInteger(g.fit)){add(article,'p','Provisional football fit: '+g.fit+'/100 · PFG '+g.grades.PFG+' · PRG '+g.grades.PRG);add(article,'p','Possession '+g.grades.possession+' · Field '+g.grades.field+' · Down '+g.grades.down+' · Distance '+g.grades.distance)}
+  add(article,'p','Opening boundary and source timing: not verified');
   add(article,'p','ML and ATS: pending football evidence · MARKET PENDING');
   target.append(article);
  }
