@@ -32,11 +32,11 @@ export function delayedBoundary(pending,g,input,now){
  if(pending?.status&&pending.status!=='pending')return {action:'none',record:pending};
  if(!pending){
   if(!input)return {action:'none',record:null};
-  return {action:'wait',record:{status:'pending',boundaryCapturedMs:now,dueMs:now+60000,input}};
+  return {action:'wait',record:{status:'pending',boundaryCapturedMs:now,dueMs:now+30000,input}};
  }
  const missed=reason=>({action:'missed',record:{...pending,status:'missed',reason,closedMs:now}});
  if(g.period>=4||g.terminalVerified)return missed('Q4_OR_FINAL_ALREADY_OBSERVED');
- if(now>pending.dueMs+60000)return missed('DELAYED_WINDOW_EXPIRED');
+ if(now>pending.dueMs+30000)return missed('DELAYED_WINDOW_EXPIRED');
  if(now<pending.dueMs)return {action:'wait',record:pending};
  if(!input||g.phase!=='break'||g.period!==3||g.secondsLeft!==0)return missed('BREAK_NOT_RECONFIRMED');
  const original=pending.input;
