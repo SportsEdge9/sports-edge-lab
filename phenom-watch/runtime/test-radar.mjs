@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {observe} from './cfbd-observation.mjs';
+import {watchSnapshot} from './watch-snapshot.mjs';
+const m=new Map();let chain=Promise.resolve();const storage={get:async k=>m.get(k),put:async(k,v)=>m.set(k,v),transaction:f=>{const p=chain.then(()=>f(storage));chain=p.catch(()=>{});return p}};
+const now=Date.parse('2026-12-04T23:30:00Z');
+m.set('cfbd-probe-040',{status:'authenticated_no_live_games',httpStatus:200});
+const g={id:100,status:'in_progress',period:3,clock:'2:00',homeTeam:{id:1,name:'Alpha',points:14,classification:'fbs'},awayTeam:{id:2,name:'Beta',points:21,classification:'fbs'},possession:'Alpha',situation:'2nd & 6 at Beta 30'};
+let calls=0,n=0;
+const check=x=>{assert.ok(x);n++};
+const request=async()=>{calls++;return {status:200,json:async()=>[g,{...g,id:101,clock:'9:00'},{...g,id:102,awayTeam:{...g.awayTeam,classification:'fcs'}},{...g,id:103},{...g,id:103}]}};
+const status=await observe(storage,request,now);check(calls===1);check(!Object.hasOwn(status,'radar'));
+const v=await watchSnapshot(storage,now);check(v.radar.length===1);check(v.radar[0].home==='Alpha'&&v.radar[0].awayScore===21);check(v.radar[0].situation.yardsToGoal===30);check(v.radar[0].possession==='Alpha');check(v.radar[0].qualification==='PENDING_PREGAME_AND_BOUNDARY');check(v.rankings.length===0&&v.qualifiedCount===null);check(!v.automaticOddsEnabled&&!v.productionEnabled);check(v.connections.count===1);check((await watchSnapshot(storage,now+90001)).radar.length===0);check((await watchSnapshot(storage,now-1)).radar.length===0);await observe(storage,request,now+1000);check(calls===1);
+console.log(n+' radar pipeline assertions passed; synthetic data only.');
