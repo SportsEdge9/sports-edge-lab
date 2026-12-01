@@ -18,13 +18,17 @@ export function mapPregame(game,records){
  return side?{...r,side}:null;
 }
 export function boundaryInput(g,p,previous,seenQ4){
- if(!p||!previous||previous.gameId!==g.gameId||previous.period!==3||previous.receivedMs>=g.receivedMs||seenQ4||g.period!==3||g.phase!=='break'||g.status!=='inprogress'||g.secondsLeft!==0||g.possession!==p.side)return null;
+ if(!p||seenQ4||g.status!=='inprogress'||g.possession!==p.side)return null;
+ if(previous&&(previous.gameId!==g.gameId||previous.receivedMs>=g.receivedMs||previous.period>=4))return null;
+ const atBreak=g.period===3&&g.phase==='break'&&g.secondsLeft===0;
+ const atOpening=g.period===4&&g.phase==='inprogress'&&g.secondsLeft===900;
+ if(!atBreak&&!atOpening)return null;
  const fav=p.side==='home'?g.homeScore:g.awayScore,opp=p.side==='home'?g.awayScore:g.homeScore;
  if(!Number.isSafeInteger(fav)||!Number.isSafeInteger(opp)||opp-fav<1||opp-fav>21)return null;
- // A source-reported break is NOT independent verification of the opening possession or first snap.
  const scores=[g.homePeriods,g.awayPeriods],totals=[g.homeScore,g.awayScore];
- if(scores.some((s,i)=>![1,2,3].every(k=>Number.isSafeInteger(s?.[k]))||[1,2,3].reduce((n,k)=>n+s[k],0)!==totals[i]||!(s[4]===null||s[4]===0)))return null;
- return {source:'DATASPORTS_SCOREBOARD',gameId:g.gameId,period:3,secondsLeft:0,firstSnapVerified:false,knownQ4Play:false,possessionMatchesFavorite:true,observedMs:g.receivedMs,pregameCaptureMs:p.captureMs,kickoffMs:g.kickoffMs,favoriteScore:fav,opponentScore:opp,pregameSpread:p.favoriteSpread,down:g.down,distance:g.distance,yardsToGoal:g.yardsToGoal};
+ if(scores.some((q,i)=>![1,2,3].every(k=>Number.isSafeInteger(q?.[k]))||[1,2,3].reduce((n,k)=>n+q[k],0)!==totals[i]||!(q[4]===null||q[4]===0)))return null;
+ // At 15:00, an untimed play may already have occurred; opening possession remains provisional.
+ return {source:'DATASPORTS_SCOREBOARD',gameId:g.gameId,period:3,secondsLeft:0,firstSnapVerified:false,knownQ4Play:false,possessionMatchesFavorite:true,observedMs:g.receivedMs,pregameCaptureMs:p.captureMs,kickoffMs:g.kickoffMs,favoriteScore:fav,opponentScore:opp,pregameSpread:p.favoriteSpread,down:g.down,distance:g.distance,yardsToGoal:g.yardsToGoal,boundaryEvidence:atBreak?'Q3_BREAK_REPORTED':'Q4_15_00_REPORTED'};
 }
 
 // Immediate evaluation from captured Q3 boundary; timing is an audit flag.
