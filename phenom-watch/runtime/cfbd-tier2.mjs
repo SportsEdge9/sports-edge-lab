@@ -1,10 +1,13 @@
+import { inspectBoundary } from './q4-boundary-evidence.mjs';
 // One bounded Tier 2 entitlement observation; no odds requests, raw provider publication or live approvals.
 async function probeTier2(storage,rows,request,now){
   const key="cfbd-tier2-043";
   const prior=await storage.get(key);
   if(prior)return prior;
-  if(!Array.isArray(rows)||!Number.isSafeInteger(now))return {status:"awaiting_live_game",providerRequests:0};
-  const game=rows.find(r=>r&&r.status==="in_progress"&&r.period===3&&Number.isSafeInteger(r.id)&&r.id>0);
+  if(!Array.isArray(rows)||!Number.isSafeInteger(now))return {status:"awaiting_exact_q3_end",providerRequests:0};
+  const candidates=rows.filter(r=>r&&r.status==="in_progress"&&r.period===3&&Number.isSafeInteger(r.id)&&r.id>0&&r.homeTeam?.classification==='fbs'&&r.awayTeam?.classification==='fbs');
+  // Reserve the existing single request for an exact observed boundary, rather than spending it early in Q3.
+  const game=candidates.find(r=>r.clock==='0:00');
   if(!game)return {status:"awaiting_live_game",providerRequests:0};
   const reserved=await storage.transaction(async tx=>{
     if(await tx.get(key))return false;
@@ -24,6 +27,7 @@ async function probeTier2(storage,rows,request,now){
         result.periodPresent=Number.isInteger(data.period);
         result.situationPresent=typeof data.possession==="string"&&data.possession.trim().length>0&&Number.isInteger(data.down)&&Number.isInteger(data.distance)&&Number.isInteger(data.yardsToGoal);
         result.playCount=plays.length;
+        result.boundary=inspectBoundary(game,data,Date.now());
         result.wallClockCount=plays.filter(p=>typeof p?.wallClock==="string"&&Number.isFinite(Date.parse(p.wallClock))).length;
       }
     }else result.status=r.status===401||r.status===403?"access_denied":"provider_error";
