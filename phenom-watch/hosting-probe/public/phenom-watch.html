@@ -33,8 +33,9 @@ function renderBoundaryResults(v){
   add(card,'h2',g.favorite+' '+g.favoriteScore+' — '+g.opponent+' '+g.opponentScore);
   add(card,'p','PROVISIONAL END-Q3 OBSERVATION · '+new Date(g.observedMs).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET');
   add(card,'p','Favorite '+g.pregameSpread+' · Football fit '+g.fit+'/100');
-  add(card,'p',g.ML?'ML historical baseline only: win '+pct(g.ML.win)+' · tie '+pct(g.ML.tie)+' · loss '+pct(g.ML.loss):'ML unavailable');
-  add(card,'p',g.ATS?'Q4 margin model means: '+signed(g.ATS.minimum)+' to '+signed(g.ATS.maximum)+' points ('+g.ATS.modelCount+' paths; not an offered spread)':'Q4 margin unavailable');
+  add(card,'p',g.ML?'ML historical baseline: win '+pct(g.ML.win)+' · tie '+pct(g.ML.tie)+' · loss '+pct(g.ML.loss):'ML unavailable');
+  if(g.ML?.status==='provisional_matchup_proxy'&&g.ML.direct&&g.ML.hurdle){for(const [label,p] of [['Direct matchup proxy',g.ML.direct],['Hurdle matchup proxy',g.ML.hurdle]])add(card,'p',label+': win '+pct(p.win)+' · tie '+pct(p.tie)+' · loss '+pct(p.loss));add(card,'p','CFBD through-Q3 feature proxies · original feature equivalence not certified.');}
+  add(card,'p',g.ATS?'Q4 margin model means ('+(g.ATS.featureStatus==='cfbd_prefix_proxy'?'CFBD feature proxy':'context only')+'): '+signed(g.ATS.minimum)+' to '+signed(g.ATS.maximum)+' points ('+g.ATS.modelCount+' paths; not an offered spread)':'Q4 margin unavailable');
   add(card,'p','MARKET PENDING · First-snap timing unverified · Not a certified pick');
   target.append(card);
  }
