@@ -1,3 +1,4 @@
+import { captureNflPregame } from './nfl-pregame-012.mjs';
 import { observeNfl } from './nfl-observation-011.mjs';
 import { normalizeNflBoard } from './nfl-datasports-adapter.mjs';
 import { mergeWatchLifecycle, lifecycleView } from './watch-lifecycle-010.mjs';
@@ -48,6 +49,16 @@ export class CfbdProbe {
     const path=new URL(req.url).pathname;
     // NFL WATCH: isolated one-attempt credential and schema probe. No live or odds calls from public requests.
     // Read-only NFL staging view; no inference or provider requests on visitor refresh.
+    if(path==='/nfl-pregame-status'&&req.method==='GET'){
+      const p=await this.storage.get('nfl-pregame-012');
+      return Response.json({status:p?.status??'not_attempted',httpStatus:p?.httpStatus??null,recordCount:p?.records?.length??0,providerRequests:p?.providerRequests??0,captureMs:p?.captureMs??null},{headers:{'cache-control':'no-store'}});
+    }
+    if(path==='/nfl-pregame-capture'&&req.method==='POST'){
+      const key=this.env.THE_ODDS_API_KEY;
+      if(typeof key!=='string'||!key.trim())return Response.json({status:'credential_missing',providerRequests:0});
+      const r=await captureNflPregame(this.storage,()=>fetch('https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds/?regions=us&markets=spreads&bookmakers=fanduel&oddsFormat=american&apiKey='+encodeURIComponent(key.trim()),{headers:{accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now());
+      return Response.json({status:r.status,providerRequests:r.providerRequests,recordCount:r.records?.length??0});
+    }
     if(path==='/nfl-observe'&&req.method==='POST'){
       const key=this.env.DATASPORTS_API_KEY;
       if(typeof key!=='string'||!key.trim())return Response.json({status:'credential_missing',providerRequests:0},{status:503});
