@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import worker from './worker.mjs';
 let count = 0;
-const call = (path, method = 'GET') => worker.fetch(new Request('https://stage.invalid' + path, { method }));
+const call = (path, method = 'GET', env = {}) => worker.fetch(new Request('https://stage.invalid' + path, { method }), env);
 const health = await call('/health');
 assert.equal(health.status, 200); count++;
 assert.deepEqual(await health.json(), {service:'phenom-watch-stage',release:'035',status:'hosting_probe',productionEnabled:false,providerRequestsEnabled:false}); count++;
@@ -11,4 +11,12 @@ assert.equal(await (await call('/health','HEAD')).text(), ''); count++;
 for (const path of ['/', '/watch/snapshot', '/watch/start', '/watch/stop', '/secrets', '/assets/approved.png']) { assert.equal((await call(path)).status,404); count++; }
 for (const method of ['POST','PUT','PATCH','DELETE','OPTIONS']) { assert.equal((await call('/health',method)).status,405); count++; }
 assert.equal((await call('/health','POST')).headers.get('allow'), 'GET, HEAD'); count++;
-console.log(`${count} assertions passed; local Worker handler only, no Cloudflare deployment.`);
+const path = '/health/oddspapi';
+for (const [env,bound] of [[{},false],[{ODDSPAPI_API_KEY:''},false],[{ODDSPAPI_API_KEY:'   '},false],[{ODDSPAPI_API_KEY:'synthetic-test-key'},true]]) {
+  const res = await call(path,'GET',env); assert.equal(res.status,200); count++;
+  const body = await res.text(); assert.equal(body.includes('synthetic-test-key'),false); count++;
+  assert.deepEqual(JSON.parse(body),{provider:'OddsPapi',credentialBound:bound,credentialValidated:false,liveAccessValidated:false,providerRequestsEnabled:false}); count++;
+}
+assert.equal((await call(path,'POST')).status,405); count++;
+assert.equal(await (await call(path,'HEAD')).text(),''); count++;
+console.log(`${count} assertions passed; no external provider calls.`);
