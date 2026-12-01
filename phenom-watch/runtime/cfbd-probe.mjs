@@ -1,3 +1,5 @@
+import { mergeWatchLifecycle, lifecycleView } from './watch-lifecycle-010.mjs';
+import { normalizeScoreboardGame } from './cfbd-scoreboard.mjs';
 import { runObservedBoundary } from './observed-boundary.mjs';
 import { watchSnapshot } from './watch-snapshot.mjs';
 import { engineReplay } from './engine-bridge.mjs';
@@ -49,7 +51,8 @@ export class CfbdProbe {
       const now=Date.now(),last=Number.isSafeInteger(observation?.receivedMs)?observation.receivedMs:null;
       const fresh=last!==null&&last<=now&&now-last<=90000;
       const publicGame=g=>({gameId:g.gameId,home:g.homeName??'Home',away:g.awayName??'Away',homeScore:g.homeScore,awayScore:g.awayScore,period:g.period,secondsLeft:g.secondsLeft,possession:g.possession,down:g.down,distance:g.distance,yardsToGoal:g.yardsToGoal,qualification:'PENDING_BOUNDARY_AND_PREGAME',ML:null,ATS:null,marketStatus:'MARKET_PENDING'});
-      return Response.json({schema:'nfl-watch-snapshot-v1',generatedMs:now,mode:'OBSERVATION_ONLY',connections:{count:provider?.httpStatus===200?1:0,provider:provider?.status??'not_attempted'},engines:{status:engine?.status??'not_attempted',syntheticOnly:true},observation:{status:observation?.status??'not_started',lastSuccess:last,stale:!fresh,providerRequests:observation?.providerRequests??0},radar:fresh&&Array.isArray(observation.games)?observation.games.slice(0,32).map(publicGame):[],radarFresh:fresh,qualifiedCount:null,approachingCount:null,rankings:[],provisionalBoundaries:[],automaticOddsEnabled:false,productionEnabled:false,approvalEnabled:false},{headers:{'cache-control':'no-store'}});
+      const lifecycle=lifecycleView(await this.storage.get('watch-lifecycle-010:NFL'),now);
+      return Response.json({lifecycle,schema:'nfl-watch-snapshot-v1',generatedMs:now,mode:'OBSERVATION_ONLY',connections:{count:provider?.httpStatus===200?1:0,provider:provider?.status??'not_attempted'},engines:{status:engine?.status??'not_attempted',syntheticOnly:true},observation:{status:observation?.status??'not_started',lastSuccess:last,stale:!fresh,providerRequests:observation?.providerRequests??0},radar:fresh&&Array.isArray(observation.games)?observation.games.slice(0,32).map(publicGame):[],radarFresh:fresh,qualifiedCount:null,approachingCount:null,rankings:[],provisionalBoundaries:[],automaticOddsEnabled:false,productionEnabled:false,approvalEnabled:false},{headers:{'cache-control':'no-store'}});
     }
     if(path==='/nfl-engine-status'&&req.method==='GET'){
       return Response.json((await this.storage.get('nfl-engine-005'))||{status:'not_attempted',productionEnabled:false,providerRequests:0},{headers:{'cache-control':'no-store'}});
@@ -151,6 +154,30 @@ export class CfbdProbe {
         // failure or missing features never blocks the football-only fallback.
         try { await probeTier2(this.storage,observedRows,id=>fetch('https://api.collegefootballdata.com/live/plays?gameId='+encodeURIComponent(id),{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now()); } catch {}
         try { await runObservedBoundary(this.storage,observedRows,observedMs,this.env.PRIVATE_INFERENCE,Date.now()); } catch {}
+        // Persist the display lifecycle from the same accepted NCAA scoreboard receipt.
+        // This records existing provisional outputs only; it does not certify or recalculate them.
+        try {
+          const state=await this.storage.get('cfbd-observation-041');
+          const boundaries=await this.storage.get('observed-boundaries-058');
+          const fit=new Map((state?.radar??[]).map(g=>[g.gameId,g.fit]));
+          const counts=new Map();
+          for(const raw of observedRows)if(Number.isSafeInteger(raw?.id))counts.set(raw.id,(counts.get(raw.id)??0)+1);
+          const rows=[];
+          for(const raw of observedRows){
+            if(counts.get(raw?.id)!==1||raw.homeTeam?.classification!=='fbs'||raw.awayTeam?.classification!=='fbs')continue;
+            const g=normalizeScoreboardGame(raw,{},observedMs);if(!g)continue;
+            const status=typeof g.status==='string'?g.status.toLowerCase():null;
+            if(!['in_progress','completed','final','finished','closed','canceled','cancelled'].includes(status))continue;
+            const terminalVerified=['completed','final','finished','closed','canceled','cancelled'].includes(status)&&g.home.points!==null&&g.away.points!==null;
+            rows.push({gameId:g.gameId,status,terminalVerified,period:g.period,secondsLeft:g.clockSeconds,home:g.home.name,away:g.away.name,homeScore:g.home.points,awayScore:g.away.points,possession:[g.home,g.away].find(t=>t.id===g.possessionTeamId)?.name??null,down:g.situation?.down,distance:g.situation?.distance,yardsToGoal:g.situation?.yardsToGoal,fit:fit.get(g.gameId)});
+          }
+          await this.storage.transaction(async tx=>{
+            const k='watch-lifecycle-010:NCAA';
+            const next=mergeWatchLifecycle(await tx.get(k),'NCAA',observedMs,rows,Object.values(boundaries?.records??{}));
+            await tx.put(k,next);
+          });
+        } catch { /* existing NCAA observation result remains available */ }
+
       }
       return Response.json(result,{headers:{'cache-control':'no-store'}});
     }
