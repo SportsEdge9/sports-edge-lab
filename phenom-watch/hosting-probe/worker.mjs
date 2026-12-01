@@ -8,6 +8,10 @@ export default {
     const respond = (status, body, extra = {}) => new Response(request.method === 'HEAD' ? null : JSON.stringify(body), { status, headers: { ...headers, ...extra } });
     if (request.method !== 'GET' && request.method !== 'HEAD') return respond(405, { error: 'method_not_allowed' }, { allow: 'GET, HEAD' });
     const path = new URL(request.url).pathname;
+    if(path==='/health/nfl-replay'){
+      if(!env.CFBD_PROBE)return respond(503,{status:'storage_not_bound'});
+      try{const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));const r=await stub.fetch('https://internal/nfl-replay-status');return respond(r.status,await r.json());}catch{return respond(503,{status:'storage_unavailable'});}
+    }
     if (path === '/health/nfl-ready') {
       const credentialBound=typeof env.DATASPORTS_API_KEY==='string'&&env.DATASPORTS_API_KEY.trim().length>0;
       const flags={credentialBound,storageBound:Boolean(env.CFBD_PROBE),privateBinding:Boolean(env.PRIVATE_INFERENCE)};
@@ -89,6 +93,7 @@ export default {
       if(now<Date.parse('2026-12-02T00:00:00Z')||now>=Date.parse('2026-12-04T00:00:00Z'))return;
       const nfl=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
       if(env.PRIVATE_INFERENCE){try{await nfl.fetch('https://internal/nfl-engine-probe',{method:'POST'});}catch{}}
+      if(env.PRIVATE_INFERENCE){try{await nfl.fetch('https://internal/nfl-replay-run',{method:'POST'});}catch{}}
       if(typeof env.DATASPORTS_API_KEY==='string'&&env.DATASPORTS_API_KEY.trim()){try{await nfl.fetch('https://internal/nfl-provider-probe',{method:'POST'});}catch{}}
       return;
     }
@@ -109,6 +114,7 @@ export default {
     if(_event?.cron==='*/15 6-23 1 12 *'){
       if(now>=Date.parse('2026-12-02T00:00:00Z'))return;
       if(env.PRIVATE_INFERENCE){try{const nfl=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));await nfl.fetch('https://internal/nfl-engine-probe',{method:'POST'});}catch{}}
+      if(env.PRIVATE_INFERENCE){try{const nfl=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));await nfl.fetch('https://internal/nfl-replay-run',{method:'POST'});}catch{}}
       if(typeof env.DATASPORTS_API_KEY==='string'&&env.DATASPORTS_API_KEY.trim()){
         try{const nfl=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));await nfl.fetch('https://internal/nfl-provider-probe',{method:'POST'});}catch{}
       }
