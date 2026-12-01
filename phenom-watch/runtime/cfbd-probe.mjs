@@ -1,3 +1,4 @@
+import { replayFixture } from './nfl-cloud-replay-014.mjs';
 import { captureNflPregame } from './nfl-pregame-012.mjs';
 import { observeNfl } from './nfl-observation-011.mjs';
 import { normalizeNflBoard } from './nfl-datasports-adapter.mjs';
@@ -49,6 +50,23 @@ export class CfbdProbe {
     const path=new URL(req.url).pathname;
     // NFL WATCH: isolated one-attempt credential and schema probe. No live or odds calls from public requests.
     // Read-only NFL staging view; no inference or provider requests on visitor refresh.
+    if(path==='/nfl-replay-status'&&req.method==='GET'){
+      return Response.json((await this.storage.get('nfl-cloud-replay-014'))??{status:'not_attempted',synthetic:true,providerRequests:0},{headers:{'cache-control':'no-store'}});
+    }
+    if(path==='/nfl-replay-run'&&req.method==='POST'){
+      const k='nfl-cloud-replay-014',now=Date.now();
+      if(now>=Date.parse('2026-12-04T00:00:00Z')||!this.env.PRIVATE_INFERENCE)return Response.json({status:'unavailable',synthetic:true,providerRequests:0});
+      const claim=await this.storage.transaction(async tx=>{
+        const p=await tx.get(k);
+        if(p?.status==='synthetic_replay_pass'||(p?.attempts??0)>=6||(p?.status==='reserved'&&now-p.attemptMs<120000))return null;
+        const q={status:'reserved',attempts:(p?.attempts??0)+1,attemptMs:now,synthetic:true,providerRequests:0};await tx.put(k,q);return q;
+      });
+      if(!claim)return Response.json(await this.storage.get(k));
+      let out={...claim,status:'synthetic_replay_failed'};
+      try{const fixture=await this.env.PRIVATE_INFERENCE.nflReplayFixture();out={...claim,...replayFixture(fixture,mergeWatchLifecycle,lifecycleView)};}catch{}
+      await this.storage.transaction(async tx=>{if((await tx.get(k))?.attemptMs===now)await tx.put(k,out)});
+      return Response.json(out);
+    }
     if(path==='/nfl-pregame-status'&&req.method==='GET'){
       const p=await this.storage.get('nfl-pregame-012');
       return Response.json({status:p?.status??'not_attempted',httpStatus:p?.httpStatus??null,recordCount:p?.records?.length??0,providerRequests:p?.providerRequests??0,captureMs:p?.captureMs??null},{headers:{'cache-control':'no-store'}});
