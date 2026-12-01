@@ -1,6 +1,7 @@
 // Private, one-shot authenticated CFBD staging probe. No odds calls or game data publication.
 import { observe, publicStatus } from './cfbd-observation.mjs';
 import { probeTier2 } from './cfbd-tier2.mjs';
+import { metadataProbe } from './odds-metadata.mjs';
 export const PROBE_KEY='cfbd-probe-040';
 export const EXPIRES=Date.parse('2026-12-03T05:00:00Z');
 const pending=()=>({status:'not_attempted',providerRequests:0});
@@ -40,6 +41,17 @@ export class CfbdProbe {
     if(path==='/status'&&req.method==='GET')return Response.json((await this.storage.get(PROBE_KEY))||pending(),{headers:{'cache-control':'no-store'}});
     if(path==='/observation-status'&&req.method==='GET')return Response.json(publicStatus(await this.storage.get('cfbd-observation-041')),{headers:{'cache-control':'no-store'}});
     if(path==='/tier2-status'&&req.method==='GET')return Response.json((await this.storage.get('cfbd-tier2-043'))||{status:'awaiting_live_game',providerRequests:0},{headers:{'cache-control':'no-store'}});
+    if(path==='/odds-metadata-status'&&req.method==='GET'){
+      const read=async provider=>(await this.storage.get('odds-metadata-044-'+provider))||{status:'not_attempted',providerRequests:0,marketRequests:0};
+      return Response.json({oddspapi:await read('oddspapi'),theOddsApi:await read('the-odds-api'),automaticOddsEnabled:false},{headers:{'cache-control':'no-store'}});
+    }
+    if(path==='/odds-metadata-probe'&&req.method==='POST'){
+      const now=Date.now();
+      const query=(url,key)=>fetch(url+'?apiKey='+encodeURIComponent(key),{headers:{accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)});
+      const oddspapi=await metadataProbe(this.storage,'oddspapi',this.env.ODDSPAPI_API_KEY,key=>query('https://api.oddspapi.io/v4/account',key),now);
+      const theOddsApi=await metadataProbe(this.storage,'the-odds-api',this.env.THE_ODDS_API_KEY,key=>fetch('https://api.the-odds-api.com/v4/sports/?all=true',{headers:{accept:'application/json','x-api-key':key},redirect:'manual',signal:AbortSignal.timeout(10000)}),now);
+      return Response.json({oddspapi,theOddsApi,automaticOddsEnabled:false},{headers:{'cache-control':'no-store'}});
+    }
     if(path==='/observe'&&req.method==='POST'){
       const key=this.env.CFBD_API_KEY;
       if(typeof key!=='string'||!key.trim())return Response.json({status:'credential_missing'},{status:503});
