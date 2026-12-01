@@ -11,6 +11,11 @@ export default {
     if (path === '/health/oddspapi') return respond(200, { provider: 'OddsPapi', credentialBound: typeof env.ODDSPAPI_API_KEY === 'string' && env.ODDSPAPI_API_KEY.trim().length > 0, credentialValidated: false, liveAccessValidated: false, providerRequestsEnabled: false });
     if (path === '/health/the-odds-api') return respond(200, { provider: 'The Odds API', credentialBound: typeof env.THE_ODDS_API_KEY === 'string' && env.THE_ODDS_API_KEY.trim().length > 0, credentialValidated: false, liveAccessValidated: false, providerRequestsEnabled: false });
     if (path === '/health/cfbd') return respond(200, { provider: 'CollegeFootballData', credentialBound: typeof env.CFBD_API_KEY === 'string' && env.CFBD_API_KEY.trim().length > 0, credentialValidated: false, liveAccessValidated: false, providerRequestsEnabled: false });
+    if (path === '/watch/snapshot') {
+      if(!env.CFBD_PROBE)return respond(503,{status:'storage_not_bound'});
+      const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
+      try {const r=await stub.fetch('https://internal/watch-snapshot');if(!r.ok)return respond(503,{status:'snapshot_unavailable'});return respond(200,await r.json());}catch{return respond(503,{status:'snapshot_unavailable'});}
+    }
     if (path === '/health/engine-bridge') {
       if (!env.CFBD_PROBE) return respond(503,{status:'storage_not_bound'});
       const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
@@ -51,7 +56,13 @@ export default {
   },
   async scheduled(_event,env) {
     const now=Date.now();
-    if(!env.CFBD_PROBE||(!inWindow(now)&&now>=EXPIRES))return;
+    if(!env.CFBD_PROBE)return;
+    if(_event?.cron==='*/15 6-23 1 12 *'){
+      if(now>=Date.parse('2026-12-02T00:00:00Z'))return;
+      if(env.PRIVATE_INFERENCE){const replay=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));await replay.fetch('https://internal/engine-bridge-replay',{method:'POST'});}
+      return;
+    }
+    if(!inWindow(now)&&now>=EXPIRES)return;
     const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
     if(inWindow(now)){
       await stub.fetch('https://internal/observe',{method:'POST'});
