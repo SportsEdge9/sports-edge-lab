@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {inWindow,observe} from './cfbd-observation.mjs';
+import {watchSnapshot} from './watch-snapshot.mjs';
+const config=JSON.parse(readFileSync(new URL('../hosting-probe/wrangler.jsonc',import.meta.url),'utf8'));
+const expected=['*/15 6-23 1 12 *','* 22-23 4 12 *','* 0-5,16-23 5 12 *','* 0-5 6 12 *'];
+assert.deepEqual(config.triggers.crons,expected);
+const range=(x,field)=>field.split(',').some(s=>{const a=s.split('-').map(Number);return a.length===1?x===a[0]:x>=a[0]&&x<=a[1]});
+const ticks=(d,expr)=>{const [min,h,day,mon]=expr.split(' ');return min==='*'&&range(d.getUTCHours(),h)&&range(d.getUTCDate(),day)&&range(d.getUTCMonth()+1,mon)};
+let covered=0;for(let t=Date.parse('2026-12-04T00:00Z');t<Date.parse('2026-12-07T00:00Z');t+=60000){if(inWindow(t)){assert.equal(config.triggers.crons.filter(c=>ticks(new Date(t),c)).length,1);covered++}}
+assert.equal(covered,1200);
+const now=Date.parse('2026-12-04T23:30:00Z');
+const candidate={gameId:'101',home:'Alpha',away:'Beta',homeScore:14,awayScore:21,clockSeconds:60,observedMs:now,qualification:'PROVISIONAL_FOOTBALL_CANDIDATE',fit:85};
+const pending={...candidate,gameId:'102',qualification:'PENDING_FOOTBALL_BOUNDARY',fit:null};
+const boundary={gameId:'100',status:'provisional_observed_boundary',certified:false,observedMs:now,favorite:'Alpha',opponent:'Beta'};
+const state=new Map([['cfbd-observation-041',{status:'observing',lastSuccess:now,radar:[candidate,pending]}],['observed-boundaries-058',{records:{100:boundary}}]]);
+const storage={get:async k=>state.get(k)};
+let s=await watchSnapshot(storage,now);assert.equal(s.provisionalCandidateCount,1);assert.equal(s.radarCount,2);assert.equal(s.radar[0].gameId,'101');assert.equal(s.provisionalBoundaries[0].gameId,'100');assert.equal(s.provisionalBoundaryCount,1);assert.equal(s.qualifiedCount,null);assert.deepEqual(s.rankings,[]);assert.equal(s.approvalEnabled,false);assert.equal(s.automaticOddsEnabled,false);
+s=await watchSnapshot(storage,now+90001);assert.equal(s.provisionalCandidateCount,null);assert.equal(s.radar.length,0);
+const html=readFileSync(new URL('../hosting-probe/public/phenom-watch.html',import.meta.url),'utf8');const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(js);
+assert.ok(js.includes("phase+':'+g.gameId"));assert.ok(js.includes('mode(true)'));assert.ok(js.includes('PROVISIONAL ALERT'));assert.ok(html.includes('phenom-header.png')&&html.includes('phenom-footer.png'));
+console.log('1,200 scheduled observation minutes covered; snapshot, browser syntax, and alert wiring assertions passed; synthetic only.');
