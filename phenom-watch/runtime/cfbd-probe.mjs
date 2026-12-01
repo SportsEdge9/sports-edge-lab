@@ -1,0 +1,40 @@
+// Private, one-shot authenticated CFBD staging probe. No odds calls or game data publication.
+export const PROBE_KEY='cfbd-probe-040';
+export const EXPIRES=Date.parse('2026-12-03T05:00:00Z');
+const pending=()=>({status:'not_attempted',providerRequests:0});
+const summarize=rows=>{
+  if(!Array.isArray(rows)||rows.length>1000)return null;
+  const live=rows.filter(r=>r&&r.status==='in_progress');
+  const text=v=>typeof v==='string'&&v.trim().length>0;
+  return {recordCount:rows.length,liveCount:live.length,liveWithClock:live.filter(r=>text(r.clock)).length,liveWithPossession:live.filter(r=>text(r.possession)).length,liveWithSituation:live.filter(r=>text(r.situation)).length};
+};
+export async function runProbe(storage,key,request,now=Date.now()){
+  if(!Number.isSafeInteger(now)||now>=EXPIRES)return {status:'expired',providerRequests:0};
+  if(typeof key!=='string'||!key.trim())return {status:'credential_missing',providerRequests:0};
+  const reserved=await storage.transaction(async tx=>{
+    if(await tx.get(PROBE_KEY))return false;
+    await tx.put(PROBE_KEY,{status:'reserved',providerRequests:1,attemptedAt:new Date(now).toISOString()});return true;
+  });
+  if(!reserved)return (await storage.get(PROBE_KEY))||pending();
+  const result={status:'request_failed',providerRequests:1,attemptedAt:new Date(now).toISOString()};
+  try{
+    const response=await request(key);
+    result.httpStatus=Number.isInteger(response.status)?response.status:null;
+    if(response.status===200){
+      const counts=summarize(await response.json());
+      if(counts){Object.assign(result,counts);result.status=counts.liveCount?'live_payload_received':'authenticated_no_live_games';}
+      else result.status='unrecognized_payload';
+    }else result.status=response.status===401||response.status===403?'access_denied':'provider_error';
+  }catch{result.status='request_failed';}
+  await storage.put(PROBE_KEY,result);return result;
+}
+export class CfbdProbe {
+  constructor(ctx,env){this.storage=ctx.storage;this.env=env;}
+  async fetch(req){
+    const path=new URL(req.url).pathname;
+    if(path==='/status'&&req.method==='GET')return Response.json((await this.storage.get(PROBE_KEY))||pending(),{headers:{'cache-control':'no-store'}});
+    if(path!=='/probe'||req.method!=='POST')return new Response(null,{status:404});
+    const result=await runProbe(this.storage,this.env.CFBD_API_KEY,key=>fetch('https://api.collegefootballdata.com/scoreboard?classification=fbs',{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(10000)}));
+    return Response.json(result,{headers:{'cache-control':'no-store'}});
+  }
+}
