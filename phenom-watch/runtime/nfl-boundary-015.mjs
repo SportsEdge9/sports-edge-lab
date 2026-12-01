@@ -27,21 +27,14 @@ export function boundaryInput(g,p,previous,seenQ4){
  return {source:'DATASPORTS_SCOREBOARD',gameId:g.gameId,period:3,secondsLeft:0,firstSnapVerified:false,knownQ4Play:false,possessionMatchesFavorite:true,observedMs:g.receivedMs,pregameCaptureMs:p.captureMs,kickoffMs:g.kickoffMs,favoriteScore:fav,opponentScore:opp,pregameSpread:p.favoriteSpread,down:g.down,distance:g.distance,yardsToGoal:g.yardsToGoal};
 }
 
-// User-approved commercial-break delay; recheck before invoking engines.
+// Immediate evaluation from captured Q3 boundary; timing is an audit flag.
 export function delayedBoundary(pending,g,input,now){
  if(pending?.status&&pending.status!=='pending')return {action:'none',record:pending};
- if(!pending){
-  if(!input)return {action:'none',record:null};
-  return {action:'wait',record:{status:'pending',boundaryCapturedMs:now,dueMs:now+30000,input}};
- }
- const missed=reason=>({action:'missed',record:{...pending,status:'missed',reason,closedMs:now}});
- if(g.period>=4||g.terminalVerified)return missed('Q4_OR_FINAL_ALREADY_OBSERVED');
- if(now>pending.dueMs+30000)return missed('DELAYED_WINDOW_EXPIRED');
- if(now<pending.dueMs)return {action:'wait',record:pending};
- if(!input||g.phase!=='break'||g.period!==3||g.secondsLeft!==0)return missed('BREAK_NOT_RECONFIRMED');
- const original=pending.input;
- for(const k of ['gameId','kickoffMs','pregameCaptureMs','pregameSpread','favoriteScore','opponentScore','possessionMatchesFavorite','down','distance','yardsToGoal']){
-  if((original[k]??null)!==(input[k]??null))return missed('BOUNDARY_STATE_CHANGED');
- }
- return {action:'evaluate',record:pending,input:{...original,observedMs:now,boundaryCapturedMs:pending.boundaryCapturedMs}};
+ // No artificial waiting. An already captured Q3 boundary remains usable after Q4 begins.
+ const original=pending?.input??input;
+ if(!original)return {action:'none',record:null};
+ const captured=pending?.boundaryCapturedMs??original.observedMs;
+ if(!Number.isSafeInteger(captured)||captured>now||original.gameId!==g.gameId)return {action:'none',record:pending??null};
+ const record={status:'pending',boundaryCapturedMs:captured,dueMs:captured,input:original};
+ return {action:'evaluate',record,input:{...original,boundaryCapturedMs:captured,executionObservationMs:now,observedMs:now,executionPeriod:g.period??null,executionSecondsLeft:g.secondsLeft??null,timingStatus:g.period>=4||g.terminalVerified?'Q4_OR_LATER_OBSERVED':'Q3_BREAK_OBSERVED'}};
 }
