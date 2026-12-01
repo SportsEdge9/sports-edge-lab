@@ -1,9 +1,10 @@
+import { captureQuarter } from './q4-capture.mjs';
 import { parsePregameSpreads, matchFrozenFavorite } from './pregame-favorite.mjs';
 import { rankSituations } from './situational-ranking.mjs';
 import { normalizeScoreboardGame, crossedQ3Checkpoints } from './cfbd-scoreboard.mjs';
 // Account-private service binding replay; no external provider requests, odds, approvals or enrollment.
 async function engineReplay(storage,service,now){
- const key='engine-bridge-052',revision='054';
+ const key='engine-bridge-052',revision='055';
  if(!service||typeof service.selfTest!=='function'||typeof service.evaluate!=='function')return {status:'binding_pending',productionEnabled:false,providerRequests:0};
  const old=await storage.get(key);if(old?.status==='bridge_pass'&&old.revision===revision)return old;
  const reserved=await storage.transaction(async tx=>{const s=await tx.get(key);const same=s?.revision===revision;if(same&&(s.status==='bridge_pass'||s.status==='reserved'||(s.attempts??0)>=3))return null;const p={status:'reserved',revision,attempts:(same?s.attempts??0:0)+1,attemptedAt:new Date(now).toISOString(),productionEnabled:false,providerRequests:0};await tx.put(key,p);return p});
@@ -42,8 +43,21 @@ async function engineReplay(storage,service,now){
   if(noVenue?.ML?.status!=='computed'||noVenue?.ATS?.status!=='venue_unverified')throw Error('engine independence');
   const bad=await service.evaluate({...captured,firstSnapStatus:'STARTED'});
   if(bad?.status!=='input_rejected')throw Error('boundary gate');
-  Object.assign(result,{status:'bridge_pass',comparisons:self.comparisons,maximumError:self.maxAbsoluteError,ML:'computed',ATS:'computed',mlPaths:3,atsPaths:4,scannerMappingVerified:true,pregameMappingVerifiedInSyntheticReplay:true,checkpointCount:5,missingFreshnessRejected:true,independentVenueGate:true,lateInputRejected:true,synthetic:true});
- }catch(e){result.errorCategory=['parity','inference','engine shape','boundary gate','scoreboard mapping','checkpoint gate','rank gate','freshness gate','late rank gate','probability integrity','engine independence','pregame join'].includes(e?.message)?e.message:'service_error';}
+  // Exercise the exact capture adapter against a synthetic provider and private in-memory ledger.
+  let reserved=false,marketCalls=0,finished=null;const store=new Map();
+  const fakeLedger={reserve:()=>reserved?'ALREADY_RESERVED':(reserved=true,'RESERVED'),finish:(_id,status)=>{finished=status}};
+  const fakeStorage={put:async(k,v)=>store.set(k,v)};
+  const t=Date.now(),fixtureQ4={gameId:captured.gameId,eventId:'synthetic-event',home:captured.favorite,away:captured.opponent,favorite:captured.favorite,boundaryMs:t-1000};
+  const market=key=>({key,last_update:new Date(t).toISOString(),outcomes:[{name:fixtureQ4.home,price:-110,...(key==='spreads_q4'?{point:-2.5}:{})},{name:fixtureQ4.away,price:-110,...(key==='spreads_q4'?{point:2.5}:{})}]});
+  const request=async()=>{marketCalls++;return {status:200,json:async()=>({id:fixtureQ4.eventId,sport_key:'americanfootball_ncaaf',home_team:fixtureQ4.home,away_team:fixtureQ4.away,bookmakers:[{key:'fanduel',markets:[market('h2h_q4'),market('spreads_q4')]}]})}};
+  const gate={enabled:true,providerEntitlementVerified:true,displayRightsVerified:true,eventMappingVerified:true,observedMs:t,qualified:true,openingBoundary:true,firstSnap:false};
+  const args={ledger:fakeLedger,storage:fakeStorage,fixture:fixtureQ4,request,clock:()=>t,gate};
+  if((await captureQuarter({...args,gate:{...gate,enabled:false}})).status!=='DISABLED'||marketCalls!==0)throw Error('odds disabled gate');
+  const pair=await Promise.all([captureQuarter(args),captureQuarter(args)]);
+  const quote=store.get('q4-private-observation:'+captured.gameId);
+  if(marketCalls!==1||finished!=='CAPTURED'||!pair.some(x=>x.status==='ALREADY_RESERVED')||quote?.ML?.favoritePrice!==-110||quote?.ATS?.favoriteLine!==-2.5||quote.firstSnapReconciled!==false)throw Error('odds replay');
+  Object.assign(result,{status:'bridge_pass',comparisons:self.comparisons,maximumError:self.maxAbsoluteError,ML:'computed',ATS:'computed',mlPaths:3,atsPaths:4,scannerMappingVerified:true,pregameMappingVerifiedInSyntheticReplay:true,checkpointCount:5,missingFreshnessRejected:true,independentVenueGate:true,lateInputRejected:true,q4CaptureReplay:true,syntheticMarketAttempts:1,actualMarketRequests:0,synthetic:true});
+ }catch(e){result.errorCategory=['parity','inference','engine shape','boundary gate','scoreboard mapping','checkpoint gate','rank gate','freshness gate','late rank gate','probability integrity','engine independence','pregame join','odds disabled gate','odds replay'].includes(e?.message)?e.message:'service_error';}
  await storage.put(key,result);return result;
 }
 export {engineReplay};
