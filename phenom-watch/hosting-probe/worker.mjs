@@ -1,5 +1,6 @@
 // Public-safe staging diagnostics; only the scheduled private probe may call CFBD.
-import { CfbdProbe } from '../runtime/cfbd-probe.mjs';
+import { CfbdProbe, EXPIRES } from '../runtime/cfbd-probe.mjs';
+import { inWindow } from '../runtime/cfbd-observation.mjs';
 export { CfbdProbe };
 export default {
   async fetch(request, env = {}) {
@@ -15,12 +16,18 @@ export default {
       const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
       try {const r=await stub.fetch('https://internal/status');return respond(r.status,await r.json());} catch {return respond(503,{status:'storage_unavailable'});}
     }
+    if (path === '/health/cfbd-observation') {
+      if (!env.CFBD_PROBE) return respond(503,{status:'storage_not_bound'});
+      const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
+      try {const r=await stub.fetch('https://internal/observation-status');return respond(r.status,await r.json());} catch {return respond(503,{status:'storage_unavailable'});}
+    }
     if (path !== '/health') return respond(404, { error: 'not_found' });
     return respond(200, { service: 'phenom-watch-stage', release: '035', status: 'hosting_probe', productionEnabled: false, providerRequestsEnabled: false });
   },
   async scheduled(_event,env) {
-    if(!env.CFBD_PROBE)return;
+    const now=Date.now();
+    if(!env.CFBD_PROBE||(!inWindow(now)&&now>=EXPIRES))return;
     const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
-    await stub.fetch('https://internal/probe',{method:'POST'});
+    await stub.fetch(inWindow(now)?'https://internal/observe':'https://internal/probe',{method:'POST'});
   }
 };
