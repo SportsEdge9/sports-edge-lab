@@ -4,7 +4,7 @@ let count = 0;
 const call = (path, method = 'GET', env = {}) => worker.fetch(new Request('https://stage.invalid' + path, { method }), env);
 const health = await call('/health');
 assert.equal(health.status, 200); count++;
-assert.deepEqual(await health.json(), {service:'phenom-watch-stage',release:'035',status:'hosting_probe',productionEnabled:false,providerRequestsEnabled:false}); count++;
+assert.deepEqual(await health.json(), {service:'phenom-watch-stage',release:'061',status:'staging_observation',productionEnabled:false,providerRequestsEnabled:false,scheduledObservationConfigured:true,automaticOddsEnabled:false}); count++;
 assert.equal(health.headers.get('cache-control'), 'no-store'); count++;
 assert.equal((await call('/health','HEAD')).status, 200); count++;
 assert.equal(await (await call('/health','HEAD')).text(), ''); count++;
