@@ -3,5 +3,27 @@
   "main": "worker.mjs",
   "compatibility_date": "2026-11-30",
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  "keep_vars": true,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CFBD_PROBE",
+        "class_name": "CfbdProbe"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "cfbd-probe-v1",
+      "new_sqlite_classes": [
+        "CfbdProbe"
+      ]
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  }
 }
