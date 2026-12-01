@@ -10,7 +10,7 @@ export async function observeNfl(storage,request,now,normalize,merge,receivedClo
   if(p.inFlight&&now-p.lastAttempt<120000)return null;
   if(same&&(p.dailyAttempts>=100||p.quotaRemaining===0||['access_denied','rate_limited','quota_exhausted'].includes(p.status)))return null;
   const fast=(p.games??[]).some(g=>g.period===3);
-  const due=Object.values(p.pendingBoundaries??{}).some(b=>b.status==='pending'&&b.dueMs<=now&&now<=b.dueMs+30000);
+  const due=Object.values(p.pendingBoundaries??{}).some(b=>b.status==='pending'&&b.dueMs<=now);
   if(Number.isSafeInteger(p.lastAttempt)&&now-p.lastAttempt<(due?25000:fast?60000:300000))return null;
   const next={...p,status:'observing',quotaDay:day,dailyAttempts:(same?p.dailyAttempts??0:0)+1,providerRequests:(p.providerRequests??0)+1,lastAttempt:now,inFlight:true,quotaRemaining:same?p.quotaRemaining??null:null};
   await tx.put(key,next);return next;
@@ -64,14 +64,11 @@ export async function observeNfl(storage,request,now,normalize,merge,receivedClo
     let b=null;
     try{
      const q=await service.evaluateNflObservedBoundary(input);
-     if(q?.status==='provisional_observed_boundary'&&q.gameId===g.gameId&&q.certified===false&&q.firstSnapVerified===false&&q.approvalEnabled===false&&(q.ML||q.ATS))b={...q,observedMs:receivedMs,boundaryCapturedMs:input.boundaryCapturedMs,favorite:p.favorite,opponent:p.side==='home'?g.awayName:g.homeName,favoriteScore:input.favoriteScore,opponentScore:input.opponentScore,pregameSpread:p.favoriteSpread};
+     if(q?.status==='provisional_observed_boundary'&&q.gameId===g.gameId&&q.certified===false&&q.firstSnapVerified===false&&q.approvalEnabled===false&&(q.ML||q.ATS))b={...q,observedMs:receivedMs,boundaryCapturedMs:input.boundaryCapturedMs,timingStatus:input.timingStatus,executionPeriod:input.executionPeriod,executionSecondsLeft:input.executionSecondsLeft,favorite:p.favorite,opponent:p.side==='home'?g.awayName:g.homeName,favoriteScore:input.favoriteScore,opponentScore:input.opponentScore,pregameSpread:p.favoriteSpread};
     }catch{}
     if(b)boundaries.push(b);
     result.pendingBoundaries[g.gameId].status=b?'frozen':'inference_unavailable';
     await storage.put('nfl-boundary-015:'+g.gameId,b??{status:'inference_unavailable',observedMs:receivedMs});
-   }
-   for(const [id,p] of Object.entries(result.pendingBoundaries)){
-    if(p.status==='pending'&&receivedMs>p.dueMs+30000)result.pendingBoundaries[id]={...p,status:'missed',reason:'DELAYED_WINDOW_EXPIRED',closedMs:receivedMs};
    }
    const rows=result.games.map(g=>({gameId:g.gameId,status:g.status,terminalVerified:g.terminalVerified,period:g.period,secondsLeft:g.secondsLeft,home:g.homeName,away:g.awayName,homeScore:g.homeScore,awayScore:g.awayScore,possession:g.possession==='home'?g.homeName:g.possession==='away'?g.awayName:null,down:g.down,distance:g.distance,yardsToGoal:g.yardsToGoal}));
    await storage.transaction(async tx=>{
