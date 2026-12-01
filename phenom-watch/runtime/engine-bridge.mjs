@@ -1,8 +1,9 @@
+import { parsePregameSpreads, matchFrozenFavorite } from './pregame-favorite.mjs';
 import { rankSituations } from './situational-ranking.mjs';
 import { normalizeScoreboardGame, crossedQ3Checkpoints } from './cfbd-scoreboard.mjs';
 // Account-private service binding replay; no external provider requests, odds, approvals or enrollment.
 async function engineReplay(storage,service,now){
- const key='engine-bridge-052',revision='053';
+ const key='engine-bridge-052',revision='054';
  if(!service||typeof service.selfTest!=='function'||typeof service.evaluate!=='function')return {status:'binding_pending',productionEnabled:false,providerRequests:0};
  const old=await storage.get(key);if(old?.status==='bridge_pass'&&old.revision===revision)return old;
  const reserved=await storage.transaction(async tx=>{const s=await tx.get(key);const same=s?.revision===revision;if(same&&(s.status==='bridge_pass'||s.status==='reserved'||(s.attempts??0)>=3))return null;const p={status:'reserved',revision,attempts:(same?s.attempts??0:0)+1,attemptedAt:new Date(now).toISOString(),productionEnabled:false,providerRequests:0};await tx.put(key,p);return p});
@@ -19,7 +20,13 @@ async function engineReplay(storage,service,now){
   const earlier=normalizeScoreboardGame({...raw,clock:'8:01'}, {},ts-1);
   const crossed=crossedQ3Checkpoints(earlier,board);
   if(crossed.length!==5||crossed.filter(x=>x.exact).length!==1||crossed.some(x=>x.openingWindowVerified))throw Error('checkpoint gate');
-  const ranked={...board,frozenFavorite:{gameId:board.gameId,teamId:1,verifiedPregame:true,fbsVsFbs:true,spread:-7,quoteMs:g.pregameQuoteMs,kickoffMs:g.kickoffMs},sourceEventMs:ts,contradiction:false,openingBoundaryVerified:true,firstSnapStatus:'NOT_STARTED',openingPossessionConfirmed:true,possessionConfidence:'strict'};
+  const market={marketId:123,marketLength:2,marketName:'Handicap (incl. overtime)',playerProp:false,sportId:14,handicap:-7,outcomes:[{outcomeId:2,outcomeName:'2'},{outcomeId:1,outcomeName:'1'}]};
+  const price={active:true,mainLine:true,price:1.91,changedAt:new Date(g.pregameQuoteMs).toISOString()};
+  const fixture={fixtureId:'synthetic',sportId:14,tournamentId:27625,statusId:0,participant1Id:1,participant2Id:2,startTime:new Date(g.kickoffMs).toISOString(),trueStartTime:null,bookmakerOdds:{fanduel:{bookmakerIsActive:true,suspended:false,markets:{123:{marketActive:true,outcomes:{1:{players:{0:price}},2:{players:{0:price}}}}}}}};
+  const pregame=parsePregameSpreads([fixture],[market],{1:board.home.name,2:board.away.name},g.pregameQuoteMs+100);
+  const favorite=matchFrozenFavorite(pregame.records[0],[{gameId:board.gameId,fbsVsFbs:true,kickoffMs:g.kickoffMs,home:board.home,away:board.away}],ts);
+  if(favorite?.teamId!==board.home.id||favorite.spread!==-7)throw Error('pregame join');
+  const ranked={...board,frozenFavorite:favorite,sourceEventMs:ts,contradiction:false,openingBoundaryVerified:true,firstSnapStatus:'NOT_STARTED',openingPossessionConfirmed:true,possessionConfidence:'strict'};
   const rank=rankSituations([ranked],ts)[0];
   if(rank.status!=='QUALIFIED_PENDING_SNAP_RECONCILIATION'||rank.enrollmentAllowed||rank.automaticOddsAllowed)throw Error('rank gate');
   if(rankSituations([{...ranked,sourceEventMs:null}],ts)[0].status!=='UNRESOLVED')throw Error('freshness gate');
@@ -35,8 +42,8 @@ async function engineReplay(storage,service,now){
   if(noVenue?.ML?.status!=='computed'||noVenue?.ATS?.status!=='venue_unverified')throw Error('engine independence');
   const bad=await service.evaluate({...captured,firstSnapStatus:'STARTED'});
   if(bad?.status!=='input_rejected')throw Error('boundary gate');
-  Object.assign(result,{status:'bridge_pass',comparisons:self.comparisons,maximumError:self.maxAbsoluteError,ML:'computed',ATS:'computed',mlPaths:3,atsPaths:4,scannerMappingVerified:true,checkpointCount:5,missingFreshnessRejected:true,independentVenueGate:true,lateInputRejected:true,synthetic:true});
- }catch(e){result.errorCategory=['parity','inference','engine shape','boundary gate','scoreboard mapping','checkpoint gate','rank gate','freshness gate','late rank gate','probability integrity','engine independence'].includes(e?.message)?e.message:'service_error';}
+  Object.assign(result,{status:'bridge_pass',comparisons:self.comparisons,maximumError:self.maxAbsoluteError,ML:'computed',ATS:'computed',mlPaths:3,atsPaths:4,scannerMappingVerified:true,pregameMappingVerifiedInSyntheticReplay:true,checkpointCount:5,missingFreshnessRejected:true,independentVenueGate:true,lateInputRejected:true,synthetic:true});
+ }catch(e){result.errorCategory=['parity','inference','engine shape','boundary gate','scoreboard mapping','checkpoint gate','rank gate','freshness gate','late rank gate','probability integrity','engine independence','pregame join'].includes(e?.message)?e.message:'service_error';}
  await storage.put(key,result);return result;
 }
 export {engineReplay};
