@@ -1,6 +1,6 @@
 {
   "schema": "phenom-watch-release-gates-v1",
-  "release": "043",
+  "release": "056",
   "productionEnabled": false,
   "providerRequestsEnabled": false,
   "baseline": {
@@ -13,7 +13,6 @@
     "approved public-safe artwork and exact interface verification",
     "authorized zero-cost hosting and persistent single writer",
     "authenticated CollegeFootballData scoreboard access, live situation completeness and latency verification, and verified pregame favorite",
-    "verified free odds entitlement and permitted snapshot display",
     "independent model validation and owner authentication",
     "real staged live acceptance and reviewed release"
   ],
@@ -24,7 +23,7 @@
     "costPeriod": "month",
     "paidServiceException": "CollegeFootballData Tier 2 only; owner authorized and reported upgrade completed. No further paid upgrades."
   },
-  "note": "Staging only. Bounded scoreboard and Tier 2 entitlement observations configured; no automatic odds requests or production approval enabled.",
+  "note": "Staging only; football-only release assessed separately from Q4 market release. No automatic Q4 odds requests or production approvals enabled yet.",
   "providers": {
     "pregame": "OddsPapi",
     "liveOdds": "The Odds API (pending live Q4 verification)",
@@ -35,5 +34,23 @@
     "state": "prepared HTML; static asset upload required",
     "liveRankingsEnabled": false,
     "approvalEnabled": false
+  },
+  "footballReleaseIndependentOfQ4Markets": true,
+  "q4MarketReleaseGates": [
+    "verified Q4 market entitlement and permitted snapshot display",
+    "verified provider event mapping and opening-quarter quote timing",
+    "persistent single-attempt quota enforcement"
+  ],
+  "marketIndependence": {
+    "missingQ4Odds": "MARKET_PENDING",
+    "footballScanBlockedByQ4Odds": false,
+    "rankingBlockedByQ4Odds": false,
+    "mlPredictionBlockedByQ4Odds": false,
+    "atsMarginProjectionBlockedByQ4Odds": false,
+    "qualifyingAlertBlockedByQ4Odds": false,
+    "atsCoverProbabilityRequiresVerifiedQ4Spread": true,
+    "marketApprovalRequiresVerifiedMarket": true,
+    "pregameFavoriteEvidenceRequired": true,
+    "notes": "Football predictions and qualification use verified football inputs. Pregame favorite identity and spread remain model inputs; missing opening-Q4 markets must not prevent football-only release. No fabricated lines or market approvals."
   }
 }
