@@ -1,3 +1,4 @@
+import { engineReplay } from './engine-bridge.mjs';
 // Private, one-shot authenticated CFBD staging probe. No odds calls or game data publication.
 import { observe, publicStatus } from './cfbd-observation.mjs';
 import { probeTier2 } from './cfbd-tier2.mjs';
@@ -42,6 +43,12 @@ export class CfbdProbe {
     if(path==='/status'&&req.method==='GET')return Response.json((await this.storage.get(PROBE_KEY))||pending(),{headers:{'cache-control':'no-store'}});
     if(path==='/observation-status'&&req.method==='GET')return Response.json(publicStatus(await this.storage.get('cfbd-observation-041')),{headers:{'cache-control':'no-store'}});
     if(path==='/tier2-status'&&req.method==='GET')return Response.json((await this.storage.get('cfbd-tier2-043'))||{status:'awaiting_live_game',providerRequests:0},{headers:{'cache-control':'no-store'}});
+    if(path==='/engine-bridge-status'&&req.method==='GET'){
+      return Response.json((await this.storage.get('engine-bridge-052'))||{status:'not_attempted',productionEnabled:false,providerRequests:0},{headers:{'cache-control':'no-store'}});
+    }
+    if(path==='/engine-bridge-replay'&&req.method==='POST'){
+      return Response.json(await engineReplay(this.storage,this.env.PRIVATE_INFERENCE,Date.now()),{headers:{'cache-control':'no-store'}});
+    }
     if(path==='/pregame-schema-status'&&req.method==='GET'){
       return Response.json((await this.storage.get('pregame-schema-045'))||{status:'not_attempted',providerRequests:0,q4MarketRequests:0},{headers:{'cache-control':'no-store'}});
     }
