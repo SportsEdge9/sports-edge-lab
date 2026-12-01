@@ -83,8 +83,10 @@ export class CfbdProbe {
       },Date.now());
       if(observedRows&&result.status!=='halted'){
         // Football-only inference cannot depend on the optional Tier 2 boundary diagnostic.
+        // Reuse the one existing Tier 2 probe before freezing the first candidate;
+        // failure or missing features never blocks the football-only fallback.
+        try { await probeTier2(this.storage,observedRows,id=>fetch('https://api.collegefootballdata.com/live/plays?gameId='+encodeURIComponent(id),{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now()); } catch {}
         try { await runObservedBoundary(this.storage,observedRows,observedMs,this.env.PRIVATE_INFERENCE,Date.now()); } catch {}
-        await probeTier2(this.storage,observedRows,id=>fetch('https://api.collegefootballdata.com/live/plays?gameId='+encodeURIComponent(id),{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now());
       }
       return Response.json(result,{headers:{'cache-control':'no-store'}});
     }
