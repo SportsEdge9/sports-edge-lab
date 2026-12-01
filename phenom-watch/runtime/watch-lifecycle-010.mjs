@@ -13,7 +13,8 @@ export function mergeWatchLifecycle(prior, sport, observedMs, rows, boundaries=[
   if(p?.terminal||p?.live?.observedMs>=observedMs)continue;
   const terminal=row.terminalVerified===true&&['final','finished','completed','closed','canceled','cancelled'].includes(row.status);
   const entering=row.period===3&&Number.isInteger(row.secondsLeft)&&row.secondsLeft>=0&&row.secondsLeft<=480;
-  if(!p&&!entering)continue;
+  const openingCandidate=sport==='NFL'&&row.period===4&&row.secondsLeft===900&&boundaries.some(b=>b.gameId===row.gameId&&b.observedMs===observedMs&&b.boundaryEvidence==='Q4_15_00_REPORTED'&&b.status==='provisional_observed_boundary'&&b.certified===false);
+  if(!p&&!entering&&!openingCandidate)continue;
   if(!terminal&&p&&Number.isInteger(p.live.period)&&(!Number.isInteger(row.period)||row.period<p.live.period))continue;
   const live={observedMs,status:text(row.status),period:num(row.period),secondsLeft:num(row.secondsLeft),home:text(row.home),away:text(row.away),homeScore:num(row.homeScore),awayScore:num(row.awayScore),possession:text(row.possession),down:num(row.down),distance:num(row.distance),yardsToGoal:num(row.yardsToGoal),fit:num(row.fit)??p?.live?.fit??null};
   state.games[k]={gameId:row.gameId,live,frozen:p?.frozen??{},terminal:terminal?{status:row.status,observedMs}:null};
@@ -28,7 +29,7 @@ export function mergeWatchLifecycle(prior, sport, observedMs, rows, boundaries=[
   if(!exactBreak&&!capturedEarlier)continue;
   for(const track of ['ML','ATS']){
    if(g.frozen[track]||!b[track]||typeof b[track]!=='object')continue;
-   g.frozen[track]={track,evidenceStatus:'PROVISIONAL',boundaryMs:sport==='NFL'&&Number.isSafeInteger(b.boundaryCapturedMs)?b.boundaryCapturedMs:b.observedMs,executionObservationMs:b.observedMs,timingStatus:sport==='NFL'?(b.timingStatus??'Q3_BREAK_OBSERVED'):null,executionPeriod:sport==='NFL'?b.executionPeriod??g.live.period:null,executionSecondsLeft:sport==='NFL'?b.executionSecondsLeft??g.live.secondsLeft:null,freezeMs:Number.isSafeInteger(b.freezeMs)&&b.freezeMs>=b.observedMs?b.freezeMs:null,output:JSON.parse(JSON.stringify(b[track])),favorite:text(b.favorite),opponent:text(b.opponent),favoriteScore:num(b.favoriteScore),opponentScore:num(b.opponentScore),pregameSpread:Number.isFinite(b.pregameSpread)?b.pregameSpread:null,grades:b.grades??null,fit:num(b.fit),marketStatus:'MARKET_PENDING',firstSnapVerified:false};
+   g.frozen[track]={track,evidenceStatus:'PROVISIONAL',boundaryMs:sport==='NFL'&&Number.isSafeInteger(b.boundaryCapturedMs)?b.boundaryCapturedMs:b.observedMs,executionObservationMs:b.observedMs,timingStatus:sport==='NFL'?(b.timingStatus??'Q3_BREAK_OBSERVED'):null,boundaryEvidence:sport==='NFL'?b.boundaryEvidence??null:null,executionPeriod:sport==='NFL'?b.executionPeriod??g.live.period:null,executionSecondsLeft:sport==='NFL'?b.executionSecondsLeft??g.live.secondsLeft:null,freezeMs:Number.isSafeInteger(b.freezeMs)&&b.freezeMs>=b.observedMs?b.freezeMs:null,output:JSON.parse(JSON.stringify(b[track])),favorite:text(b.favorite),opponent:text(b.opponent),favoriteScore:num(b.favoriteScore),opponentScore:num(b.opponentScore),pregameSpread:Number.isFinite(b.pregameSpread)?b.pregameSpread:null,grades:b.grades??null,fit:num(b.fit),marketStatus:'MARKET_PENDING',firstSnapVerified:false};
   }
  }
  return state;
