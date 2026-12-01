@@ -48,8 +48,8 @@ async function engineReplay(storage,service,now){
   const fakeLedger={reserve:()=>reserved?'ALREADY_RESERVED':(reserved=true,'RESERVED'),finish:(_id,status)=>{finished=status}};
   const fakeStorage={put:async(k,v)=>store.set(k,v)};
   const t=Date.now(),fixtureQ4={gameId:captured.gameId,eventId:'synthetic-event',home:captured.favorite,away:captured.opponent,favorite:captured.favorite,boundaryMs:t-1000};
-  const market=key=>({key,last_update:new Date(t).toISOString(),outcomes:[{name:fixtureQ4.home,price:-110,...(key==='spreads_q4'?{point:-2.5}:{})},{name:fixtureQ4.away,price:-110,...(key==='spreads_q4'?{point:2.5}:{})}]});
-  const request=async()=>{marketCalls++;return {status:200,json:async()=>({id:fixtureQ4.eventId,sport_key:'americanfootball_ncaaf',home_team:fixtureQ4.home,away_team:fixtureQ4.away,bookmakers:[{key:'fanduel',markets:[market('h2h_q4'),market('spreads_q4')]}]})}};
+  const quarterMarket=key=>({key,last_update:new Date(t).toISOString(),outcomes:[{name:fixtureQ4.home,price:-110,...(key==='spreads_q4'?{point:-2.5}:{})},{name:fixtureQ4.away,price:-110,...(key==='spreads_q4'?{point:2.5}:{})}]});
+  const request=async()=>{marketCalls++;return {status:200,json:async()=>({id:fixtureQ4.eventId,sport_key:'americanfootball_ncaaf',home_team:fixtureQ4.home,away_team:fixtureQ4.away,bookmakers:[{key:'fanduel',markets:[quarterMarket('h2h_q4'),quarterMarket('spreads_q4')]}]})}};
   const gate={enabled:true,providerEntitlementVerified:true,displayRightsVerified:true,eventMappingVerified:true,observedMs:t,qualified:true,openingBoundary:true,firstSnap:false};
   const args={ledger:fakeLedger,storage:fakeStorage,fixture:fixtureQ4,request,clock:()=>t,gate};
   if((await captureQuarter({...args,gate:{...gate,enabled:false}})).status!=='DISABLED'||marketCalls!==0)throw Error('odds disabled gate');
