@@ -31,5 +31,12 @@
   "assets": {
     "directory": "./public",
     "html_handling": "none"
-  }
+  },
+  "services": [
+    {
+      "binding": "PRIVATE_INFERENCE",
+      "service": "phenom-private-test",
+      "entrypoint": "PrivateInference"
+    }
+  ]
 }
