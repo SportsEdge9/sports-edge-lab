@@ -11,6 +11,11 @@ export default {
     if (path === '/health/oddspapi') return respond(200, { provider: 'OddsPapi', credentialBound: typeof env.ODDSPAPI_API_KEY === 'string' && env.ODDSPAPI_API_KEY.trim().length > 0, credentialValidated: false, liveAccessValidated: false, providerRequestsEnabled: false });
     if (path === '/health/the-odds-api') return respond(200, { provider: 'The Odds API', credentialBound: typeof env.THE_ODDS_API_KEY === 'string' && env.THE_ODDS_API_KEY.trim().length > 0, credentialValidated: false, liveAccessValidated: false, providerRequestsEnabled: false });
     if (path === '/health/cfbd') return respond(200, { provider: 'CollegeFootballData', credentialBound: typeof env.CFBD_API_KEY === 'string' && env.CFBD_API_KEY.trim().length > 0, credentialValidated: false, liveAccessValidated: false, providerRequestsEnabled: false });
+    if (path === '/health/odds-metadata') {
+      if (!env.CFBD_PROBE) return respond(503,{status:'storage_not_bound'});
+      const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
+      try {const r=await stub.fetch('https://internal/odds-metadata-status');return respond(r.status,await r.json());} catch {return respond(503,{status:'storage_unavailable'});}
+    }
     if (path === '/health/cfbd-probe') {
       if (!env.CFBD_PROBE) return respond(503, {status:'storage_not_bound',providerRequests:0});
       const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
@@ -33,6 +38,11 @@ export default {
     const now=Date.now();
     if(!env.CFBD_PROBE||(!inWindow(now)&&now>=EXPIRES))return;
     const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
-    await stub.fetch(inWindow(now)?'https://internal/observe':'https://internal/probe',{method:'POST'});
+    if(inWindow(now)){
+      await stub.fetch('https://internal/observe',{method:'POST'});
+    }else{
+      await stub.fetch('https://internal/probe',{method:'POST'});
+      await stub.fetch('https://internal/odds-metadata-probe',{method:'POST'});
+    }
   }
 };
