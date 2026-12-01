@@ -19,6 +19,7 @@ jobs:
       - name: Offline staging regression
         run: |
           node phenom-watch/hosting-probe/test.mjs
+          node phenom-watch/hosting-probe/test-icons.mjs
           for f in phenom-watch/runtime/test-*.mjs; do node "$f" || exit 1; done
   deploy-existing-stage:
     if: github.ref == 'refs/heads/phenom-watch-batch-033'
@@ -57,7 +58,7 @@ jobs:
       - name: Read-only deployment acceptance
         run: |
           for i in 1 2 3; do
-            node phenom-watch/hosting-probe/acceptance-readonly.mjs && exit 0
+            node phenom-watch/hosting-probe/acceptance-readonly.mjs && node phenom-watch/hosting-probe/test-icons.mjs https://phenom-watch-stage.jyburns9.workers.dev/ && exit 0
             if [ "$i" != "3" ]; then sleep 10; fi
           done
           exit 1

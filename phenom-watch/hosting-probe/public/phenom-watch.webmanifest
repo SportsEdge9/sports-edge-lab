@@ -1,0 +1,31 @@
+{
+  "id": "/phenom-watch.html",
+  "name": "PHENOM WATCH",
+  "short_name": "PHENOM WATCH",
+  "description": "Sports Edge Lab fourth-quarter football intelligence",
+  "start_url": "/phenom-watch.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f1012",
+  "theme_color": "#0f1012",
+  "icons": [
+    {
+      "src": "./phenom-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./phenom-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./phenom-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
