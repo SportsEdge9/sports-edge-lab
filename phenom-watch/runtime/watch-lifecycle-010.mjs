@@ -22,10 +22,13 @@ export function mergeWatchLifecycle(prior, sport, observedMs, rows, boundaries=[
  for(const b of boundaries){
   if(!idOk(b.gameId)||b.observedMs!==observedMs||b.status!=='provisional_observed_boundary'||b.certified!==false||b.firstSnapVerified!==false||b.approvalEnabled!==false)continue;
   const g=state.games[sport+':'+b.gameId];
-  if(!g||g.terminal||g.live.period!==3||g.live.secondsLeft!==0||g.live.observedMs!==observedMs)continue;
+  if(!g||g.live.observedMs!==observedMs)continue;
+  const exactBreak=!g.terminal&&g.live.period===3&&g.live.secondsLeft===0;
+  const capturedEarlier=sport==='NFL'&&Number.isSafeInteger(b.boundaryCapturedMs)&&b.boundaryCapturedMs<=observedMs&&b.timingStatus==='Q4_OR_LATER_OBSERVED'&&(g.live.period>=4||g.terminal);
+  if(!exactBreak&&!capturedEarlier)continue;
   for(const track of ['ML','ATS']){
    if(g.frozen[track]||!b[track]||typeof b[track]!=='object')continue;
-   g.frozen[track]={track,evidenceStatus:'PROVISIONAL',boundaryMs:b.observedMs,freezeMs:Number.isSafeInteger(b.freezeMs)&&b.freezeMs>=b.observedMs?b.freezeMs:null,output:JSON.parse(JSON.stringify(b[track])),favorite:text(b.favorite),opponent:text(b.opponent),favoriteScore:num(b.favoriteScore),opponentScore:num(b.opponentScore),pregameSpread:Number.isFinite(b.pregameSpread)?b.pregameSpread:null,grades:b.grades??null,fit:num(b.fit),marketStatus:'MARKET_PENDING',firstSnapVerified:false};
+   g.frozen[track]={track,evidenceStatus:'PROVISIONAL',boundaryMs:sport==='NFL'&&Number.isSafeInteger(b.boundaryCapturedMs)?b.boundaryCapturedMs:b.observedMs,executionObservationMs:b.observedMs,timingStatus:sport==='NFL'?(b.timingStatus??'Q3_BREAK_OBSERVED'):null,executionPeriod:sport==='NFL'?b.executionPeriod??g.live.period:null,executionSecondsLeft:sport==='NFL'?b.executionSecondsLeft??g.live.secondsLeft:null,freezeMs:Number.isSafeInteger(b.freezeMs)&&b.freezeMs>=b.observedMs?b.freezeMs:null,output:JSON.parse(JSON.stringify(b[track])),favorite:text(b.favorite),opponent:text(b.opponent),favoriteScore:num(b.favoriteScore),opponentScore:num(b.opponentScore),pregameSpread:Number.isFinite(b.pregameSpread)?b.pregameSpread:null,grades:b.grades??null,fit:num(b.fit),marketStatus:'MARKET_PENDING',firstSnapVerified:false};
   }
  }
  return state;
