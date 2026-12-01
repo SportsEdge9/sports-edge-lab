@@ -1,3 +1,4 @@
+import { normalizeScoreboardGame } from './cfbd-scoreboard.mjs';
 // Bounded championship-weekend live scoreboard observation; no odds calls or model changes.
 // Stores aggregate diagnostics and private minimal checkpoint state, not raw provider payloads.
 function inWindow(ms) {
@@ -9,7 +10,7 @@ function initial() {
 }
 
 function publicStatus(state) {
-  const {previous,inFlight,nearQ3,...safe}=state||initial();
+  const {previous,inFlight,nearQ3,radar,...safe}=state||initial();
   return {...safe,maximumAttempts:480,automaticOddsEnabled:false,sourceEventFreshnessVerified:false,firstQ4SnapVerified:false};
 }
 
@@ -20,7 +21,7 @@ function clock(c) {
 
 function ingest(state,rows,now) {
   if(!Array.isArray(rows)||rows.length>1000)return false;
-  const next={};let near=false;
+  const next={},radar=[];let near=false;
   for(const row of rows){
     if(!row||!Number.isSafeInteger(row.id)||row.status!=="in_progress")continue;
     const id=String(row.id),c=clock(row.clock),p=row.period;
@@ -33,9 +34,16 @@ function ingest(state,rows,now) {
       state.maximumObservedClockJumpSeconds=Math.max(state.maximumObservedClockJumpSeconds,prev.clock-c);
       for(const threshold of [480,240,120,60,0])if(prev.clock>threshold&&c<=threshold){state.checkpointsCrossed++;if(c===threshold)state.exactCheckpoints++;}
     }
+    if(p===3){
+      const g=normalizeScoreboardGame(row,{},now);
+      if(g&&row.homeTeam?.classification==='fbs'&&row.awayTeam?.classification==='fbs'&&g.clockSeconds!==null&&g.clockSeconds<=480){
+        const name=t=>typeof t?.name==='string'?t.name.trim().slice(0,100):null;
+        radar.push({gameId:g.gameId,home:name(g.home),away:name(g.away),homeScore:g.home.points,awayScore:g.away.points,clockSeconds:g.clockSeconds,possession:[g.home,g.away].find(t=>t.id===g.possessionTeamId)?.name?.slice(0,100)??null,situation:g.situation,observedMs:now,phase:'Q3',qualification:'PENDING_PREGAME_AND_BOUNDARY'});
+      }
+    }
     next[id]={period:Number.isInteger(p)?p:null,clock:c};
   }
-  state.previous=next;state.nearQ3=near;state.lastSuccess=now;state.successes++;return true;
+  state.previous=next;state.radar=radar.filter((g,_,all)=>all.filter(v=>v.gameId===g.gameId).length===1).sort((a,b)=>a.clockSeconds-b.clockSeconds||a.gameId.localeCompare(b.gameId)).slice(0,30);state.nearQ3=near;state.lastSuccess=now;state.successes++;return true;
 }
 
 async function observe(storage,request,now) {
