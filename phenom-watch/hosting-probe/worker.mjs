@@ -15,8 +15,8 @@ export default {
       try{
         const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
         const get=async p=>{const r=await stub.fetch('https://internal/'+p);return r.ok?await r.json():{status:'unavailable'};};
-        const [provider,engine,snapshot]=await Promise.all([get('nfl-provider-status'),get('nfl-engine-status'),get('nfl-watch-snapshot')]);
-        return respond(200,{revision:'thursday-preflight-012',...flags,providerStatus:provider.status,providerHttpStatus:provider.httpStatus??null,engineStatus:engine.status,engineChecks:engine.checks??null,observationStatus:snapshot.observation?.status??'unavailable',clockVerified:snapshot.observation?.clockSemanticsVerified===true,firstSnapVerified:false,ready:false,mode:'OBSERVATION_ONLY'});
+        const [provider,engine,snapshot,pregame]=await Promise.all([get('nfl-provider-status'),get('nfl-engine-status'),get('nfl-watch-snapshot'),get('nfl-pregame-status')]);
+        return respond(200,{revision:'thursday-preflight-012',...flags,providerStatus:provider.status,providerHttpStatus:provider.httpStatus??null,engineStatus:engine.status,engineChecks:engine.checks??null,pregameStatus:pregame.status,pregameRecordCount:pregame.recordCount??0,observationStatus:snapshot.observation?.status??'unavailable',clockVerified:snapshot.observation?.clockSemanticsVerified===true,firstSnapVerified:false,ready:false,mode:'OBSERVATION_ONLY'});
       }catch{return respond(503,{status:'storage_unavailable',...flags,ready:false});}
     }
     if (path === '/nfl/watch/snapshot') {
@@ -90,6 +90,12 @@ export default {
       const nfl=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
       if(env.PRIVATE_INFERENCE){try{await nfl.fetch('https://internal/nfl-engine-probe',{method:'POST'});}catch{}}
       if(typeof env.DATASPORTS_API_KEY==='string'&&env.DATASPORTS_API_KEY.trim()){try{await nfl.fetch('https://internal/nfl-provider-probe',{method:'POST'});}catch{}}
+      return;
+    }
+    if(_event?.cron==='30,45 0 4 12 *'){
+      if(now<Date.parse('2026-12-04T00:30:00Z')||now>=Date.parse('2026-12-04T01:00:00Z'))return;
+      const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
+      try{await stub.fetch('https://internal/nfl-pregame-capture',{method:'POST'});}catch{}
       return;
     }
     // NFL first live shadow observation, one shared scoreboard call per eligible interval.
