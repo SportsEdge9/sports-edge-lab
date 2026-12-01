@@ -21,6 +21,11 @@ export default {
       const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
       try {const r=await stub.fetch('https://internal/observation-status');return respond(r.status,await r.json());} catch {return respond(503,{status:'storage_unavailable'});}
     }
+    if (path === '/health/cfbd-tier2') {
+      if (!env.CFBD_PROBE) return respond(503,{status:'storage_not_bound'});
+      const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
+      try {const r=await stub.fetch('https://internal/tier2-status');return respond(r.status,await r.json());} catch {return respond(503,{status:'storage_unavailable'});}
+    }
     if (path !== '/health') return respond(404, { error: 'not_found' });
     return respond(200, { service: 'phenom-watch-stage', release: '035', status: 'hosting_probe', productionEnabled: false, providerRequestsEnabled: false });
   },
