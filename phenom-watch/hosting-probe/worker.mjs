@@ -73,6 +73,14 @@ export default {
   async scheduled(_event,env) {
     const now=Date.now();
     if(!env.CFBD_PROBE)return;
+    // NFL first live shadow observation, one shared scoreboard call per eligible interval.
+    if(_event?.cron==='* 1-6 4 12 *'){
+      if(now<Date.parse('2026-12-04T01:15:00Z')||now>=Date.parse('2026-12-04T06:30:00Z'))return;
+      if(typeof env.DATASPORTS_API_KEY!=='string'||!env.DATASPORTS_API_KEY.trim())return;
+      const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
+      try{await stub.fetch('https://internal/nfl-observe',{method:'POST'});}catch{}
+      return;
+    }
     if(_event?.cron==='*/15 6-23 1 12 *'){
       if(now>=Date.parse('2026-12-02T00:00:00Z'))return;
       if(env.PRIVATE_INFERENCE){try{const nfl=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));await nfl.fetch('https://internal/nfl-engine-probe',{method:'POST'});}catch{}}
