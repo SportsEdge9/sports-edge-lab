@@ -2,6 +2,7 @@
 import { observe, publicStatus } from './cfbd-observation.mjs';
 import { probeTier2 } from './cfbd-tier2.mjs';
 import { metadataProbe } from './odds-metadata.mjs';
+import { pregameProbe } from './pregame-schema.mjs';
 export const PROBE_KEY='cfbd-probe-040';
 export const EXPIRES=Date.parse('2026-12-03T05:00:00Z');
 const pending=()=>({status:'not_attempted',providerRequests:0});
@@ -41,6 +42,13 @@ export class CfbdProbe {
     if(path==='/status'&&req.method==='GET')return Response.json((await this.storage.get(PROBE_KEY))||pending(),{headers:{'cache-control':'no-store'}});
     if(path==='/observation-status'&&req.method==='GET')return Response.json(publicStatus(await this.storage.get('cfbd-observation-041')),{headers:{'cache-control':'no-store'}});
     if(path==='/tier2-status'&&req.method==='GET')return Response.json((await this.storage.get('cfbd-tier2-043'))||{status:'awaiting_live_game',providerRequests:0},{headers:{'cache-control':'no-store'}});
+    if(path==='/pregame-schema-status'&&req.method==='GET'){
+      return Response.json((await this.storage.get('pregame-schema-045'))||{status:'not_attempted',providerRequests:0,q4MarketRequests:0},{headers:{'cache-control':'no-store'}});
+    }
+    if(path==='/pregame-schema-probe'&&req.method==='POST'){
+      const result=await pregameProbe(this.storage,this.env.ODDSPAPI_API_KEY,key=>fetch('https://api.oddspapi.io/v4/odds-by-tournaments?tournamentIds=27653&bookmaker=fanduel&apiKey='+encodeURIComponent(key),{headers:{accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now());
+      return Response.json(result,{headers:{'cache-control':'no-store'}});
+    }
     if(path==='/odds-metadata-status'&&req.method==='GET'){
       const read=async provider=>(await this.storage.get('odds-metadata-044-'+provider))||{status:'not_attempted',providerRequests:0,marketRequests:0};
       return Response.json({oddspapi:await read('oddspapi'),theOddsApi:await read('the-odds-api'),automaticOddsEnabled:false},{headers:{'cache-control':'no-store'}});
