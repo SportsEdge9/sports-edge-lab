@@ -36,3 +36,5 @@ for (const [env,bound] of [[{},false],[{ODDSPAPI_API_KEY:'synthetic-primary',THE
 assert.equal((await call(cfbd,'POST')).status,405); count++;
 assert.equal(await (await call(cfbd,'HEAD')).text(),''); count++;
 console.log(`${count} assertions passed; no external provider calls.`);
+
+await import('../runtime/test-cfbd-observation.mjs');
