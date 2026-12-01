@@ -43,6 +43,28 @@ export class CfbdProbe {
   async fetch(req){
     const path=new URL(req.url).pathname;
     // NFL WATCH: isolated one-attempt credential and schema probe. No live or odds calls from public requests.
+    if(path==='/nfl-engine-status'&&req.method==='GET'){
+      return Response.json((await this.storage.get('nfl-engine-005'))||{status:'not_attempted',productionEnabled:false,providerRequests:0},{headers:{'cache-control':'no-store'}});
+    }
+    if(path==='/nfl-engine-probe'&&req.method==='POST'){
+      const id='nfl-engine-005', now=Date.now();
+      if(now>=Date.parse('2026-12-03T00:00:00Z'))return Response.json({status:'expired',productionEnabled:false,providerRequests:0});
+      if(!this.env.PRIVATE_INFERENCE)return Response.json({status:'binding_missing',productionEnabled:false,providerRequests:0});
+      const reserved=await this.storage.transaction(async tx=>{
+        const prior=await tx.get(id);
+        if(prior?.status==='parity_pass'||prior?.status==='reserved'||(prior?.attempts||0)>=3)return null;
+        const row={status:'reserved',attempts:(prior?.attempts||0)+1,observedAt:new Date(now).toISOString(),productionEnabled:false,providerRequests:0};
+        await tx.put(id,row);return row;
+      });
+      if(!reserved)return Response.json(await this.storage.get(id));
+      let out={...reserved,status:'rpc_unavailable'};
+      try{
+        const q=await this.env.PRIVATE_INFERENCE.nflSelfTest();
+        if(q?.status==='parity_pass'&&q.checks===196&&Number.isFinite(q.maxAbsoluteError)&&q.maxAbsoluteError<=1e-12&&q.providerRequests===0&&q.productionEnabled===false)out={...reserved,status:'parity_pass',checks:q.checks,maxAbsoluteError:q.maxAbsoluteError};
+        else out.status='parity_failed';
+      }catch{}
+      await this.storage.put(id,out);return Response.json(out);
+    }
     if(path==='/nfl-provider-status'&&req.method==='GET'){
       return Response.json((await this.storage.get('nfl-datasports-003'))||{status:'not_attempted',providerRequests:0,liveBoundaryValidated:false},{headers:{'cache-control':'no-store'}});
     }
