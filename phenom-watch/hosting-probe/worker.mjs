@@ -14,7 +14,12 @@ export default {
     if (path === '/health/pregame') {
       if (!env.CFBD_PROBE) return respond(503,{status:'storage_not_bound'});
       const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
-      try {const r=await stub.fetch('https://internal/pregame-schema-status');return respond(r.status,await r.json());} catch {return respond(503,{status:'storage_unavailable'});}
+      try {
+        const r=await stub.fetch('https://internal/pregame-schema-status');
+        if(r.status===404)return respond(503,{status:'internal_route_unavailable',internalHttpStatus:404,diagnosticRevision:'045a'});
+        if(!r.ok)return respond(503,{status:'internal_response_error',internalHttpStatus:r.status,diagnosticRevision:'045a'});
+        try {return respond(200,await r.json());}catch{return respond(503,{status:'internal_response_not_json',internalHttpStatus:r.status,diagnosticRevision:'045a'});}
+      } catch(e) {return respond(503,{status:'storage_unavailable',errorCategory:['TypeError','TimeoutError','AbortError'].includes(e?.name)?e.name:'OtherError',diagnosticRevision:'045a'});}
     }
     if (path === '/health/odds-metadata') {
       if (!env.CFBD_PROBE) return respond(503,{status:'storage_not_bound'});
