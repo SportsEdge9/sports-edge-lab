@@ -27,4 +27,12 @@ for (const [env,bound] of [[{},false],[{ODDSPAPI_API_KEY:'synthetic-primary'},fa
 }
 assert.equal((await call(alternate,'POST')).status,405); count++;
 assert.equal(await (await call(alternate,'HEAD')).text(),''); count++;
+const cfbd = '/health/cfbd';
+for (const [env,bound] of [[{},false],[{ODDSPAPI_API_KEY:'synthetic-primary',THE_ODDS_API_KEY:'synthetic-alternate'},false],[{CFBD_API_KEY:'  '},false],[{CFBD_API_KEY:'synthetic-cfbd'},true]]) {
+  const res = await call(cfbd,'GET',env); assert.equal(res.status,200); count++;
+  const body = await res.text(); assert.equal(body.includes('synthetic-'),false); count++;
+  assert.deepEqual(JSON.parse(body),{provider:'CollegeFootballData',credentialBound:bound,credentialValidated:false,liveAccessValidated:false,providerRequestsEnabled:false}); count++;
+}
+assert.equal((await call(cfbd,'POST')).status,405); count++;
+assert.equal(await (await call(cfbd,'HEAD')).text(),''); count++;
 console.log(`${count} assertions passed; no external provider calls.`);
