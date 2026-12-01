@@ -1,0 +1,62 @@
+// Bounded championship-weekend live scoreboard observation; no odds calls or model changes.
+// Stores aggregate diagnostics and private minimal checkpoint state, not raw provider payloads.
+function inWindow(ms) {
+  return (ms>=Date.parse("2026-12-04T22:30:00Z")&&ms<Date.parse("2026-12-05T05:30:00Z"))||(ms>=Date.parse("2026-12-05T16:30:00Z")&&ms<Date.parse("2026-12-06T05:30:00Z"));
+}
+
+function initial() {
+  return {status:"not_started",attempts:0,successes:0,liveObservations:0,completeSituations:0,thirdQuarterObservations:0,exactQ3EndObservations:0,observedQ3ToQ4Transitions:0,checkpointsCrossed:0,exactCheckpoints:0,maximumObservedClockJumpSeconds:0,nearQ3:false,lastAttempt:null,lastSuccess:null,inFlight:false,previous:{}};
+}
+
+function publicStatus(state) {
+  const {previous,inFlight,nearQ3,...safe}=state||initial();
+  return {...safe,maximumAttempts:480,automaticOddsEnabled:false,sourceEventFreshnessVerified:false,firstQ4SnapVerified:false};
+}
+
+function clock(c) {
+  if(typeof c!=="string"||!/^\d{1,2}:[0-5]\d$/.test(c))return null;
+  const [m,s]=c.split(":").map(Number);return m*60+s<=900?m*60+s:null;
+}
+
+function ingest(state,rows,now) {
+  if(!Array.isArray(rows)||rows.length>1000)return false;
+  const next={};let near=false;
+  for(const row of rows){
+    if(!row||!Number.isSafeInteger(row.id)||row.status!=="in_progress")continue;
+    const id=String(row.id),c=clock(row.clock),p=row.period;
+    state.liveObservations++;
+    if(c!==null&&typeof row.possession==="string"&&row.possession.trim()&&typeof row.situation==="string"&&row.situation.trim())state.completeSituations++;
+    if(p===3){state.thirdQuarterObservations++;near=true;if(c===0)state.exactQ3EndObservations++;}
+    const prev=state.previous[id];
+    if(prev?.period===3&&p===4)state.observedQ3ToQ4Transitions++;
+    if(prev?.period===3&&p===3&&prev.clock!==null&&c!==null&&prev.clock>c){
+      state.maximumObservedClockJumpSeconds=Math.max(state.maximumObservedClockJumpSeconds,prev.clock-c);
+      for(const threshold of [480,240,120,60,0])if(prev.clock>threshold&&c<=threshold){state.checkpointsCrossed++;if(c===threshold)state.exactCheckpoints++;}
+    }
+    next[id]={period:Number.isInteger(p)?p:null,clock:c};
+  }
+  state.previous=next;state.nearQ3=near;state.lastSuccess=now;state.successes++;return true;
+}
+
+async function observe(storage,request,now) {
+  const key="cfbd-observation-041";
+  if(!Number.isSafeInteger(now)||!inWindow(now))return publicStatus(await storage.get(key));
+  const auth=await storage.get("cfbd-probe-040");
+  if(!auth||auth.httpStatus!==200||!["live_payload_received","authenticated_no_live_games"].includes(auth.status))return {...publicStatus(await storage.get(key)),status:"authentication_pending"};
+  const reserved=await storage.transaction(async tx=>{
+    const s=(await tx.get(key))||initial();
+    if(s.inFlight||s.status==="halted"||s.attempts>=480)return null;
+    const interval=s.nearQ3?60000:300000;
+    if(s.lastAttempt!==null&&now-s.lastAttempt<interval)return null;
+    s.attempts++;s.inFlight=true;s.lastAttempt=now;s.status="observing";await tx.put(key,s);return s;
+  });
+  if(!reserved)return publicStatus(await storage.get(key));
+  try{
+    const response=await request();
+    if(response.status!==200||!ingest(reserved,await response.json(),now))reserved.status="halted";
+  }catch{reserved.status="halted";}
+  reserved.inFlight=false;if(reserved.attempts>=480&&reserved.status!=="halted")reserved.status="cap_reached";
+  await storage.put(key,reserved);return publicStatus(reserved);
+}
+
+export {inWindow,publicStatus,observe};
