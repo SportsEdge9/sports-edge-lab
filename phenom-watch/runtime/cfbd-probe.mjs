@@ -43,6 +43,14 @@ export class CfbdProbe {
   async fetch(req){
     const path=new URL(req.url).pathname;
     // NFL WATCH: isolated one-attempt credential and schema probe. No live or odds calls from public requests.
+    // Read-only NFL staging view; no inference or provider requests on visitor refresh.
+    if(path==='/nfl-watch-snapshot'&&req.method==='GET'){
+      const [provider,engine,observation]=await Promise.all(['nfl-datasports-003','nfl-engine-005','nfl-observation-007'].map(k=>this.storage.get(k)));
+      const now=Date.now(),last=Number.isSafeInteger(observation?.receivedMs)?observation.receivedMs:null;
+      const fresh=last!==null&&last<=now&&now-last<=90000;
+      const publicGame=g=>({gameId:g.gameId,home:g.homeName??'Home',away:g.awayName??'Away',homeScore:g.homeScore,awayScore:g.awayScore,period:g.period,secondsLeft:g.secondsLeft,possession:g.possession,down:g.down,distance:g.distance,yardsToGoal:g.yardsToGoal,qualification:'PENDING_BOUNDARY_AND_PREGAME',ML:null,ATS:null,marketStatus:'MARKET_PENDING'});
+      return Response.json({schema:'nfl-watch-snapshot-v1',generatedMs:now,mode:'OBSERVATION_ONLY',connections:{count:provider?.httpStatus===200?1:0,provider:provider?.status??'not_attempted'},engines:{status:engine?.status??'not_attempted',syntheticOnly:true},observation:{status:observation?.status??'not_started',lastSuccess:last,stale:!fresh,providerRequests:observation?.providerRequests??0},radar:fresh&&Array.isArray(observation.games)?observation.games.slice(0,32).map(publicGame):[],radarFresh:fresh,qualifiedCount:null,approachingCount:null,rankings:[],provisionalBoundaries:[],automaticOddsEnabled:false,productionEnabled:false,approvalEnabled:false},{headers:{'cache-control':'no-store'}});
+    }
     if(path==='/nfl-engine-status'&&req.method==='GET'){
       return Response.json((await this.storage.get('nfl-engine-005'))||{status:'not_attempted',productionEnabled:false,providerRequests:0},{headers:{'cache-control':'no-store'}});
     }
