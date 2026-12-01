@@ -67,7 +67,7 @@ export class CfbdProbe {
     }
     if(path==='/nfl-engine-probe'&&req.method==='POST'){
       const id='nfl-engine-005', now=Date.now();
-      if(now>=Date.parse('2026-12-03T00:00:00Z'))return Response.json({status:'expired',productionEnabled:false,providerRequests:0});
+      if(now>=Date.parse('2026-12-04T00:00:00Z'))return Response.json({status:'expired',productionEnabled:false,providerRequests:0});
       if(!this.env.PRIVATE_INFERENCE)return Response.json({status:'binding_missing',productionEnabled:false,providerRequests:0});
       const reserved=await this.storage.transaction(async tx=>{
         const prior=await tx.get(id);
@@ -91,7 +91,7 @@ export class CfbdProbe {
       const key=this.env.DATASPORTS_API_KEY;
       const now=Date.now();
       const id='nfl-datasports-003';
-      if(now>=Date.parse('2026-12-02T00:00:00Z'))return Response.json({status:'expired',liveBoundaryValidated:false});
+      if(now>=Date.parse('2026-12-04T00:00:00Z'))return Response.json({status:'expired',liveBoundaryValidated:false});
       if(typeof key!=='string'||!key.trim())return Response.json({status:'credential_missing',providerRequests:0,liveBoundaryValidated:false});
       const reserved=await this.storage.transaction(async tx=>{
         if(await tx.get(id))return null;
