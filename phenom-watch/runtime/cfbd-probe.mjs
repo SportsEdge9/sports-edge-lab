@@ -1,5 +1,6 @@
 // Private, one-shot authenticated CFBD staging probe. No odds calls or game data publication.
 import { observe, publicStatus } from './cfbd-observation.mjs';
+import { probeTier2 } from './cfbd-tier2.mjs';
 export const PROBE_KEY='cfbd-probe-040';
 export const EXPIRES=Date.parse('2026-12-03T05:00:00Z');
 const pending=()=>({status:'not_attempted',providerRequests:0});
@@ -35,10 +36,19 @@ export class CfbdProbe {
     const path=new URL(req.url).pathname;
     if(path==='/status'&&req.method==='GET')return Response.json((await this.storage.get(PROBE_KEY))||pending(),{headers:{'cache-control':'no-store'}});
     if(path==='/observation-status'&&req.method==='GET')return Response.json(publicStatus(await this.storage.get('cfbd-observation-041')),{headers:{'cache-control':'no-store'}});
+    if(path==='/tier2-status'&&req.method==='GET')return Response.json((await this.storage.get('cfbd-tier2-043'))||{status:'awaiting_live_game',providerRequests:0},{headers:{'cache-control':'no-store'}});
     if(path==='/observe'&&req.method==='POST'){
       const key=this.env.CFBD_API_KEY;
       if(typeof key!=='string'||!key.trim())return Response.json({status:'credential_missing'},{status:503});
-      const result=await observe(this.storage,()=>fetch('https://api.collegefootballdata.com/scoreboard?classification=fbs',{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(10000)}),Date.now());
+      let observedRows=null;
+      const result=await observe(this.storage,async()=>{
+        const response=await fetch('https://api.collegefootballdata.com/scoreboard?classification=fbs',{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(10000)});
+        if(response.status===200){observedRows=await response.clone().json();}
+        return response;
+      },Date.now());
+      if(observedRows&&result.status!=='halted'){
+        await probeTier2(this.storage,observedRows,id=>fetch('https://api.collegefootballdata.com/live/plays?gameId='+encodeURIComponent(id),{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(10000)}),Date.now());
+      }
       return Response.json(result,{headers:{'cache-control':'no-store'}});
     }
     if(path!=='/probe'||req.method!=='POST')return new Response(null,{status:404});
