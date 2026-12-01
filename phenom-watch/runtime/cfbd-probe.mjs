@@ -1,3 +1,4 @@
+import { runObservedBoundary } from './observed-boundary.mjs';
 import { watchSnapshot } from './watch-snapshot.mjs';
 import { engineReplay } from './engine-bridge.mjs';
 // Private, one-shot authenticated CFBD staging probe. No odds calls or game data publication.
@@ -74,13 +75,15 @@ export class CfbdProbe {
     if(path==='/observe'&&req.method==='POST'){
       const key=this.env.CFBD_API_KEY;
       if(typeof key!=='string'||!key.trim())return Response.json({status:'credential_missing'},{status:503});
-      let observedRows=null;
+      let observedRows=null,observedMs=null;
       const result=await observe(this.storage,async()=>{
         const response=await fetch('https://api.collegefootballdata.com/scoreboard?classification=fbs',{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)});
-        if(response.status===200){observedRows=await response.clone().json();}
+        if(response.status===200){observedRows=await response.clone().json();observedMs=Date.now();}
         return response;
       },Date.now());
       if(observedRows&&result.status!=='halted'){
+        // Football-only inference cannot depend on the optional Tier 2 boundary diagnostic.
+        try { await runObservedBoundary(this.storage,observedRows,observedMs,this.env.PRIVATE_INFERENCE,Date.now()); } catch {}
         await probeTier2(this.storage,observedRows,id=>fetch('https://api.collegefootballdata.com/live/plays?gameId='+encodeURIComponent(id),{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now());
       }
       return Response.json(result,{headers:{'cache-control':'no-store'}});
