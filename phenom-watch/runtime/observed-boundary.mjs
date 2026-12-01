@@ -4,6 +4,7 @@ import {provisionalFootballFit} from './scoreboard-pregame.mjs';
 async function runObservedBoundary(storage,rows,observedMs,service,now){
  if(!Array.isArray(rows)||rows.length>1000||!Number.isSafeInteger(observedMs)||!Number.isSafeInteger(now)||observedMs>now||now-observedMs>30000)return {status:'input_unavailable'};
  const state=await storage.get('cfbd-observation-041');
+ const prefix=await storage.get('cfbd-prefix-proxy-061');
  const key='observed-boundaries-058';
  const existing=await storage.get(key)||{records:{},q4Seen:{}};
  const ids=new Map();for(const g of rows)if(Number.isSafeInteger(g?.id))ids.set(g.id,(ids.get(g.id)??0)+1);
@@ -25,13 +26,15 @@ async function runObservedBoundary(storage,rows,observedMs,service,now){
   });
   if(!claimed)continue;attempted++;
   const x={gameId:id,source:'CFBD_SCOREBOARD',pregameSource:'CFBD_SCOREBOARD_PREGAME',fbsVsFbs:true,period:3,clockSeconds:0,possessionMatchesFavorite:game.possessionTeamId===favorite.id,knownQ4Play:false,observedMs,pregameCaptureMs:f.captureMs,kickoffMs:f.kickoffMs,favoriteScore:favorite.points,opponentScore:opp.points,pregameSpread:f.spread,down:game.situation.down,distance:game.situation.distance,yardsToGoal:game.situation.yardsToGoal,home:typeof raw.neutralSite==='boolean'?(raw.neutralSite?0:Number(favorite===game.home)):null,neutral:typeof raw.neutralSite==='boolean'?Number(raw.neutralSite):null};
+  if(prefix?.gameId===id&&prefix.favoriteId===favorite.id&&prefix.receivedMs>=observedMs&&prefix.receivedMs<=now&&now-prefix.receivedMs<=30000)x.prefixProxy=prefix;
   let record={status:'unavailable',observedMs};
   try{
    const p=await service.evaluateObservedBoundary(x);
    if(p?.status==='provisional_observed_boundary'&&p.certified===false&&p.approvalEnabled===false&&p.gameId===id){
-    const ml=p.ML,validML=ml?.status==='historical_baseline_only'&&['win','loss','tie'].every(k=>Number.isFinite(ml[k])&&ml[k]>=0&&ml[k]<=1)&&Math.abs(ml.win+ml.loss+ml.tie-1)<1e-8;
+    const ml=p.ML,validProb=q=>q&&['win','loss','tie'].every(k=>Number.isFinite(q[k])&&q[k]>=0&&q[k]<=1)&&Math.abs(q.win+q.loss+q.tie-1)<1e-8;
+    const validML=['historical_baseline_only','provisional_matchup_proxy'].includes(ml?.status)&&validProb(ml);const validProxy=x.prefixProxy&&ml?.status==='provisional_matchup_proxy'&&validProb(ml.direct)&&validProb(ml.hurdle);const publicProb=q=>({win:q.win,loss:q.loss,tie:q.tie});
     const margins=Object.values(p.ATS?.models??{}).map(v=>v?.marginMean).filter(v=>Number.isFinite(v)&&Math.abs(v)<=100);
-    record={status:'provisional_observed_boundary',gameId:id,observedMs,favorite:favorite.name,opponent:opp.name,favoriteScore:favorite.points,opponentScore:opp.points,pregameSpread:f.spread,deficit:fit.deficit,fit:fit.fit,grades:fit.grades,ML:validML?{status:'historical_baseline_only',win:ml.win,loss:ml.loss,tie:ml.tie}:null,ATS:p.ATS?.status==='provisional_margin'&&margins.length?{status:'provisional_margin',minimum:Math.min(...margins),maximum:Math.max(...margins),modelCount:margins.length}:null,certified:false,firstSnapVerified:false,approvalEnabled:false,marketStatus:'MARKET_PENDING'};
+    record={status:'provisional_observed_boundary',gameId:id,observedMs,favorite:favorite.name,opponent:opp.name,favoriteScore:favorite.points,opponentScore:opp.points,pregameSpread:f.spread,deficit:fit.deficit,fit:fit.fit,grades:fit.grades,ML:validML?{status:validProxy?'provisional_matchup_proxy':'historical_baseline_only',...publicProb(ml),...(validProxy?{direct:publicProb(ml.direct),hurdle:publicProb(ml.hurdle)}:{})}:null,ATS:p.ATS?.status==='provisional_margin'&&margins.length?{status:'provisional_margin',featureStatus:x.prefixProxy&&p.ATS.featureStatus==='cfbd_prefix_proxy'?'cfbd_prefix_proxy':'context_only',minimum:Math.min(...margins),maximum:Math.max(...margins),modelCount:margins.length}:null,certified:false,firstSnapVerified:false,approvalEnabled:false,marketStatus:'MARKET_PENDING'};
    }
   }catch{}
   await storage.transaction(async tx=>{const current=await tx.get(key);if(current?.records[id]?.status==='reserved'){current.records[id]=record;await tx.put(key,current)}});
