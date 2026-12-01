@@ -8,6 +8,11 @@ export default {
     const respond = (status, body, extra = {}) => new Response(request.method === 'HEAD' ? null : JSON.stringify(body), { status, headers: { ...headers, ...extra } });
     if (request.method !== 'GET' && request.method !== 'HEAD') return respond(405, { error: 'method_not_allowed' }, { allow: 'GET, HEAD' });
     const path = new URL(request.url).pathname;
+    if (path === '/nfl/watch/snapshot') {
+      if(!env.CFBD_PROBE)return respond(503,{status:'storage_not_bound'});
+      const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
+      try{const r=await stub.fetch('https://internal/nfl-watch-snapshot');if(!r.ok)return respond(503,{status:'snapshot_unavailable'});return respond(200,await r.json());}catch{return respond(503,{status:'snapshot_unavailable'});}
+    }
     if (path === '/health/nfl-engine') {
       if(!env.CFBD_PROBE)return respond(503,{status:'storage_not_bound',productionEnabled:false});
       const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
