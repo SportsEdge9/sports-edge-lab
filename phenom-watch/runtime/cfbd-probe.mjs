@@ -1,3 +1,5 @@
+import { observeNfl } from './nfl-observation-011.mjs';
+import { normalizeNflBoard } from './nfl-datasports-adapter.mjs';
 import { mergeWatchLifecycle, lifecycleView } from './watch-lifecycle-010.mjs';
 import { normalizeScoreboardGame } from './cfbd-scoreboard.mjs';
 import { runObservedBoundary } from './observed-boundary.mjs';
@@ -46,13 +48,19 @@ export class CfbdProbe {
     const path=new URL(req.url).pathname;
     // NFL WATCH: isolated one-attempt credential and schema probe. No live or odds calls from public requests.
     // Read-only NFL staging view; no inference or provider requests on visitor refresh.
+    if(path==='/nfl-observe'&&req.method==='POST'){
+      const key=this.env.DATASPORTS_API_KEY;
+      if(typeof key!=='string'||!key.trim())return Response.json({status:'credential_missing',providerRequests:0},{status:503});
+      const result=await observeNfl(this.storage,()=>fetch('https://api.datasportsapi.com/v2/livescores?sport=american-football&finished=30',{headers:{authorization:'Bearer '+key.trim(),accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now(),normalizeNflBoard,mergeWatchLifecycle);
+      return Response.json(result,{headers:{'cache-control':'no-store'}});
+    }
     if(path==='/nfl-watch-snapshot'&&req.method==='GET'){
       const [provider,engine,observation]=await Promise.all(['nfl-datasports-003','nfl-engine-005','nfl-observation-007'].map(k=>this.storage.get(k)));
       const now=Date.now(),last=Number.isSafeInteger(observation?.receivedMs)?observation.receivedMs:null;
       const fresh=last!==null&&last<=now&&now-last<=90000;
       const publicGame=g=>({gameId:g.gameId,home:g.homeName??'Home',away:g.awayName??'Away',homeScore:g.homeScore,awayScore:g.awayScore,period:g.period,secondsLeft:g.secondsLeft,possession:g.possession,down:g.down,distance:g.distance,yardsToGoal:g.yardsToGoal,qualification:'PENDING_BOUNDARY_AND_PREGAME',ML:null,ATS:null,marketStatus:'MARKET_PENDING'});
       const lifecycle=lifecycleView(await this.storage.get('watch-lifecycle-010:NFL'),now);
-      return Response.json({lifecycle,schema:'nfl-watch-snapshot-v1',generatedMs:now,mode:'OBSERVATION_ONLY',connections:{count:provider?.httpStatus===200?1:0,provider:provider?.status??'not_attempted'},engines:{status:engine?.status??'not_attempted',syntheticOnly:true},observation:{status:observation?.status??'not_started',lastSuccess:last,stale:!fresh,providerRequests:observation?.providerRequests??0},radar:fresh&&Array.isArray(observation.games)?observation.games.slice(0,32).map(publicGame):[],radarFresh:fresh,qualifiedCount:null,approachingCount:null,rankings:[],provisionalBoundaries:[],automaticOddsEnabled:false,productionEnabled:false,approvalEnabled:false},{headers:{'cache-control':'no-store'}});
+      return Response.json({lifecycle,schema:'nfl-watch-snapshot-v1',generatedMs:now,mode:'OBSERVATION_ONLY',connections:{count:provider?.httpStatus===200||observation?.httpStatus===200?1:0,provider:observation?.httpStatus===200?'authenticated_observation':provider?.status??'not_attempted'},engines:{status:engine?.status??'not_attempted',syntheticOnly:true},observation:{status:observation?.status??'not_started',lastSuccess:last,stale:!fresh,providerRequests:observation?.providerRequests??0,clockSemanticsVerified:observation?.clockSemanticsVerified===true,firstSnapVerified:false,quotaRemaining:observation?.quotaRemaining??null},radar:fresh&&Array.isArray(observation.games)?observation.games.filter(g=>g.period===3&&Number.isInteger(g.secondsLeft)&&g.secondsLeft>=0&&g.secondsLeft<=480).map(publicGame):[],radarFresh:fresh&&observation?.clockSemanticsVerified===true,qualifiedCount:null,approachingCount:null,rankings:[],provisionalBoundaries:[],automaticOddsEnabled:false,productionEnabled:false,approvalEnabled:false},{headers:{'cache-control':'no-store'}});
     }
     if(path==='/nfl-engine-status'&&req.method==='GET'){
       return Response.json((await this.storage.get('nfl-engine-005'))||{status:'not_attempted',productionEnabled:false,providerRequests:0},{headers:{'cache-control':'no-store'}});
