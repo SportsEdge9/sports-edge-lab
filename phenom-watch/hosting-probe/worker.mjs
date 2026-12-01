@@ -52,7 +52,7 @@ export default {
       try {const r=await stub.fetch('https://internal/tier2-status');return respond(r.status,await r.json());} catch {return respond(503,{status:'storage_unavailable'});}
     }
     if (path !== '/health') return respond(404, { error: 'not_found' });
-    return respond(200, { service: 'phenom-watch-stage', release: '035', status: 'hosting_probe', productionEnabled: false, providerRequestsEnabled: false });
+    return respond(200, { service: 'phenom-watch-stage', release: '061', status: 'staging_observation', productionEnabled: false, providerRequestsEnabled: false, scheduledObservationConfigured: true, automaticOddsEnabled: false });
   },
   async scheduled(_event,env) {
     const now=Date.now();
