@@ -1,6 +1,6 @@
 {
   "schema": "phenom-watch-release-gates-v1",
-  "release": "038",
+  "release": "043",
   "productionEnabled": false,
   "providerRequestsEnabled": false,
   "baseline": {
@@ -18,16 +18,22 @@
     "real staged live acceptance and reviewed release"
   ],
   "limits": {
-    "additionalOperatingCost": 1,
+    "additionalOperatingCost": 5,
     "openAiApiCalls": 0,
     "costCurrency": "USD",
     "costPeriod": "month",
-    "paidServiceException": "CollegeFootballData Tier 1 only; owner authorized signup, no further paid upgrades"
+    "paidServiceException": "CollegeFootballData Tier 2 only; owner authorized and reported upgrade completed. No further paid upgrades."
   },
-  "note": "Staging inventory only. This file is not an active runtime configuration. No production route or external feed is enabled.",
+  "note": "Staging only. Bounded scoreboard and Tier 2 entitlement observations configured; no automatic odds requests or production approval enabled.",
   "providers": {
     "pregame": "OddsPapi",
     "liveOdds": "The Odds API (pending live Q4 verification)",
-    "liveGameState": "CollegeFootballData Tier 1 (pending authentication and live payload verification)"
+    "liveGameState": "CollegeFootballData Tier 2 (owner-reported; authentication and actual live payload pending)"
+  },
+  "observationPage": {
+    "path": "/phenom-watch.html",
+    "state": "prepared HTML; static asset upload required",
+    "liveRankingsEnabled": false,
+    "approvalEnabled": false
   }
 }
