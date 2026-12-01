@@ -10,4 +10,5 @@ assert.equal((await call('/health','HEAD')).status, 200); count++;
 assert.equal(await (await call('/health','HEAD')).text(), ''); count++;
 for (const path of ['/', '/watch/snapshot', '/watch/start', '/watch/stop', '/secrets', '/assets/approved.png']) { assert.equal((await call(path)).status,404); count++; }
 for (const method of ['POST','PUT','PATCH','DELETE','OPTIONS']) { assert.equal((await call('/health',method)).status,405); count++; }
+assert.equal((await call('/health','POST')).headers.get('allow'), 'GET, HEAD'); count++;
 console.log(`${count} assertions passed; local Worker handler only, no Cloudflare deployment.`);
