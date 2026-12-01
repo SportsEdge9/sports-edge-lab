@@ -19,4 +19,12 @@ for (const [env,bound] of [[{},false],[{ODDSPAPI_API_KEY:''},false],[{ODDSPAPI_A
 }
 assert.equal((await call(path,'POST')).status,405); count++;
 assert.equal(await (await call(path,'HEAD')).text(),''); count++;
+const alternate = '/health/the-odds-api';
+for (const [env,bound] of [[{},false],[{ODDSPAPI_API_KEY:'synthetic-primary'},false],[{THE_ODDS_API_KEY:'  '},false],[{THE_ODDS_API_KEY:'synthetic-alternate'},true]]) {
+  const res = await call(alternate,'GET',env); assert.equal(res.status,200); count++;
+  const body = await res.text(); assert.equal(body.includes('synthetic-'),false); count++;
+  assert.deepEqual(JSON.parse(body),{provider:'The Odds API',credentialBound:bound,credentialValidated:false,liveAccessValidated:false,providerRequestsEnabled:false}); count++;
+}
+assert.equal((await call(alternate,'POST')).status,405); count++;
+assert.equal(await (await call(alternate,'HEAD')).text(),''); count++;
 console.log(`${count} assertions passed; no external provider calls.`);
