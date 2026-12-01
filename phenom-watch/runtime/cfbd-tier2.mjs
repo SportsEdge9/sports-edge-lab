@@ -8,7 +8,7 @@ async function probeTier2(storage,rows,request,now){
   const candidates=rows.filter(r=>r&&r.status==="in_progress"&&r.period===3&&Number.isSafeInteger(r.id)&&r.id>0&&r.homeTeam?.classification==='fbs'&&r.awayTeam?.classification==='fbs');
   // Reserve the existing single request for an exact observed boundary, rather than spending it early in Q3.
   const game=candidates.find(r=>r.clock==='0:00');
-  if(!game)return {status:"awaiting_live_game",providerRequests:0};
+  if(!game)return {status:"awaiting_exact_q3_end",providerRequests:0};
   const reserved=await storage.transaction(async tx=>{
     if(await tx.get(key))return false;
     await tx.put(key,{status:"reserved",providerRequests:1,attemptedAt:new Date(now).toISOString()});
