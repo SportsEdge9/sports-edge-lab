@@ -11,6 +11,11 @@ export default {
     if (path === '/health/oddspapi') return respond(200, { provider: 'OddsPapi', credentialBound: typeof env.ODDSPAPI_API_KEY === 'string' && env.ODDSPAPI_API_KEY.trim().length > 0, credentialValidated: false, liveAccessValidated: false, providerRequestsEnabled: false });
     if (path === '/health/the-odds-api') return respond(200, { provider: 'The Odds API', credentialBound: typeof env.THE_ODDS_API_KEY === 'string' && env.THE_ODDS_API_KEY.trim().length > 0, credentialValidated: false, liveAccessValidated: false, providerRequestsEnabled: false });
     if (path === '/health/cfbd') return respond(200, { provider: 'CollegeFootballData', credentialBound: typeof env.CFBD_API_KEY === 'string' && env.CFBD_API_KEY.trim().length > 0, credentialValidated: false, liveAccessValidated: false, providerRequestsEnabled: false });
+    if (path === '/health/engine-bridge') {
+      if (!env.CFBD_PROBE) return respond(503,{status:'storage_not_bound'});
+      const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
+      try {const r=await stub.fetch('https://internal/engine-bridge-status');if(!r.ok)return respond(503,{status:'bridge_status_unavailable'});return respond(200,await r.json());}catch{return respond(503,{status:'bridge_status_unavailable'});}
+    }
     if (path === '/health/pregame') {
       if (!env.CFBD_PROBE) return respond(503,{status:'storage_not_bound'});
       const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
@@ -51,6 +56,7 @@ export default {
     if(inWindow(now)){
       await stub.fetch('https://internal/observe',{method:'POST'});
     }else{
+      if(env.PRIVATE_INFERENCE){try{await stub.fetch('https://internal/engine-bridge-replay',{method:'POST'});}catch{}}
       await stub.fetch('https://internal/probe',{method:'POST'});
       await stub.fetch('https://internal/odds-metadata-probe',{method:'POST'});
       await stub.fetch('https://internal/pregame-schema-probe',{method:'POST'});
