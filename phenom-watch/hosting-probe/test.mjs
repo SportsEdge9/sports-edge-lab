@@ -8,7 +8,7 @@ assert.deepEqual(await health.json(), {service:'phenom-watch-stage',release:'035
 assert.equal(health.headers.get('cache-control'), 'no-store'); count++;
 assert.equal((await call('/health','HEAD')).status, 200); count++;
 assert.equal(await (await call('/health','HEAD')).text(), ''); count++;
-for (const path of ['/', '/watch/snapshot', '/watch/start', '/watch/stop', '/secrets', '/assets/approved.png']) { assert.equal((await call(path)).status,404); count++; }
+for (const path of ['/', '/watch/start', '/watch/stop', '/secrets', '/assets/approved.png']) { assert.equal((await call(path)).status,404); count++; }
 for (const method of ['POST','PUT','PATCH','DELETE','OPTIONS']) { assert.equal((await call('/health',method)).status,405); count++; }
 assert.equal((await call('/health','POST')).headers.get('allow'), 'GET, HEAD'); count++;
 const path = '/health/oddspapi';
@@ -38,3 +38,12 @@ assert.equal(await (await call(cfbd,'HEAD')).text(),''); count++;
 console.log(`${count} assertions passed; no external provider calls.`);
 
 await import('../runtime/test-cfbd-observation.mjs');
+
+const noStore = await call('/watch/snapshot');
+assert.equal(noStore.status,503);
+assert.equal((await noStore.json()).status,'storage_not_bound');
+assert.equal((await call('/watch/snapshot','POST')).status,405);
+let reads=0;
+const stubEnv={CFBD_PROBE:{idFromName:n=>n,get:()=>({fetch:async url=>{reads++;assert.equal(url,'https://internal/watch-snapshot');return Response.json({schema:'phenom-watch-status-v1',productionEnabled:false});}})}};
+const shared=await call('/watch/snapshot','GET',stubEnv);assert.equal(shared.status,200);assert.equal((await shared.json()).productionEnabled,false);assert.equal(reads,1);
+console.log('6 shared snapshot route assertions passed');
