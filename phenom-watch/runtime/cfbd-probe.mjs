@@ -10,15 +10,18 @@ const summarize=rows=>{
   const text=v=>typeof v==='string'&&v.trim().length>0;
   return {recordCount:rows.length,liveCount:live.length,liveWithClock:live.filter(r=>text(r.clock)).length,liveWithPossession:live.filter(r=>text(r.possession)).length,liveWithSituation:live.filter(r=>text(r.situation)).length};
 };
-export async function runProbe(storage,key,request,now=Date.now()){
+export async function runProbe(storage,key,request,now=Date.now(),allowRecovery=false){
   if(!Number.isSafeInteger(now)||now>=EXPIRES)return {status:'expired',providerRequests:0};
   if(typeof key!=='string'||!key.trim())return {status:'credential_missing',providerRequests:0};
   const reserved=await storage.transaction(async tx=>{
-    if(await tx.get(PROBE_KEY))return false;
-    await tx.put(PROBE_KEY,{status:'reserved',providerRequests:1,attemptedAt:new Date(now).toISOString()});return true;
+    const prior=await tx.get(PROBE_KEY);
+    const recovery=allowRecovery===true&&prior?.status==='request_failed'&&prior.providerRequests===1&&prior.httpStatus==null&&!prior.previousAttempt;
+    if(prior&&!recovery)return null;
+    const attempt={status:'reserved',providerRequests:recovery?2:1,attemptedAt:new Date(now).toISOString(),...(recovery?{previousAttempt:prior,repair:'manual_redirect'}:{})};
+    await tx.put(PROBE_KEY,attempt);return attempt;
   });
   if(!reserved)return (await storage.get(PROBE_KEY))||pending();
-  const result={status:'request_failed',providerRequests:1,attemptedAt:new Date(now).toISOString()};
+  const result={...reserved,status:'request_failed'};
   try{
     const response=await request(key);
     result.httpStatus=Number.isInteger(response.status)?response.status:null;
@@ -27,7 +30,7 @@ export async function runProbe(storage,key,request,now=Date.now()){
       if(counts){Object.assign(result,counts);result.status=counts.liveCount?'live_payload_received':'authenticated_no_live_games';}
       else result.status='unrecognized_payload';
     }else result.status=response.status===401||response.status===403?'access_denied':'provider_error';
-  }catch{result.status='request_failed';}
+  }catch(e){result.status='request_failed';result.failurePhase=result.httpStatus==null?'before_http_response':'response_processing';result.errorCategory=['TypeError','TimeoutError','AbortError','SyntaxError'].includes(e?.name)?e.name:'OtherError';}
   await storage.put(PROBE_KEY,result);return result;
 }
 export class CfbdProbe {
@@ -42,17 +45,17 @@ export class CfbdProbe {
       if(typeof key!=='string'||!key.trim())return Response.json({status:'credential_missing'},{status:503});
       let observedRows=null;
       const result=await observe(this.storage,async()=>{
-        const response=await fetch('https://api.collegefootballdata.com/scoreboard?classification=fbs',{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(10000)});
+        const response=await fetch('https://api.collegefootballdata.com/scoreboard?classification=fbs',{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)});
         if(response.status===200){observedRows=await response.clone().json();}
         return response;
       },Date.now());
       if(observedRows&&result.status!=='halted'){
-        await probeTier2(this.storage,observedRows,id=>fetch('https://api.collegefootballdata.com/live/plays?gameId='+encodeURIComponent(id),{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(10000)}),Date.now());
+        await probeTier2(this.storage,observedRows,id=>fetch('https://api.collegefootballdata.com/live/plays?gameId='+encodeURIComponent(id),{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now());
       }
       return Response.json(result,{headers:{'cache-control':'no-store'}});
     }
     if(path!=='/probe'||req.method!=='POST')return new Response(null,{status:404});
-    const result=await runProbe(this.storage,this.env.CFBD_API_KEY,key=>fetch('https://api.collegefootballdata.com/scoreboard?classification=fbs',{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'error',signal:AbortSignal.timeout(10000)}));
+    const result=await runProbe(this.storage,this.env.CFBD_API_KEY,key=>fetch('https://api.collegefootballdata.com/scoreboard?classification=fbs',{headers:{authorization:'Bearer '+key.trim(),accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now(),true);
     return Response.json(result,{headers:{'cache-control':'no-store'}});
   }
 }
