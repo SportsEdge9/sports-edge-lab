@@ -40,6 +40,7 @@ export async function observeNfl(storage,request,now,normalize,merge,receivedClo
    result.pendingBoundaries={...(reservation.pendingBoundaries??{})};
    for(const g of result.games){
     const prev=previous.get(g.gameId);
+    const previouslySeenQ4=!!result.seenQ4[g.gameId];
     if(g.period>=4||g.terminalVerified)result.seenQ4[g.gameId]=true;
     const p=mapPregame(g,pregame?.records);
     g.pregame=p?{favorite:p.favorite,spread:p.favoriteSpread,captureMs:p.captureMs,source:p.source}:null;
@@ -49,7 +50,7 @@ export async function observeNfl(storage,request,now,normalize,merge,receivedClo
      const seen=result.landmarks[g.gameId]??[];
      result.landmarks[g.gameId]=[...seen,...[480,240,120,60,0].filter(n=>!seen.some(x=>x.threshold===n)&&g.secondsLeft<=n&&(prev?.period===3&&Number.isInteger(prev.secondsLeft)?prev.secondsLeft>n:g.secondsLeft===n)).map(n=>({threshold:n,actualSecondsLeft:g.secondsLeft,observedMs:receivedMs,exact:g.secondsLeft===n}))];
     }
-    const observed=boundaryInput(g,p,prev,!!result.seenQ4[g.gameId]);
+    const observed=boundaryInput(g,p,prev,previouslySeenQ4);
     const decision=delayedBoundary(result.pendingBoundaries[g.gameId],g,observed,receivedMs);
     if(decision.record)result.pendingBoundaries[g.gameId]=decision.record;
     const input=decision.input;
@@ -64,7 +65,7 @@ export async function observeNfl(storage,request,now,normalize,merge,receivedClo
     let b=null;
     try{
      const q=await service.evaluateNflObservedBoundary(input);
-     if(q?.status==='provisional_observed_boundary'&&q.gameId===g.gameId&&q.certified===false&&q.firstSnapVerified===false&&q.approvalEnabled===false&&(q.ML||q.ATS))b={...q,observedMs:receivedMs,boundaryCapturedMs:input.boundaryCapturedMs,timingStatus:input.timingStatus,executionPeriod:input.executionPeriod,executionSecondsLeft:input.executionSecondsLeft,favorite:p.favorite,opponent:p.side==='home'?g.awayName:g.homeName,favoriteScore:input.favoriteScore,opponentScore:input.opponentScore,pregameSpread:p.favoriteSpread};
+     if(q?.status==='provisional_observed_boundary'&&q.gameId===g.gameId&&q.certified===false&&q.firstSnapVerified===false&&q.approvalEnabled===false&&(q.ML||q.ATS))b={...q,observedMs:receivedMs,boundaryCapturedMs:input.boundaryCapturedMs,boundaryEvidence:input.boundaryEvidence,timingStatus:input.timingStatus,executionPeriod:input.executionPeriod,executionSecondsLeft:input.executionSecondsLeft,favorite:p.favorite,opponent:p.side==='home'?g.awayName:g.homeName,favoriteScore:input.favoriteScore,opponentScore:input.opponentScore,pregameSpread:p.favoriteSpread};
     }catch{}
     if(b)boundaries.push(b);
     result.pendingBoundaries[g.gameId].status=b?'frozen':'inference_unavailable';
