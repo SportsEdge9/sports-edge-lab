@@ -1,3 +1,4 @@
+import {autoCapture as autoNcaaQ4Capture,autoStatus as autoNcaaQ4Status} from './ncaa-q4-auto-069.mjs';
 import {updateMapping as updateNcaaQ4Mapping,mappingStatus as ncaaQ4MappingStatus} from './ncaa-q4-mapping-068.mjs';
 import {preflight as ncaaQ4Preflight,preflightStatus as ncaaQ4PreflightStatus} from './ncaa-q4-preflight-065.mjs';
 import { replayFixture } from './nfl-cloud-replay-014.mjs';
@@ -173,7 +174,7 @@ export class CfbdProbe {
     }
     if(path==='/odds-metadata-status'&&req.method==='GET'){
       const read=async provider=>(await this.storage.get('odds-metadata-044-'+provider))||{status:'not_attempted',providerRequests:0,marketRequests:0};
-      return Response.json({oddspapi:await read('oddspapi'),theOddsApi:await read('the-odds-api'),ncaaQ4Preflight:await ncaaQ4PreflightStatus(this.storage),ncaaQ4Mapping:await ncaaQ4MappingStatus(this.storage),automaticOddsEnabled:false},{headers:{'cache-control':'no-store'}});
+      return Response.json({oddspapi:await read('oddspapi'),theOddsApi:await read('the-odds-api'),ncaaQ4Preflight:await ncaaQ4PreflightStatus(this.storage),ncaaQ4Mapping:await ncaaQ4MappingStatus(this.storage),ncaaQ4Auto:await autoNcaaQ4Status(this.storage,Date.now()),automaticOddsEnabled:(await autoNcaaQ4Status(this.storage,Date.now())).automaticOddsEnabled},{headers:{'cache-control':'no-store'}});
     }
     if(path==='/odds-metadata-probe'&&req.method==='POST'){
       const now=Date.now();
@@ -193,11 +194,16 @@ export class CfbdProbe {
       },Date.now());
       if(observedRows&&result.status!=='halted'){
         try{await updateNcaaQ4Mapping(this.storage,observedRows,observedMs);}catch{}
+        // Start odds capture at the observed zero, independently of football inference.
+        const oddsKey=this.env.THE_ODDS_API_KEY;
+        const oddsJob=autoNcaaQ4Capture(this.storage,observedRows,observedMs,typeof oddsKey==='string'&&oddsKey.trim()?id=>fetch('https://api.the-odds-api.com/v4/sports/americanfootball_ncaaf/events/'+encodeURIComponent(id)+'/odds?regions=us&markets=h2h_q4,spreads_q4&bookmakers=fanduel&oddsFormat=american&apiKey='+encodeURIComponent(oddsKey.trim()),{headers:{accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(8000)}):null).catch(()=>{});
+
         // Football-only inference cannot depend on the optional Tier 2 boundary diagnostic.
         // Reuse the one existing Tier 2 probe before freezing the first candidate;
         // failure or missing features never blocks the football-only fallback.
         try { await probeTier2(this.storage,observedRows,id=>fetch('https://api.collegefootballdata.com/live/plays?gameId='+encodeURIComponent(id),{headers:{authorization:'Bearer '+key,accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now()); } catch {}
         try { await runObservedBoundary(this.storage,observedRows,observedMs,this.env.PRIVATE_INFERENCE,Date.now()); } catch {}
+        await oddsJob;
         // Persist the display lifecycle from the same accepted NCAA scoreboard receipt.
         // This records existing provisional outputs only; it does not certify or recalculate them.
         try {
