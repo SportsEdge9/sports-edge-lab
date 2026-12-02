@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';import {mapEvents,updateMapping,mappingStatus} from './ncaa-q4-mapping-068.mjs';
+const now=Date.parse('2026-12-04T22:30Z'),kickoffMs=now+1800000;
+const g={id:101,startDate:new Date(kickoffMs).toISOString(),startTimeTBD:false,homeTeam:{id:1,name:'Alpha',mascot:'Bears',classification:'fbs'},awayTeam:{id:2,name:'Beta',mascot:'Cats',classification:'fbs'}};
+const e={eventId:'a',home:'Alpha Bears',away:'Beta Cats',kickoffMs};
+assert.equal(mapEvents([g],[e],now)['101'].homeTeamId,1);
+assert.equal(mapEvents([g],[{...e,home:e.away,away:e.home}],now)['101'].homeTeamId,2);
+assert.equal(Object.keys(mapEvents([g],[{...e,home:'Alpha State Bears'}],now)).length,0);
+assert.equal(Object.keys(mapEvents([g],[{...e,kickoffMs:kickoffMs+900001}],now)).length,0);
+assert.equal(Object.keys(mapEvents([g],[e,{...e,eventId:'b'}],now)).length,0);
+assert.equal(Object.keys(mapEvents([g,g],[e],now)).length,0);
+assert.equal(Object.keys(mapEvents([g,{...g,id:102}],[e],now)).length,0);
+assert.equal(Object.keys(mapEvents([g],[e,e],now)).length,0);
+assert.equal(Object.keys(mapEvents([{...g,startTimeTBD:true}],[e],now)).length,0);
+const m=new Map([['ncaa-q4-preflight-065:2026-12-03',{status:'metadata_verified',quotaVerified:true,observedMs:now-86400000,events:[e]}]]);
+const storage={get:async k=>m.get(k),put:async(k,v)=>m.set(k,v)};
+await updateMapping(storage,[g],now);const status=await mappingStatus(storage);assert.equal(status.mappedCount,1);assert.equal(Object.hasOwn(status,'mappings'),false);console.log('NCAA Q4 exact mapping tests passed');

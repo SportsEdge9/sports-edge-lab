@@ -1,3 +1,4 @@
+import {updateMapping as updateNcaaQ4Mapping,mappingStatus as ncaaQ4MappingStatus} from './ncaa-q4-mapping-068.mjs';
 import {preflight as ncaaQ4Preflight,preflightStatus as ncaaQ4PreflightStatus} from './ncaa-q4-preflight-065.mjs';
 import { replayFixture } from './nfl-cloud-replay-014.mjs';
 import { captureNflPregame } from './nfl-pregame-012.mjs';
@@ -172,7 +173,7 @@ export class CfbdProbe {
     }
     if(path==='/odds-metadata-status'&&req.method==='GET'){
       const read=async provider=>(await this.storage.get('odds-metadata-044-'+provider))||{status:'not_attempted',providerRequests:0,marketRequests:0};
-      return Response.json({oddspapi:await read('oddspapi'),theOddsApi:await read('the-odds-api'),ncaaQ4Preflight:await ncaaQ4PreflightStatus(this.storage),automaticOddsEnabled:false},{headers:{'cache-control':'no-store'}});
+      return Response.json({oddspapi:await read('oddspapi'),theOddsApi:await read('the-odds-api'),ncaaQ4Preflight:await ncaaQ4PreflightStatus(this.storage),ncaaQ4Mapping:await ncaaQ4MappingStatus(this.storage),automaticOddsEnabled:false},{headers:{'cache-control':'no-store'}});
     }
     if(path==='/odds-metadata-probe'&&req.method==='POST'){
       const now=Date.now();
@@ -191,6 +192,7 @@ export class CfbdProbe {
         return response;
       },Date.now());
       if(observedRows&&result.status!=='halted'){
+        try{await updateNcaaQ4Mapping(this.storage,observedRows,observedMs);}catch{}
         // Football-only inference cannot depend on the optional Tier 2 boundary diagnostic.
         // Reuse the one existing Tier 2 probe before freezing the first candidate;
         // failure or missing features never blocks the football-only fallback.
