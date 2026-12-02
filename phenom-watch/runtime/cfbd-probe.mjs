@@ -1,3 +1,4 @@
+import {preflight as ncaaQ4Preflight,preflightStatus as ncaaQ4PreflightStatus} from './ncaa-q4-preflight-065.mjs';
 import { replayFixture } from './nfl-cloud-replay-014.mjs';
 import { captureNflPregame } from './nfl-pregame-012.mjs';
 import { observeNfl } from './nfl-observation-011.mjs';
@@ -165,9 +166,13 @@ export class CfbdProbe {
       const result=await pregameProbe(this.storage,this.env.ODDSPAPI_API_KEY,key=>fetch('https://api.oddspapi.io/v4/odds-by-tournaments?tournamentIds=27653&bookmaker=fanduel&apiKey='+encodeURIComponent(key),{headers:{accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now());
       return Response.json(result,{headers:{'cache-control':'no-store'}});
     }
+    if(path==='/ncaa-q4-preflight'&&req.method==='POST'){
+      await ncaaQ4Preflight(this.storage,this.env.THE_ODDS_API_KEY,key=>fetch('https://api.the-odds-api.com/v4/sports/americanfootball_ncaaf/events?apiKey='+encodeURIComponent(key),{headers:{accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now());
+      return Response.json(await ncaaQ4PreflightStatus(this.storage),{headers:{'cache-control':'no-store'}});
+    }
     if(path==='/odds-metadata-status'&&req.method==='GET'){
       const read=async provider=>(await this.storage.get('odds-metadata-044-'+provider))||{status:'not_attempted',providerRequests:0,marketRequests:0};
-      return Response.json({oddspapi:await read('oddspapi'),theOddsApi:await read('the-odds-api'),automaticOddsEnabled:false},{headers:{'cache-control':'no-store'}});
+      return Response.json({oddspapi:await read('oddspapi'),theOddsApi:await read('the-odds-api'),ncaaQ4Preflight:await ncaaQ4PreflightStatus(this.storage),automaticOddsEnabled:false},{headers:{'cache-control':'no-store'}});
     }
     if(path==='/odds-metadata-probe'&&req.method==='POST'){
       const now=Date.now();

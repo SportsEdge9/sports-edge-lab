@@ -110,6 +110,8 @@ const worker = {
     // Bounded pregame diagnostic retries, no new requests after one-shot reservation.
     if(_event?.cron==='*/15 0-23 2-3 12 *'){
       if(now<Date.parse('2026-12-02T00:00:00Z')||now>=Date.parse('2026-12-04T00:00:00Z'))return;
+      // NCAA-only free event/credit metadata; one attempt per UTC day, no odds requests.
+      try{const ncaa=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));await ncaa.fetch('https://internal/ncaa-q4-preflight',{method:'POST'});}catch{}
       const nfl=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
       if(env.PRIVATE_INFERENCE){try{await nfl.fetch('https://internal/nfl-engine-probe',{method:'POST'});}catch{}}
       if(env.PRIVATE_INFERENCE){try{await nfl.fetch('https://internal/nfl-replay-run',{method:'POST'});}catch{}}

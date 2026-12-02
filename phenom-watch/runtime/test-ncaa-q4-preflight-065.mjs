@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {parsePreflight,preflight,preflightStatus} from './ncaa-q4-preflight-065.mjs';
+const now=Date.parse('2026-12-02T17:00:00Z'),headers=new Headers({'x-requests-remaining':'490','x-requests-used':'10','x-requests-last':'0'}),e={id:'fixture_1',sport_key:'americanfootball_ncaaf',home_team:'Home',away_team:'Away',commence_time:'2026-12-04T23:00:00Z'};
+assert.equal(parsePreflight([e],headers,now).quotaVerified,true);
+assert.equal(parsePreflight([e],new Headers(),now).quotaVerified,false);
+assert.equal(parsePreflight([e,e],headers,now).status,'duplicate_event_id');
+assert.equal(parsePreflight([{...e,commence_time:'2026-12-01T00:00:00Z'}],headers,now).events.length,0);
+assert.equal(parsePreflight([e],new Headers({'x-requests-remaining':'501','x-requests-used':'0','x-requests-last':'0'}),now).quotaVerified,false);
+const m=new Map(),storage={get:async k=>m.get(k),put:async(k,v)=>m.set(k,v),transaction:async fn=>fn(storage)};
+let calls=0;const req=async()=>{calls++;return {status:200,headers,json:async()=>[e]}};
+await preflight(storage,'key',req,now);await preflight(storage,'key',req,now+900000);assert.equal(calls,1);const p=await preflightStatus(storage);assert.equal(p.eventCount,1);assert.equal(p.remaining,490);assert.equal(p.automaticOddsEnabled,false);assert.equal(p.marketRequests,0);assert.equal(Object.hasOwn(p,'events'),false);await preflight(storage,'key',req,Date.parse('2026-12-04T00:00:00Z'));assert.equal(calls,1);console.log('NCAA Q4 zero-credit preflight tests passed');
