@@ -2,7 +2,7 @@
 import { CfbdProbe, EXPIRES } from '../runtime/cfbd-probe.mjs';
 import { inWindow } from '../runtime/cfbd-observation.mjs';
 export { CfbdProbe };
-export default {
+const worker = {
   async fetch(request, env = {}) {
     const headers = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
     const respond = (status, body, extra = {}) => new Response(request.method === 'HEAD' ? null : JSON.stringify(body), { status, headers: { ...headers, ...extra } });
@@ -88,6 +88,25 @@ export default {
   async scheduled(_event,env) {
     const now=Date.now();
     if(!env.CFBD_PROBE)return;
+    // Shared cron dispatch: preserve existing date/time gates and independent storage.
+    if(_event?.cron==='*/15 * 1-3 12 *'||_event?.cron==='* * 4-6 12 *'){
+      const d=new Date(now),day=d.getUTCDate(),hour=d.getUTCHours(),minute=d.getUTCMinutes();
+      if(d.getUTCFullYear()!==2026||d.getUTCMonth()!==11)return;
+      let cron=null;
+      if(_event.cron==='*/15 * 1-3 12 *'){
+        if(minute%15!==0)return;
+        if(day===1&&hour>=6)cron='*/15 6-23 1 12 *';
+        else if(day===2||day===3)cron='*/15 0-23 2-3 12 *';
+      }else{
+        if(day===4&&hour===0&&(minute===30||minute===45))cron='30,45 0 4 12 *';
+        else if(day===4&&hour>=1&&hour<=6)cron='* 1-6 4 12 *';
+        else if(day===4&&hour>=22)cron='* 22-23 4 12 *';
+        else if(day===5&&(hour<=5||hour>=16))cron='* 0-5,16-23 5 12 *';
+        else if(day===6&&hour<=5)cron='* 0-5 6 12 *';
+      }
+      if(cron)await worker.scheduled({cron},env);
+      return;
+    }
     // Bounded pregame diagnostic retries, no new requests after one-shot reservation.
     if(_event?.cron==='*/15 0-23 2-3 12 *'){
       if(now<Date.parse('2026-12-02T00:00:00Z')||now>=Date.parse('2026-12-04T00:00:00Z'))return;
@@ -133,3 +152,5 @@ export default {
     }
   }
 };
+
+export default worker;
