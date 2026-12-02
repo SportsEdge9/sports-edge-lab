@@ -2,13 +2,30 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {inWindow,observe} from './cfbd-observation.mjs';
 import {watchSnapshot} from './watch-snapshot.mjs';
+import worker from '../hosting-probe/worker.mjs';
 const config=JSON.parse(readFileSync(new URL('../hosting-probe/wrangler.jsonc',import.meta.url),'utf8'));
-const expected=['*/15 6-23 1 12 *','* 22-23 4 12 *','* 0-5,16-23 5 12 *','* 0-5 6 12 *'];
+const expected=['*/15 * 1-3 12 *','* * 4-6 12 *'];
 assert.deepEqual(config.triggers.crons,expected);
-const range=(x,field)=>field.split(',').some(s=>{const a=s.split('-').map(Number);return a.length===1?x===a[0]:x>=a[0]&&x<=a[1]});
+const range=(x,field)=>field==='*'||field.split(',').some(s=>{const a=s.split('-').map(Number);return a.length===1?x===a[0]:x>=a[0]&&x<=a[1]});
 const ticks=(d,expr)=>{const [min,h,day,mon]=expr.split(' ');return min==='*'&&range(d.getUTCHours(),h)&&range(d.getUTCDate(),day)&&range(d.getUTCMonth()+1,mon)};
 let covered=0;for(let t=Date.parse('2026-12-04T00:00Z');t<Date.parse('2026-12-07T00:00Z');t+=60000){if(inWindow(t)){assert.equal(config.triggers.crons.filter(c=>ticks(new Date(t),c)).length,1);covered++}}
 assert.equal(covered,1200);
+ // Exercise actual shared cron dispatch, not only calendar arithmetic. No live providers.
+ const requests=[];
+ const env={CFBD_PROBE:{idFromName:name=>name,get:name=>({fetch:async (url,opts)=>{requests.push({name,url,method:opts?.method});return new Response('{}')}})}};
+ const realNow=Date.now;
+ try {
+  for(let t=Date.parse('2026-12-04T22:00Z');t<Date.parse('2026-12-06T06:00Z');t+=60000){
+   Date.now=()=>t;requests.length=0;
+   await worker.scheduled({cron:expected[1]},env);
+   assert.equal(requests.filter(x=>x.name==='single-probe-040'&&x.url==='https://internal/observe'&&x.method==='POST').length,Number(inWindow(t)),new Date(t).toISOString());
+   assert.equal(requests.some(x=>x.name==='nfl-watch-003'),false);
+  }
+  Date.now=()=>Date.parse('2026-12-02T17:00Z');requests.length=0;
+  await worker.scheduled({cron:expected[0]},env);
+  assert.equal(requests.filter(x=>x.name==='single-probe-040'&&x.url==='https://internal/ncaa-q4-preflight'&&x.method==='POST').length,1);
+ }finally{Date.now=realNow;}
+
 const now=Date.parse('2026-12-04T23:30:00Z');
 const candidate={gameId:'101',home:'Alpha',away:'Beta',homeScore:14,awayScore:21,clockSeconds:60,observedMs:now,qualification:'PROVISIONAL_FOOTBALL_CANDIDATE',fit:85};
 const pending={...candidate,gameId:'102',qualification:'PENDING_FOOTBALL_BOUNDARY',fit:null};
