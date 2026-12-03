@@ -1,0 +1,70 @@
+name: NCAA staged homepage browser acceptance
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/ncaa-home-browser-078.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/phenom-watch-batch-033'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f1ab63b7a782ff73d94a08dfc4dc4d6aed80c18a
+          persist-credentials: false
+      - name: Test staged homepage with preinstalled Chrome
+        run: |
+          python - <<'PY'
+          import importlib.util, shutil
+          print('selenium installed:', bool(importlib.util.find_spec('selenium')))
+          print('chrome:',shutil.which('google-chrome'),'driver:',shutil.which('chromedriver'))
+          PY
+          npm install --prefix "$RUNNER_TEMP/sel-browser" --no-save --no-audit --no-fund puppeteer-core@24.31.0
+          export NODE_PATH="$RUNNER_TEMP/sel-browser/node_modules"
+          node <<'JS'
+          const puppeteer=require('puppeteer-core');
+          const http=require('node:http'), fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+          const root=process.cwd(), dest='https://phenom-watch-stage.jyburns9.workers.dev/ncaa-phenom-watch.html', icon='https://phenom-watch-stage.jyburns9.workers.dev/phenom-icon-192.png';
+          const home=fs.readFileSync('index.html');
+          const logo=fs.readFileSync('phenom-watch/hosting-probe/public/phenom-icon-192.png');
+          const viewer=fs.readFileSync('phenom-watch/hosting-probe/public/ncaa-phenom-watch.html');
+          assert(viewer.includes('q4Odds'));
+          const server=http.createServer((req,res)=>{
+            const p=new URL(req.url,'http://localhost').pathname;
+            if(p==='/'||p==='/index.html'){res.setHeader('Content-Type','text/html');return res.end(home);}
+            const f=path.resolve(root,'.'+p);
+            if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.statusCode=404;return res.end();}
+            res.end(fs.readFileSync(f));
+          });
+          (async()=>{
+            await new Promise(r=>server.listen(0,'127.0.0.1',r));
+            const base='http://127.0.0.1:'+server.address().port;
+            let browser;
+            try{
+              browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+              for(const size of [{width:1440,height:900},{width:390,height:844}]){
+                const page=await browser.newPage();await page.setViewport(size);await page.setRequestInterception(true);
+                page.on('request',req=>{const u=req.url();if(u===icon)return req.respond({status:200,contentType:'image/png',body:logo});if(u.startsWith(base)||u.startsWith('data:')||u.startsWith('blob:')||u==='about:blank')return req.continue();return req.abort();});
+                await page.goto(base,{waitUntil:'domcontentloaded',timeout:30000});
+                let found=null,frame=null;
+                for(let i=0;i<20&&!found;i++){for(const f of page.frames()){const e=await f.$('a[aria-label="NCAA PHENOM WATCH"]').catch(()=>null);if(e){found=e;frame=f;break;}}if(!found)await new Promise(r=>setTimeout(r,500));}
+                assert(found,'NCAA link not rendered in browser');
+                await found.evaluate(el=>el.scrollIntoView({block:'center',inline:'center'}));
+                await frame.waitForFunction(()=>{const e=document.querySelector('a[aria-label="NCAA PHENOM WATCH"] img');return e&&e.complete&&e.naturalWidth>0},{timeout:10000});
+                const state=await found.evaluate(el=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el),img=el.querySelector('img');return {href:el.href,target:el.target,rel:el.rel,visible:r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none',imageWidth:img.naturalWidth,withinFrame:r.left>=-1&&r.right<=innerWidth+1}});
+                assert.equal(state.href,dest);assert.equal(state.target,'_blank');assert(state.rel.includes('noopener'));assert(state.visible);assert(state.withinFrame);assert.equal(state.imageWidth,192);
+                // Intercept link activation: do not let a browser open a live scanner.
+                await found.evaluate(el=>{el.addEventListener('click',ev=>{ev.preventDefault();window.__selNavigation=el.href;},{once:true});});
+                await found.click();
+                assert.equal(await frame.evaluate(()=>window.__selNavigation),dest);
+                console.log(JSON.stringify({viewport:size,rendered:true,logoLoaded:true,clickTargetVerified:true,productionModified:false,liveRequestMade:false}));
+                await page.close();
+              }
+              assert(viewer.includes('https://sportsedge9.github.io/sports-edge-lab/'),'return target missing');
+              console.log('Return target verified in deployed-viewer source; no live browser requests.');
+            }finally{if(browser)await browser.close();server.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
