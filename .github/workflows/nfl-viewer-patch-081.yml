@@ -1,0 +1,43 @@
+name: NFL artwork viewer Q4 display patch
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/nfl-viewer-patch-081.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.ref == 'refs/heads/phenom-watch-batch-033'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply isolated NFL viewer patch and regression
+        run: |
+          node phenom-watch/hosting-probe/patch-nfl-viewer-081.mjs
+          test "$(git diff --name-only)" = "phenom-watch/hosting-probe/public/nfl-phenom-watch.html"
+          node phenom-watch/hosting-probe/test.mjs
+          node phenom-watch/hosting-probe/test-icons.mjs
+          for f in phenom-watch/runtime/test-*.mjs; do node "$f" || exit 1; done
+      - name: Commit verified NFL viewer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- phenom-watch/hosting-probe/public/nfl-phenom-watch.html
+          git commit -m "NFL 081: verified provisional Q4 odds display in approved artwork"
+          git push origin HEAD:refs/heads/phenom-watch-batch-033
+      - name: Deploy existing stage if credentials already configured
+        working-directory: phenom-watch/hosting-probe
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Existing Workers Builds must publish the stage."
+            exit 0
+          fi
+          node -e "const c=JSON.parse(require('fs').readFileSync('wrangler.jsonc'));if(c.name!=='phenom-watch-stage'||c.keep_vars!==true||c.services[0].service!=='phenom-private-test')process.exit(1)"
+          npx --yes wrangler deploy --config wrangler.jsonc
