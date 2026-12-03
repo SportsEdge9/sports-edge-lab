@@ -29,7 +29,11 @@ jobs:
           const old='<a href="'+ncaa+'" target="_blank" rel="noopener noreferrer" aria-label="NCAA PHENOM WATCH" style="display:inline-flex;align-items:center;gap:.35rem;white-space:normal"><img src="'+icon+'" alt="" width="32" height="32" style="width:32px;height:32px;object-fit:contain;flex:none">PHENOM WATCH</a>';
           const link=(sport,url)=>old.replace(ncaa,url).replace('aria-label="NCAA PHENOM WATCH"','aria-label="'+sport+' PHENOM WATCH"').replace('>PHENOM WATCH</a>','>'+sport+' PHENOM WATCH</a>');
           const replacement=encode(link('NFL',nfl)+link('NCAA',ncaa));
-          assert.equal(before.split(encode(old)).length,2);
+          const firstPageStart=before.indexOf('const pages={"index.html": "');
+          const firstPageEnd=before.indexOf('", "',firstPageStart+25);
+          assert(firstPageStart>=0 && firstPageEnd>firstPageStart);
+          assert.equal(before.slice(firstPageStart,firstPageEnd).split(encode(old)).length,2);
+          assert(before.indexOf(encode(old))>firstPageStart && before.indexOf(encode(old))<firstPageEnd);
           assert(!before.includes(nfl));
           assert(fs.existsSync('phenom-watch/hosting-probe/public/nfl-phenom-watch.html'));
           assert(fs.existsSync('phenom-watch/hosting-probe/public/ncaa-phenom-watch.html'));
