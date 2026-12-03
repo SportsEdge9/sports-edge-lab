@@ -1,0 +1,53 @@
+name: Task 13 read-only navigation acceptance
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/task13-navigation-acceptance.yml']
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source and live static navigation (no odds endpoints)
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const root='phenom-watch/hosting-probe/public/';
+          const origin='https://phenom-watch-stage.jyburns9.workers.dev';
+          const home='https://sportsedge9.github.io/sports-edge-lab/homepage-v14.html';
+          const cases=[['nfl-phenom-watch.html',['/ncaa-phenom-watch.html']],['ncaa-phenom-watch.html',['/nfl-phenom-watch.html']],['phenom-watch.html',['/nfl-phenom-watch.html','/ncaa-phenom-watch.html']]];
+          const verify=(s,links)=>{
+            const nav=s.match(/<nav class="sel-v14-nav[^"]*"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+            assert(nav,'Task 13 nav absent');
+            assert(nav.includes('href="'+home+'"'));
+            for(const l of links)assert(nav.includes('href="'+l+'"'));
+            assert(!nav.includes('target='));
+            assert(s.includes('min-height:44px'));assert(s.includes('position:sticky'));
+          };
+          for(const [file,links] of cases)verify(fs.readFileSync(root+file,'utf8'),links);
+          console.log('Repository: all three navigation sources pass');
+          const failures=[];
+          for(const [file,links] of cases){
+            try{
+              const r=await fetch(origin+'/'+file+'?task13verify=4cfc0f84',{signal:AbortSignal.timeout(20000),cache:'no-store'});
+              assert.equal(r.status,200);
+              verify(await r.text(),links);
+              console.log(file+': live PASS');
+            }catch(e){failures.push(file);console.log(file+': live not verified: '+e.message);}
+          }
+          try{
+            const r=await fetch(home,{signal:AbortSignal.timeout(20000),cache:'no-store'});
+            assert.equal(r.status,200);
+            const s=await r.text();
+            for(const [file] of cases.slice(0,2))assert(s.includes(origin+'/'+file));
+            console.log('Approved homepage return destinations: live PASS');
+          }catch(e){failures.push('homepage');console.log('Homepage not verified: '+e.message);}
+          assert.equal(failures.length,0,'Unverified live routes: '+failures.join(', '));
+          JS
