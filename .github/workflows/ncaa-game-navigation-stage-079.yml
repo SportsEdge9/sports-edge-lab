@@ -1,0 +1,28 @@
+name: NCAA staged game page link
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/ncaa-game-navigation-stage-079.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/phenom-watch-batch-033'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply exact embedded NCAA page patch
+        run: |
+          node phenom-watch/hosting-probe/patch-ncaa-game-079.mjs
+          test "$(git diff --name-only)" = "index.html"
+          git diff --check
+          node phenom-watch/hosting-probe/test-icons.mjs
+      - name: Stage only verified NCAA navigation link
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html
+          git commit -m "Batch 079: stage NCAA game page Watcher link only"
+          git push origin HEAD:refs/heads/phenom-watch-batch-033
+          git rev-parse HEAD
