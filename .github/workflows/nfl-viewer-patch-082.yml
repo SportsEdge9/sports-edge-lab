@@ -1,0 +1,72 @@
+name: NFL 082 market-specific ATS display
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/nfl-viewer-patch-082.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.ref == 'refs/heads/phenom-watch-batch-033'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Patch NFL viewer only
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          import assert from 'node:assert/strict';
+          const path='phenom-watch/hosting-probe/public/nfl-phenom-watch.html';
+          const b=fs.readFileSync(path);
+          const blob=crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+          assert.equal(blob,'3a13840a3f2d1e757076aef72ebd7c61c5d0b7f8','Unexpected NFL viewer; abort');
+          const before=b.toString('utf8');
+          function marketAtsText(g){
+            const q=g.q4Market, f=g.frozen?.ATS, a=f?.output;
+            if(q?.status!=='PROVISIONAL_CAPTURED'||!q.ATS)return 'ATS market probability pending';
+            const line=q.ATS.favoriteLine;
+            if(q.gameId!==g.gameId||!f?.favorite||q.favorite!==f.favorite)return 'ATS market probability unavailable: favorite/game mismatch';
+            if(!Number.isFinite(line)||!Number.isInteger(line*2)||Math.abs(line)>7.5)return 'ATS market probability unavailable: unsupported spread';
+            const key=line.toFixed(1);
+            const fmt=p=>Number.isFinite(p)&&p>=0&&p<=1?(100*p).toFixed(1)+'%':'unavailable';
+            const grid=a?.probabilities;
+            return 'PROVISIONAL Q4 ATS '+(line>0?'+':'')+key+' · historical baseline cover '+fmt(grid?.baseline?.[key]?.cover)+' · deficit challenger cover '+fmt(grid?.deficit_challenger?.[key]?.cover);
+          }
+          const f={favorite:'KC',output:{probabilities:{baseline:{'1.5':{cover:.8},'-3.5':{cover:.5},'0.0':{cover:.6}},deficit_challenger:{'1.5':{cover:.7}}}}};
+          const g={gameId:'abc',frozen:{ATS:f},q4Market:{gameId:'abc',favorite:'KC',status:'PROVISIONAL_CAPTURED',ATS:{favoriteLine:1.5}}};
+          assert.match(marketAtsText(g),/baseline cover 80.0%.*challenger cover 70.0%/);
+          assert.match(marketAtsText({...g,q4Market:{...g.q4Market,ATS:{favoriteLine:-3.5}}}),/baseline cover 50.0%/);
+          assert.match(marketAtsText({...g,q4Market:{...g.q4Market,ATS:{favoriteLine:0}}}),/baseline cover 60.0%/);
+          assert.match(marketAtsText({...g,q4Market:{...g.q4Market,ATS:{favoriteLine:8.5}}}),/unsupported spread/);
+          assert.match(marketAtsText({...g,q4Market:{...g.q4Market,favorite:'LA'}}),/mismatch/);
+          assert.match(marketAtsText({...g,q4Market:{...g.q4Market,gameId:'wrong'}}),/mismatch/);
+          assert.match(marketAtsText({...g,q4Market:null}),/pending/);
+          assert.match(marketAtsText({...g,frozen:{ATS:{favorite:'KC',output:{}}}}),/baseline cover unavailable/);
+          let c=before;
+          function once(a,b){assert.equal(c.split(a).length,2,'Unexpected anchor');c=c.replace(a,b);}
+          once('function detail(g){',marketAtsText.toString()+'\nfunction detail(g){');
+          once('market.textContent=q4Lines(g.q4Market);','market.textContent=q4Lines(g.q4Market)+\' · \'+marketAtsText(g);');
+          new Function(c.match(/<script\b[^>]*>([\s\S]*?)<\/script>/i)[1]);
+          const artwork=s=>s.slice(s.indexOf('window.PHENOM_ART='),s.indexOf('/* PHENOM WATCH — display only.'));
+          assert.ok(before.includes('window.PHENOM_ART=')&&before.includes('/* PHENOM WATCH — display only.'));
+          assert.equal(artwork(before),artwork(c));
+          assert.deepEqual([...before.matchAll(/fetch\([^)]*/g)].map(x=>x[0]),[...c.matchAll(/fetch\([^)]*/g)].map(x=>x[0]));
+          fs.writeFileSync(path,c);
+          console.log('NFL ATS exact-line fixtures, syntax, artwork and fetch invariants passed');
+          JS
+          test "$(git diff --name-only)" = "phenom-watch/hosting-probe/public/nfl-phenom-watch.html"
+          node phenom-watch/hosting-probe/test.mjs
+          node phenom-watch/hosting-probe/test-icons.mjs
+          for f in phenom-watch/runtime/test-*.mjs; do node "$f" || exit 1; done
+      - name: Commit verified viewer on staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- phenom-watch/hosting-probe/public/nfl-phenom-watch.html
+          git commit -m "NFL 082: display provisional ATS probabilities at exact captured line"
+          git push origin HEAD:refs/heads/phenom-watch-batch-033
