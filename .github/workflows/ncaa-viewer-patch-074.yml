@@ -1,0 +1,32 @@
+name: NCAA artwork viewer isolated Q4 display patch
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/ncaa-viewer-patch-074.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.ref == 'refs/heads/phenom-watch-batch-033'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply checked artwork-preserving patch and test
+        run: |
+          node phenom-watch/hosting-probe/patch-ncaa-viewer-074.mjs
+          test "$(git diff --name-only)" = "phenom-watch/hosting-probe/public/ncaa-phenom-watch.html"
+          node phenom-watch/hosting-probe/test.mjs
+          node phenom-watch/hosting-probe/test-icons.mjs
+          for f in phenom-watch/runtime/test-*.mjs; do node "$f" || exit 1; done
+      - name: Commit only verified NCAA viewer to same staging branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- phenom-watch/hosting-probe/public/ncaa-phenom-watch.html
+          git commit -m "Batch 074: verified shared provisional Q4 display in NCAA artwork"
+          git push origin HEAD:refs/heads/phenom-watch-batch-033
+          git rev-parse HEAD
