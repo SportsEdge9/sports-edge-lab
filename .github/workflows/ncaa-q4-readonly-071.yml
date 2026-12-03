@@ -1,0 +1,25 @@
+name: NCAA Q4 read-only activation verification
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/ncaa-q4-readonly-071.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/phenom-watch-batch-033'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify deployed Q4 activation from public read-only health status
+        run: |
+          node --input-type=module <<'JS'
+          const response=await fetch('https://phenom-watch-stage.jyburns9.workers.dev/health/odds-metadata',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
+          if(!response.ok)throw Error('Health HTTP '+response.status);
+          const data=await response.json();
+          const auto=data.ncaaQ4Auto??{};
+          const result={httpStatus:response.status,revision:typeof auto.revision==='string'||typeof auto.revision==='number'?String(auto.revision).slice(0,12):null,triggerVerified:auto.trigger==='FIRST_OBSERVED_Q3_0:00',automaticOddsEnabled:data.automaticOddsEnabled===true,metadataVerified:data.ncaaQ4Preflight?.quotaVerified===true};
+          console.log(JSON.stringify(result));
+          if(result.revision!=='069'||!result.triggerVerified||!result.automaticOddsEnabled)process.exitCode=1;
+          JS
