@@ -1,6 +1,7 @@
+import {captureNflQ4} from './nfl-q4-auto-081.mjs';
 import { provisionalNflClock, mapPregame, boundaryInput, delayedBoundary } from './nfl-boundary-015.mjs';
 // NFL scoreboard shadow observation — isolated storage, existing feed, no odds/inference calls.
-export async function observeNfl(storage,request,now,normalize,merge,receivedClock=Date.now,service=null){
+export async function observeNfl(storage,request,now,normalize,merge,receivedClock=Date.now,service=null,oddsRequest=null){
  const key='nfl-observation-007',reg='watch-lifecycle-010:NFL';
  if(!Number.isSafeInteger(now))throw Error('invalid timestamp');
  if(now<Date.parse('2026-12-04T01:15:00Z')||now>=Date.parse('2026-12-04T06:30:00Z'))return {status:'outside_test_window',providerRequests:0};
@@ -36,7 +37,7 @@ export async function observeNfl(storage,request,now,normalize,merge,receivedClo
    const previous=new Map((reservation.games??[]).map(g=>[g.gameId,g]));
    result.seenQ4={...(reservation.seenQ4??{})};
    result.landmarks={...(reservation.landmarks??{})};
-   const boundaries=[];
+   const boundaries=[],oddsJobs=[];
    result.pendingBoundaries={...(reservation.pendingBoundaries??{})};
    for(const g of result.games){
     const prev=previous.get(g.gameId);
@@ -51,6 +52,7 @@ export async function observeNfl(storage,request,now,normalize,merge,receivedClo
      result.landmarks[g.gameId]=[...seen,...[480,240,120,60,0].filter(n=>!seen.some(x=>x.threshold===n)&&g.secondsLeft<=n&&(prev?.period===3&&Number.isInteger(prev.secondsLeft)?prev.secondsLeft>n:g.secondsLeft===n)).map(n=>({threshold:n,actualSecondsLeft:g.secondsLeft,observedMs:receivedMs,exact:g.secondsLeft===n}))];
     }
     const observed=boundaryInput(g,p,prev,previouslySeenQ4);
+    if(observed?.boundaryEvidence==='Q3_BREAK_REPORTED'&&oddsRequest)oddsJobs.push(captureNflQ4(storage,g,p,observed,pregame,oddsRequest,receivedClock).catch(()=>{}));
     const decision=delayedBoundary(result.pendingBoundaries[g.gameId],g,observed,receivedMs);
     if(decision.record)result.pendingBoundaries[g.gameId]=decision.record;
     const input=decision.input;
@@ -71,6 +73,7 @@ export async function observeNfl(storage,request,now,normalize,merge,receivedClo
     result.pendingBoundaries[g.gameId].status=b?'frozen':'inference_unavailable';
     await storage.put('nfl-boundary-015:'+g.gameId,b??{status:'inference_unavailable',observedMs:receivedMs});
    }
+   await Promise.all(oddsJobs);
    const rows=result.games.map(g=>({gameId:g.gameId,status:g.status,terminalVerified:g.terminalVerified,period:g.period,secondsLeft:g.secondsLeft,home:g.homeName,away:g.awayName,homeScore:g.homeScore,awayScore:g.awayScore,possession:g.possession==='home'?g.homeName:g.possession==='away'?g.awayName:null,down:g.down,distance:g.distance,yardsToGoal:g.yardsToGoal}));
    await storage.transaction(async tx=>{
     const latest=await tx.get(key);
