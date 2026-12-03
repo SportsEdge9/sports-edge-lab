@@ -1,0 +1,80 @@
+name: NCAA staged dual navigation browser acceptance
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/ncaa-dual-browser-080.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/phenom-watch-batch-033'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 08a630837fee4b26528f0908f7fe2f96f543f1fe
+          persist-credentials: false
+      - name: Test both staged entry points with preinstalled Chrome
+        run: |
+          python - <<'PY'
+          import importlib.util, shutil
+          print('selenium installed:', bool(importlib.util.find_spec('selenium')))
+          print('chrome:',shutil.which('google-chrome'),'driver:',shutil.which('chromedriver'))
+          PY
+          npm install --prefix "$RUNNER_TEMP/sel-browser" --no-save --no-audit --no-fund puppeteer-core@24.31.0
+          export NODE_PATH="$RUNNER_TEMP/sel-browser/node_modules"
+          node <<'JS'
+          const puppeteer=require('puppeteer-core');
+          const http=require('node:http'), fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+          const root=process.cwd(), dest='https://phenom-watch-stage.jyburns9.workers.dev/ncaa-phenom-watch.html', icon='https://phenom-watch-stage.jyburns9.workers.dev/phenom-icon-192.png';
+          const home=fs.readFileSync('index.html');
+          const logo=fs.readFileSync('phenom-watch/hosting-probe/public/phenom-icon-192.png');
+          const viewer=fs.readFileSync('phenom-watch/hosting-probe/public/ncaa-phenom-watch.html');
+          assert(viewer.includes('q4Odds'));
+          const server=http.createServer((req,res)=>{
+            const p=new URL(req.url,'http://localhost').pathname;
+            if(p==='/'||p==='/index.html'){res.setHeader('Content-Type','text/html');return res.end(home);}
+            const f=path.resolve(root,'.'+p);
+            if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.statusCode=404;return res.end();}
+            res.end(fs.readFileSync(f));
+          });
+          (async()=>{
+            await new Promise(r=>server.listen(0,'127.0.0.1',r));
+            const base='http://127.0.0.1:'+server.address().port;
+            let browser;
+            try{
+              browser=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+              for(const size of [{width:1440,height:900},{width:390,height:844}]){
+                const page=await browser.newPage();await page.setViewport(size);await page.setRequestInterception(true);
+                page.on('request',req=>{const u=req.url();if(u===icon)return req.respond({status:200,contentType:'image/png',body:logo});if(u.startsWith(base)||u.startsWith('data:')||u.startsWith('blob:')||u==='about:blank')return req.continue();return req.abort();});
+                await page.goto(base,{waitUntil:'domcontentloaded',timeout:30000});
+                async function locate(selector){
+                  for(let i=0;i<25;i++){for(const frame of page.frames()){const el=await frame.$(selector).catch(()=>null);if(el&&await el.evaluate(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0).catch(()=>false))return {el,frame};}await new Promise(r=>setTimeout(r,300));}
+                  throw Error('Visible navigation not found: '+selector);
+                }
+                async function verifyEntry(entry,label){
+                  const {el,frame}=entry;
+                  await el.evaluate(e=>e.scrollIntoView({block:'center',inline:'center'}));
+                  const state=await el.evaluate(async e=>{const img=e.querySelector('img');await img.decode();const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {href:e.href,target:e.target,rel:e.rel,visible:r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none',imageWidth:img.naturalWidth,withinFrame:r.left>=-1&&r.right<=innerWidth+1};});
+                  assert.equal(state.href,dest);assert.equal(state.target,'_blank');assert(state.rel.includes('noopener'));assert(state.visible);assert(state.withinFrame);assert.equal(state.imageWidth,192);
+                  await el.evaluate(e=>e.addEventListener('click',ev=>{ev.preventDefault();window.__selNavigation=e.href;},{once:true}));
+                  await el.click();
+                  assert.equal(await frame.evaluate(()=>window.__selNavigation),dest);
+                  console.log(JSON.stringify({viewport:size,entry:label,rendered:true,logoLoaded:true,clickTargetVerified:true,productionModified:false,liveRequestMade:false}));
+                }
+                await verifyEntry(await locate('a[aria-label="NCAA PHENOM WATCH"]'),'homepage');
+                const nav=await locate('a[href="SEL_FINAL_APP_TOP_FIVE/ncaa-fb.html"]');
+                await nav.el.evaluate(e=>e.scrollIntoView({block:'center',inline:'center'}));
+                await nav.el.click();
+                const ncaa=await locate('a[aria-current="page"][href="ncaa-fb.html"]');
+                const gameLink=await ncaa.frame.$('a[aria-label="NCAA PHENOM WATCH"]');
+                assert(gameLink,'NCAA page Watcher link missing after actual internal navigation');
+                await verifyEntry({el:gameLink,frame:ncaa.frame},'ncaa-game-page');
+                await page.close();
+              }
+              assert(viewer.includes('https://sportsedge9.github.io/sports-edge-lab/'),'return target missing');
+              console.log('Return target verified in deployed-viewer source; no live browser requests.');
+            }finally{if(browser)await browser.close();server.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
