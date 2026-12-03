@@ -1,0 +1,43 @@
+name: NFL 083 shortcut icon
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/nfl-shortcut-icon-083.yml']
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.ref == 'refs/heads/phenom-watch-batch-033'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Link approved icon assets in NFL viewer only
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, json, struct
+          base=pathlib.Path('phenom-watch/hosting-probe/public')
+          p=base/'nfl-phenom-watch.html'
+          before=p.read_bytes()
+          assert subprocess.check_output(['git','hash-object',str(p)]).decode().strip()=='b6a6bacb3269519a8d8212476c43b6a73c644294'
+          m=json.loads((base/'nfl-phenom-watch.webmanifest').read_text())
+          assert m['start_url']=='/nfl-phenom-watch.html' and m['id']=='/nfl-phenom-watch.html'
+          for size in (192,512):
+              filename=f'phenom-icon-{size}.png'
+              data=(base/filename).read_bytes()
+              assert data[:8]==b'\x89PNG\r\n\x1a\n' and struct.unpack('>II',data[16:24])==(size,size)
+              assert any(i['src']=='/'+filename and i['sizes']==f'{size}x{size}' for i in m['icons'])
+          anchor=b'<title>NFL PHENOM WATCH</title>'
+          added=b'<link rel="manifest" href="/nfl-phenom-watch.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="/phenom-icon-192.png"><link rel="apple-touch-icon" href="/phenom-icon-192.png"><meta name="theme-color" content="#08090a">'
+          assert before.count(anchor)==1 and b'rel="manifest"' not in before
+          after=before.replace(anchor,anchor+added,1)
+          assert after.replace(added,b'',1)==before
+          p.write_bytes(after)
+          print('NFL icon metadata, PNG dimensions and byte-for-byte viewer invariants passed')
+          PY
+          test "$(git diff --name-only)" = "phenom-watch/hosting-probe/public/nfl-phenom-watch.html"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- phenom-watch/hosting-probe/public/nfl-phenom-watch.html
+          git commit -m "NFL 083: link approved Watcher home-screen icon"
+          git push origin HEAD:refs/heads/phenom-watch-batch-033
