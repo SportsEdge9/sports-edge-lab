@@ -1,0 +1,32 @@
+name: NCAA homepage navigation source inspection
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/ncaa-home-navigation-inspect-076.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.ref == 'refs/heads/phenom-watch-batch-033'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a3d466a70d6a737901e525adc77a7c1beeeeefc0
+          persist-credentials: false
+      - name: Inspect existing navigation, without modifying source
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const html=fs.readFileSync('index.html','utf8');
+          const clean=html.replace(/data:[^"'\s)>]{100,}/g,'[embedded asset]').replace(/[A-Za-z0-9+/=]{180,}/g,'[embedded data]');
+          const compact=s=>s.replace(/\s+/g,' ').slice(0,420);
+          const tags=[...clean.matchAll(/<(?:a|button|area)\b[^>]{0,1200}>(?:[\s\S]{0,500}?<\/(?:a|button)>)?/gi)].map(m=>compact(m[0]));
+          const relevant=tags.filter(s=>/phenom|college|ncaa|football|schedule|pregame/i.test(s)).slice(0,35);
+          const contexts=[...clean.matchAll(/phenom|college football|ncaa/gi)].slice(0,24).map(m=>compact(clean.slice(Math.max(0,m.index-120),m.index+160)));
+          const scriptRefs=[...clean.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(x=>x[1].slice(0,180)).slice(0,20);
+          console.log(JSON.stringify({sha256:crypto.createHash('sha256').update(html).digest('hex'),bytes:Buffer.byteLength(html),relevant,contexts,scriptRefs,hasCanonical:html.includes('https://phenom-watch-stage.jyburns9.workers.dev/ncaa-phenom-watch.html')}));
+          JS
