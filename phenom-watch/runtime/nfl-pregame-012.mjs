@@ -22,6 +22,6 @@ export async function captureNflPregame(storage,request,now){
  const claimed=await storage.transaction(async tx=>{if(await tx.get(key))return false;await tx.put(key,{status:'reserved',providerRequests:1,captureMs:now});return true;});
  if(!claimed)return await storage.get(key);
  const result={status:'request_failed',providerRequests:1,captureMs:now,records:[]};
- try{const r=await request();result.httpStatus=r.status;if(r.status===200){result.records=parsePregameOdds(await r.json(),now);result.status=result.records.length?'pregame_captured':'no_valid_pregame_spreads';}else result.status=r.status===429?'rate_limited':[401,403].includes(r.status)?'access_denied':'provider_error';}catch{}
+ try{const r=await request();result.httpStatus=r.status;const credits=r.headers?.get('x-requests-remaining');result.remaining=typeof credits==='string'&&/^\d{1,6}$/.test(credits)?Number(credits):null;if(r.status===200){result.records=parsePregameOdds(await r.json(),now);result.status=result.records.length?'pregame_captured':'no_valid_pregame_spreads';}else result.status=r.status===429?'rate_limited':[401,403].includes(r.status)?'access_denied':'provider_error';}catch{}
  await storage.put(key,result);return result;
 }
