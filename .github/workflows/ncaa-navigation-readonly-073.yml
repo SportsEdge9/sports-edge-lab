@@ -1,0 +1,35 @@
+name: NCAA PHENOM WATCH navigation audit
+on:
+  push:
+    branches: [phenom-watch-batch-033]
+    paths: ['.github/workflows/ncaa-navigation-readonly-073.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  navigation:
+    if: github.ref == 'refs/heads/phenom-watch-batch-033'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read-only page and navigation inspection
+        run: |
+          node --input-type=module <<'JS'
+          const home='https://sportsedge9.github.io/sports-edge-lab/';
+          const stage='https://phenom-watch-stage.jyburns9.workers.dev/';
+          async function get(url){
+            try {
+              const r=await fetch(url,{redirect:'follow',signal:AbortSignal.timeout(20000),cache:'no-store'});
+              if(!r.ok)return {status:r.status,text:''};
+              const text=await r.text();
+              if(text.length>35000000)throw Error('Page exceeds audit limit');
+              return {status:r.status,text};
+            }catch{return {status:0,text:''};}
+          }
+          const [h,c,a]=await Promise.all([get(home),get(stage+'phenom-watch.html'),get(stage+'ncaa-phenom-watch.html')]);
+          const literalTargets=t=>[...new Set([...t.matchAll(/(?:https?:\/\/[^\s"'<>\\]+\/)?(?:ncaa-phenom-watch|phenom-watch)\.html(?:\?[^\s"'<>\\]*)?/gi)].map(x=>x[0].split('?')[0]).filter(s=>s.length<200))].slice(0,12);
+          const count=(t,s)=>t.split(s).length-1;
+          const result={homeHttp:h.status,canonicalHttp:c.status,alternateHttp:a.status,homepageTargets:literalTargets(h.text),homepageCanonicalMentions:count(h.text,stage+'phenom-watch.html'),homepageAlternateMentions:count(h.text,stage+'ncaa-phenom-watch.html'),canonicalSnapshot:c.text.includes('/watch/snapshot'),canonicalQ4Display:c.text.includes('renderQ4Odds')&&c.text.includes('q4Odds'),alternateSnapshot:a.text.includes('/watch/snapshot'),alternateQ4DataReference:a.text.includes('q4Odds'),alternateHomeLink:a.text.includes(home)};
+          console.log(JSON.stringify(result));
+          if(h.status!==200||c.status!==200||a.status!==200)process.exitCode=1;
+          JS
