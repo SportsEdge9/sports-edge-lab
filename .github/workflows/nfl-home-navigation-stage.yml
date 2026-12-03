@@ -38,7 +38,7 @@ jobs:
           assert.equal(after.replace(replacement,encode(old)),before);
           assert.equal(JSON.parse('"'+replacement+'"'),link('NFL',nfl)+link('NCAA',ncaa));
           assert.equal(after.split(nfl).length,2);
-          assert.equal(after.split(ncaa).length,2);
+          assert.equal(after.split(ncaa).length,before.split(ncaa).length);
           fs.writeFileSync(path,after);
           console.log('PASS: both destinations, distinct labels, original artwork and all other bytes unchanged');
           JS
