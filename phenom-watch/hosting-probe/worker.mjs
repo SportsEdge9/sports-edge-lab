@@ -1,5 +1,6 @@
 // Public-safe staging diagnostics; only the scheduled private probe may call CFBD.
 import { CfbdProbe, EXPIRES } from '../runtime/cfbd-probe.mjs';
+import { liveWindow,pregameWindow } from '../runtime/nfl-monitor-window-082.mjs';
 import { inWindow } from '../runtime/cfbd-observation.mjs';
 export { CfbdProbe };
 const worker = {
@@ -20,7 +21,7 @@ const worker = {
         const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
         const get=async p=>{const r=await stub.fetch('https://internal/'+p);return r.ok?await r.json():{status:'unavailable'};};
         const [provider,engine,snapshot,pregame]=await Promise.all([get('nfl-provider-status'),get('nfl-engine-status'),get('nfl-watch-snapshot'),get('nfl-pregame-status')]);
-        return respond(200,{revision:'thursday-preflight-012',...flags,providerStatus:provider.status,providerHttpStatus:provider.httpStatus??null,engineStatus:engine.status,engineChecks:engine.checks??null,pregameStatus:pregame.status,pregameRecordCount:pregame.recordCount??0,observationStatus:snapshot.observation?.status??'unavailable',clockVerified:snapshot.observation?.clockSemanticsVerified===true,firstSnapVerified:false,ready:false,mode:'OBSERVATION_ONLY'});
+        return respond(200,{revision:'nfl-shadow-repair-082',...flags,providerStatus:snapshot.observation?.lastAttempt!=null?snapshot.observation?.providerStatus??'observation_status_unknown':provider.status,providerHttpStatus:snapshot.observation?.lastAttempt!=null?snapshot.observation?.httpStatus??null:provider.httpStatus??null,providerProbeStatus:provider.status,providerProbeHttpStatus:provider.httpStatus??null,lastObservationMs:snapshot.observation?.lastSuccess??null,lastAttemptMs:snapshot.observation?.lastAttempt??null,observationStale:snapshot.observation?.stale??true,liveGameCount:snapshot.observation?.liveGameCount??null,boardGameCount:snapshot.observation?.boardGameCount??null,rawBoardCount:snapshot.observation?.rawBoardCount??null,rawNflLeagueCount:snapshot.observation?.rawNflLeagueCount??null,lastObservationWindow:snapshot.observation?.lastObservationWindow??null,providerRequests:snapshot.observation?.providerRequests??0,quotaRemaining:snapshot.observation?.quotaRemaining??null,monitorWindow:snapshot.observation?.monitorWindow??null,engineStatus:engine.status,engineChecks:engine.checks??null,pregameStatus:pregame.status,pregameRecordCount:pregame.recordCount??0,observationStatus:snapshot.observation?.status??'unavailable',clockVerified:snapshot.observation?.clockSemanticsVerified===true,firstSnapVerified:false,ready:false,mode:'OBSERVATION_ONLY'});
       }catch{return respond(503,{status:'storage_unavailable',...flags,ready:false});}
     }
     if (path === '/nfl/watch/snapshot') {
@@ -89,7 +90,7 @@ const worker = {
     const now=Date.now();
     if(!env.CFBD_PROBE)return;
     // Shared cron dispatch: preserve existing date/time gates and independent storage.
-    if(_event?.cron==='*/15 * 1-3 12 *'||_event?.cron==='* * 4-6 12 *'){
+    if(_event?.cron==='*/15 * 1-3 12 *'||_event?.cron==='* * 4-7 12 *'||_event?.cron==='* * 4-6 12 *'){
       const d=new Date(now),day=d.getUTCDate(),hour=d.getUTCHours(),minute=d.getUTCMinutes();
       if(d.getUTCFullYear()!==2026||d.getUTCMonth()!==11)return;
       let cron=null;
@@ -98,6 +99,18 @@ const worker = {
         if(day===1&&hour>=6)cron='*/15 6-23 1 12 *';
         else if(day===2||day===3)cron='*/15 0-23 2-3 12 *';
       }else{
+        // Sunday continuation is isolated from the NCAA window.
+        const pre=pregameWindow(now),live=liveWindow(now);
+        if(pre?.id==='2026-12-06'&&(minute===30||minute===45)){
+          const nfl=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
+          await nfl.fetch('https://internal/nfl-pregame-capture',{method:'POST'});return;
+        }
+        if(live?.id==='2026-12-06'){
+          if(typeof env.DATASPORTS_API_KEY==='string'&&env.DATASPORTS_API_KEY.trim()){
+            const nfl=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));
+            await nfl.fetch('https://internal/nfl-observe',{method:'POST'});
+          }return;
+        }
         if(day===4&&hour===0&&(minute===30||minute===45))cron='30,45 0 4 12 *';
         else if(day===4&&hour>=1&&hour<=6)cron='* 1-6 4 12 *';
         else if(day===4&&hour>=22)cron='* 22-23 4 12 *';
