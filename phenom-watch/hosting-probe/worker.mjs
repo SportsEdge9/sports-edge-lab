@@ -1,3 +1,4 @@
+import {pregameSlot} from '../runtime/ncaa-pregame-083.mjs';
 // Public-safe staging diagnostics; only the scheduled private probe may call CFBD.
 import { CfbdProbe, EXPIRES } from '../runtime/cfbd-probe.mjs';
 import { liveWindow,pregameWindow } from '../runtime/nfl-monitor-window-082.mjs';
@@ -9,6 +10,14 @@ const worker = {
     const respond = (status, body, extra = {}) => new Response(request.method === 'HEAD' ? null : JSON.stringify(body), { status, headers: { ...headers, ...extra } });
     if (request.method !== 'GET' && request.method !== 'HEAD') return respond(405, { error: 'method_not_allowed' }, { allow: 'GET, HEAD' });
     const path = new URL(request.url).pathname;
+    if(path==='/health/ncaa-pregame-ready'){
+      if(!env.CFBD_PROBE)return respond(503,{status:'storage_not_bound'});
+      try{const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
+        const [p,s]=await Promise.all([stub.fetch('https://internal/ncaa-pregame-083-status'),stub.fetch('https://internal/watch-snapshot')]);
+        if(!p.ok||!s.ok)return respond(503,{status:'snapshot_unavailable'});
+        const snapshot=await s.json();return respond(200,{...(await p.json()),connections:snapshot.connections,engines:snapshot.engines,q4OddsStatus:snapshot.q4OddsStatus,productionEnabled:false,ready:false});
+      }catch{return respond(503,{status:'storage_unavailable'});}
+    }
     if(path==='/health/nfl-replay'){
       if(!env.CFBD_PROBE)return respond(503,{status:'storage_not_bound'});
       try{const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('nfl-watch-003'));const r=await stub.fetch('https://internal/nfl-replay-status');return respond(r.status,await r.json());}catch{return respond(503,{status:'storage_unavailable'});}
@@ -99,6 +108,10 @@ const worker = {
         if(day===1&&hour>=6)cron='*/15 6-23 1 12 *';
         else if(day===2||day===3)cron='*/15 0-23 2-3 12 *';
       }else{
+        if(pregameSlot(now)!==null){
+          const ncaa=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
+          await ncaa.fetch('https://internal/ncaa-pregame-083-run',{method:'POST'});return;
+        }
         // Sunday continuation is isolated from the NCAA window.
         const pre=pregameWindow(now),live=liveWindow(now);
         if(pre?.id==='2026-12-06'&&(minute===30||minute===45)){
