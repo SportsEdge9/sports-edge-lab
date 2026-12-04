@@ -1,3 +1,4 @@
+import {runPregame,pregameStatus} from './ncaa-pregame-083.mjs';
 import {currentWindow,belongsToWindow} from './nfl-monitor-window-082.mjs';
 import {nflQ4Status} from './nfl-q4-auto-081.mjs';
 import {autoCapture as autoNcaaQ4Capture,autoStatus as autoNcaaQ4Status} from './ncaa-q4-auto-069.mjs';
@@ -53,6 +54,13 @@ export class CfbdProbe {
   constructor(ctx,env){this.storage=ctx.storage;this.env=env;}
   async fetch(req){
     const path=new URL(req.url).pathname;
+    if(path==='/ncaa-pregame-083-status'&&req.method==='GET')return Response.json(await pregameStatus(this.storage),{headers:{'cache-control':'no-store'}});
+    if(path==='/ncaa-pregame-083-run'&&req.method==='POST'){
+      const key=this.env.CFBD_API_KEY;
+      if(typeof key!=='string'||!key.trim())return Response.json({status:'credential_missing'},{status:503});
+      return Response.json(await runPregame(this.storage,()=>fetch('https://api.collegefootballdata.com/scoreboard?classification=fbs',{headers:{authorization:'Bearer '+key.trim(),accept:'application/json'},redirect:'manual',signal:AbortSignal.timeout(10000)}),Date.now()));
+    }
+
     // NFL WATCH: isolated one-attempt credential and schema probe. No live or odds calls from public requests.
     // Read-only NFL staging view; no inference or provider requests on visitor refresh.
     if(path==='/nfl-replay-status'&&req.method==='GET'){
