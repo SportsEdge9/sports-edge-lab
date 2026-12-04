@@ -1,3 +1,4 @@
+import {pregameWindow} from './nfl-monitor-window-082.mjs';
 // NFL pregame single-attempt capture; existing odds account, no Q4 market requests.
 export function parsePregameOdds(body,now){
  if(!Array.isArray(body)||!Number.isSafeInteger(now))throw Error('invalid odds payload');
@@ -18,10 +19,14 @@ export function parsePregameOdds(body,now){
 }
 export async function captureNflPregame(storage,request,now){
  const key='nfl-pregame-012';
- if(now<Date.parse('2026-12-04T00:30:00Z')||now>=Date.parse('2026-12-04T01:00:00Z'))return {status:'outside_pregame_window',providerRequests:0};
- const claimed=await storage.transaction(async tx=>{if(await tx.get(key))return false;await tx.put(key,{status:'reserved',providerRequests:1,captureMs:now});return true;});
+ const window=pregameWindow(now);
+ if(!window)return {status:'outside_pregame_window',providerRequests:0};
+ const claimed=await storage.transaction(async tx=>{const prior=await tx.get(key);
+ if(prior?.windowId===window.id||(!prior?.windowId&&prior?.captureMs>=window.preStart&&prior?.captureMs<window.preEnd))return false;
+ if(prior)await tx.put(key+':archive:'+(prior.windowId??'2026-12-03'),prior);
+ await tx.put(key,{windowId:window.id,status:'reserved',providerRequests:1,captureMs:now});return true;});
  if(!claimed)return await storage.get(key);
- const result={status:'request_failed',providerRequests:1,captureMs:now,records:[]};
+ const result={windowId:window.id,status:'request_failed',providerRequests:1,captureMs:now,records:[]};
  try{const r=await request();result.httpStatus=r.status;const credits=r.headers?.get('x-requests-remaining');result.remaining=typeof credits==='string'&&/^\d{1,6}$/.test(credits)?Number(credits):null;if(r.status===200){result.records=parsePregameOdds(await r.json(),now);result.status=result.records.length?'pregame_captured':'no_valid_pregame_spreads';}else result.status=r.status===429?'rate_limited':[401,403].includes(r.status)?'access_denied':'provider_error';}catch{}
  await storage.put(key,result);return result;
 }

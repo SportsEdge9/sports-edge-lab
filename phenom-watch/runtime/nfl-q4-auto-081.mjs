@@ -1,3 +1,4 @@
+import {liveWindow} from './nfl-monitor-window-082.mjs';
 // NFL Thursday Q3-zero shadow pilot. Same timing and quote validation policy as NCAA 069.
 export const KEY='nfl-q4-auto-081';
 const START=Date.parse('2026-12-04T01:15:00Z'),END=Date.parse('2026-12-04T06:30:00Z'),RESERVE=120,COST=2,MAX=1;
@@ -23,7 +24,7 @@ export function parseNflQ4(body,p,observedMs,receivedMs){
 }
 export async function captureNflQ4(storage,g,p,input,pregame,request,clock=Date.now){
  const now=clock(),observedMs=g.receivedMs,id=g.gameId;
- if(!input||input.boundaryEvidence!=='Q3_BREAK_REPORTED'||g.period!==3||g.secondsLeft!==0||!Number.isSafeInteger(observedMs)||observedMs<START||observedMs>=END||now<observedMs||now-observedMs>15000||!p||g.possession!==p.side||!['home','away'].includes(p.side)||input.opponentScore-input.favoriteScore<1||input.opponentScore-input.favoriteScore>21)return;
+ if(!input||input.boundaryEvidence!=='Q3_BREAK_REPORTED'||g.period!==3||g.secondsLeft!==0||!Number.isSafeInteger(observedMs)||!liveWindow(observedMs)||now<observedMs||now-observedMs>15000||!p||g.possession!==p.side||!['home','away'].includes(p.side)||input.opponentScore-input.favoriteScore<1||input.opponentScore-input.favoriteScore>21)return;
  const reserved=await storage.transaction(async tx=>{
   const s=await tx.get(KEY)||initial();if(s.records[id])return false;
   const r={gameId:id,observedMs,favorite:p.favorite,ML:null,ATS:null,certified:false,firstSnapVerified:false,status:'MARKET_UNAVAILABLE'};
@@ -53,5 +54,5 @@ export async function captureNflQ4(storage,g,p,input,pregame,request,clock=Date.
 export async function nflQ4Status(storage,now,configured){
  const [s,p]=await Promise.all([storage.get(KEY),storage.get('nfl-pregame-012')]),v=s||initial();
  const remaining=preflight(p,now)?Math.min(p.remaining,v.remaining??p.remaining):null;
- return {revision:'081',trigger:'FIRST_OBSERVED_Q3_0:00',automaticOddsEnabled:!!configured&&now>=START&&now<END&&!v.halted&&v.attempts<MAX&&remaining!==null&&remaining>=RESERVE+COST,marketRequestsReserved:v.attempts,maxPilotRequests:MAX,maxCredits:MAX*COST,remaining,certified:false,records:Object.values(v.records).filter(r=>r.status!=='RESERVED')};
+ return {revision:'081',trigger:'FIRST_OBSERVED_Q3_0:00',automaticOddsEnabled:!!configured&&!!liveWindow(now)&&!v.halted&&v.attempts<MAX&&remaining!==null&&remaining>=RESERVE+COST,marketRequestsReserved:v.attempts,maxPilotRequests:MAX,maxCredits:MAX*COST,remaining,certified:false,records:Object.values(v.records).filter(r=>r.status!=='RESERVED')};
 }

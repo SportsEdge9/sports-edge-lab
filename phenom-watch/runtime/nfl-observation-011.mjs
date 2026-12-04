@@ -1,38 +1,43 @@
+import {liveWindow,belongsToWindow} from './nfl-monitor-window-082.mjs';
 import {captureNflQ4} from './nfl-q4-auto-081.mjs';
 import { provisionalNflClock, mapPregame, boundaryInput, delayedBoundary } from './nfl-boundary-015.mjs';
 // NFL scoreboard shadow observation — isolated storage, existing feed, no odds/inference calls.
 export async function observeNfl(storage,request,now,normalize,merge,receivedClock=Date.now,service=null,oddsRequest=null){
  const key='nfl-observation-007',reg='watch-lifecycle-010:NFL';
  if(!Number.isSafeInteger(now))throw Error('invalid timestamp');
- if(now<Date.parse('2026-12-04T01:15:00Z')||now>=Date.parse('2026-12-04T06:30:00Z'))return {status:'outside_test_window',providerRequests:0};
+ const window=liveWindow(now);
+ if(!window)return {status:'outside_test_window',providerRequests:0};
  const reservation=await storage.transaction(async tx=>{
   const p=await tx.get(key)||{};
   const day=new Date(now).toISOString().slice(0,10),same=p.quotaDay===day;
   if(p.inFlight&&now-p.lastAttempt<120000)return null;
   if(same&&(p.dailyAttempts>=100||p.quotaRemaining===0||['access_denied','rate_limited','quota_exhausted'].includes(p.status)))return null;
-  const fast=(p.games??[]).some(g=>g.period===3);
+  const fast=(p.games??[]).some(g=>g.status==='inprogress'&&g.period===3&&belongsToWindow(g.kickoffMs,window));
   const due=Object.values(p.pendingBoundaries??{}).some(b=>b.status==='pending'&&b.dueMs<=now);
-  if(Number.isSafeInteger(p.lastAttempt)&&now-p.lastAttempt<(due?25000:fast?60000:300000))return null;
-  const next={...p,status:'observing',quotaDay:day,dailyAttempts:(same?p.dailyAttempts??0:0)+1,providerRequests:(p.providerRequests??0)+1,lastAttempt:now,inFlight:true,quotaRemaining:same?p.quotaRemaining??null:null};
+  if(Number.isSafeInteger(p.lastAttempt)&&now-p.lastAttempt<(due?25000:fast?60000:window.id==='2026-12-06'?600000:300000))return null;
+  const next={...p,windowId:window.id,status:'request_in_flight',providerStatus:'request_in_flight',httpStatus:null,quotaDay:day,dailyAttempts:(same?p.dailyAttempts??0:0)+1,providerRequests:(p.providerRequests??0)+1,lastAttempt:now,inFlight:true,quotaRemaining:same?p.quotaRemaining??null:null};
   await tx.put(key,next);return next;
  });
  if(!reservation)return {status:'skipped_by_quota_or_cadence'};
- const result={...reservation,inFlight:false};
+ const result={...reservation,inFlight:false,httpStatus:null,providerStatus:'request_failed'};
  try{
   const r=await request();
   result.httpStatus=r.status;
   const rem=r.headers.get('RateLimit-Remaining');
   if(rem!==null&&/^\d+$/.test(rem))result.quotaRemaining=Number(rem);
-  if(r.status!==200){result.status=r.status===429?'rate_limited':[401,403].includes(r.status)?'access_denied':'provider_error';}
+  if(r.status!==200){result.status=r.status===429?'rate_limited':[401,403].includes(r.status)?'access_denied':'provider_error';result.providerStatus=result.status;}
   else{
    const body=await r.json(),receivedMs=receivedClock();
+   result.rawBoardCount=Array.isArray(body?.data)?body.data.length:null;
+   result.rawNflLeagueCount=Array.isArray(body?.data)?body.data.filter(g=>g?.league?.id===201295).length:null;
    const games=normalize(body,receivedMs,'unverified'),raw=new Map(body.data.map(g=>['nfl:datasports:'+g.id,g]));
-   result.games=games.map(g=>{
+   result.boardGameCount=games.length;
+   result.games=games.filter(g=>belongsToWindow(g.kickoffMs,window)).map(g=>{
     const f=raw.get(g.gameId),name=t=>typeof t?.name==='string'?t.name.slice(0,128):null;
     const terminal=g.status==='finished'&&g.homeScore!==null&&g.awayScore!==null;
     return {...g,secondsLeft:provisionalNflClock(g,f),homeName:name(f?.home),awayName:name(f?.away),terminalVerified:terminal,clockEvidence:{playedSeconds:f?.clock?.playedSeconds??null,playedAt:f?.clock?.playedAt??null,periodLengthSeconds:f?.clock?.periodLengthSeconds??null,running:f?.clock?.running??null,periodStartedAt:f?.clock?.periodStartedAt??null}};
    });
-   result.receivedMs=receivedMs;result.status='observing';result.clockSemanticsVerified=false;result.firstSnapVerified=false;
+   result.receivedMs=receivedMs;result.status='observing';result.liveGameCount=result.games.filter(g=>g.status==='inprogress'||g.status==='interrupted').length;result.providerStatus=result.liveGameCount?'nfl_live_payload_received':'authenticated_no_nfl_live_games';result.clockSemanticsVerified=false;result.firstSnapVerified=false;
    const pregame=await storage.get('nfl-pregame-012'),priorRegistry=await storage.get(reg);
    const previous=new Map((reservation.games??[]).map(g=>[g.gameId,g]));
    result.seenQ4={...(reservation.seenQ4??{})};
@@ -90,7 +95,7 @@ export async function observeNfl(storage,request,now,normalize,merge,receivedClo
    });
    return {status:result.status,providerRequests:result.providerRequests,quotaRemaining:result.quotaRemaining,gameCount:result.games.length,clockSemanticsVerified:false};
   }
- }catch{result.status='request_or_schema_error';}
+ }catch{result.status='request_or_schema_error';result.providerStatus=result.status;}
  await storage.transaction(async tx=>{if((await tx.get(key))?.lastAttempt===now)await tx.put(key,result)});
  return {status:result.status,providerRequests:result.providerRequests,quotaRemaining:result.quotaRemaining};
 }

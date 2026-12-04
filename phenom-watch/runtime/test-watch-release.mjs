@@ -4,7 +4,7 @@ import {inWindow,observe} from './cfbd-observation.mjs';
 import {watchSnapshot} from './watch-snapshot.mjs';
 import worker from '../hosting-probe/worker.mjs';
 const config=JSON.parse(readFileSync(new URL('../hosting-probe/wrangler.jsonc',import.meta.url),'utf8'));
-const expected=['*/15 * 1-3 12 *','* * 4-6 12 *'];
+const expected=['*/15 * 1-3 12 *','* * 4-7 12 *'];
 assert.deepEqual(config.triggers.crons,expected);
 const range=(x,field)=>field==='*'||field.split(',').some(s=>{const a=s.split('-').map(Number);return a.length===1?x===a[0]:x>=a[0]&&x<=a[1]});
 const ticks=(d,expr)=>{const [min,h,day,mon]=expr.split(' ');return min==='*'&&range(d.getUTCHours(),h)&&range(d.getUTCDate(),day)&&range(d.getUTCMonth()+1,mon)};
