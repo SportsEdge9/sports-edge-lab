@@ -37,8 +37,15 @@ assert.equal(s.operations.monitoringStatus,'LIVE_FEED_OBSERVED');assert.equal(s.
 state.set('ncaa-pregame-083',{slots:{a:{status:'pregame_inputs_observed',observedMs:now-60000,expectedCount:2,pregameCount:2}},latest:{status:'pregame_inputs_observed'}});
 state.set('observed-boundaries-058',{records:{100:{...boundary,ML:{win:.6,loss:.4,tie:0}}}});
 s=await watchSnapshot(storage,now);assert.equal(s.operations.pregameCaptured,true);assert.equal(s.operations.liveBoundaryEvaluations,1);assert.equal(s.operations.strictCertification,false);
+state.set('engine-bridge-052',{revision:'055',status:'bridge_pass',q4CaptureReplay:true});
+state.set('ncaa-q4-preflight-065:2026-12-03',{status:'metadata_verified',quotaVerified:true,remaining:500,observedMs:now-86400000,events:[]});
+state.set('observed-boundaries-058',{records:{100:{...boundary,ML:{win:.6,loss:.4,tie:0},ATS:{minimum:1,maximum:4,modelCount:2}}}});
+state.set('ncaa-q4-auto-069',{remaining:498,attempts:1,halted:false,records:{100:{gameId:'100',favorite:'Alpha',observedMs:now,status:'PROVISIONAL_CAPTURED',ML:{favoritePrice:-150},ATS:{favoriteLine:-1.5,favoritePrice:-110}}}});
+s=await watchSnapshot(storage,now);assert.equal(s.livePublicationEnabled,true);assert.equal(s.operations.liveWatchReady,true);assert.equal(s.operations.completeObservedEvaluations,1);assert.equal(s.productionEnabled,false);assert.equal(s.approvalEnabled,false);
+state.get('ncaa-q4-auto-069').records[100].favorite='Wrong';s=await watchSnapshot(storage,now);assert.equal(s.operations.completeObservedEvaluations,0);assert.equal(s.observedEvaluations[0].market,null);
+state.get('ncaa-q4-auto-069').records[100].favorite='Alpha';state.get('ncaa-q4-auto-069').records[100].observedMs=now-1000;s=await watchSnapshot(storage,now);assert.equal(s.operations.joinedLiveEvaluations,0);
 s=await watchSnapshot(storage,now+90001);assert.equal(s.provisionalCandidateCount,null);assert.equal(s.radar.length,0);
-s=await watchSnapshot(storage,now+300001);assert.equal(s.operations.liveFeedFresh,false);assert.equal(s.operations.monitoringStatus,'LIVE_FEED_UNVERIFIED');
+s=await watchSnapshot(storage,now+300001);assert.equal(s.operations.liveFeedFresh,false);assert.equal(s.operations.monitoringStatus,'LIVE_FEED_UNVERIFIED');assert.equal(s.livePublicationEnabled,false);
 const html=readFileSync(new URL('../hosting-probe/public/phenom-watch.html',import.meta.url),'utf8');const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(js);
 assert.ok(js.includes("phase+':'+g.gameId"));assert.ok(js.includes('mode(true)'));assert.ok(js.includes('PROVISIONAL ALERT'));assert.ok(html.includes('phenom-header.png')&&html.includes('phenom-footer.png'));
 console.log('1,200 scheduled observation minutes covered; snapshot, browser syntax, and alert wiring assertions passed; synthetic only.');

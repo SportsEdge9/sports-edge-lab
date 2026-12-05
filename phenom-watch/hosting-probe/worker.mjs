@@ -10,12 +10,21 @@ const worker = {
     const respond = (status, body, extra = {}) => new Response(request.method === 'HEAD' ? null : JSON.stringify(body), { status, headers: { ...headers, ...extra } });
     if (request.method !== 'GET' && request.method !== 'HEAD') return respond(405, { error: 'method_not_allowed' }, { allow: 'GET, HEAD' });
     const path = new URL(request.url).pathname;
+    // Preserve the approved embedded artwork; attach a small read-only live result renderer.
+    if(path==='/ncaa-phenom-watch.html'){
+      if(!env.ASSETS)return respond(503,{status:'assets_not_bound'});
+      const headers=new Headers(request.headers);headers.delete('if-none-match');headers.delete('if-modified-since');
+      const asset=await env.ASSETS.fetch(new Request(request,{headers}));
+      if(!asset.ok||request.method==='HEAD')return asset;
+      const h=new Headers(asset.headers);h.set('cache-control','no-store');h.delete('etag');h.delete('last-modified');h.delete('content-length');
+      return new HTMLRewriter().on('head',{element(e){e.append('<script defer src="/ncaa-live-publication.js"></script>',{html:true});}}).transform(new Response(asset.body,{status:asset.status,headers:h}));
+    }
     if(path==='/health/ncaa-pregame-ready'){
       if(!env.CFBD_PROBE)return respond(503,{status:'storage_not_bound'});
       try{const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
         const [p,s]=await Promise.all([stub.fetch('https://internal/ncaa-pregame-083-status'),stub.fetch('https://internal/watch-snapshot')]);
         if(!p.ok||!s.ok)return respond(503,{status:'snapshot_unavailable'});
-        const snapshot=await s.json();return respond(200,{...(await p.json()),connections:snapshot.connections,engines:snapshot.engines,q4OddsStatus:snapshot.q4OddsStatus,operations:snapshot.operations,productionEnabled:false,ready:false});
+        const snapshot=await s.json();return respond(200,{...(await p.json()),connections:snapshot.connections,engines:snapshot.engines,q4OddsStatus:snapshot.q4OddsStatus,operations:snapshot.operations,livePublicationEnabled:snapshot.livePublicationEnabled===true,liveWatchReady:snapshot.operations?.liveWatchReady===true,productionEnabled:false,ready:false});
       }catch{return respond(503,{status:'storage_unavailable'});}
     }
     if(path==='/health/nfl-replay'){
