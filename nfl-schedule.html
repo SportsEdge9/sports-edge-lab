@@ -2166,7 +2166,9 @@ const stampOK=x=>nonempty(x)&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(x)&&Number.isFinite
 const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
 const same=(a,b)=>JSON.stringify(canonical(a))===JSON.stringify(canonical(b));
 function load(){const raw=localStorage.getItem(KEY);if(!raw)return [];const a=JSON.parse(raw);if(!Array.isArray(a))throw Error('Invalid saved NCAA ledger; original retained.');return a;}
-function gameRows(g){try{return g?.sport==='CFB'?load().filter(r=>r.game_id===String(g.id)&&r.game_date===dateET(g.date)&&norm(r.away)===norm(g.away.name)&&norm(r.home)===norm(g.home.name)).sort((a,b)=>Date.parse(b.as_of)-Date.parse(a.as_of)):[];}catch(e){return [];}}
+let publicReports=[];
+function combined(){let local=[];try{local=load()}catch(e){}return [...publicReports,...local.filter(r=>!publicReports.some(p=>p.game_id===r.game_id&&p.game_date===r.game_date&&p.phase===r.phase))];}
+function gameRows(g){try{return g?.sport==='CFB'?combined().filter(r=>r.game_id===String(g.id)&&r.game_date===dateET(g.date)&&norm(r.away)===norm(g.away.name)&&norm(r.home)===norm(g.home.name)).sort((a,b)=>Date.parse(b.as_of)-Date.parse(a.as_of)):[];}catch(e){return [];}}
 function plan(raw,games,prior,now=Date.now()){
  if(raw?.schema!==SCHEMA||!Array.isArray(raw.reports)||raw.reports.length<1||raw.reports.length>200)throw Error('Expected SEL_NCAA_REPORT_V1, 1–200 reports.');
  const next=prior.slice(),added=[];
@@ -2191,7 +2193,7 @@ function plan(raw,games,prior,now=Date.now()){
 }
 if(typeof globalThis.__SEL_NCAA_TEST__==='function'){globalThis.__SEL_NCAA_TEST__(plan);return;}
 const el=document.createElement('details');el.id='selNCAAReportImport';el.className='panel gold sel-report-panel';
-el.innerHTML='<summary>NCAA REPORT UPDATE / IMPORT <span>V1.0</span></summary><div class="sel-report-body"><p>Reports populate the existing NCAA Pregame Center in this browser only. Original frozen records are retained.</p><label>Choose report JSON <input id="selNCAAFile" type="file" accept=".json,application/json"></label><label>Or paste report JSON<textarea id="selNCAAPaste" rows="4"></textarea></label><div class="sel-report-actions"><button type="button" id="selNCAACheck">PREVIEW / VALIDATE</button><button type="button" id="selNCAASave" disabled>IMPORT REPORTS</button><button type="button" id="selNCAAExport">EXPORT SAVED REPORTS</button></div><p id="selNCAAMsg" role="status" aria-live="polite"></p></div>';
+el.innerHTML='<summary>NCAA REPORT UPDATE / IMPORT <span>V1.0</span></summary><div class="sel-report-body"><p>Import previews remain local. Published NCAA final reports are shared with all visitors. Original frozen records are retained.</p><label>Choose report JSON <input id="selNCAAFile" type="file" accept=".json,application/json"></label><label>Or paste report JSON<textarea id="selNCAAPaste" rows="4"></textarea></label><div class="sel-report-actions"><button type="button" id="selNCAACheck">PREVIEW / VALIDATE</button><button type="button" id="selNCAASave" disabled>IMPORT REPORTS</button><button type="button" id="selNCAAExport">EXPORT SAVED REPORTS</button></div><p id="selNCAAMsg" role="status" aria-live="polite"></p></div>';
 $('#view-games').insertBefore(el,$('#gameLeagues'));
 const msg=$('#selNCAAMsg'),paste=$('#selNCAAPaste'),save=$('#selNCAASave');let pending=null;
 function reset(){pending=null;save.disabled=true;}
@@ -2219,7 +2221,10 @@ function render(g,target){
 const beforePre=renderPregame;renderPregame=function(){beforePre();shortcut.hidden=state.selected?.sport!=='CFB';render(state.selected,$('#pregameContent'));};
 const beforeCard=gameCard;gameCard=function(g){const html=beforeCard(g),r=gameRows(g).find(x=>x.phase==='final_review');if(!r||g.state!=='pre')return html;return html.replace('<div class="tile-footer">','<div class="sel-native-schedule">'+HTML_ESC('NCAA FINAL · '+r.summary.decision)+'</div><div class="tile-footer">');};
 const beforeGames=renderGameCenter;renderGameCenter=function(){beforeGames();el.hidden=!['CFB','ALL'].includes(state.sport);};
+async function refreshPublic(){try{const res=await fetch('./ncaa-public-reports.json',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const p=await res.json();if(p.schema!==SCHEMA||!Array.isArray(p.reports))throw Error('Invalid public report feed');const rows=p.reports.filter(r=>r&&r.sport==='CFB'&&r.phase==='final_review'&&r.embargo_released===true&&/^[a-f0-9]{64}$/i.test(r.freeze_sha256||'')&&stampOK(r.kickoff)&&stampOK(r.as_of)&&Date.parse(r.as_of)<Date.parse(r.kickoff)&&Date.parse(r.as_of)<=Date.now()&&['WAGER','LEAN','PASS'].includes(r.summary?.decision)&&nonempty(r.report));if(same(rows,publicReports))return;publicReports=rows;renderGameCenter();if(state.selected?.sport==='CFB')renderPregame();}catch(e){console.warn('Public NCAA feed unavailable',e);}}
+refreshPublic();setInterval(refreshPublic,60000);
 })();
+
 
 init();
 })();
