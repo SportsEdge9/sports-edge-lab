@@ -9,17 +9,20 @@ const slots=['2026-12-04T13:00Z','2026-12-04T15:00Z','2026-12-04T21:00Z','2026-1
 const slotGraceMinutes=[15,15,15,120,60,25];
 export const pregameSlot=now=>slots.find((t,i)=>now>=t&&now<t+slotGraceMinutes[i]*60000)??null;
 const dayRange=now=>{const d=new Date(now-5*3600000).toISOString().slice(0,10);const start=Date.parse(d+'T05:00Z');return [start,start+86400000]};
-export async function pregameStatus(storage){const s=await storage.get(KEY);return {revision:'ncaa-pregame-084',status:s?.latest?.status??'not_started',scheduledET:['Fri 8 AM','Fri 10 AM','Fri 4 PM','Sat 8 AM','Sat 10 AM','Sat 11 AM'],attempts:Object.keys(s?.slots??{}).length,maxAttempts:6,latest:s?.latest??null,liveCertified:false,productionEnabled:false};}
+export async function pregameStatus(storage){const s=await storage.get(KEY);return {revision:'ncaa-pregame-085',status:s?.latest?.status??'not_started',scheduledET:['Fri 8 AM','Fri 10 AM','Fri 4 PM','Sat 8 AM','Sat 10 AM','Sat 11 AM'],attempts:Object.keys(s?.slots??{}).length,maxAttempts:6,latest:s?.latest??null,liveCertified:false,productionEnabled:false};}
 export async function runPregame(storage,request,now,clock=Date.now){
  const slot=pregameSlot(now);if(slot===null||typeof request!=='function')return pregameStatus(storage);
  const claimed=await storage.transaction(async tx=>{
   const s=await tx.get(KEY)??{slots:{}};if(s.slots[slot])return false;
   const b=await tx.get(BOARD);if(b?.inFlight||(b?.attempts??0)>=480)return false;
   const [day]=dayRange(now);
-  // A prior-day halt may be probed once using an already allocated pregame slot.
-  // Do not retry a same-day halt or a failed recovery; keep the original request cap.
+  // A prior-day halt may be probed using allocated pregame slots only.
+  // A pre-response transport failure may use the next existing slot, never an extra call.
+  // HTTP errors (including 429), response-processing failures and same-day live halts remain stopped.
   const recovering=b?.status==='halted';
-  if(recovering&&(!Number.isSafeInteger(b.lastAttempt)||b.lastAttempt>=day||b.recoveryDay===day))return false;
+  const prior=s.latest;
+  const transportRetry=prior?.status==='request_failed'&&prior.httpStatus==null&&prior.slotMs>=day&&prior.slotMs<slot;
+  if(recovering&&(!Number.isSafeInteger(b.lastAttempt)||b.lastAttempt>=day||(b.recoveryDay===day&&!transportRetry)))return false;
   // Each pregame request counts against the original 480-call observation budget.
   const base=b??{status:'not_started',attempts:0,successes:0,liveObservations:0,completeSituations:0,thirdQuarterObservations:0,exactQ3EndObservations:0,observedQ3ToQ4Transitions:0,checkpointsCrossed:0,exactCheckpoints:0,maximumObservedClockJumpSeconds:0,nearQ3:false,lastAttempt:null,lastSuccess:null,previous:{},inFlight:false};
   s.slots[slot]={status:'reserved'};await tx.put(KEY,s);await tx.put(BOARD,{...base,attempts:base.attempts+1,...(recovering?{recoveryDay:day}: {})});return true;
@@ -40,7 +43,7 @@ export async function runPregame(storage,request,now,clock=Date.now){
     record={...record,status:games.length&&pregameCount===games.length?'pregame_inputs_observed':games.length?'pregame_inputs_incomplete':'expected_events_unavailable',boardCount:rows.length,expectedCount:games.length,mappedCount,pregameCount,games,source:'CFBD_SCOREBOARD_PREGAME',verifiedBookmaker:false,liveCertified:false};
    }else record.status='invalid_or_stale_payload';
   }else record.status='provider_error';
- }catch{}
+ }catch(e){record.failurePhase=record.httpStatus==null?'before_http_response':'response_processing';record.errorCategory=['TypeError','TimeoutError','AbortError','SyntaxError'].includes(e?.name)?e.name:'OtherError';}
  await storage.transaction(async tx=>{const s=await tx.get(KEY);s.slots[slot]=record;if(!s.latest||s.latest.slotMs<=slot)s.latest=record;await tx.put(KEY,s)});
  return pregameStatus(storage);
 }
