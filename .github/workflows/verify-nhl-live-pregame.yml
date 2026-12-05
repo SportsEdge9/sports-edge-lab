@@ -23,7 +23,7 @@ jobs:
           const ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
           await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
           let id=0;const pending=new Map();
-          ws.onmessage=e=>{const m=JSON.parse(e.data);if(pending.has(m.id)){const [r,j]=pending.get(m.id);pending.delete(m.id);m.error?j(Error(JSON.stringify(m.error))):r(m.result);}};
+          ws.onmessage=e=>{const m=JSON.parse(e.data);if(['Runtime.exceptionThrown','Log.entryAdded'].includes(m.method))console.log('BROWSER EVENT',JSON.stringify(m.params).slice(0,2500));if(pending.has(m.id)){const [r,j]=pending.get(m.id);pending.delete(m.id);m.error?j(Error(JSON.stringify(m.error))):r(m.result);}};
           const send=(method,params={})=>new Promise((r,j)=>{const n=++id;pending.set(n,[r,j]);ws.send(JSON.stringify({id:n,method,params}));});
           const board=await (await fetch('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261205&limit=300')).json();
           const event=board.events.find(e=>e.competitions?.[0]?.competitors?.some(t=>t.homeAway==='away'&&['NJ','NJD'].includes(t.team.abbreviation))&&e.competitions?.[0]?.competitors?.some(t=>t.homeAway==='home'&&t.team.abbreviation==='PIT'));
@@ -33,10 +33,11 @@ jobs:
           for(let i=0;i<12;i++){const x=await(await fetch(base+'?verify=2bd7b3b-'+i)).text();if(x.includes('20261205-ICE01')){deployed=true;break;}await pause(4000);}
           if(!deployed)throw Error('Latest deployment not yet served');
           await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
-          await send('Page.navigate',{url:base+'?sport=NHL&game='+event.id+'&date=2026-12-05&v=ice01'});
+          await send('Runtime.enable');await send('Log.enable');await send('Page.navigate',{url:base+'?sport=NHL&game='+event.id+'&date=2026-12-05&v=ice01-debug'});
+          await send('Runtime.enable');await send('Log.enable');await send('Page.enable');
           let result;
           for(let i=0;i<45;i++){await pause(700);const r=await send('Runtime.evaluate',{expression:`(()=>{const p=document.querySelector('#v14-ice-pregame');if(!p)return null;const box=p.getBoundingClientRect();return {text:p.innerText,width:box.width,scroll:p.scrollWidth,client:p.clientWidth,engines:p.querySelectorAll('.ice-engine-card').length,odds:p.querySelectorAll('.ice-odds tr').length,link:p.querySelector('.ice-report-link')?.href,stats:!!document.querySelector('#v14-compare'),score:!!document.querySelector('.v14-scoreboard'),tab:[...document.querySelectorAll('.v14-tabs a')].map(a=>a.textContent)}})()`,returnByValue:true});result=r.result.value;if(result?.engines===3)break;}
-          console.log('ESPN ID',event.id,'MOBILE',JSON.stringify(result));
+          console.log('ESPN ID',event.id,'MOBILE',JSON.stringify(result));console.log('PAGE DIAG',JSON.stringify((await send('Runtime.evaluate',{expression:`JSON.stringify({url:location.href,ready:document.readyState,status:document.getElementById('status')?.textContent,body:document.body.innerText.slice(0,3000),scripts:[...document.scripts].map(s=>s.src||s.textContent.length),panel:!!document.querySelector('#v14-ice-pregame'),api:typeof window.SEL_NHL_PUBLIC})`,returnByValue:true})).result));
           if(!result||result.engines!==3||result.odds!==2||!result.text.includes('-144')||!result.text.includes('+120')||!result.text.includes('NJD 3–2 PIT')||!result.text.includes('NJD 4–2 PIT')||!result.text.includes('PASS')||!result.link?.includes('2026020467')||!result.stats||!result.score||result.scroll>result.client+2)throw Error('NHL pregame panel validation failed');
           ws.close();
           JS
