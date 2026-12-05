@@ -15,7 +15,7 @@ const worker = {
       try{const stub=env.CFBD_PROBE.get(env.CFBD_PROBE.idFromName('single-probe-040'));
         const [p,s]=await Promise.all([stub.fetch('https://internal/ncaa-pregame-083-status'),stub.fetch('https://internal/watch-snapshot')]);
         if(!p.ok||!s.ok)return respond(503,{status:'snapshot_unavailable'});
-        const snapshot=await s.json();return respond(200,{...(await p.json()),connections:snapshot.connections,engines:snapshot.engines,q4OddsStatus:snapshot.q4OddsStatus,productionEnabled:false,ready:false});
+        const snapshot=await s.json();return respond(200,{...(await p.json()),connections:snapshot.connections,engines:snapshot.engines,q4OddsStatus:snapshot.q4OddsStatus,operations:snapshot.operations,productionEnabled:false,ready:false});
       }catch{return respond(503,{status:'storage_unavailable'});}
     }
     if(path==='/health/nfl-replay'){

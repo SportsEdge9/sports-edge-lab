@@ -16,4 +16,14 @@ rows=[{...rows[0],period:4,clock:"14:50"}];r=await observe(s,fetcher,base+180000
 eq((await observe(s,fetcher,base+240000)).attempts,4);
 r=await observe(s,async()=>({status:429}),base+480000);eq(r.status,"halted");eq(r.attempts,5);eq((await observe(s,fetcher,base+780000)).attempts,5);
 s=mock();await s.put("cfbd-probe-040",{status:"live_payload_received",httpStatus:200});const st={status:"not_started",attempts:479,successes:0,liveObservations:0,completeSituations:0,thirdQuarterObservations:0,exactQ3EndObservations:0,observedQ3ToQ4Transitions:0,checkpointsCrossed:0,exactCheckpoints:0,maximumObservedClockJumpSeconds:0,nearQ3:false,lastAttempt:null,lastSuccess:null,inFlight:false,previous:{}};await s.put(k,st);r=await observe(s,fetcher,base);eq(r.attempts,480);eq(r.status,"cap_reached");eq((await observe(s,fetcher,base+600000)).attempts,480);
+s=mock();await s.put("cfbd-probe-040",{status:"authenticated_no_live_games",httpStatus:200});let attempts=0;
+const timeout=async()=>{attempts++;throw new TypeError("synthetic transport")};
+r=await observe(s,timeout,base);eq(r.status,"retry_pending");eq(r.failurePhase,"before_http_response");eq(r.errorCategory,"TypeError");
+await observe(s,timeout,base+30000);eq(attempts,1);
+r=await observe(s,async()=>({status:503}),base+60000);eq(r.status,"retry_pending");
+r=await observe(s,fetcher,base+120000);eq(r.status,"observing");eq(r.consecutiveFailures,0);eq(r.failurePhase,null);
+s=mock();await s.put("cfbd-probe-040",{status:"authenticated_no_live_games",httpStatus:200});
+for(let i=0;i<3;i++)r=await observe(s,timeout,base+i*60000);eq(r.status,"halted");eq(r.attempts,3);
+eq((await observe(s,fetcher,base+600000)).attempts,3);
+s=mock();await s.put("cfbd-probe-040",{status:"authenticated_no_live_games",httpStatus:200});r=await observe(s,async()=>({status:200,json:async()=>{throw new SyntaxError("bad JSON")}}),base);eq(r.status,"halted");eq(r.failurePhase,"response_processing");
 console.log(checks+' assertions passed; synthetic fixtures only.');

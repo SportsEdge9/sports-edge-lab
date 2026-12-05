@@ -56,15 +56,20 @@ async function observe(storage,request,now) {
   const reserved=await storage.transaction(async tx=>{
     const s=(await tx.get(key))||initial();
     if(s.inFlight||s.status==="halted"||s.attempts>=480)return null;
-    const interval=s.nearQ3?60000:300000;
+    const interval=s.status==="retry_pending"?60000:s.nearQ3?60000:300000;
     if(s.lastAttempt!==null&&now-s.lastAttempt<interval)return null;
     s.attempts++;s.inFlight=true;s.lastAttempt=now;s.status="observing";await tx.put(key,s);return s;
   });
   if(!reserved)return publicStatus(await storage.get(key));
+  // Retry only transient transport/5xx failures on subsequent scheduled ticks; never bypass the cap or rate/auth/invalid-payload stop.
+  let httpStatus=null;
+  const transient=()=>{reserved.consecutiveFailures=(reserved.consecutiveFailures??0)+1;reserved.status=reserved.consecutiveFailures<=2?"retry_pending":"halted";};
   try{
-    const response=await request();
-    if(response.status!==200||!ingest(reserved,await response.json(),now))reserved.status="halted";
-  }catch{reserved.status="halted";}
+    const response=await request();httpStatus=response.status;reserved.lastHttpStatus=httpStatus;
+    if(response.status===200){if(ingest(reserved,await response.json(),now)){reserved.consecutiveFailures=0;reserved.failurePhase=null;reserved.errorCategory=null;}else{reserved.status="halted";reserved.failurePhase="invalid_payload";}}
+    else if([500,502,503,504].includes(response.status)){reserved.failurePhase="provider_http";transient();}
+    else {reserved.failurePhase="provider_http";reserved.status="halted";}
+  }catch(e){reserved.lastHttpStatus=httpStatus;reserved.failurePhase=httpStatus===null?"before_http_response":"response_processing";reserved.errorCategory=["TypeError","TimeoutError","AbortError","SyntaxError"].includes(e?.name)?e.name:"OtherError";if(httpStatus===null&&["TypeError","TimeoutError","AbortError"].includes(e?.name))transient();else reserved.status="halted";}
   reserved.inFlight=false;if(reserved.attempts>=480&&reserved.status!=="halted")reserved.status="cap_reached";
   await storage.put(key,reserved);return publicStatus(reserved);
 }

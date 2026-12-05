@@ -33,7 +33,12 @@ const boundary={gameId:'100',status:'provisional_observed_boundary',certified:fa
 const state=new Map([['cfbd-observation-041',{status:'observing',lastSuccess:now,radar:[candidate,pending]}],['observed-boundaries-058',{records:{100:boundary}}]]);
 const storage={get:async k=>state.get(k)};
 let s=await watchSnapshot(storage,now);assert.equal(s.provisionalCandidateCount,1);assert.equal(s.radarCount,2);assert.equal(s.radar[0].gameId,'101');assert.equal(s.provisionalBoundaries[0].gameId,'100');assert.equal(s.provisionalBoundaryCount,1);assert.equal(s.qualifiedCount,null);assert.deepEqual(s.rankings,[]);assert.equal(s.approvalEnabled,false);assert.equal(s.automaticOddsEnabled,false);
+assert.equal(s.operations.monitoringStatus,'LIVE_FEED_OBSERVED');assert.equal(s.operations.liveBoundaryEvaluations,0);assert.equal(s.operations.productionEnabled,false);
+state.set('ncaa-pregame-083',{slots:{a:{status:'pregame_inputs_observed',observedMs:now-60000,expectedCount:2,pregameCount:2}},latest:{status:'pregame_inputs_observed'}});
+state.set('observed-boundaries-058',{records:{100:{...boundary,ML:{win:.6,loss:.4,tie:0}}}});
+s=await watchSnapshot(storage,now);assert.equal(s.operations.pregameCaptured,true);assert.equal(s.operations.liveBoundaryEvaluations,1);assert.equal(s.operations.strictCertification,false);
 s=await watchSnapshot(storage,now+90001);assert.equal(s.provisionalCandidateCount,null);assert.equal(s.radar.length,0);
+s=await watchSnapshot(storage,now+300001);assert.equal(s.operations.liveFeedFresh,false);assert.equal(s.operations.monitoringStatus,'LIVE_FEED_UNVERIFIED');
 const html=readFileSync(new URL('../hosting-probe/public/phenom-watch.html',import.meta.url),'utf8');const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];new Function(js);
 assert.ok(js.includes("phase+':'+g.gameId"));assert.ok(js.includes('mode(true)'));assert.ok(js.includes('PROVISIONAL ALERT'));assert.ok(html.includes('phenom-header.png')&&html.includes('phenom-footer.png'));
 console.log('1,200 scheduled observation minutes covered; snapshot, browser syntax, and alert wiring assertions passed; synthetic only.');
