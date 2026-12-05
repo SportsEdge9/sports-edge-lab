@@ -1,0 +1,53 @@
+name: NHL input recovery (isolated)
+on:
+  push:
+    branches: [nhl-input-recovery-20261205]
+    paths: ['.github/workflows/nhl-input-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Acquire public sources and reconcile
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p intake
+          curl --fail --location --retry 2 --max-time 100 'https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv' -o /tmp/all_teams.csv
+          python - <<'PY'
+          import csv,datetime,json,hashlib,urllib.request,pathlib,collections
+          p=pathlib.Path('intake')
+          cutoff=20261204
+          with open('/tmp/all_teams.csv',newline='') as f, (p/'teams_2026.csv').open('w',newline='') as out:
+              reader=csv.DictReader(f); writer=csv.DictWriter(out,fieldnames=reader.fieldnames); writer.writeheader()
+              ids=set(); dates=[]; n=0; start=None
+              for row in reader:
+                  if int(row['season'])!=2026 or int(row['playoffGame'])!=0 or int(row['gameDate'])>cutoff: continue
+                  writer.writerow(row); ids.add(int(row['gameId'])); dates.append(int(row['gameDate'])); n+=1
+          if not dates or max(dates)!=cutoff: raise SystemExit('MoneyPuck cutoff not current: '+str(max(dates,default=None)))
+          first=datetime.datetime.strptime(str(min(dates)),'%Y%m%d').date()
+          last=datetime.date(2026,12,4); d=first; finals=[]
+          while d<=last:
+              url='https://api-web.nhle.com/v1/score/'+str(d)
+              with urllib.request.urlopen(url,timeout=12) as resp: obj=json.load(resp)
+              for g in obj['games']:
+                  if g['gameType']!=2: continue
+                  if g['gameState'] not in ('OFF','FINAL') or g.get('gameDate')!=str(d): raise RuntimeError('unreconciled official game')
+                  finals.append(dict(gameId=g['id'],gameDate=int(d.strftime('%Y%m%d')),team=g['homeTeam']['abbrev'],opposingTeam=g['awayTeam']['abbrev'],home_score=g['homeTeam']['score'],away_score=g['awayTeam']['score'],shootout=g.get('gameOutcome',{}).get('lastPeriodType')=='SO',source=url))
+              d+=datetime.timedelta(days=1)
+          if ids!={g['gameId'] for g in finals} or len(finals)!=len(ids): raise SystemExit('Official and raw IDs differ')
+          with (p/'official_finals.csv').open('w',newline='') as f:
+              w=csv.DictWriter(f,fieldnames=list(finals[0])); w.writeheader(); w.writerows(finals)
+          hashes={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in p.iterdir()}
+          (p/'receipt.json').write_text(json.dumps(dict(cutoff=cutoff,raw_rows=n,official_games=len(finals),source='MoneyPuck and NHL score API',hashes=hashes),indent=2))
+          print((p/'receipt.json').read_text())
+          PY
+      - name: Store reconciled public-source input artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nhl-reconciled-inputs-20261205
+          path: intake/
+          retention-days: 1
+          if-no-files-found: error
