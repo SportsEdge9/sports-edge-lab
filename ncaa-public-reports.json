@@ -124,6 +124,71 @@
         "personnel_certified": false,
         "source_timing_certified": false
       }
+    },
+    {
+      "sport": "CFB",
+      "game_id": "401869545",
+      "game_date": "2026-12-05",
+      "away": "Texas Longhorns",
+      "home": "Georgia Bulldogs",
+      "kickoff": "2026-12-05T21:00:00Z",
+      "as_of": "2026-12-05T14:43:43-05:00",
+      "phase": "market_check",
+      "frozen": false,
+      "public_preview": true,
+      "embargo_released": false,
+      "publication_note": "User requested afternoon report to website before official freeze. Preview only; not an official final report or wager.",
+      "summary": {
+        "away_score": 22.08,
+        "home_score": 25.7,
+        "matrix_score": "Texas 22.08 – Georgia 25.70",
+        "scout_score": "Texas 17 – Georgia 30",
+        "matrix_margin_home": 3.62,
+        "scout_margin_home": 13,
+        "ats": "Texas +7.5",
+        "ml": "Georgia",
+        "matrix_ats": "Texas +7.5",
+        "scout_ats": "Georgia -7.5",
+        "scout_ml": "Georgia",
+        "decision": "PENDING",
+        "provisional_decision": "PASS",
+        "units": 0,
+        "edge_points": 3.88,
+        "cover_probability": 0.599175611832117,
+        "probability_calibrated": false,
+        "break_even_probability": 0.5,
+        "fair_odds": -149.48581711079808,
+        "ev": 0.19835122366423397,
+        "f2_agrees": null,
+        "reason": "ATS disagreement; final freeze pending.",
+        "market_price": 100,
+        "market_authentication": "LineSmart reported FanDuel 2:15 PM ET; not direct sportsbook verification",
+        "quoted_at": "2026-12-05T14:15:00-05:00"
+      },
+      "sections": {
+        "matrix": "Recovered earlier MATRIX-Fresh forecast (rounded scores, original checkpoint not available in this execution): Texas 22.08, Georgia 25.70; Georgia +3.62. ML Georgia; ATS Texas +7.5. No new numerical fit or execution claimed. Earlier F2 execution was reported but its actual direction was not displayed and cannot be authenticated here.",
+        "scout": "Recovered independent December 3 SCOUT forecast: Texas 17, Georgia 30; Georgia +13. ML Georgia; ATS Georgia -7.5. Preserve the original score rather than adjusting it after market exposure.",
+        "skinny": "1. Form: Georgia 11-1, five straight wins; Texas 10-2, six straight wins. Georgia beat Georgia Tech 63-0; Texas won 16-6 at Texas A&M. 2. Offense: Georgia averages 42.9 points and 207.6 rushing yards, Texas 30.3 and 124.6; Stockton's 26 TD/4 INT contrasts with Manning's 22 TD/11 INT. Georgia's balance can create favorable passing downs. 3. Defense: Georgia allows 12.8 points and 94.3 rushing yards; Texas allows 15.6 and 97.3. Both fronts can disrupt the run; Texas must avoid obvious passing downs. 4. Personnel: Texas Goosby, Smothers, Kanu, Black and Townsend reported out; Baker, Cojoe and Simmons questionable in the Friday report, with Umeozulu probable. A separate report says Simmons is expected available but final conference designation remains unverified. Georgia Frazier, Bobo and Roldan questionable; Kruah, Williams and Jones out. 5. Environment and execution: neutral-site retractable-roof stadium, no material weather adjustment; Georgia turnover margin +10 versus Texas -1. Texas needs clean possessions and protection. Sources: https://georgiadogs.com/news/2026/11/30/football-georgia-to-battle-texas-for-third-straight-sec-title ; https://athlonsports.com/college-football/final-injury-report-for-texas-georgia-sec-championship-will-nate-frazier-zina-umeozulu-play ; https://linesmart.app/ncaaf/games/texas-longhorns-at-georgia-bulldogs-2026-12-05/",
+        "game_within_game": "Separate rematch review: Georgia won 35-10 in November 2025, but led only 14-10 entering Q4; Georgia won the 2024 title meeting by three in overtime. Georgia is 3-0 against Texas since Texas entered the SEC. The late 2025 separation suggests the prior final margin overstates the advantage through three quarters. Georgia's early scoring (146-17 first quarter this year) could force Texas to abandon a patient plan; the Texas counter is its 97.3 rushing yards allowed per game and pass rush against Georgia's potentially disrupted center position. If Simmons plays effectively, Texas has more ability to pressure Stockton; if Texas's tackles are limited, Georgia's front can exploit obvious pass downs. Georgia has an experienced replacement at center (Cortez Smith, three starts), limiting an automatic injury downgrade. Texas can keep this close with low turnover risk, run defense, short throws and field position, but Georgia's offensive balance and turnover edge create a plausible late separation. No new numerical adjustment to either frozen source forecast. Sources: https://georgiadogs.com/news/2026/11/30/football-georgia-to-battle-texas-for-third-straight-sec-title ; https://www.ajc.com/sports/2026/12/georgia-texas-sec-championship-details/ ; https://athlonsports.com/college-football/final-injury-report-for-texas-georgia-sec-championship-will-nate-frazier-zina-umeozulu-play",
+        "hybrid": "Both forecasts select Georgia ML. MATRIX favors Texas +7.5, SCOUT Georgia -7.5; projected margins differ by 9.38 points. No reconciliation may overwrite the source scores. The late-game separation risk and Texas protection uncertainty substantiate the SCOUT counterargument. F2 direction not authenticated; no independent vote.",
+        "championship_effect": "Observational only: Georgia has won the last two SEC championships and the 2024 title meeting against Texas was decided by three in overtime. No certified historical spread-bucket ledger was recovered; no inferred cover percentage or model adjustment.",
+        "component_002": "LineSmart reports FanDuel Texas +7.5 (+100), Georgia -7.5 (-120), ML Texas +265 / Georgia -335, at 2:15 PM ET. DraftKings and Hard Rock Texas +8.5 (-115); Georgia -8.5 (-105). FanDuel governs Rulebook v1.2. MATRIX Texas edge 3.88 points; uncalibrated cover probability 59.92%; break-even 50%; fair odds -149; estimated EV +19.84%; minus 2 percentage-point stress EV +15.84%. At +8.5 the engines still disagree. Quote is timestamped third-party data, not direct executable book verification. https://linesmart.app/ncaaf/games/texas-longhorns-at-georgia-bulldogs-2026-12-05/",
+        "chet": "PREGAME PREVIEW — provisional PASS / 0 units at the observed FanDuel line because MATRIX and SCOUT disagree. Numerical Texas ATS direction and Georgia ML direction retained. No final selection, no final freeze, no Claude data or hash used. Official scheduled freeze remains 3:45 PM ET; recheck the market and final availability before it. Current report is user-requested early website publication, not a final wagering record."
+      },
+      "report": "MATRIX\nRecovered earlier MATRIX-Fresh forecast (rounded scores, original checkpoint not available in this execution): Texas 22.08, Georgia 25.70; Georgia +3.62. ML Georgia; ATS Texas +7.5. No new numerical fit or execution claimed. Earlier F2 execution was reported but its actual direction was not displayed and cannot be authenticated here.\n\nSCOUT\nRecovered independent December 3 SCOUT forecast: Texas 17, Georgia 30; Georgia +13. ML Georgia; ATS Georgia -7.5. Preserve the original score rather than adjusting it after market exposure.\n\nSKINNY\n1. Form: Georgia 11-1, five straight wins; Texas 10-2, six straight wins. Georgia beat Georgia Tech 63-0; Texas won 16-6 at Texas A&M. 2. Offense: Georgia averages 42.9 points and 207.6 rushing yards, Texas 30.3 and 124.6; Stockton's 26 TD/4 INT contrasts with Manning's 22 TD/11 INT. Georgia's balance can create favorable passing downs. 3. Defense: Georgia allows 12.8 points and 94.3 rushing yards; Texas allows 15.6 and 97.3. Both fronts can disrupt the run; Texas must avoid obvious passing downs. 4. Personnel: Texas Goosby, Smothers, Kanu, Black and Townsend reported out; Baker, Cojoe and Simmons questionable in the Friday report, with Umeozulu probable. A separate report says Simmons is expected available but final conference designation remains unverified. Georgia Frazier, Bobo and Roldan questionable; Kruah, Williams and Jones out. 5. Environment and execution: neutral-site retractable-roof stadium, no material weather adjustment; Georgia turnover margin +10 versus Texas -1. Texas needs clean possessions and protection. Sources: https://georgiadogs.com/news/2026/11/30/football-georgia-to-battle-texas-for-third-straight-sec-title ; https://athlonsports.com/college-football/final-injury-report-for-texas-georgia-sec-championship-will-nate-frazier-zina-umeozulu-play ; https://linesmart.app/ncaaf/games/texas-longhorns-at-georgia-bulldogs-2026-12-05/\n\nGAME_WITHIN_GAME\nSeparate rematch review: Georgia won 35-10 in November 2025, but led only 14-10 entering Q4; Georgia won the 2024 title meeting by three in overtime. Georgia is 3-0 against Texas since Texas entered the SEC. The late 2025 separation suggests the prior final margin overstates the advantage through three quarters. Georgia's early scoring (146-17 first quarter this year) could force Texas to abandon a patient plan; the Texas counter is its 97.3 rushing yards allowed per game and pass rush against Georgia's potentially disrupted center position. If Simmons plays effectively, Texas has more ability to pressure Stockton; if Texas's tackles are limited, Georgia's front can exploit obvious pass downs. Georgia has an experienced replacement at center (Cortez Smith, three starts), limiting an automatic injury downgrade. Texas can keep this close with low turnover risk, run defense, short throws and field position, but Georgia's offensive balance and turnover edge create a plausible late separation. No new numerical adjustment to either frozen source forecast. Sources: https://georgiadogs.com/news/2026/11/30/football-georgia-to-battle-texas-for-third-straight-sec-title ; https://www.ajc.com/sports/2026/12/georgia-texas-sec-championship-details/ ; https://athlonsports.com/college-football/final-injury-report-for-texas-georgia-sec-championship-will-nate-frazier-zina-umeozulu-play\n\nHYBRID\nBoth forecasts select Georgia ML. MATRIX favors Texas +7.5, SCOUT Georgia -7.5; projected margins differ by 9.38 points. No reconciliation may overwrite the source scores. The late-game separation risk and Texas protection uncertainty substantiate the SCOUT counterargument. F2 direction not authenticated; no independent vote.\n\nCHAMPIONSHIP_EFFECT\nObservational only: Georgia has won the last two SEC championships and the 2024 title meeting against Texas was decided by three in overtime. No certified historical spread-bucket ledger was recovered; no inferred cover percentage or model adjustment.\n\nCOMPONENT_002\nLineSmart reports FanDuel Texas +7.5 (+100), Georgia -7.5 (-120), ML Texas +265 / Georgia -335, at 2:15 PM ET. DraftKings and Hard Rock Texas +8.5 (-115); Georgia -8.5 (-105). FanDuel governs Rulebook v1.2. MATRIX Texas edge 3.88 points; uncalibrated cover probability 59.92%; break-even 50%; fair odds -149; estimated EV +19.84%; minus 2 percentage-point stress EV +15.84%. At +8.5 the engines still disagree. Quote is timestamped third-party data, not direct executable book verification. https://linesmart.app/ncaaf/games/texas-longhorns-at-georgia-bulldogs-2026-12-05/\n\nCHET\nPREGAME PREVIEW — provisional PASS / 0 units at the observed FanDuel line because MATRIX and SCOUT disagree. Numerical Texas ATS direction and Georgia ML direction retained. No final selection, no final freeze, no Claude data or hash used. Official scheduled freeze remains 3:45 PM ET; recheck the market and final availability before it. Current report is user-requested early website publication, not a final wagering record.",
+      "homepage": {
+        "featured": true,
+        "lock": false
+      },
+      "audit": {
+        "scheduled_freeze": "2026-12-05T15:45:00-05:00",
+        "actual_freeze": null,
+        "market_certified": false,
+        "personnel_certified": false,
+        "original_checkpoint_replayed": false,
+        "source_timing_certified": false,
+        "claude_used": false
+      }
     }
   ]
 }
