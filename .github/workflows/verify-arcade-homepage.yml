@@ -1,0 +1,46 @@
+name: Verify public arcade homepage
+on:
+  push:
+    branches: [nhl-input-recovery-20261205]
+    paths: ['.github/workflows/verify-arcade-homepage.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check served page and official headshots
+        run: |
+          python - <<'PY'
+          import urllib.request,re,hashlib,time,sys
+          base='https://sportsedge9.github.io/sports-edge-lab/homepage-v14.html'
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=12) as r:
+                  return r.read(),str(r.headers.get('Content-Type','')),str(r.headers.get('ETag','')),r.geturl()
+          def checks(b):
+              s=b.decode('utf8')
+              return dict(revision='ARCADE · PLAYER CARDS R2' in s,logo='pf-approved-banner' in s,photos='assets.nhle.com/mugs/nhl/' in s,nav=bool(re.search(r'</nav><section class="sel-match-panel" aria-label="Featured game">',s)),nav_count=s.count('<nav aria-label="Phenom Watch"'))
+          ok=False
+          for i in range(3):
+              try:
+                  b,typ,etag,url=get(base+'?v=fcbcf8f&check='+str(i))
+                  c=checks(b)
+                  print('fresh URL',url,typ,etag,hashlib.sha256(b).hexdigest(),c,flush=True)
+                  ok=all(c[k] for k in ['revision','logo','photos','nav']) and c['nav_count']==1
+                  if ok:break
+              except Exception as e:print('fresh URL error',repr(e),flush=True)
+              time.sleep(5)
+          try:
+              b,typ,etag,url=get(base)
+              print('plain URL',url,typ,etag,checks(b),flush=True)
+          except Exception as e:print('plain URL error',repr(e),flush=True)
+          for team,pid in [('MIN','8480800'),('WPG','8478398'),('VGK','8484803')]:
+              url='https://assets.nhle.com/mugs/nhl/20262027/'+team+'/'+pid+'.png'
+              try:
+                  b,typ,etag,final=get(url)
+                  print('HEADSHOT',team,pid,typ,len(b),b[:8].hex(),flush=True)
+              except Exception as e:print('HEADSHOT ERROR',team,pid,repr(e),flush=True)
+          if not ok:sys.exit(1)
+          PY
