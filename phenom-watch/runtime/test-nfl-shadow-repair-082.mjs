@@ -38,6 +38,6 @@ try{
  const error=await (await probe.fetch(new Request('https://internal/nfl-watch-snapshot'))).json();assert.equal(error.observation.providerStatus,'rate_limited');assert.equal(error.observation.stale,true);assert.equal(error.lifecycle.active[0].hasFrozen,true);
  const prior=fetches;await observe(breakAt+1260000,fixture(4,'inprogress',3300,21,17,breakAt+1260000));assert.equal(fetches,prior);
  const quota=storage();await quota.put('nfl-observation-007',{quotaDay:'2026-12-06',dailyAttempts:100,lastAttempt:q3-600000,status:'observing'});let quotaCalls=0;await observeNfl(quota,()=>{quotaCalls++},q3,normalizeNflBoard,mergeWatchLifecycle);assert.equal(quotaCalls,0);
- const html=readFileSync(new URL('../hosting-probe/public/nfl-phenom-watch.html',import.meta.url),'utf8');new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);assert.ok(html.includes('NFL SCOREBOARD'));
+ const html=readFileSync(new URL('../hosting-probe/public/nfl-phenom-watch.html',import.meta.url),'utf8');new Function(html.match(/<script>([\s\S]*?)<\/script>/)[1]);for(const required of ["/nfl/watch/snapshot","v.lifecycle.active","active.forEach(renderGame)","Awaiting live scoreboard data","FROZEN RESULTS + LIVE RANKINGS","Game coverage not confirmed"])assert.ok(html.includes(required),`Missing approved viewer contract: ${required}`);
  console.log('Sunday pregame archive and dedupe, live board, Q3 candidate, frozen independent stub outputs, stale probe correction, error/quota stops, viewer syntax passed (synthetic only)');
 }finally{Date.now=originalNow}
