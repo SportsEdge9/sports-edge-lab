@@ -1,0 +1,53 @@
+name: Stage NCAA report importer
+on:
+  push:
+    branches: [ncaa-report-import-v1-dec05]
+    paths: ['.github/workflows/ncaa-report-import-v1-stage.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/ncaa-report-import-v1-dec05'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate adapter and patch exact anchor
+        shell: bash
+        run: |
+          node --check ncaa-report-import-v1.js
+          node <<'NODE'
+          const fs=require('fs'),vm=require('vm'),assert=require('assert');
+          const adapter=fs.readFileSync('ncaa-report-import-v1.js','utf8');
+          let plan;
+          vm.runInNewContext(adapter,{__SEL_NCAA_TEST__:p=>plan=p,dateET:()=> '2026-12-05',norm:s=>s.toLowerCase(),Date});
+          const g={sport:'CFB',id:'TEST-ONLY',date:'2026-12-05T17:00:00Z',away:{name:'Test Away'},home:{name:'Test Home'}};
+          const r={sport:'CFB',away:'Test Away',home:'Test Home',game_date:'2026-12-05',phase:'scout',as_of:'2026-12-05T15:30:00Z',frozen:true,report:'Synthetic fixture, never published'};
+          const raw={schema:'SEL_NCAA_REPORT_V1',reports:[r]},now=Date.parse('2026-12-05T16:50:00Z');
+          const p=plan(raw,[g],[],now);assert.equal(p.added.length,1);
+          assert.equal(plan(raw,[g],p.next,now).added.length,0);
+          assert.throws(()=>plan({...raw,reports:[{...r,report:'overwrite'}]},[g],p.next,now));
+          assert.throws(()=>plan({...raw,reports:[{...r,sport:'NFL'}]},[g],[],now));
+          assert.throws(()=>plan({...raw,reports:[{...r,as_of:g.date}]},[g],[],now));
+          assert.throws(()=>plan({...raw,reports:[{...r,phase:'final_review',summary:{decision:'PASS'}}]},[g],[],now));
+          const final={...r,phase:'final_review',as_of:'2026-12-05T16:45:00Z',summary:{decision:'PASS'},freeze_sha256:'a'.repeat(64),embargo_released:true};
+          const fp=plan({...raw,reports:[final]},[g],p.next,now);
+          assert.equal(fp.added.length,1);
+          assert.throws(()=>plan({...raw,reports:[{...final,as_of:'2026-12-05T16:46:00Z'}]},[g],fp.next,now));
+          const file='nfl-schedule.html', original=fs.readFileSync(file,'utf8'),anchor='selReportSetup();\n\ninit();';
+          assert.equal(original.split(anchor).length,2);
+          const insert='selReportSetup();\n'+adapter+'\ninit();';
+          const next=original.replace(anchor,insert);
+          assert.equal(next.replace(insert,anchor),original);
+          fs.writeFileSync(file,next);
+          const scripts=[...next.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+          for(const s of scripts)if(s[1].trim()&&!/type=["']application\/json/.test(s[0]))new vm.Script(s[1]);
+          console.log('NCAA validator tests passed; existing file exactly recoverable; scripts parse.');
+          NODE
+      - name: Commit staging only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add nfl-schedule.html
+          git commit -m "Stage NCAA V1 report adapter after validation"
+          git push origin HEAD:ncaa-report-import-v1-dec05
