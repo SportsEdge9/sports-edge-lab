@@ -3,7 +3,11 @@ import {freezeScoreboardFavorites} from './scoreboard-pregame.mjs';
 import {updateMapping} from './ncaa-q4-mapping-068.mjs';
 const KEY='ncaa-pregame-083', BOARD='cfbd-observation-041';
 const slots=['2026-12-04T13:00Z','2026-12-04T15:00Z','2026-12-04T21:00Z','2026-12-05T13:00Z','2026-12-05T15:00Z','2026-12-05T16:00Z'].map(Date.parse);
-export const pregameSlot=now=>slots.find(t=>now>=t&&now<t+60000)??null;
+// Allow delayed scheduler delivery and catch-up before the next scheduled capture.
+// One persisted reservation per original slot; no new slots or request allowance.
+// Final capture closes before Saturday's 11:30 AM ET live observation window.
+const slotGraceMinutes=[15,15,15,120,60,25];
+export const pregameSlot=now=>slots.find((t,i)=>now>=t&&now<t+slotGraceMinutes[i]*60000)??null;
 const dayRange=now=>{const d=new Date(now-5*3600000).toISOString().slice(0,10);const start=Date.parse(d+'T05:00Z');return [start,start+86400000]};
 export async function pregameStatus(storage){const s=await storage.get(KEY);return {revision:'ncaa-pregame-083',status:s?.latest?.status??'not_started',scheduledET:['Fri 8 AM','Fri 10 AM','Fri 4 PM','Sat 8 AM','Sat 10 AM','Sat 11 AM'],attempts:Object.keys(s?.slots??{}).length,maxAttempts:6,latest:s?.latest??null,liveCertified:false,productionEnabled:false};}
 export async function runPregame(storage,request,now,clock=Date.now){
