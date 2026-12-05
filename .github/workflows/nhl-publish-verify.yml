@@ -1,0 +1,99 @@
+name: Verify NHL report publishing
+on:
+  push:
+    branches: [nhl-input-recovery-20261205]
+    paths: ['.github/workflows/nhl-publish-verify.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: eeaaef663cd860f712232e685a2108efae9fc4c7
+      - name: Verify real public report contract
+        shell: bash
+        run: |
+          node <<'JS'
+          const fs=require('fs'), assert=require('assert/strict');
+          const api=require('./nhl-public-report-v1.js');
+          const f=JSON.parse(fs.readFileSync('nhl-public-reports.json','utf8'));
+          const rows=api.parse(f,Date.now());
+          assert.equal(rows.length,12);
+          assert.equal(rows.reduce((n,r)=>n+r.sections.ice.players.length,0),40);
+          assert.equal(rows.reduce((n,r)=>n+r.sections.market.markets.length,0),48);
+          assert.equal(rows.filter(r=>api.pick(r,Date.now())).length,0);
+          assert.equal(new Set(rows.map(r=>r.game_id)).size,12);
+          const m=api.merge({games:{},reports:{}},rows);
+          assert.equal(m.conflicts.length,0);
+          assert.equal(Object.keys(m.next.reports).length,12);
+          for(const r of rows)assert.equal(m.next.reports[r.game_id].frozen.chet3.awayScore,r.summary.away_score);
+          console.log('12 valid archival reports; 48 market sides; 40 prop records; 0 eligible bets; public merge passed');
+          JS
+      - name: Check public site and browser rendering
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/sel-browser
+          cd /tmp/sel-browser
+          npm install --no-save playwright --silent
+          cat > verify.cjs <<'JS'
+          const {chromium}=require('playwright'),assert=require('assert/strict');
+          const fs=require('fs');
+          const path=require('path');
+          const expected=JSON.parse(fs.readFileSync(path.join(process.env.GITHUB_WORKSPACE,'nhl-public-reports.json'),'utf8'));
+          const root='https://sportsedge9.github.io/sports-edge-lab/';
+          (async()=>{
+            const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+            const ctx=await browser.newContext({viewport:{width:390,height:844},timezoneId:'America/New_York'});
+            const page=await ctx.newPage();
+            const errors=[];
+            page.on('pageerror',e=>errors.push(String(e)));
+            let good=false;
+            for(let i=0;i<8;i++){
+              try{
+                const response=await ctx.request.get(root+'nhl-public-reports.json?verification='+Date.now(),{timeout:10000});
+                const data=await response.json();
+                assert.equal(response.status(),200);
+                assert.deepEqual(data,expected);
+                good=true;break;
+              }catch(e){console.log('Deployment check',i+1,String(e).slice(0,220));await page.waitForTimeout(5000);}
+            }
+            assert(good,'Production feed does not yet match committed data');
+            await page.goto(root+'homepage-v14.html?verification='+Date.now(),{waitUntil:'domcontentloaded',timeout:30000});
+            await page.waitForFunction(()=>document.getElementById('sel-board-status')?.textContent.includes('NHL public feed connected'),{},{timeout:20000});
+            const board=await page.locator('#sel-board-status').innerText();
+            const predictions=await page.locator('[id^="sel-top-"]').allTextContents();
+            const best=await page.locator('[id^="sel-best-"]').allTextContents();
+            const hrefs=await page.locator('[id^="sel-top-"]').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')));
+            console.log('Homepage board',board);
+            console.log('Predictions',JSON.stringify(predictions));
+            console.log('Best bets',JSON.stringify(best));
+            console.log('Prediction links',JSON.stringify(hrefs));
+            assert(hrefs.some(x=>x&&x.includes('nhl-pregame.html?game=')),'No NHL prediction link shown');
+            assert(!best.some(x=>/NHL.*WAGER/.test(x)),'PASS promoted to wager');
+            assert(predictions.some(x=>x.includes('model')),'NHL probability marker absent');
+            await page.goto(root+'nhl-schedule.html?verification='+Date.now(),{waitUntil:'domcontentloaded',timeout:30000});
+            await page.waitForFunction(()=>document.getElementById('sourceStatus')?.textContent.includes('Public feed: 12 final reports'),{},{timeout:20000});
+            console.log('Schedule status',await page.locator('#sourceStatus').innerText());
+            const scheduleLinks=await page.locator('a[href*="nhl-pregame.html"]').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')));
+            console.log('Schedule links',scheduleLinks.length);
+            for(const id of ['2026020471','2026020464','2026020475']){
+              await page.goto(root+'nhl-pregame.html?game='+id+'&verification='+Date.now(),{waitUntil:'domcontentloaded',timeout:30000});
+              await page.waitForFunction(()=>document.getElementById('reportStatus')?.textContent.includes('Published NHL final report'),{},{timeout:20000});
+              const status=await page.locator('#reportStatus').innerText();
+              assert(status.includes('PASS'));
+              const text=await page.locator('#sections').innerText();
+              assert(text.includes('GAME')||text.includes('Game')||text.includes('game'));
+              assert(text.includes('PASS'));
+              assert(text.includes('Historical')||text.includes('historical'));
+              console.log('Game',id,status,'sections',await page.locator('#sections .panel').count());
+            }
+            console.log('Page errors',JSON.stringify(errors));
+            assert.equal(errors.length,0);
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node verify.cjs
