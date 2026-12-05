@@ -1,0 +1,59 @@
+name: NCAA deployed browser smoke
+on:
+  push:
+    branches: [ncaa-live-smoke-dec05]
+    paths: ['.github/workflows/ncaa-live-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify public HTTP assets
+        run: |
+          base=https://sportsedge9.github.io/sports-edge-lab
+          curl --fail --retry 3 --max-time 30 "$base/homepage-v14.html" -o /tmp/home.html
+          curl --fail --retry 3 --max-time 30 "$base/nfl-schedule.html?sport=CFB" -o /tmp/schedule.html
+          curl --fail --retry 3 --max-time 30 "$base/ncaa-public-reports.json" -o /tmp/feed.json
+          grep -q 'ncaa-public-reports.json' /tmp/home.html
+          grep -q 'ncaa-public-reports.json' /tmp/schedule.html
+          node -e "const p=require('/tmp/feed.json');if(p.schema!=='SEL_NCAA_REPORT_V1'||!Array.isArray(p.reports))process.exit(1);console.log('Public feed schema OK, count='+p.reports.length)"
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test real deployed pages with private network-intercepted fixture
+        run: |
+          node <<'NODE'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              const page=await browser.newPage({viewport:{width:390,height:844}});
+              const base='https://sportsedge9.github.io/sports-edge-lab/';
+              const start=Date.parse('2026-12-05T16:50:00Z');
+              await page.clock.install({time:new Date(start)});
+              const stamp='2026-12-05T16:45:00Z';
+              const mk=(i,decision,edge,released=true)=>({sport:'CFB',game_id:'SMOKE-'+i,game_date:'2026-12-05',away:i===1?'Wake Forest':'Toledo',home:i===1?'Miami':'Buffalo',kickoff:'2026-12-05T17:00:00Z',as_of:stamp,phase:'final_review',embargo_released:released,freeze_sha256:'a'.repeat(64),report:'PRIVATE SYNTHETIC FIXTURE',summary:{decision,away_score:24,home_score:21,ats:'TEST ONLY '+i,matrix_ats:'TEST ONLY '+i,scout_ats:'TEST ONLY '+i,cover_probability:.60,edge_points:edge,f2_agrees:true},homepage:{featured:i===1,lock:i===1,ats_pick:{market:'ATS',selection:'TEST ONLY '+i,odds:-110,book:'FanDuel',quoted_at:stamp}}});
+              await page.route('**/ncaa-public-reports.json',r=>r.fulfill({json:{schema:'SEL_NCAA_REPORT_V1',reports:[mk(1,'WAGER',4),mk(2,'LEAN',2),mk(3,'PASS',5),mk(4,'WAGER',6,false)]}}));
+              await page.goto(base+'homepage-v14.html',{waitUntil:'domcontentloaded',timeout:45000});
+              await page.locator('#sel-top-1').filter({hasText:'TEST ONLY 1'}).waitFor({timeout:15000});
+              assert.match(await page.locator('#sel-top-2').innerText(),/TEST ONLY 2/);
+              for(let i=3;i<=5;i++)assert.match(await page.locator('#sel-top-'+i).innerText(),/NO QUALIFYING PLAY/);
+              assert.match(await page.locator('#sel-lock').innerText(),/TEST ONLY 1/);
+              assert.match(await page.locator('#sel-feature-score').innerText(),/24.*21/);
+              assert.match(await page.locator('#sel-feature-teams').getAttribute('href'),/game=SMOKE-1/);
+              assert.equal(await page.locator('#sel-feature-teams img').count(),2);
+              console.log('Real homepage: featured, logos, lock, rankings, links, PASS and embargo filtering PASS');
+              await page.unroute('**/ncaa-public-reports.json');
+              const response=page.waitForResponse(r=>r.url().includes('ncaa-public-reports.json')&&r.ok(),{timeout:45000});
+              await page.goto(base+'nfl-schedule.html?sport=CFB#games',{waitUntil:'domcontentloaded',timeout:45000});
+              await response;
+              await page.locator('#selNCAAReportImport').waitFor({state:'attached',timeout:20000});
+              assert.equal(await page.locator('#selNCAAFile').count(),1);
+              console.log('Real NCAA schedule: shared feed request and import controls PASS');
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE
