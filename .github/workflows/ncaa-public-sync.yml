@@ -1,0 +1,36 @@
+name: Synchronize NCAA public importer
+on:
+  push:
+    branches: [ncaa-public-sync-dec05]
+    paths: ['.github/workflows/ncaa-public-sync.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and synchronize embedded adapter
+        run: |
+          node --check ncaa-report-import-v1.js
+          node <<'NODE'
+          const fs=require('fs'),assert=require('assert'),vm=require('vm');
+          const file='nfl-schedule.html',original=fs.readFileSync(file,'utf8'),adapter=fs.readFileSync('ncaa-report-import-v1.js','utf8');
+          const anchor='/* NCAA V1 isolated report import */',i=original.indexOf(anchor),j=original.indexOf('\ninit();',i);
+          assert(i>=0 && j>i && original.indexOf(anchor,i+1)===-1);
+          assert(adapter.includes('ncaa-public-reports.json'));
+          const next=original.slice(0,i)+adapter+'\n'+original.slice(j);
+          assert.equal(next.split('ncaa-public-reports.json').length,2);
+          assert.equal(next.slice(0,i)+original.slice(i,j)+next.slice(i+adapter.length+1),original);
+          new vm.Script(adapter);
+          for(const s of next.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi))if(s[1].trim()&&!/type=["']application\/json/.test(s[0]))new vm.Script(s[1]);
+          fs.writeFileSync(file,next);
+          console.log('Public feed embedded; all scripts parse; all unrelated content preserved');
+          NODE
+      - name: Commit exact adapter sync
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add nfl-schedule.html
+          git diff --cached --quiet || git commit -m "Embed NCAA public report feed in schedule page"
+          git push origin HEAD:ncaa-public-sync-dec05
