@@ -1,0 +1,63 @@
+name: NHL official player log recovery
+on:
+  push:
+    branches: [nhl-input-recovery-20261205]
+    paths: ['.github/workflows/nhl-player-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve public NHL player game logs
+        shell: bash
+        run: |
+          mkdir -p player-intake
+          python - <<'PY'
+          import urllib.request,json,datetime,unicodedata,re,concurrent.futures,pathlib,hashlib,time
+          root=pathlib.Path('player-intake')
+          cutoff='2026-12-04'
+          teams='DET BOS FLA MTL CBJ NSH NJD PIT WSH CGY TBL OTT COL NYR TOR CAR WPG VGK PHI MIN UTA LAK DAL VAN'.split()
+          names='Emmitt Finnie|Lucas Raymond|Morgan Geekie|David Pastrnak|Lane Hutson|Juraj Slafkovsky|Cole Caufield|Sam Reinhart|Matthew Knies|Kent Johnson|Zach Werenski|Nico Hischier|Timo Meier|Bryan Rust|Ryan Leonard|Aliaksei Protas|Ilya Protas|Brayden Point|Jake Guentzel|Ridly Greig|J.T. Miller|Mika Zibanejad|Brock Nelson|Jackson Blake|Darren Raddysh|William Nylander|Trevor Connelly|Mark Scheifele|Kyle Connor|Quinn Hughes|Matt Boldy|Porter Martone|Alex Laferriere|Vincent Trocheck|Artemi Panarin|Jason Robertson|Brock Boeser|Wyatt Johnston|John Gibson|Jeremy Swayman|Akira Schmid|Jacob Fowler|Cam Talbot|Juuse Saros|Connor Hellebuyck|Arturs Silovs|Logan Thompson|Devin Cooley|Andrei Vasilevskiy|Linus Ullmark|Scott Wedgewood|Dylan Garand|Anthony Stolarz|Brandon Bussi|Stuart Skinner|Carter Hart|Joseph Woll|Jesper Wallstedt|Karel Vejmelka|Darcy Kuemper|Jake Oettinger|Kevin Lankinen'.split('|')
+          def norm(s):return re.sub('[^a-z0-9]','',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower())
+          def get(path):
+              err=None
+              for retry in range(2):
+                  try:
+                      req=urllib.request.Request('https://api-web.nhle.com/v1/'+path,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})
+                      with urllib.request.urlopen(req,timeout=10) as r:return json.load(r)
+                  except Exception as e:err=str(e);time.sleep(.3)
+              raise RuntimeError(err)
+          def roster(team):
+              try:return team,get('roster/'+team+'/20262027'),None
+              except Exception as e:return team,{},str(e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex: rosters=list(ex.map(roster,teams))
+          idx={}; errors={}
+          for team,r,error in rosters:
+              if error:errors[team]=error
+              for group in ('forwards','defensemen','goalies'):
+                  for p in r.get(group,[]):
+                      name=p.get('firstName',{}).get('default','')+' '+p.get('lastName',{}).get('default','')
+                      idx.setdefault(norm(name),[]).append({'id':p['id'],'name':name,'team':team,'position':group})
+          def logs(name):
+              matches=idx.get(norm(name),[])
+              if len(matches)!=1:return {'requested':name,'matches':matches,'status':'IDENTITY_UNRESOLVED'}
+              p=matches[0]
+              try:
+                  r=get('player/'+str(p['id'])+'/game-log/20262027/2')
+                  games=[g for g in r.get('gameLog',[]) if g.get('gameDate','9999')<=cutoff]
+                  return dict(requested=name,**p,status='OK' if games else 'NO_GAMES',games=games,source='https://api-web.nhle.com/v1/player/'+str(p['id'])+'/game-log/20262027/2')
+              except Exception as e:return dict(requested=name,**p,status='FETCH_FAILED',error=str(e))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex: result=list(ex.map(logs,names))
+          (root/'player_logs.json').write_text(json.dumps(result,indent=2))
+          receipt={'cutoff':cutoff,'observed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'rosters':len(teams)-len(errors),'roster_errors':errors,'requested_players':len(names),'retrieved_players':sum(x['status']=='OK' for x in result),'sha256':hashlib.sha256((root/'player_logs.json').read_bytes()).hexdigest(),'limitations':'Official dated historical player logs, not a calibrated prop model or confirmed current lineup.'}
+          (root/'receipt.json').write_text(json.dumps(receipt,indent=2))
+          print(json.dumps(receipt))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nhl-player-logs-20261205
+          path: player-intake/
+          retention-days: 2
+          if-no-files-found: error
