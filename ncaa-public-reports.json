@@ -1,4 +1,129 @@
 {
   "schema": "SEL_NCAA_REPORT_V1",
-  "reports": []
+  "reports": [
+    {
+      "sport": "CFB",
+      "game_id": "401858318",
+      "game_date": "2026-12-05",
+      "away": "Wake Forest Demon Deacons",
+      "home": "Miami Hurricanes",
+      "kickoff": "2026-12-05T17:00:00Z",
+      "as_of": "2026-12-05T11:46:05.938553-05:00",
+      "phase": "final_review",
+      "frozen": true,
+      "freeze_sha256": "8a90568c124a06e920d2286abb63db7bae510697ecbe34c662c3e8ec79416e8f",
+      "embargo_released": true,
+      "publication_note": "User-authorized website release independent of Claude freeze; original freeze and data limitations retained.",
+      "summary": {
+        "away_score": 29.41033959890454,
+        "home_score": 30.386059031405157,
+        "matrix_score": "Wake Forest 29.41 – Miami 30.39",
+        "scout_score": "Wake Forest 30 – Miami 31",
+        "matrix_margin_home": 0.9757194325006208,
+        "scout_margin_home": 1,
+        "ats": "Wake Forest +2.5",
+        "ml": "Miami",
+        "matrix_ats": "Wake Forest +2.5",
+        "scout_ats": "Wake Forest +2.5",
+        "scout_ml": "Miami",
+        "decision": "PASS",
+        "units": 0,
+        "edge_points": 1.5242805674993791,
+        "cover_probability": 0.5393081429855587,
+        "probability_calibrated": false,
+        "break_even_probability": 0.49019607843137253,
+        "fair_odds": -117.06483081350689,
+        "ev": 0.10018861169053994,
+        "f2_agrees": true,
+        "reason": "Cover probability below 54%; final direct quote and personnel certification incomplete; no action regardless.",
+        "market_price": 104,
+        "market_authentication": "third-party reported FanDuel line, exact observation timestamp not verified"
+      },
+      "sections": {
+        "matrix": "Fresh-snapshot forecast: Wake Forest 29.41, Miami 30.39. Home margin 0.97572. Straight-up Miami; ATS Wake Forest +2.5. Source timing caveat: isolated one-day historical availability proxy; target 90-minute lead retained; all reconciled input games included, no 7-day lag at target; Nov 27 admitted as completed history for Dec 5 only; publication vintage not certified; no new training; not independently validated against exact Claude fresh implementation",
+        "scout": "Original independent December 3 forecast: Wake Forest 30, Miami 31. Home margin 1. ML Miami; ATS Wake Forest +2.5. Frozen 2026-12-03T12:25:59.535303-05:00.",
+        "skinny": "Pregame tactical assessment: Miami's passing efficiency and defensive front are the counterweight to Wake's balanced offense and ball security. Wake must establish the run and protect its quarterback against pressure. Expected return of Toney and availability of Lopez were recorded; Cantwell reports conflict.",
+        "game_within_game": "Earlier rematch scouting identified Miami's front and passing rhythm as demonstrated matchup advantages; Wake's adjustments and improved efficiency provide the counterargument. Toney's expected return matters against this opponent. Personnel uncertainty remains; no independent numerical override.",
+        "hybrid": "Both frozen football and fresh numerical margins near Miami +1. Toney expected to return and Lopez available; Cantwell status conflicting with earlier report of OUT, latest accessible reporting still questionable. Miami front matchup is counterweight to Wake efficiency. Preserve both scores; no numerical override or post-market SCOUT revision.",
+        "component_002": "Reported FanDuel reference (third-party; exact quote timestamp NOT authenticated): Wake Forest +2.5 +104. Edge 1.5243 points; uncalibrated P(cover) 53.93%; break-even 49.02%; fair odds -117.06; estimated EV 10.02%; minus 2 percentage points stress EV 5.94%. Original empirical engine and synchronized Pinnacle/Circa consensus not certified. Source https://www.tempoodds.com/games/wake-forest-demon-deacons-at-miami-hurricanes-2026-12-05",
+        "chet": "PASS — 0 units. Cover probability below 54%; final direct quote and personnel certification incomplete; no action regardless. F2 confirms Wake Forest via A92. Personnel status PARTIAL_CONFLICTING_CANTWELL_STATUS; source https://athlonsports.com/college-football/final-injury-report-for-wake-forest-miami-acc-championship-will-malachi-toney-gio-lopez-play. Actual freeze 2026-12-05T11:46:05.938553-05:00 (65 seconds late, before kickoff). Website release authorized by user independently of Claude timing/hash requirements. This is a published no-wager assessment, not a full market certification."
+      },
+      "report": "MATRIX\nFresh-snapshot forecast: Wake Forest 29.41, Miami 30.39. Home margin 0.97572. Straight-up Miami; ATS Wake Forest +2.5. Source timing caveat: isolated one-day historical availability proxy; target 90-minute lead retained; all reconciled input games included, no 7-day lag at target; Nov 27 admitted as completed history for Dec 5 only; publication vintage not certified; no new training; not independently validated against exact Claude fresh implementation\n\nSCOUT\nOriginal independent December 3 forecast: Wake Forest 30, Miami 31. Home margin 1. ML Miami; ATS Wake Forest +2.5. Frozen 2026-12-03T12:25:59.535303-05:00.\n\nSKINNY\nPregame tactical assessment: Miami's passing efficiency and defensive front are the counterweight to Wake's balanced offense and ball security. Wake must establish the run and protect its quarterback against pressure. Expected return of Toney and availability of Lopez were recorded; Cantwell reports conflict.\n\nGAME_WITHIN_GAME\nEarlier rematch scouting identified Miami's front and passing rhythm as demonstrated matchup advantages; Wake's adjustments and improved efficiency provide the counterargument. Toney's expected return matters against this opponent. Personnel uncertainty remains; no independent numerical override.\n\nHYBRID\nBoth frozen football and fresh numerical margins near Miami +1. Toney expected to return and Lopez available; Cantwell status conflicting with earlier report of OUT, latest accessible reporting still questionable. Miami front matchup is counterweight to Wake efficiency. Preserve both scores; no numerical override or post-market SCOUT revision.\n\nCOMPONENT_002\nReported FanDuel reference (third-party; exact quote timestamp NOT authenticated): Wake Forest +2.5 +104. Edge 1.5243 points; uncalibrated P(cover) 53.93%; break-even 49.02%; fair odds -117.06; estimated EV 10.02%; minus 2 percentage points stress EV 5.94%. Original empirical engine and synchronized Pinnacle/Circa consensus not certified. Source https://www.tempoodds.com/games/wake-forest-demon-deacons-at-miami-hurricanes-2026-12-05\n\nCHET\nPASS — 0 units. Cover probability below 54%; final direct quote and personnel certification incomplete; no action regardless. F2 confirms Wake Forest via A92. Personnel status PARTIAL_CONFLICTING_CANTWELL_STATUS; source https://athlonsports.com/college-football/final-injury-report-for-wake-forest-miami-acc-championship-will-malachi-toney-gio-lopez-play. Actual freeze 2026-12-05T11:46:05.938553-05:00 (65 seconds late, before kickoff). Website release authorized by user independently of Claude timing/hash requirements. This is a published no-wager assessment, not a full market certification.",
+      "homepage": {
+        "featured": true,
+        "lock": false
+      },
+      "audit": {
+        "scheduled_freeze": "2026-12-05T11:45:00-05:00",
+        "actual_freeze": "2026-12-05T11:46:05.938553-05:00",
+        "original_record_publish_allowed": false,
+        "release_override": "Explicit user authorization to publish without Claude freeze gate",
+        "market_certified": false,
+        "personnel_certified": false,
+        "source_timing_certified": false
+      }
+    },
+    {
+      "sport": "CFB",
+      "game_id": "401869536",
+      "game_date": "2026-12-05",
+      "away": "Toledo Rockets",
+      "home": "Buffalo Bulls",
+      "kickoff": "2026-12-05T17:00:00Z",
+      "as_of": "2026-12-05T11:46:05.938553-05:00",
+      "phase": "final_review",
+      "frozen": true,
+      "freeze_sha256": "8a90568c124a06e920d2286abb63db7bae510697ecbe34c662c3e8ec79416e8f",
+      "embargo_released": true,
+      "publication_note": "User-authorized website release independent of Claude freeze; original freeze and data limitations retained.",
+      "summary": {
+        "away_score": 27.56093064538664,
+        "home_score": 18.15926066457873,
+        "matrix_score": "Toledo 27.56 – Buffalo 18.16",
+        "scout_score": "Toledo 27 – Buffalo 23",
+        "matrix_margin_home": -9.401669980807911,
+        "scout_margin_home": -4,
+        "ats": "Toledo -7.5",
+        "ml": "Toledo",
+        "matrix_ats": "Toledo -7.5",
+        "scout_ats": "Buffalo +7.5",
+        "scout_ml": "Toledo",
+        "decision": "PASS",
+        "units": 0,
+        "edge_points": 1.9016699808079114,
+        "cover_probability": 0.5489960542795429,
+        "probability_calibrated": false,
+        "break_even_probability": 0.5121951219512195,
+        "fair_odds": -121.72755016645101,
+        "ev": 0.07184943930767895,
+        "f2_agrees": true,
+        "reason": "MATRIX/SCOUT ATS disagreement or push; final direct quote and personnel certification incomplete; no action regardless.",
+        "market_price": -105,
+        "market_authentication": "third-party reported FanDuel line, exact observation timestamp not verified"
+      },
+      "sections": {
+        "matrix": "Fresh-snapshot forecast: Toledo 27.56, Buffalo 18.16. Home margin -9.40167. Straight-up Toledo; ATS Toledo -7.5. Source timing caveat: isolated one-day historical availability proxy; target 90-minute lead retained; all reconciled input games included, no 7-day lag at target; Nov 27 admitted as completed history for Dec 5 only; publication vintage not certified; no new training; not independently validated against exact Claude fresh implementation",
+        "scout": "Original independent December 3 forecast: Toledo 27, Buffalo 23. Home margin -4. ML Toledo; ATS Buffalo +7.5. Frozen 2026-12-03T12:25:59.535303-05:00.",
+        "skinny": "Pregame tactical assessment: Buffalo's running game and possession control against Toledo's defensive front and pass rush. Toledo must avoid predictable third downs and protect the ball; Buffalo must avoid being forced into obvious passing situations. Final MAC availability not verified.",
+        "game_within_game": "Earlier rematch scouting identified 15 Toledo penalties and three lost fumbles in the first meeting. Reducing those errors and explosive Buffalo rushing plays supports Toledo's rebound case; Buffalo's demonstrated ability to disrupt Toledo's offense remains a counterargument.",
+        "hybrid": "Both predict Toledo outright, disagree on ATS. Prior 15 penalties and 3 lost fumbles support rebound, but do not establish a new independent SCOUT margin. Buffalo run control and missing final availability maintain uncertainty. Preserve both forecasts; no numerical override.",
+        "component_002": "Reported FanDuel reference (third-party; exact quote timestamp NOT authenticated): Toledo -7.5 -105. Edge 1.9017 points; uncalibrated P(cover) 54.90%; break-even 51.22%; fair odds -121.73; estimated EV 7.18%; minus 2 percentage points stress EV 3.28%. Original empirical engine and synchronized Pinnacle/Circa consensus not certified. Source https://www.tempoodds.com/games/toledo-rockets-at-buffalo-bulls-2026-12-05",
+        "chet": "PASS — 0 units. MATRIX/SCOUT ATS disagreement or push; final direct quote and personnel certification incomplete; no action regardless. F2 confirms Toledo via A92. Personnel status FINAL_MAC_REPORT_PENDING; source https://kickoffstatus.com/games/2026-12-05-toledo-at-buffalo/. Actual freeze 2026-12-05T11:46:05.938553-05:00 (65 seconds late, before kickoff). Website release authorized by user independently of Claude timing/hash requirements. This is a published no-wager assessment, not a full market certification."
+      },
+      "report": "MATRIX\nFresh-snapshot forecast: Toledo 27.56, Buffalo 18.16. Home margin -9.40167. Straight-up Toledo; ATS Toledo -7.5. Source timing caveat: isolated one-day historical availability proxy; target 90-minute lead retained; all reconciled input games included, no 7-day lag at target; Nov 27 admitted as completed history for Dec 5 only; publication vintage not certified; no new training; not independently validated against exact Claude fresh implementation\n\nSCOUT\nOriginal independent December 3 forecast: Toledo 27, Buffalo 23. Home margin -4. ML Toledo; ATS Buffalo +7.5. Frozen 2026-12-03T12:25:59.535303-05:00.\n\nSKINNY\nPregame tactical assessment: Buffalo's running game and possession control against Toledo's defensive front and pass rush. Toledo must avoid predictable third downs and protect the ball; Buffalo must avoid being forced into obvious passing situations. Final MAC availability not verified.\n\nGAME_WITHIN_GAME\nEarlier rematch scouting identified 15 Toledo penalties and three lost fumbles in the first meeting. Reducing those errors and explosive Buffalo rushing plays supports Toledo's rebound case; Buffalo's demonstrated ability to disrupt Toledo's offense remains a counterargument.\n\nHYBRID\nBoth predict Toledo outright, disagree on ATS. Prior 15 penalties and 3 lost fumbles support rebound, but do not establish a new independent SCOUT margin. Buffalo run control and missing final availability maintain uncertainty. Preserve both forecasts; no numerical override.\n\nCOMPONENT_002\nReported FanDuel reference (third-party; exact quote timestamp NOT authenticated): Toledo -7.5 -105. Edge 1.9017 points; uncalibrated P(cover) 54.90%; break-even 51.22%; fair odds -121.73; estimated EV 7.18%; minus 2 percentage points stress EV 3.28%. Original empirical engine and synchronized Pinnacle/Circa consensus not certified. Source https://www.tempoodds.com/games/toledo-rockets-at-buffalo-bulls-2026-12-05\n\nCHET\nPASS — 0 units. MATRIX/SCOUT ATS disagreement or push; final direct quote and personnel certification incomplete; no action regardless. F2 confirms Toledo via A92. Personnel status FINAL_MAC_REPORT_PENDING; source https://kickoffstatus.com/games/2026-12-05-toledo-at-buffalo/. Actual freeze 2026-12-05T11:46:05.938553-05:00 (65 seconds late, before kickoff). Website release authorized by user independently of Claude timing/hash requirements. This is a published no-wager assessment, not a full market certification.",
+      "homepage": {
+        "featured": false,
+        "lock": false
+      },
+      "audit": {
+        "scheduled_freeze": "2026-12-05T11:45:00-05:00",
+        "actual_freeze": "2026-12-05T11:46:05.938553-05:00",
+        "original_record_publish_allowed": false,
+        "release_override": "Explicit user authorization to publish without Claude freeze gate",
+        "market_certified": false,
+        "personnel_certified": false,
+        "source_timing_certified": false
+      }
+    }
+  ]
 }
