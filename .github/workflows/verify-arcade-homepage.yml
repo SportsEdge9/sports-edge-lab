@@ -21,11 +21,11 @@ jobs:
                   return r.read(),str(r.headers.get('Content-Type','')),str(r.headers.get('ETag','')),r.geturl()
           def checks(b):
               s=b.decode('utf8')
-              return dict(revision='ARCADE · PLAYER CARDS R2' in s,logo='pf-approved-banner' in s,photos='assets.nhle.com/mugs/nhl/' in s,nav=bool(re.search(r'</nav><section class="sel-match-panel" aria-label="Featured game">',s)),nav_count=s.count('<nav aria-label="Phenom Watch"'))
+              return dict(revision='ARCADE · PLAYER CARDS R4' in s,logo='pf-approved-banner' in s,photos='assets.nhle.com/mugs/nhl/' in s,nav=bool(re.search(r'</nav><section class="sel-match-panel" aria-label="Featured game">',s)),nav_count=s.count('<nav aria-label="Phenom Watch"'))
           ok=False
-          for i in range(3):
+          for i in range(8):
               try:
-                  b,typ,etag,url=get(base+'?v=fcbcf8f&check='+str(i))
+                  b,typ,etag,url=get(base+'?v=fef0512&check='+str(i))
                   c=checks(b)
                   print('fresh URL',url,typ,etag,hashlib.sha256(b).hexdigest(),c,flush=True)
                   ok=all(c[k] for k in ['revision','logo','photos','nav']) and c['nav_count']==1
@@ -44,3 +44,28 @@ jobs:
               except Exception as e:print('HEADSHOT ERROR',team,pid,repr(e),flush=True)
           if not ok:sys.exit(1)
           PY
+      - name: Verify mobile rendered player cards
+        shell: bash
+        run: |
+          set -e
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --remote-debugging-port=9222 --user-data-dir=/tmp/sel-chrome about:blank >/tmp/chrome.log 2>&1 &
+          node --version
+          cat > /tmp/check.mjs <<'JS'
+          const pause=ms=>new Promise(r=>setTimeout(r,ms));
+          let targets;
+          for(let i=0;i<20;i++){try{targets=await (await fetch('http://127.0.0.1:9222/json/list')).json();break;}catch(e){await pause(500);}}
+          if(!targets)throw Error('Chrome unavailable');
+          const ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
+          await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
+          let id=0;const pending=new Map();
+          ws.onmessage=e=>{const m=JSON.parse(e.data);if(pending.has(m.id)){const [r,j]=pending.get(m.id);pending.delete(m.id);m.error?j(Error(JSON.stringify(m.error))):r(m.result);}};
+          const send=(method,params={})=>new Promise((r,j)=>{const n=++id;pending.set(n,[r,j]);ws.send(JSON.stringify({id:n,method,params}));});
+          await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+          await send('Page.navigate',{url:'https://sportsedge9.github.io/sports-edge-lab/homepage-v14.html?v=fef0512-mobile'});
+          let result;
+          for(let i=0;i<20;i++){await pause(500);const r=await send('Runtime.evaluate',{expression:`(()=>{const els=[...document.querySelectorAll('#sel-prop-finder-rows .pf-row')];const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,right:r.right,w:r.width}};return {rev:document.querySelector('.pf-rev')?.textContent,banner:document.querySelector('.pf-approved-banner img')?.naturalWidth,nav:document.querySelector('.phenom-links')?.nextElementSibling?.getAttribute('aria-label'),rows:els.map(e=>{const p=e.querySelector('.pf-portrait'),n=e.querySelector('.pf-name'),img=p.querySelector('img');return {name:n.innerText,portrait:rect(p),info:rect(n),row:rect(e),grid:getComputedStyle(e).gridTemplateAreas,color:getComputedStyle(n.querySelector('.pf-player')).color,photo:img?.naturalWidth}})}})()`,returnByValue:true});result=r.result.value;if(result?.rows?.length===3&&result.rows.every(x=>x.photo>0))break;}
+          console.log(JSON.stringify(result));
+          if(!result?.rev?.includes('R4')||!result.banner||result.nav!=='Featured game'||result.rows.length!==3||result.rows.some(x=>x.portrait.right>x.info.x||x.info.right>x.row.right+1||x.color!=='rgb(244, 247, 251)'||!x.photo))throw Error('Mobile card validation failed');
+          ws.close();
+          JS
+          node /tmp/check.mjs
