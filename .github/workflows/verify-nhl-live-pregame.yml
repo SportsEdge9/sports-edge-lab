@@ -1,0 +1,43 @@
+name: Verify NHL live pregame panel
+on:
+  push:
+    branches: [nhl-input-recovery-20261205]
+    paths: ['.github/workflows/verify-nhl-live-pregame.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify deployed NHL Live Center on mobile
+        shell: bash
+        run: |
+          set -e
+          google-chrome --headless --no-sandbox --disable-dev-shm-usage --remote-debugging-port=9222 --user-data-dir=/tmp/sel-chrome about:blank >/tmp/chrome.log 2>&1 &
+          cat > /tmp/check.mjs <<'JS'
+          const pause=ms=>new Promise(r=>setTimeout(r,ms));
+          let targets;
+          for(let i=0;i<30;i++){try{targets=await (await fetch('http://127.0.0.1:9222/json/list')).json();break;}catch(e){await pause(500);}}
+          if(!targets)throw Error('Chrome unavailable');
+          const ws=new WebSocket(targets.find(t=>t.type==='page').webSocketDebuggerUrl);
+          await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
+          let id=0;const pending=new Map();
+          ws.onmessage=e=>{const m=JSON.parse(e.data);if(pending.has(m.id)){const [r,j]=pending.get(m.id);pending.delete(m.id);m.error?j(Error(JSON.stringify(m.error))):r(m.result);}};
+          const send=(method,params={})=>new Promise((r,j)=>{const n=++id;pending.set(n,[r,j]);ws.send(JSON.stringify({id:n,method,params}));});
+          const board=await (await fetch('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?dates=20261205&limit=300')).json();
+          const event=board.events.find(e=>e.competitions?.[0]?.competitors?.some(t=>t.homeAway==='away'&&['NJ','NJD'].includes(t.team.abbreviation))&&e.competitions?.[0]?.competitors?.some(t=>t.homeAway==='home'&&t.team.abbreviation==='PIT'));
+          if(!event)throw Error('Expected ESPN game not found');
+          const base='https://sportsedge9.github.io/sports-edge-lab/live-game-center.html';
+          let deployed=false;
+          for(let i=0;i<12;i++){const x=await(await fetch(base+'?verify=2bd7b3b-'+i)).text();if(x.includes('20261205-ICE01')){deployed=true;break;}await pause(4000);}
+          if(!deployed)throw Error('Latest deployment not yet served');
+          await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+          await send('Page.navigate',{url:base+'?sport=NHL&game='+event.id+'&date=2026-12-05&v=ice01'});
+          let result;
+          for(let i=0;i<45;i++){await pause(700);const r=await send('Runtime.evaluate',{expression:`(()=>{const p=document.querySelector('#v14-ice-pregame');if(!p)return null;const box=p.getBoundingClientRect();return {text:p.innerText,width:box.width,scroll:p.scrollWidth,client:p.clientWidth,engines:p.querySelectorAll('.ice-engine-card').length,odds:p.querySelectorAll('.ice-odds tr').length,link:p.querySelector('.ice-report-link')?.href,stats:!!document.querySelector('#v14-compare'),score:!!document.querySelector('.v14-scoreboard'),tab:[...document.querySelectorAll('.v14-tabs a')].map(a=>a.textContent)}})()`,returnByValue:true});result=r.result.value;if(result?.engines===3)break;}
+          console.log('ESPN ID',event.id,'MOBILE',JSON.stringify(result));
+          if(!result||result.engines!==3||result.odds!==2||!result.text.includes('-144')||!result.text.includes('+120')||!result.text.includes('NJD 3–2 PIT')||!result.text.includes('NJD 4–2 PIT')||!result.text.includes('PASS')||!result.link?.includes('2026020467')||!result.stats||!result.score||result.scroll>result.client+2)throw Error('NHL pregame panel validation failed');
+          ws.close();
+          JS
+          node /tmp/check.mjs
