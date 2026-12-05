@@ -21,5 +21,11 @@ jobs:
           const auto=data.ncaaQ4Auto??{};
           const result={httpStatus:response.status,revision:typeof auto.revision==='string'||typeof auto.revision==='number'?String(auto.revision).slice(0,12):null,triggerVerified:auto.trigger==='FIRST_OBSERVED_Q3_0:00',automaticOddsEnabled:data.automaticOddsEnabled===true,metadataVerified:data.ncaaQ4Preflight?.quotaVerified===true};
           console.log(JSON.stringify(result));
+          const base='https://phenom-watch-stage.jyburns9.workers.dev';
+          const read=async path=>{try{const r=await fetch(base+path,{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});return {http:r.status,...(r.ok?await r.json():{})}}catch{return {http:0}}};
+          const [pregame,obs,nfl]=await Promise.all(['/health/ncaa-pregame-ready','/health/cfbd-observation','/health/nfl-ready'].map(read));
+          console.log('PRE_GAME_STATUS '+JSON.stringify({http:pregame.http,revision:pregame.revision,status:pregame.status,attempts:pregame.attempts,maxAttempts:pregame.maxAttempts,latest:pregame.latest,connections:pregame.connections,engines:pregame.engines,q4OddsStatus:pregame.q4OddsStatus,ready:pregame.ready}));
+          console.log('OBSERVATION_STATUS '+JSON.stringify({http:obs.http,status:obs.status,attempts:obs.attempts,maximumAttempts:obs.maximumAttempts,lastAttempt:obs.lastAttempt,lastSuccess:obs.lastSuccess,liveObservations:obs.liveObservations,thirdQuarterObservations:obs.thirdQuarterObservations,exactQ3EndObservations:obs.exactQ3EndObservations,observedQ3ToQ4Transitions:obs.observedQ3ToQ4Transitions,firstQ4SnapVerified:obs.firstQ4SnapVerified}));
+          console.log('NFL_STATUS '+JSON.stringify({http:nfl.http,revision:nfl.revision,providerStatus:nfl.providerStatus,engineStatus:nfl.engineStatus,pregameStatus:nfl.pregameStatus,observationStatus:nfl.observationStatus,monitorWindow:nfl.monitorWindow,ready:nfl.ready,firstSnapVerified:nfl.firstSnapVerified}));
           if(result.revision!=='069'||!result.triggerVerified||!result.automaticOddsEnabled)process.exitCode=1;
           JS
