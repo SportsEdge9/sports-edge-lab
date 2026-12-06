@@ -10,6 +10,13 @@ function nflReports(feed,now=Date.now()){
  if(feed?.schema!=='SEL_NFL_REPORT_V1'||!Array.isArray(feed.reports))throw Error('Invalid NFL report feed');
  return feed.reports.filter(r=>r&&r.sport==='NFL'&&r.synthetic===false&&r.identity_verified===true&&r.embargo_released===true&&['early_prep','pregame','deep_dive','market_check','props','final_review','results'].includes(r.phase)&&[r.game_id,r.away,r.home,r.report].every(text)&&hash(r.freeze_sha256)&&time(r.kickoff)&&time(r.as_of)&&day(r.kickoff)===r.game_date&&Date.parse(r.as_of)<=now&&(r.phase==='results'?Date.parse(r.as_of)>=Date.parse(r.kickoff):Date.parse(r.as_of)<Date.parse(r.kickoff))&&(!r.frozen||['early_prep','pregame','final_review'].includes(r.phase)));
 }
+function nflArchiveReports(feed,edition,now=Date.now()){
+ const zoned=x=>typeof x==='string'&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(x)&&Number.isFinite(Date.parse(x));
+ const nonempty=x=>typeof x==='string'&&x.trim();
+ const et=x=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(x));
+ if(feed?.schema!=='SEL_NFL_ARCHIVED_RESEARCH_V1'||feed.research_only!==true||feed.official_cohort_eligible!==false||feed.source?.schema!=='SEL_NFL_REPORT_V1'||feed.source.research_only!==true||!Array.isArray(feed.source.reports))return [];
+ return feed.source.reports.filter(r=>r&&r.sport==='NFL'&&r.official_cohort_eligible===false&&r.publication_allowed===false&&r.frozen===false&&r.game_date===edition&&['early_prep','pregame','deep_dive','market_check','props','final_review'].includes(r.phase)&&[r.game_id,r.away,r.home,r.report].every(nonempty)&&/^\d+$/.test(String(r.game_id))&&zoned(r.kickoff)&&zoned(r.as_of)&&zoned(r.source_original_forecast_time)&&et(r.kickoff)===edition&&Date.parse(r.source_original_forecast_time)<=Date.parse(r.as_of)&&Date.parse(r.as_of)<Date.parse(r.kickoff)&&Date.parse(r.as_of)<=now).map(r=>({...r,research_only:true,official_cohort_eligible:false,archived_research_display:true}));
+}
 function propValid(p,now=Date.now()){
  if(!p||p.synthetic!==false||p.paper_only!==true||p.identity_verified!==true||p.price_verified!==true||!versions.has(p.engine)||!['NFL','NHL'].includes(p.sport)||!['WAGER','LEAN','VALUE PLAY','PASS'].includes(p.tier)||!['over','under'].includes(p.side)||!hash(p.freeze_sha256)||![p.player_id,p.player,p.team,p.game_id,p.away,p.home,p.market,p.selection,p.book].every(text)||!/^https:\/\//i.test(p.source||'')||![p.kickoff,p.frozen_at,p.quote_time].every(time)||!(Date.parse(p.quote_time)<=Date.parse(p.frozen_at)&&Date.parse(p.frozen_at)<=now&&Date.parse(p.frozen_at)<Date.parse(p.kickoff))||!Number.isFinite(p.line)||Math.abs(p.line%1)!==.5||!Number.isInteger(p.odds)||Math.abs(p.odds)<100||![p.model_p,p.final_p].every(x=>Number.isFinite(x)&&x>0&&x<1)||!Number.isFinite(p.projection)||!Number.isFinite(p.ev))return false;
  const ev=p.final_p*(p.odds>0?p.odds/100:100/-p.odds)-(1-p.final_p);
@@ -79,5 +86,5 @@ function renderProps(target,sport,id,kickoff,away,home){
  }).catch(()=>{status.textContent='Verified selection feed unavailable; no values substituted.';});
  research().then(all=>{if(!section.isConnected)return;const rows=all.filter(r=>matchResearch(r,sport,id,kickoff,away,home));const box=node('div','');box.append(node('h3','PROP MACHINE · Research projections'),node('p','Research only — current personnel and game context not independently verified. Reference lines are not book lines; real price snapshots are not live quotes.'));renderResearchRows(box,rows);section.append(box);}).catch(()=>{if(section.isConnected)section.append(node('p','Research projection feed unavailable.'));});
 }
-root.SEL_PUBLIC_RESEARCH=Object.freeze({nflReports,mergeNFL,propValid,props,renderProps,researchJoin,research,matchResearch,renderResearchRows});
+root.SEL_PUBLIC_RESEARCH=Object.freeze({nflReports,nflArchiveReports,mergeNFL,propValid,props,renderProps,researchJoin,research,matchResearch,renderResearchRows});
 })(window);
