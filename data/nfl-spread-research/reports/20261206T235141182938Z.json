@@ -1,0 +1,361 @@
+{
+  "api_requests_attempted": 6,
+  "archive_key_mode": "domain_separated_api_secret",
+  "captures": [
+    {
+      "actual_window": "T90M",
+      "book_slugs": [
+        "draftkings",
+        "fanduel",
+        "pinnacle"
+      ],
+      "fixture_id": "id1400003171516108",
+      "identity_and_pregame_pass": true,
+      "kickoff": "2026-12-07T01:20:00.000Z",
+      "main_line_markets": [
+        {
+          "book": "draftkings",
+          "book_active": true,
+          "catalog_handicap": 2.5,
+          "market_active": true,
+          "market_id": "14296",
+          "outcomes": [
+            {
+              "active": true,
+              "changedAt": "2026-12-06T17:33:37.076Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "2",
+              "outcome_id": 14297,
+              "priceAmerican": "-104"
+            },
+            {
+              "active": true,
+              "changedAt": "2026-12-06T17:33:37.076Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "1",
+              "outcome_id": 14296,
+              "priceAmerican": "-115"
+            }
+          ],
+          "paired_main": true,
+          "suspended": false
+        },
+        {
+          "book": "fanduel",
+          "book_active": true,
+          "catalog_handicap": 1.5,
+          "market_active": true,
+          "market_id": "14292",
+          "outcomes": [
+            {
+              "active": true,
+              "changedAt": "2026-12-06T23:46:19.039Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "1",
+              "outcome_id": 14292,
+              "priceAmerican": "-114"
+            },
+            {
+              "active": true,
+              "changedAt": "2026-12-06T23:46:19.039Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "2",
+              "outcome_id": 14293,
+              "priceAmerican": "-114"
+            }
+          ],
+          "paired_main": true,
+          "suspended": false
+        },
+        {
+          "book": "pinnacle",
+          "book_active": true,
+          "catalog_handicap": 2.5,
+          "market_active": true,
+          "market_id": "14296",
+          "outcomes": [
+            {
+              "active": true,
+              "changedAt": "2026-12-06T23:25:36.797Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "2",
+              "outcome_id": 14297,
+              "priceAmerican": "104"
+            },
+            {
+              "active": true,
+              "changedAt": "2026-12-06T23:25:36.797Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "1",
+              "outcome_id": 14296,
+              "priceAmerican": "-115"
+            }
+          ],
+          "paired_main": true,
+          "suspended": false
+        }
+      ],
+      "minutes_to_kickoff": 88.24,
+      "orientation": "UNVERIFIED",
+      "participant1": "Pittsburgh Steelers",
+      "participant2": "Houston Texans",
+      "pinnacle_present": true,
+      "receipt": {
+        "bytes": 2295361,
+        "path": "data/raw/oddspapi/2026-12-06/id1400003171516108_20261206T235145596036Z.json.gpg",
+        "received_at": "2026-12-06T23:51:45.596036+00:00",
+        "sha256": "9d51de06e3792d20b15b05086a89b49806071bda5ec74ea319edf756273bdb6b",
+        "storage": "ENCRYPTED_RAW"
+      },
+      "target": "DIAGNOSTIC"
+    },
+    {
+      "actual_window": null,
+      "book_slugs": [
+        "draftkings",
+        "fanduel",
+        "pinnacle"
+      ],
+      "fixture_id": "id1400003171516110",
+      "identity_and_pregame_pass": true,
+      "kickoff": "2026-12-08T01:15:00.000Z",
+      "main_line_markets": [
+        {
+          "book": "draftkings",
+          "book_active": true,
+          "catalog_handicap": -7.0,
+          "market_active": true,
+          "market_id": "14258",
+          "outcomes": [
+            {
+              "active": true,
+              "changedAt": "2026-12-06T10:12:17.612Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "1",
+              "outcome_id": 14258,
+              "priceAmerican": "-107"
+            },
+            {
+              "active": true,
+              "changedAt": "2026-12-06T10:12:17.612Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "2",
+              "outcome_id": 14259,
+              "priceAmerican": "-112"
+            }
+          ],
+          "paired_main": true,
+          "suspended": false
+        },
+        {
+          "book": "draftkings",
+          "book_active": true,
+          "catalog_handicap": -6.0,
+          "market_active": false,
+          "market_id": "14262",
+          "outcomes": [
+            {
+              "active": false,
+              "changedAt": "2026-11-29T18:02:09.039Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "1",
+              "outcome_id": 14262,
+              "priceAmerican": "-109"
+            },
+            {
+              "active": false,
+              "changedAt": "2026-11-29T18:02:09.039Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "2",
+              "outcome_id": 14263,
+              "priceAmerican": "-110"
+            }
+          ],
+          "paired_main": false,
+          "suspended": false
+        },
+        {
+          "book": "fanduel",
+          "book_active": true,
+          "catalog_handicap": -6.5,
+          "market_active": true,
+          "market_id": "14260",
+          "outcomes": [
+            {
+              "active": true,
+              "changedAt": "2026-12-06T10:13:31.565Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "2",
+              "outcome_id": 14261,
+              "priceAmerican": "-104"
+            },
+            {
+              "active": true,
+              "changedAt": "2026-12-06T10:13:31.565Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "1",
+              "outcome_id": 14260,
+              "priceAmerican": "-116"
+            }
+          ],
+          "paired_main": true,
+          "suspended": false
+        },
+        {
+          "book": "pinnacle",
+          "book_active": true,
+          "catalog_handicap": -7.0,
+          "market_active": true,
+          "market_id": "14258",
+          "outcomes": [
+            {
+              "active": true,
+              "changedAt": "2026-12-06T22:45:11.064Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "1",
+              "outcome_id": 14258,
+              "priceAmerican": "-101"
+            },
+            {
+              "active": true,
+              "changedAt": "2026-12-06T22:45:11.064Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "2",
+              "outcome_id": 14259,
+              "priceAmerican": "-111"
+            }
+          ],
+          "paired_main": true,
+          "suspended": false
+        }
+      ],
+      "minutes_to_kickoff": 1523.21,
+      "orientation": "UNVERIFIED",
+      "participant1": "Seattle Seahawks",
+      "participant2": "Dallas Cowboys",
+      "pinnacle_present": true,
+      "receipt": {
+        "bytes": 1853755,
+        "path": "data/raw/oddspapi/2026-12-06/id1400003171516110_20261206T235147375570Z.json.gpg",
+        "received_at": "2026-12-06T23:51:47.375570+00:00",
+        "sha256": "f01bc154e6233cca10739f8857da139befc22aea55f4c0c55ce1d9617fd67d7b",
+        "storage": "ENCRYPTED_RAW"
+      },
+      "target": "DIAGNOSTIC"
+    },
+    {
+      "actual_window": null,
+      "book_slugs": [
+        "draftkings",
+        "fanduel"
+      ],
+      "fixture_id": "id1400003171516112",
+      "identity_and_pregame_pass": true,
+      "kickoff": "2026-12-11T01:15:00.000Z",
+      "main_line_markets": [
+        {
+          "book": "draftkings",
+          "book_active": true,
+          "catalog_handicap": 6.0,
+          "market_active": true,
+          "market_id": "14310",
+          "outcomes": [
+            {
+              "active": true,
+              "changedAt": "2026-12-06T23:22:21.409Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "1",
+              "outcome_id": 14310,
+              "priceAmerican": "-110"
+            },
+            {
+              "active": true,
+              "changedAt": "2026-12-06T23:46:58.926Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "2",
+              "outcome_id": 14311,
+              "priceAmerican": "-110"
+            }
+          ],
+          "paired_main": true,
+          "suspended": false
+        },
+        {
+          "book": "fanduel",
+          "book_active": true,
+          "catalog_handicap": 5.5,
+          "market_active": true,
+          "market_id": "14308",
+          "outcomes": [
+            {
+              "active": true,
+              "changedAt": "2026-12-06T23:46:32.117Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "1",
+              "outcome_id": 14308,
+              "priceAmerican": "-104"
+            },
+            {
+              "active": true,
+              "changedAt": "2026-12-06T23:46:32.117Z",
+              "has_price": true,
+              "mainLine": true,
+              "outcome": "2",
+              "outcome_id": 14309,
+              "priceAmerican": "-116"
+            }
+          ],
+          "paired_main": true,
+          "suspended": false
+        }
+      ],
+      "minutes_to_kickoff": 5843.186,
+      "orientation": "UNVERIFIED",
+      "participant1": "New England Patriots",
+      "participant2": "Minnesota Vikings",
+      "pinnacle_present": false,
+      "receipt": {
+        "bytes": 10368,
+        "path": "data/raw/oddspapi/2026-12-06/id1400003171516112_20261206T235148832549Z.json.gpg",
+        "received_at": "2026-12-06T23:51:48.832549+00:00",
+        "sha256": "e22ad99346d2d3d008fecf2cab75e5dd96c0727be32af3b8e3d1e146856a1400",
+        "storage": "ENCRYPTED_RAW"
+      },
+      "target": "DIAGNOSTIC"
+    }
+  ],
+  "catalog_receipt": {
+    "bytes": 20982344,
+    "path": "data/raw/oddspapi/2026-12-06/markets_20261206T235142363022Z.json.gpg",
+    "received_at": "2026-12-06T23:51:42.363022+00:00",
+    "sha256": "50006bf4acc098544ef62f982c56451e1fb6d4664e5bfff99c2bc1fbf4327765",
+    "storage": "ENCRYPTED_RAW"
+  },
+  "close_definition": "T-10 minutes proxy, not actual closing line",
+  "errors": [],
+  "event": "push",
+  "finished_at": "2026-12-06T23:51:49.026680+00:00",
+  "orientation": "UNVERIFIED: compare participant mapping and handicap on 3 games independently",
+  "quota_charged_calls_attempted": 5,
+  "quota_remaining_at_start": 158,
+  "quota_reserve": 40,
+  "started_at": "2026-12-06T23:51:41.182938+00:00",
+  "status": "DIAGNOSTIC_ONLY"
+}
