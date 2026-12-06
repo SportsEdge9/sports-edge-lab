@@ -8,7 +8,7 @@ const versions=new Set(['SEL Prop Machine v1.1','SEL Prop Machine v1.2','SEL Pro
 const day=x=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(x));
 function nflReports(feed,now=Date.now()){
  if(feed?.schema!=='SEL_NFL_REPORT_V1'||!Array.isArray(feed.reports))throw Error('Invalid NFL report feed');
- return feed.reports.filter(r=>r&&r.sport==='NFL'&&r.synthetic===false&&r.identity_verified===true&&r.embargo_released===true&&['early_prep','pregame','deep_dive','market_check','props','final_review','results'].includes(r.phase)&&[r.game_id,r.away,r.home,r.report].every(text)&&hash(r.freeze_sha256)&&time(r.kickoff)&&time(r.as_of)&&day(r.kickoff)===r.game_date&&Date.parse(r.as_of)<=now&&(r.phase==='results'?Date.parse(r.as_of)>=Date.parse(r.kickoff):Date.parse(r.as_of)<Date.parse(r.kickoff))&&(!r.frozen||['early_prep','pregame'].includes(r.phase)));
+ return feed.reports.filter(r=>r&&r.sport==='NFL'&&r.synthetic===false&&r.identity_verified===true&&r.embargo_released===true&&['early_prep','pregame','deep_dive','market_check','props','final_review','results'].includes(r.phase)&&[r.game_id,r.away,r.home,r.report].every(text)&&hash(r.freeze_sha256)&&time(r.kickoff)&&time(r.as_of)&&day(r.kickoff)===r.game_date&&Date.parse(r.as_of)<=now&&(r.phase==='results'?Date.parse(r.as_of)>=Date.parse(r.kickoff):Date.parse(r.as_of)<Date.parse(r.kickoff))&&(!r.frozen||['early_prep','pregame','final_review'].includes(r.phase)));
 }
 function propValid(p,now=Date.now()){
  if(!p||p.synthetic!==false||p.paper_only!==true||p.identity_verified!==true||p.price_verified!==true||!versions.has(p.engine)||!['NFL','NHL'].includes(p.sport)||!['WAGER','LEAN','VALUE PLAY','PASS'].includes(p.tier)||!['over','under'].includes(p.side)||!hash(p.freeze_sha256)||![p.player_id,p.player,p.team,p.game_id,p.away,p.home,p.market,p.selection,p.book].every(text)||!/^https:\/\//i.test(p.source||'')||![p.kickoff,p.frozen_at,p.quote_time].every(time)||!(Date.parse(p.quote_time)<=Date.parse(p.frozen_at)&&Date.parse(p.frozen_at)<=now&&Date.parse(p.frozen_at)<Date.parse(p.kickoff))||!Number.isFinite(p.line)||Math.abs(p.line%1)!==.5||!Number.isInteger(p.odds)||Math.abs(p.odds)<100||![p.model_p,p.final_p].every(x=>Number.isFinite(x)&&x>0&&x<1)||!Number.isFinite(p.projection)||!Number.isFinite(p.ev))return false;
@@ -17,7 +17,7 @@ function propValid(p,now=Date.now()){
 }
 function mergeNFL(local,pub){
  const out=local.slice(),key=r=>r.game_id+'|'+r.phase+'|'+Date.parse(r.as_of),seen=new Set(local.map(key));
- for(const r of pub){if(seen.has(key(r))||r.frozen&&out.some(x=>x.game_id===r.game_id&&x.frozen))continue;seen.add(key(r));out.push(r);}
+ for(const r of pub){if(seen.has(key(r))||r.frozen&&out.some(x=>x.game_id===r.game_id&&x.phase===r.phase&&x.frozen))continue;seen.add(key(r));out.push(r);}
  return out;
 }
 let propCache=null,cacheAt=0;
