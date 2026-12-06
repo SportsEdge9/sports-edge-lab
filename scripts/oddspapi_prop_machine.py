@@ -33,18 +33,21 @@ def normalize(fixture,payload,cat,league,captured,orientation=None):
     if parse(payload["startTime"])!=parse(fixture["startTime"]):return []
     teams=[fixture["participant1Name"],fixture["participant2Name"]]
     if orientation and sorted([orientation["home"],orientation["away"]])!=sorted(teams):raise ValueError("verified fixture participants mismatch")
-    rows=[]
+    rows=[]; diag=collections.Counter()
     for book,b in payload.get("bookmakerOdds",{}).items():
         if book not in BOOKS or b.get("bookmakerIsActive") is not True or b.get("suspended"):continue
+        diag["allowed_active_books"]+=1
         for mid,m in b.get("markets",{}).items():
             c=cat.get(str(mid),{})
             if c.get("playerProp") is not True or c.get("sportId")!=fixture["sportId"] or m.get("marketActive") is not True:continue
+            diag["active_player_markets"]+=1
             n=c.get("marketName","")
             # Explicit full-game overtime markets only; no milestones or period props.
             prefix="Over Under Player ";suffix=" (incl. overtime)"
             if not(n.startswith(prefix) and n.endswith(suffix)):continue
             market=MAP[league].get(n[len(prefix):-len(suffix)])
             if not market:continue
+            diag["supported_markets"]+=1
             try:point=float(c["handicap"])
             except (ValueError,TypeError,KeyError):continue
             if not math.isfinite(point) or point<0 or (market=="anytime_td" and point!=0.5):continue
@@ -52,16 +55,23 @@ def normalize(fixture,payload,cat,league,captured,orientation=None):
             for oid,o in m.get("outcomes",{}).items():
                 side={"over":"over","under":"under"}.get(outcomes.get(str(oid)))
                 if not side:continue
+                diag["recognized_outcomes"]+=1
                 for pid,p in o.get("players",{}).items():
-                    if p.get("active") is not True or p.get("mainLine") is not True or not p.get("playerName") or p.get("exchangeMeta"):continue
+                    if p.get("active") is not True or not p.get("playerName") or p.get("exchangeMeta"):continue
+                    diag["active_player_sides"]+=1
+                    diag["mainLine_"+str(p.get("mainLine"))]+=1
+                    if p.get("mainLine") is not True:continue
                     try:
                         change=parse(p["changedAt"]);price=int(p["priceAmerican"])
-                        if not 0<=(captured-change).total_seconds()<=7200 or abs(price)<100:continue
+                        if not 0<=(captured-change).total_seconds()<=7200 or abs(price)<100:
+                            diag["stale_or_bad_price"]+=1;continue
+                        diag["fresh_sides"]+=1
                     except (ValueError,KeyError,TypeError):continue
                     rows.append(dict(event_id=str(fixture["fixtureId"]),commence_time=fixture["startTime"],home=orientation["home"] if orientation else None,away=orientation["away"] if orientation else None,participant1=teams[0],participant2=teams[1],book=book,market=market,player=p["playerName"],player_key=norm(p["playerName"]),provider_player_id=str(pid),side=side,point=point,price=price,last_update=iso(change),bookmaker_changed_at=p.get("bookmakerChangedAt"),snapshot_ts=iso(captured),captured_at=iso(captured),provider="OddsPapi",market_id=str(mid),outcome_id=str(oid)))
     # Accept only uniquely matched, same-line two-sided quotes.
     groups=collections.defaultdict(list)
     for r in rows:groups[(r["event_id"],r["book"],r["provider_player_id"],r["market"],r["point"])].append(r)
+    print(league,"normalization diagnostics",json.dumps(diag,sort_keys=True))
     return [r for rs in groups.values() if len(rs)==2 and {x["side"] for x in rs}=={"over","under"} and len({x["player_key"] for x in rs})==1 for r in rs]
 def main():
     a=argparse.ArgumentParser(description=__doc__);a.add_argument("--league",choices=["NFL","NHL"],action="append");a.add_argument("--hours",type=int,default=36);a.add_argument("--max-games",type=int,default=1);a.add_argument("--verified-events",type=pathlib.Path);a.add_argument("--store",type=pathlib.Path);a=a.parse_args()
@@ -69,6 +79,7 @@ def main():
     if bool(a.store)!=bool(a.verified_events):raise SystemExit("private store requires verified event mapping")
     mapping=json.loads(a.verified_events.read_text()) if a.verified_events else {}
     sports=get("sports");cat={str(m["marketId"]):m for m in get("markets")}
+    failed=[]
     for league in a.league or ("NFL","NHL"):
         sport=next((s for s in sports if str(s.get("slug","")).lower() in SPORT[league] or str(s.get("sportName","")).lower() in SPORT[league]),None)
         if not sport:raise SystemExit("sport missing")
@@ -83,9 +94,10 @@ def main():
             time.sleep(2.1)
         counts=collections.Counter(r["market"] for r in rows)
         print(league,"eligible fixtures",len(fs),"paired normalized quote rows",len(rows),"books",len({r["book"] for r in rows}),"markets",json.dumps(counts,sort_keys=True))
-        if not rows:raise SystemExit("BLOCKED: no fresh, paired main-line quotes for "+league)
+        if not rows:failed.append(league);continue
         if a.store:
             path=a.store/league/"snapshots.jsonl";path.parent.mkdir(parents=True,exist_ok=True)
             with path.open("a") as fh:
                 for r in rows:fh.write(json.dumps(r)+"\n")
+    if failed:raise SystemExit("BLOCKED: no fresh paired main-line quotes for "+",".join(failed))
 if __name__=="__main__":main()
