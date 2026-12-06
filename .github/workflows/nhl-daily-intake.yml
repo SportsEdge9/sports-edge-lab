@@ -1,0 +1,78 @@
+name: NHL daily input intake
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nhl-daily-intake.yml','runtime/nhl-intake-request.json']
+permissions:
+  contents: read
+concurrency:
+  group: nhl-daily-intake
+  cancel-in-progress: false
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect current official schedule and results, and MoneyPuck rows
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p intake
+          curl --fail --location --retry 2 --max-time 180 'https://moneypuck.com/moneypuck/playerData/careers/gameByGame/all_teams.csv' -o /tmp/all_teams.csv
+          python - <<'PY'
+          import csv,datetime as dt,json,hashlib,urllib.request,pathlib,collections,concurrent.futures
+          from zoneinfo import ZoneInfo
+          p=pathlib.Path('intake')
+          date=dt.datetime.now(ZoneInfo('America/New_York')).date()
+          season=date.year if date.month>=7 else date.year-1
+          cutoff=int((date-dt.timedelta(days=1)).strftime('%Y%m%d'))
+          def get(path):
+              req=urllib.request.Request('https://api-web.nhle.com/v1/'+path,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=20) as r:return json.load(r)
+          schedule=get('schedule/'+str(date))
+          day=next(x for x in schedule['gameWeek'] if x['date']==str(date))
+          games=[dict(fixture=str(date)+'-'+g['awayTeam']['abbrev']+'-'+g['homeTeam']['abbrev'],game_id=str(g['id']),away=g['awayTeam']['abbrev'],home=g['homeTeam']['abbrev'],puck_drop=g['startTimeUTC'],state=g['gameState'],evidence={'bowman':{},'quotes':[],'props':[]}) for g in day['games'] if g['gameType']==2]
+          (p/'schedule.json').write_text(json.dumps(dict(date=str(date),schedule_source='https://api-web.nhle.com/v1/schedule/'+str(date),games=games),indent=2))
+          with open('/tmp/all_teams.csv',newline='') as f,(p/'teams_current.csv').open('w',newline='') as o:
+              r=csv.DictReader(f);w=csv.DictWriter(o,fieldnames=r.fieldnames);w.writeheader()
+              groups=collections.defaultdict(list);dates=set()
+              for a in r:
+                  if int(a['season'])!=season or int(a['playoffGame'])!=0 or int(a['gameDate'])>cutoff:continue
+                  w.writerow(a);groups[int(a['gameId'])].append(a);dates.add(int(a['gameDate']))
+          if not dates:raise RuntimeError('No current-season team rows')
+          first=dt.datetime.strptime(str(min(dates)),'%Y%m%d').date()
+          days=[first+dt.timedelta(days=i) for i in range((date-first).days)]
+          def finals(d):
+              a=get('score/'+str(d));out=[]
+              for g in a['games']:
+                  if g['gameType']!=2 or g.get('gameDate')!=str(d):continue
+                  if g['gameState'] not in ('OFF','FINAL'):raise RuntimeError('Nonfinal prior game '+str(g['id']))
+                  out.append(dict(gameId=g['id'],gameDate=int(d.strftime('%Y%m%d')),team=g['homeTeam']['abbrev'],opposingTeam=g['awayTeam']['abbrev'],home_score=g['homeTeam']['score'],away_score=g['awayTeam']['score'],shootout=g.get('gameOutcome',{}).get('lastPeriodType')=='SO',source='https://api-web.nhle.com/v1/score/'+str(d)))
+              return out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:results=[g for batch in ex.map(finals,days) for g in batch]
+          aliases={'T.B':'TBL','L.A':'LAK','N.J':'NJD','S.J':'SJS'}
+          ok=set(groups)=={g['gameId'] for g in results} and len(results)==len(groups)
+          for g in results:
+              a=groups.get(g['gameId'],[]);home=[x for x in a if x['situation']=='all' and x['home_or_away']=='HOME']
+              ok=ok and len(a)==10 and len({(x['team'],x['situation']) for x in a})==10 and len(home)==1
+              if len(home)!=1:continue
+              h=home[0];scores=(int(float(h['goalsFor'])),int(float(h['goalsAgainst'])))
+              official=(g['home_score'],g['away_score'])
+              so=(official[0]-int(official[0]>official[1]),official[1]-int(official[1]>official[0]))
+              ok=ok and aliases.get(h['team'],h['team'])==g['team'] and aliases.get(h['opposingTeam'],h['opposingTeam'])==g['opposingTeam'] and (scores==official or g['shootout'] and scores==so)
+          with (p/'official_finals.csv').open('w',newline='') as f:
+              fields=['gameId','gameDate','team','opposingTeam','home_score','away_score','shootout','source'];w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(results)
+          hashes={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in p.iterdir()}
+          receipt=dict(date=str(date),retrieved_at=dt.datetime.now(dt.timezone.utc).isoformat(),season=season,cutoff=max(dates),official_games=len(results),raw_game_ids=len(groups),official_reconciled=bool(ok),hashes=hashes)
+          (p/'receipt.json').write_text(json.dumps(receipt,indent=2));print(receipt)
+          if not ok:raise RuntimeError('Incomplete official reconciliation; preserve previous frozen reports')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nhl-daily-intake
+          path: intake/
+          retention-days: 7
+          if-no-files-found: error
