@@ -1,4 +1,4 @@
-name: Verify corrected Prop Finder mobile and NFL photos
+name: Verify BIG VERN arcade dashboard
 on:
   push:
     branches: [verify-live-browser-20261206]
@@ -15,44 +15,43 @@ jobs:
           const {chromium}=require('playwright');
           (async()=>{
           const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
-          const base='https://sportsedge9.github.io/sports-edge-lab/';
           let failed=false;
           function check(label,ok,details){console.log(JSON.stringify({label,ok,details}));if(!ok)failed=true}
+          const base='https://sportsedge9.github.io/sports-edge-lab/';
           for(const viewport of [{width:390,height:844},{width:1440,height:1000}]){
-          const page=await browser.newPage({viewport});
-          const errors=[];page.on('pageerror',e=>errors.push(e.message));
+          const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
           try{
           let response;
-          for(let i=0;i<15;i++){
-          response=await page.goto(base+'prop-finder.html?audit=520b6a9&attempt='+i,{waitUntil:'domcontentloaded',timeout:30000});
-          if((await response.text()).includes('nfl-portrait-map.json')&&(await page.request.get(base+'data/nfl-portrait-map.json')).ok())break;
+          for(let i=0;i<20;i++){
+          response=await page.goto(base+'big-vern.html?audit=6f5fd51&attempt='+i,{waitUntil:'domcontentloaded',timeout:30000});
+          if((await response.text()).includes('TOP 3 AGREEMENT SIGNALS'))break;
           await page.waitForTimeout(2000);
           }
-          check('revision',response.ok()&&(await response.text()).includes('nfl-portrait-map.json'));
-          await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('records'),{},{timeout:20000});
-          check('records',(await page.locator('#status').innerText()).includes('1357 records'));
-          for(const sport of ['NFL','NHL']){
-          await page.selectOption('#sport',sport);await page.selectOption('#price','priced');
-          await page.locator('#top .card').first().scrollIntoViewIfNeeded();
-          await page.waitForFunction(()=>document.querySelectorAll('#top img').length===6&&[...document.querySelectorAll('#top img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:15000}).catch(()=>{});
-          const images=await page.locator('#top img').evaluateAll(a=>a.map(i=>({alt:i.alt,ok:i.complete&&i.naturalWidth>0})));
-          check(sport+' photos '+viewport.width,images.length===6&&images.every(i=>i.ok),images);
-          const dims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,12).map(e=>e.tagName+'.'+e.className)}));
-          check(sport+' no overflow '+viewport.width,dims.scroll<=dims.width+1,dims);
-          await page.screenshot({path:'prop-'+sport+'-'+viewport.width+'.png',fullPage:true});
-          }
-          await page.fill('#player','Josi');check('search',(await page.locator('#status').innerText()).startsWith('1 records'));
-          await page.locator('.expand').first().click();check('expand',await page.locator('tr.detailrow').first().isVisible());
+          check('revision',response.ok()&&(await response.text()).includes('TOP 3 AGREEMENT SIGNALS'));
+          await page.waitForFunction(()=>document.querySelector('#bv-status')?.textContent.includes('13 of 13'),{},{timeout:20000});
+          check('13 forecasts',await page.locator('#bv-rows tr.data').count()===13);
+          const top=await page.locator('#bv-top .bv-game-title').allTextContents();check('agreement rank',JSON.stringify(top)===JSON.stringify(['PHI @ ARI','CAR @ MIN','GB @ NO']),top);
+          await page.locator('#bv-top').scrollIntoViewIfNeeded();
+          await page.waitForFunction(()=>[...document.querySelectorAll('#bv-top img,.bvhero img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:15000}).catch(()=>{});
+          const imgs=await page.locator('#bv-top img,.bvhero img').evaluateAll(a=>a.map(i=>({alt:i.alt,ok:i.complete&&i.naturalWidth>0})));check('artwork and team logos',imgs.length===7&&imgs.every(i=>i.ok),imgs);
+          await page.waitForFunction(()=>!document.querySelector('#bv-book').textContent.includes('Loading'),{},{timeout:20000}).catch(()=>{});
+          check('book reference separated',await page.locator('#bv-book-note').innerText()!=='');
+          const dims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));check('no overflow',dims.scroll<=dims.width+1,dims);
+          await page.screenshot({path:'big-vern-'+viewport.width+'.png',fullPage:true});
+          await page.fill('#bv-search','Philadelphia');check('search',await page.locator('#bv-rows tr.data').count()===1);
+          await page.locator('#bv-rows .expand').first().click();check('expand',await page.locator('#bv-rows tr.detailrow').first().isVisible());
+          await page.fill('#bv-search','');await page.selectOption('#bv-direction','UNDER');check('under agreement',await page.locator('#bv-rows tr.data').count()===1);
+          await page.selectOption('#bv-direction','');await page.locator('[data-mode="split"]').click();check('split filter',await page.locator('#bv-rows tr.data').count()===6);
+          await page.selectOption('#bv-game','7');check('frozen numbers',JSON.stringify(await Promise.all(['#bv-a','#bv-b','#bv-v'].map(s=>page.locator(s).innerText())))===JSON.stringify(['41.4','38.7','37.5']));
           check('JS errors',errors.length===0,errors);
           }catch(e){check('browser exception',false,String(e));await page.screenshot({path:'error-'+viewport.width+'.png'}).catch(()=>{})}
           await page.close();
-          }
-          await browser.close();if(failed)process.exitCode=1;
+          }await browser.close();if(failed)process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
           node smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: corrected-prop-finder-screenshots
+          name: big-vern-arcade-browser
           path: '*.png'
