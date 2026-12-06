@@ -16,7 +16,7 @@ function fromEvent(e,g,at){
 const cache=new Map();
 async function scoreboard(date){
  const d=new Date(date);if(!Number.isFinite(+d))return [];
- const key=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d).replace(/-/g,'');
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).map(p=>[p.type,p.value]));const key=parts.year+parts.month+parts.day;
  const existing=cache.get(key);if(existing&&Date.now()-existing.at<60000)return existing.promise;
  const promise=(async()=>{const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);try{const response=await fetch(base+'?dates='+encodeURIComponent(key)+'&limit=300',{cache:'no-store',signal:c.signal});if(!response.ok)throw Error('Scoreboard unavailable');const data=await response.json();return {events:Array.isArray(data.events)?data.events:[],at:new Date().toISOString()};}catch(_){return {events:[],at:new Date().toISOString()};}finally{clearTimeout(timer)}})();
  cache.set(key,{at:Date.now(),promise});return promise;
