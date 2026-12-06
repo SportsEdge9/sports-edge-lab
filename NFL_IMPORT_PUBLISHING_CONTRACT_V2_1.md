@@ -1,16 +1,16 @@
-# NFL unified import and publishing — operational contract V2.1
-Effective 2026-12-06 ET. Applies to RUN NFL on every slate, including TNF and MNF.
- 
-## One export, separate trust levels
-Produce one SEL_NFL_REPORT_V1 JSON per ET edition from completed, original pregame reports. Use actual schedule IDs, full team names, exact zoned kickoffs and report timestamps, phase reports, independent engine forecasts, Madden Effect, CHET, and explicit blockers. Never backdate or substitute data. Preserve protected frozen forecasts. Include a unique featured game with score, available Top 5 line ranks, research V2 ML/ATS screens, Prop Machine references and BIG VERN totals where actually available. Include explicit reasons for missing data. Do not fabricate a WAGER, lock, dog, prop, or official cohort admission.
- 
-For unverified research display, use the existing SEL_NFL_RESEARCH_DISPLAY_V2 fields and validator in sel-nfl-unified-import.js; research-only, official_cohort_eligible=false, publication_allowed=false, frozen=false, empty approved picks, official tiers BLOCKED/zero units. A browser import validates against the loaded NFL schedule and saves only to localStorage. Identical reports are skipped; conflicting timestamps and original freeze replacement are rejected. Homepage reads local and public research via the same editionView. 
- 
-## Public publication (separate authorized step)
-A static browser upload does NOT write GitHub or publish to other devices. After explicit authorization to publish research-only display, wrap the validated research-only source unchanged in {schema:"SEL_NFL_ARCHIVED_RESEARCH_V1",research_only:true,official_cohort_eligible:false,source:<original SEL_NFL_REPORT_V1 research-only packet>}. Source must carry research_only=true and official_wagers=0. Use a separate edition file at repository root named nfl-archived-research-YYYYMMDD.json, where YYYYMMDD is the ET game date; no HTML/JS changes per slate. Do not publish mixed dates in an edition. Retain previous editions. Never use this archive to bypass official publication gates. Use nfl-public-reports.json only for verified and authorized official reports; universal-paper-reports-v2.json only for actually qualified, frozen paper entries. Keep research references and cohort entries separate. Use existing Prop Machine public feed for eligible verified prop entries and existing Big Vern feed for frozen research totals; no totals bets or parlays.
- 
-## Mandatory completion gate
-Before publishing, verify schedule identity and kickoff, original phase reports and freezes, report count and every final game, unique feature, line ranks, both ML/ATS directions, props availability, Big Vern actual book/model totals, and data integrity; flag missing inputs. After publication, verify GitHub readback and the deployed homepage and Game Centers: current ET edition, feature, Top 5 predictions (including PASS), Paper Test, Prop Finder, Underdog (qualified or explicit no qualifier), Big Vern, Market Movers (or explicit no verified movement), link destination, no stale/duplicate rows, and no research promotion. Check mobile/browser render. If any item is missing, state PARTIALLY READY or NOT READY, not COMPLETE. Record counts, hashes, timestamps, and remaining blockers. Do not reconstruct pregame decisions after kickoff.
- 
-## 2026-12-06 regression
-Readback source test: 9/9 passed, including December 6 12 NFL matchups/24 market screens, 6 NHL fallback rows, simulated future date (not real forecasts), equivalent ISO duplicates, protected freeze precedence, rejection of unauthorized official tier, missing-date isolation, local-only research visibility, script parsing. Actual next live slate publication and browser rendering still require verification.
+# NFL unified import — V2.2 DIRECT IMPORT
+Effective 2026-12-06 ET. Supersedes V2.1 workflow requirements.
+
+## RUN IMPORT
+One command means use the latest completed NFL JSON for the requested slate, import it directly and publish its already-authorized display data using the existing feeds. Do not rerun NFL engines, reopen evaluation, request routine approvals, require a separate preview, create a new report, or rewrite the website for each slate. A normal RUN IMPORT command authorizes publication of the provided completed report to the existing website within its original classification. Do not require a separate publish command. If no file can be recovered, report that specific missing input once.
+
+Use the existing SEL_NFL_REPORT_V1 JSON and date-independent feed routing. For research-only packets, preserve the source unchanged inside SEL_NFL_ARCHIVED_RESEARCH_V1 (research_only:true, official_cohort_eligible:false, source:original packet), at nfl-archived-research-YYYYMMDD.json for the relevant ET edition. Keep official reports and qualified paper entries in their existing official feeds. Do not promote research into official wagering or paper cohorts.
+
+## Automatic handling, not extra user steps
+Import available valid records and populate Featured Game, Top 5, Paper Test, Prop Finder, Underdog, Lock, Big Vern, Market Movers and Game Centers from existing report fields. Missing optional content is a display note, not a reason to redo the slate or withhold otherwise valid data. Skip identical duplicates. Retain original frozen forecasts and original timestamps. Reject or isolate invalid/conflicting records rather than inventing inputs. Keep essential schema, game identity and data integrity checks internal. Existing runtime may reject an invalid packet; report that specific failure rather than claim success.
+
+Browser upload: choose/paste JSON and press IMPORT REPORTS once. Validation and saving occur in that action. A browser-only upload remains local; direct ChatGPT RUN IMPORT uses the existing GitHub publishing path when available.
+
+After writing, perform one quick readback for the correct edition and report count. Return imported/published counts and any actual exception. No mandatory full browser audit, repeated validation, research review, hash report, or further approval loop. Deployment availability is separate from successful repository publication; do not claim live verification without evidence.
+
+RUN NFL still produces the completed unified JSON from the approved engines. RUN IMPORT is only transport and display, not model execution. Preserve the earlier V2.1 test history in Git.
