@@ -75,8 +75,23 @@ function render(now=Date.now()){if(!root.document)return;const d=root.document, 
  const dog=v.dog;const dm=dog?.research_display.v2.find(m=>m.market==='ML'&&m.american_price>0);section(get('sel-dog-of-day'),'sel-import-v2-dog','Imported underdog research · not a qualified Dog of the Day',dog&&dm?[{r:dog,label:dm.selection+' ML '+signed(dm.american_price),detail:pct(dm.ev)+' estimated EV · unverified research only'}]:[]);
  // Big Vern already has a protected public feed. Imported data is a fallback, not a replacement.
  const totals=get('sel-big-vern-rows');const nativeTotals=totals?.querySelector('a');section(get('sel-big-vern-home'),'sel-import-v2-vern','Imported BIG VERN · frozen research totals',nativeTotals?[]:v.totals.map(({r,b})=>({r,label:r.away+' @ '+r.home,detail:'A '+b.a_v41.toFixed(1)+' · B '+b.b_v41.toFixed(1)+' · book '+b.book.toFixed(1)})),false);
- // Preserve native all-sport ranking; show the exact imported NFL frozen ranking separately.
- section(get('sel-top-5')?.parentElement,'sel-import-v2-top','Imported NFL top five · frozen numerical rankings',v.lines.map(r=>({r,label:r.research_display.line_rank+'. '+r.summary.ats,detail:r.summary.edge_points.toFixed(2)+' point discrepancy · research forecast'})),false);
+ // The NFL import owns its own visible five-line board; never re-rank it against other sports.
+ const parent=get('sel-top-5')?.parentElement?.parentElement;
+ let board=get('sel-import-v2-top');
+ if(!parent||!v.lines.length){board?.remove();}else{
+ const ranked=v.lines.slice(0,5);
+ const fingerprint=JSON.stringify(ranked.map(r=>[r.game_id,r.research_display.line_rank,r.summary.ats,r.summary.edge_points,status(r)]));
+ if(board?.dataset.fingerprint!==fingerprint){
+ board?.remove();board=make('div',null,'sel-native-board');board.id='sel-import-v2-top';board.dataset.fingerprint=fingerprint;board.setAttribute('aria-label','NFL Top 5 Line Predictions');board.style.marginTop='10px';
+ const heading=make('h3','NFL TOP 5 LINE PREDICTIONS');heading.style.cssText='margin:0;padding:10px;color:#ffe15d;background:#101e2b;font-size:15px;letter-spacing:.04em';board.append(heading);
+ for(const r of ranked){
+ const row=make('a',null,'sel-native-row');row.href=link(r);row.setAttribute('data-state','PASS');
+ const logos=make('span','NFL','game-logos');
+ const projection=make('span',r.summary.ats,'game-projection');const detail=make('small',r.summary.edge_points.toFixed(2)+' pts discrepancy');detail.style.display='block';projection.append(detail);
+ row.append(make('span',r.research_display.line_rank+'.','game-rank'),logos,make('span',r.away+' vs '+r.home,'game-match'),projection,make('span',status(r)+'RESEARCH','game-tier'));
+ row.title='Imported pregame numerical ranking · research only · not a qualified wager';board.append(row);}
+ board.append(make('div','Original imported NFL ranking · started games remain visible as archived research.','sel-board-caption'));parent.append(board);
+ }} 
 }
 root.SEL_NFL_UNIFIED_IMPORT=Object.freeze({validateReport,enrich,directPlan,retainPending,installDirectIntake,current,view,render,archiveRows,mergeArchive,loadArchive,ledger,archivePath,editionView:(now=Date.now())=>view(ledger(),now)});
 if(root.document){const run=()=>{try{render()}catch(e){console.warn('SEL unified preview:',e)}};root.addEventListener('pageshow',run);root.addEventListener('storage',e=>{if(e.key===KEY)run()});root.document.addEventListener('DOMContentLoaded',()=>{installDirectIntake();run();root.setInterval(run,2000);loadArchive().then(()=>{run();if(typeof selReportRead==='function'&&typeof selReportFor==='function'){const originalRead=selReportRead,originalFor=selReportFor;selReportRead=function(){return mergeArchive(originalRead());};selReportFor=function(g){return originalFor(g).filter(r=>!archivedRows.includes(r)||Date.parse(r.kickoff)===Date.parse(g.date));};if(typeof renderGameCenter==='function')renderGameCenter();if(typeof state!=='undefined'&&state.selected?.sport==='NFL'){if(state.view==='pregame'&&typeof renderPregame==='function')renderPregame();else if(state.view==='nfl-live'&&typeof renderNFLLive==='function')renderNFLLive(state.selected);else if(state.view==='nfl-final'&&typeof renderNFLFinal==='function')renderNFLFinal(state.selected);}}}).catch(e=>console.warn('NFL archived research unavailable:',e));});}
