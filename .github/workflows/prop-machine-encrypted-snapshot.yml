@@ -1,0 +1,62 @@
+name: Private encrypted Prop Machine live snapshot
+on:
+  push:
+    paths:
+      - '.github/workflows/prop-machine-encrypted-snapshot.yml'
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect and encrypt quote snapshot, no raw public logs
+        env:
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+        run: |
+          python -m pip install -q cryptography
+          python - <<'PY'
+          import sys, json, datetime as dt, os, pathlib, time, gzip, collections
+          from zoneinfo import ZoneInfo
+          from cryptography.hazmat.primitives import serialization, hashes
+          from cryptography.hazmat.primitives.asymmetric import padding
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          sys.path.insert(0,'scripts')
+          import oddspapi_prop_machine as a
+          pub=b"""-----BEGIN PUBLIC KEY-----
+          MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtjT+TaixHp4VY3HDE4Xi
+          8YGoDlK23oP5Btwd81HGtc49aGQov7KvzL/rewosFocSN0yWbWBfr4WC/DtL9hzO
+          gaYf4RheDg40Q8QbVJaMuSLJXFP/Q6uaqxWE1Nl4QPlqgI5u1QjwilSW8CbX/wqh
+          HLAgAjqk/LgBRtA7tVvbiVmPo61x1OTBBY6T+/2OuIgmvUsrWRlTme/CFkMcigHi
+          +Y0INLWXntZrvb8qA7KcijRHoH/W07zTLAdTtxW9Qz+tqvF+Heyd4s/WB+0LOBFD
+          sJzfLDydzhmF4ncwo1uU5BcwIp9us3rRE21xodLqkdsff8K30Xl7wrHjk6gXohMh
+          awIDAQAB
+          -----END PUBLIC KEY-----"""
+          pk=serialization.load_pem_public_key(pub)
+          sports=a.get('sports'); cat={str(m['marketId']):m for m in a.get('markets')}
+          t=a.now(); date=t.astimezone(ZoneInfo('America/New_York')).date()
+          output={'date':str(date),'captured_at':t.isoformat(),'leagues':{}}
+          for league in ['NFL','NHL']:
+              sport=next(s for s in sports if str(s.get('slug','')).lower() in a.SPORT[league] or str(s.get('sportName','')).lower() in a.SPORT[league])
+              fs=a.get('fixtures',sportId=sport['sportId'],statusId=0,hasOdds='true',**{'from':a.iso(t),'to':a.iso(t+dt.timedelta(hours=36))})
+              fs=[f for f in fs if (str(f.get('tournamentName','')).strip().upper()==league or str(f.get('tournamentSlug','')).lower()==league.lower()) and a.parse(f['startTime']).astimezone(ZoneInfo('America/New_York')).date()==date]
+              rows=[]; matched=0
+              for f in sorted(fs,key=lambda x:x['startTime']):
+                  p=a.get('odds',fixtureId=f['fixtureId'],oddsFormat='american',verbosity=3)
+                  rr=a.normalize(f,p,cat,league,a.now())
+                  rows.extend(rr);matched+=bool(rr)
+                  time.sleep(2.1)
+              output['leagues'][league]={'fixture_count':len(fs),'fixtures_with_quotes':matched,'rows':rows}
+              print(league,'fixtures',len(fs),'fixtures with accepted paired quotes',matched,'accepted rows',len(rows))
+          key=AESGCM.generate_key(bit_length=256);nonce=os.urandom(12)
+          out=pathlib.Path('encrypted');out.mkdir()
+          (out/'snapshot.enc').write_bytes(nonce+AESGCM(key).encrypt(nonce,gzip.compress(json.dumps(output,separators=(',',':')).encode()),b'SEL-PM-20261206'))
+          (out/'key.enc').write_bytes(pk.encrypt(key,padding.OAEP(mgf=padding.MGF1(algorithm=hashes.SHA256()),algorithm=hashes.SHA256(),label=None)))
+          print('Encrypted snapshot ready')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-prop-snapshot
+          path: encrypted/
+          retention-days: 1
