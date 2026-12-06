@@ -79,5 +79,5 @@ function renderProps(target,sport,id,kickoff,away,home){
  }).catch(()=>{status.textContent='Verified selection feed unavailable; no values substituted.';});
  research().then(all=>{if(!section.isConnected)return;const rows=all.filter(r=>matchResearch(r,sport,id,kickoff,away,home));const box=node('div','');box.append(node('h3','PROP MACHINE · Research projections'),node('p','Research only — current personnel and game context not independently verified. Reference lines are not book lines; real price snapshots are not live quotes.'));renderResearchRows(box,rows);section.append(box);}).catch(()=>{if(section.isConnected)section.append(node('p','Research projection feed unavailable.'));});
 }
-root.SEL_PUBLIC_RESEARCH=Object.freeze({nflReports,mergeNFL,propValid,renderProps,researchJoin,research,matchResearch,renderResearchRows});
+root.SEL_PUBLIC_RESEARCH=Object.freeze({nflReports,mergeNFL,propValid,props,renderProps,researchJoin,research,matchResearch,renderResearchRows});
 })(window);
