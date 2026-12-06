@@ -121,7 +121,7 @@ function renderV14Feature(g,r,key){
  const consumed=new Set();
  function take(keys){let out={};const match=new Set(keys.map(norm));for(const [k,x] of Object.entries(obj))if(match.has(norm(k))){consumed.add(k);out[k]=x;}let entries=Object.entries(out);return entries.length===1?entries[0][1]:entries.length?out:null;}
  const fA=r?.frozen?.chet3,fB=r?.frozen?.master;
- function forecast(f){return f?{score:f.awayScore!=null&&f.homeScore!=null?g.away+' '+f.awayScore+' – '+f.homeScore+' '+g.home:'Not available',awayWinProbability:f.awayWinProbability,asOf:f.asOf}:null;}
+ function forecast(f){return f?{score:f.awayScore!=null&&f.homeScore!=null?g.away+' '+f.awayScore+' – '+f.homeScore+' '+g.home:'Not available',awayWinProbability:f.awayWinProbability,asOf:Number.isFinite(Date.parse(f.asOf))?displayTime(f.asOf):'Not supplied',scope:f.scope}:null;}
  function playerInfo(p){
   if(!p||typeof p!=='object'||Array.isArray(p))return null;
   let n=p.playerName??p.name??(typeof p.player==='string'?p.player:p.player?.name)??p.skaterName??p.goalieName;
@@ -143,14 +143,43 @@ function renderV14Feature(g,r,key){
  }
  const groups=bow?[['Best Edge / Recommendation',['bestBet','bestEdge','recommendation','selection','pick','decision','status','confidence','rationale']],['Matchup Intelligence',['matchup','matchups','analysis','scouting','keyMatchups','teamAnalysis','deepDive','fiveOnFive','xg','specialTeams']],['Goaltending & Lineup Impact',['goalies','goaltending','lineup','lineups','injuries','personnel','defense','forwardLines']],['Form, Rest & Trends',['form','rest','travel','trends','recentForm','homeAway','coaching','adjustments']],['Risk & Alternative Looks',['risks','risk','concerns','alternatives','lean','leans','market','marketAnalysis','odds','fairOdds','ev']]]:[['Top Prop Selections',['bestBets','topProps','bestProps','recommendation','selections','confidence','status']],['Projection Method & Context',['methodology','model','context','analysis','matchups','lineup','injuries','trends']],['Market & Risk',['market','odds','risk','risks','notes','availability','coverage']]];
  if(bow){card('Independent Model Forecasts',{CHET3:forecast(fA),OriginalMaster:forecast(fB),Hybrid:latestEngine(r,'hybrid')??null});}
- for(const [heading,keys] of groups)card(heading,take(keys));
+ const sec=k=>latestSection(r,k)?.value;
+ const lineup=sec('lineup')??{},ice=sec('ice')??{},market=sec('market')??{},cross=sec('cross')??{},chet=sec('chet')??{},audit=sec('audit')??{};
+ const projections=Array.isArray(ice.projections)?ice.projections:[];
+ const goalieRecords=(Array.isArray(obj.goalies)?obj.goalies:Array.isArray(lineup.goalies)?lineup.goalies:[]).map(p=>{const match=projections.find(x=>x.team===p.team&&x.playerName===p.playerName);return match?{...p,playerId:p.playerId??match.playerId,saveProjection:match.markets?.find(m=>m.market==='Saves')?.projection,projectionStatus:match.status}:p;});
+ const matchup=typeof obj.matchup==='string'?obj.matchup:'';
+ const formMatch=matchup.match(/last\s*10\s*xGD\s+([+-]?\d+(?:\.\d+)?)\s*\/\s*([+-]?\d+(?:\.\d+)?)/i);
+ const formSummary=formMatch?g.away+' '+formMatch[1]+' / '+g.home+' '+formMatch[2]+' — reported last-10 expected-goal differential. '+(Number(formMatch[1])>Number(formMatch[2])?g.away:Number(formMatch[1])<Number(formMatch[2])?g.home:'Neither team')+' has the stronger reported recent differential.':'';
+ const shareMatch=matchup.match(/xGF%\s+([\d.]+),\s*[A-Z]+\s+([\d.]+)/i);
+ const shareSummary=shareMatch?g.away+' '+shareMatch[1]+'% vs '+g.home+' '+shareMatch[2]+'% in reported five-on-five expected-goal share; '+Math.abs(Number(shareMatch[1])-Number(shareMatch[2])).toFixed(2)+' percentage-point separation. A share below 50% indicates being out-chanced on this measure.':'';
+ const unavailable='Not supplied in the frozen scouting report.';
+ if(bow){
+  const summary=r?.publicFinal?.summary??{};
+  const recommendation=take(groups[0][1]);
+  card('Best Edge / Recommendation',{bowmanAssessment:recommendation??'No separate Bowman recommendation supplied',finalReview:chet.decision??summary.decision??'Not supplied',numericalDirection:summary.ml,spreadDirection:summary.pl,confidenceAction:cross.confidenceAction,reason:chet.reason??summary.reason},true);
+  card('Matchup Intelligence',{scouting:take(groups[1][1])??unavailable,fiveOnFiveRead:shareSummary||undefined,gameWithinGame:obj.gameWithinGame??unavailable},true);consumed.add('gameWithinGame');
+  take(groups[2][1]);card('Goaltending & Lineup Impact',{personnel:lineup.personnel??obj.personnel??unavailable,goalieStatus:goalieRecords.map(p=>({team:p.team,player:p.playerName,status:p.status})),goaltendingAnalysis:obj.goaltendingAnalysis??obj.goaltending??unavailable},true);
+  card('Form, Rest & Trends',{reportedRecentForm:formSummary||undefined,scouting:take(groups[3][1])??undefined,restAndTrendEvidence:obj.gameWithinGame?.counterargument??obj.risks??unavailable,dataThrough:audit.teamDataThrough??'Not supplied'},true);
+  card('Risk & Alternative Looks',{scouting:take(groups[4][1])??unavailable,counterargument:cross.counterargument,independentMasterCertified:cross.independentMasterCertified,marketExecutable:cross.marketExecutable},true);
+  const priced=Array.isArray(market.markets)?market.markets:[];
+  if(priced.length)card('Market Context — archived reference prices',priced.map(p=>({selection:p.selection,book:p.book,referenceOdds:p.referenceOdds,modelProbability:Number.isFinite(p.probability)?(100*p.probability).toFixed(1)+'%':undefined,fairOdds:Number.isFinite(p.fairOdds)?Math.round(p.fairOdds):undefined,decision:p.decision,executable:p.executable})),true);
+  const narrative=r?.publicFinal?.report??chet.fullReport;if(narrative){let n=el('section',null,'feature-card feature-wide');n.append(el('h2','Full Pregame Report'));let p=el('p',narrative);p.style.whiteSpace='pre-wrap';n.append(p);grid.append(n);}
+ }else for(const [heading,keys] of groups)card(heading,take(keys));
  const arrays=[], seenPlayers=new Set();
  function collect(x,heading,depth=0){if(depth>7||x==null)return;if(Array.isArray(x)){const players=x.filter(p=>playerInfo(p));const unique=players.filter(p=>{const sig=JSON.stringify(p);if(seenPlayers.has(sig))return false;seenPlayers.add(sig);return true;});if(unique.length)arrays.push([heading,unique]);for(const p of x)if(!playerInfo(p))collect(p,heading,depth+1);return;}if(typeof x==='object'){if(playerInfo(x)){const sig=JSON.stringify(x);if(!seenPlayers.has(sig)){seenPlayers.add(sig);arrays.push([heading,[x]]);}return;}for(const [k,y] of Object.entries(x))collect(y,label(k),depth+1);}}
- collect(value,'Player / Prop Records');
+ if(bow){
+  if(goalieRecords.length)arrays.push(['Goalies — reported starters',goalieRecords]);
+  const supplied=Array.isArray(obj.playersToWatch)?obj.playersToWatch:[];
+  const ranked=[g.away,g.home].flatMap(team=>projections.filter(p=>p.team===team&&p.markets?.some(m=>m.market==='Shots on goal'&&Number.isFinite(m.projection))).sort((a,b)=>b.markets.find(m=>m.market==='Shots on goal').projection-a.markets.find(m=>m.market==='Shots on goal').projection).slice(0,3));
+  if(supplied.length)arrays.push(['Scouted players to watch',supplied]);
+  if(ranked.length)arrays.push(['Top projected shot volume — research only',ranked]);
+  if(Array.isArray(ice.players)&&ice.players.length)arrays.push(['Priced prop research — not official selections',ice.players]);
+  const n=el('section',null,'feature-card feature-wide');n.append(el('h2','Ice Prop Lab'),el('p',projections.length+' imported player projections. Shot-volume leaders below are not betting recommendations. Personnel and market verification remain as supplied.'));n.append(link('View all player projections','nhl-pregame.html?game='+encodeURIComponent(g.id)+'&feature=ice'));grid.append(n);
+ }else collect(value,'Player / Prop Records');
  if(Array.isArray(value)&&value.some(p=>!playerInfo(p)))card('Additional Report Evidence',value.filter(p=>!playerInfo(p)),true);
  if(!bow||arrays.length){let section=el('section',null,'feature-card feature-wide');section.append(el('h2',bow?'Players to Watch':'Player Prop Cards'),el('p',arrays.length?'Imported player records · projections, offered odds and edge appear as supplied.':'No verified player records imported. Player headshots require an NHL player ID and team abbreviation.','feature-empty'));grid.append(section);}
  for(const [heading,arr] of arrays){card(heading,arr.filter(p=>!playerInfo(p)).length?arr.filter(p=>!playerInfo(p)):('Player records below'),true);for(const p of arr)playerCard(p);}
- if(value!=null){const remaining=Object.fromEntries(Object.entries(obj).filter(([k])=>!consumed.has(k)));if(Object.keys(remaining).length)card('Additional Report Evidence',remaining,true);else if(typeof value==='string')card('Full Report Narrative',value,true);}
+ if(value!=null){const remaining=Object.fromEntries(Object.entries(obj).filter(([k])=>!consumed.has(k)&&(!bow||!['playersToWatch','goalies','goaltendingAnalysis'].includes(k))));if(Object.keys(remaining).length)card('Additional Report Evidence',remaining,true);else if(typeof value==='string')card('Full Report Narrative',value,true);}
  if(!v){const c=card('Report Import',null,true);c.append(link('Open NHL Schedule / Import','nhl-schedule.html'));}
  root.append(el('div','SPORTS EDGE LAB · BEYOND THE ODDS · V14 · Imported reports only','feature-footer'));window.scrollTo(0,0);
 }
