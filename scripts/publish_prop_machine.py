@@ -10,12 +10,13 @@ def stamp(x):
     if t.tzinfo is None: raise ValueError("timezone required")
     return t
 def publish(result,meta,old):
-    f=result["frozen"]
+    f=result.get("frozen",result)
     digest=hashlib.sha256(json.dumps({k:v for k,v in f.items() if k not in ("sha256","frozen_at")},sort_keys=True,separators=(",",":")).encode()).hexdigest()
     if digest!=f["sha256"] or f["engine"]!="SEL Prop Machine v1.1" or f["league"] not in ("NFL","NHL"): raise ValueError("invalid frozen engine result")
     if meta.get("synthetic") is not False or meta.get("identity_verified") is not True or "sample" in str(f.get("slate_id","")).lower(): raise ValueError("real verified slate required")
     frozen=stamp(f["frozen_at"])
     if frozen>dt.datetime.now(dt.timezone.utc): raise ValueError("future freeze")
+    if not meta["games"] or any(stamp(g["kickoff"])<=frozen for g in meta["games"].values()): raise ValueError("all slate games must be upcoming at freeze")
     out=[]
     for p in f["picks"]:
         if p["tier"] not in ("WAGER","LEAN") or p["market"] not in LABELS or p["side"] not in ("over","under") or abs(p["line"]%1)!=.5: continue
@@ -24,7 +25,7 @@ def publish(result,meta,old):
         if len(match)!=1: raise ValueError("missing or ambiguous matching quote: "+p["player"])
         q=match[0]; qt=stamp(q["quote_time"]); start=stamp(game["kickoff"])
         if q.get("price_verified") is not True or not q["source"].startswith("https://") or not q.get("player_id") or not qt<=frozen<start or (frozen-qt).total_seconds()>7200 or p["team"] not in (game["away"],game["home"]): raise ValueError("invalid quote, player or game metadata")
-        if not all(math.isfinite(p[k]) for k in ("model_p","final_p","projection","ev","best_price")) or not 0<p["final_p"]<1 or p["ev"]<=0 or abs(p["best_price"])<100: raise ValueError("invalid model result")
+        if not all(math.isfinite(p[k]) for k in ("model_p","final_p","projection","ev","best_price")) or not 0<p["final_p"]<1 or p["ev"]<=0 or abs(p["best_price"])<100 or int(p["best_price"])!=p["best_price"]: raise ValueError("invalid model result")
         sel=(("Anytime TD — Yes" if p["side"]=="over" else "Anytime TD — No") if p["market"]=="anytime_td" else f'{p["side"].upper()} {p["line"]:g} {LABELS[p["market"]]}')
         out.append(dict(sport=f["league"],engine=f["engine"],synthetic=False,paper_only=True,identity_verified=True,price_verified=True,freeze_sha256=digest,frozen_at=f["frozen_at"],game_id=str(p["game_id"]),away=game["away"],home=game["home"],kickoff=game["kickoff"],player=p["player"],player_id=str(q["player_id"]),espn_player_id=q.get("espn_player_id"),team=p["team"],market=p["market"],side=p["side"],line=p["line"],selection=sel,book=p["best_book"],odds=int(p["best_price"]),quote_time=q["quote_time"],source=q["source"],tier=p["tier"],model_p=p["model_p"],final_p=p["final_p"],projection=p["projection"],ev=p["ev"],cautions=p.get("cautions",[])))
     if old.get("schema")!="SEL_PROP_MACHINE_PUBLIC_V1": raise ValueError("invalid existing feed")
