@@ -1,0 +1,48 @@
+name: Prop provider entitlement check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/prop-provider-check.yml'
+permissions:
+  contents: read
+jobs:
+  entitlement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check configured providers without exposing credentials
+        env:
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os, urllib.request, urllib.parse, json
+          from urllib.error import HTTPError
+          def get(url,key):
+              try:
+                  with urllib.request.urlopen(url+'?'+urllib.parse.urlencode({'apiKey':key}),timeout=15) as r:
+                      return r.status,json.load(r)
+              except HTTPError as e:
+                  return e.code,None
+              except Exception:
+                  return 'unreachable',None
+          k=os.environ.get('ODDSPAPI_API_KEY')
+          if not k:
+              print('OddsPapi: secret absent')
+          else:
+              status,obj=get('https://api.oddspapi.io/v4/account',k)
+              print('OddsPapi account HTTP:',status)
+              if isinstance(obj,dict):
+                  active=[x for x in obj.get('subscriptions',[]) if x.get('is_active') is True]
+                  print('Active subscription count:',len(active))
+                  print('Any active prop entitlement:',any(b.get('has_player_props') is True for x in active for b in x.get('bookmakers',{}).values() if isinstance(b,dict)))
+                  print('Active sport IDs:',sorted({i for x in active for i in x.get('sport_ids',[]) if isinstance(i,int)}))
+          k=os.environ.get('ODDS_API_KEY')
+          if not k:
+              print('The Odds API: secret absent')
+          else:
+              status,obj=get('https://api.the-odds-api.com/v4/sports/',k)
+              print('The Odds API sports endpoint HTTP:',status)
+              print('Player-prop entitlement not established by sports endpoint')
+          PY
