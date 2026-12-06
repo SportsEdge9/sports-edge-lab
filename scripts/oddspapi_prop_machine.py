@@ -60,14 +60,15 @@ def normalize(fixture,payload,cat,league,captured,orientation=None):
                     if p.get("active") is not True or not p.get("playerName") or p.get("exchangeMeta"):continue
                     diag["active_player_sides"]+=1
                     diag["mainLine_"+str(p.get("mainLine"))]+=1
-                    if p.get("mainLine") is not True:continue
+                    # OddsPapi can mark every quote false. Preserve exact alternate lines;
+                    # never reinterpret false as a verified main line.
                     try:
                         change=parse(p["changedAt"]);price=int(p["priceAmerican"])
                         if not 0<=(captured-change).total_seconds()<=7200 or abs(price)<100:
                             diag["stale_or_bad_price"]+=1;continue
                         diag["fresh_sides"]+=1
                     except (ValueError,KeyError,TypeError):continue
-                    rows.append(dict(event_id=str(fixture["fixtureId"]),commence_time=fixture["startTime"],home=orientation["home"] if orientation else None,away=orientation["away"] if orientation else None,participant1=teams[0],participant2=teams[1],book=book,market=market,player=p["playerName"],player_key=norm(p["playerName"]),provider_player_id=str(pid),side=side,point=point,price=price,last_update=iso(change),bookmaker_changed_at=p.get("bookmakerChangedAt"),snapshot_ts=iso(captured),captured_at=iso(captured),provider="OddsPapi",market_id=str(mid),outcome_id=str(oid)))
+                    rows.append(dict(event_id=str(fixture["fixtureId"]),commence_time=fixture["startTime"],home=orientation["home"] if orientation else None,away=orientation["away"] if orientation else None,participant1=teams[0],participant2=teams[1],book=book,market=market,player=p["playerName"],player_key=norm(p["playerName"]),provider_player_id=str(pid),side=side,point=point,price=price,last_update=iso(change),bookmaker_changed_at=p.get("bookmakerChangedAt"),snapshot_ts=iso(captured),captured_at=iso(captured),provider="OddsPapi",main_line=p.get("mainLine") is True,line_status="PROVIDER_MAIN" if p.get("mainLine") is True else "ALTERNATE_OR_UNSPECIFIED",market_id=str(mid),outcome_id=str(oid)))
     # Accept only uniquely matched, same-line two-sided quotes.
     groups=collections.defaultdict(list)
     for r in rows:groups[(r["event_id"],r["book"],r["provider_player_id"],r["market"],r["point"])].append(r)
@@ -99,5 +100,5 @@ def main():
             path=a.store/league/"snapshots.jsonl";path.parent.mkdir(parents=True,exist_ok=True)
             with path.open("a") as fh:
                 for r in rows:fh.write(json.dumps(r)+"\n")
-    if failed:raise SystemExit("BLOCKED: no fresh paired main-line quotes for "+",".join(failed))
+    if failed:raise SystemExit("BLOCKED: no fresh paired exact-line quotes for "+",".join(failed))
 if __name__=="__main__":main()
