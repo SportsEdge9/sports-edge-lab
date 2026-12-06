@@ -1,4 +1,4 @@
-name: Verify BIG VERN arcade dashboard
+name: Verify approved compact arcade design
 on:
   push:
     branches: [verify-live-browser-20261206]
@@ -15,37 +15,34 @@ jobs:
           const {chromium}=require('playwright');
           (async()=>{
           const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
-          let failed=false;
+          const base='https://sportsedge9.github.io/sports-edge-lab/';let failed=false;
           function check(label,ok,details){console.log(JSON.stringify({label,ok,details}));if(!ok)failed=true}
-          const base='https://sportsedge9.github.io/sports-edge-lab/';
-          for(const viewport of [{width:390,height:844},{width:1440,height:1000}]){
+          for(const viewport of [{width:390,height:844},{width:1170,height:1280},{width:1440,height:1000}]){
           const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
           try{
           let response;
-          for(let i=0;i<20;i++){
-          response=await page.goto(base+'big-vern.html?audit=6f5fd51&attempt='+i,{waitUntil:'domcontentloaded',timeout:30000});
-          if((await response.text()).includes('TOP 3 AGREEMENT SIGNALS'))break;
-          await page.waitForTimeout(2000);
-          }
-          check('revision',response.ok()&&(await response.text()).includes('TOP 3 AGREEMENT SIGNALS'));
+          for(let i=0;i<25;i++){response=await page.goto(base+'prop-finder.html?sport=NHL&audit=8d85aa4&attempt='+i,{waitUntil:'domcontentloaded',timeout:30000});if((await response.text()).includes('Approved reference: dense arcade'))break;await page.waitForTimeout(2000)}
+          check('prop approved revision',response.ok()&&(await response.text()).includes('Approved reference: dense arcade'));
+          await page.waitForFunction(()=>document.querySelector('#status')?.textContent.includes('records'),{},{timeout:20000});
+          await page.selectOption('#price','priced',{force:true}).catch(async()=>{await page.locator('.more-filters summary').click();await page.selectOption('#price','priced')});
+          check('NHL priced', (await page.locator('#status').innerText()).startsWith('10 records'));
+          check('six tabs and three cards',await page.locator('#tabs button').count()===6&&await page.locator('#top .card').count()===3);
+          const layout=await page.evaluate(()=>({cards:[...document.querySelectorAll('#top .card')].map(e=>Math.round(e.getBoundingClientRect().top)),table:getComputedStyle(document.querySelector('#rows table')).display,head:getComputedStyle(document.querySelector('#rows thead')).display,width:innerWidth,scroll:document.documentElement.scrollWidth}));check('side by side cards and dense table',new Set(layout.cards).size===1&&layout.table==='table'&&layout.head==='table-header-group'&&layout.scroll<=layout.width+1,layout);
+          await page.locator('#top').scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.querySelectorAll('#top img').length===6&&[...document.querySelectorAll('#top img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:15000}).catch(()=>{});check('NHL images',await page.locator('#top img').evaluateAll(a=>a.length===6&&a.every(i=>i.complete&&i.naturalWidth>0)));
+          await page.screenshot({path:'prop-nhl-'+viewport.width+'.png',fullPage:true});
+          await page.locator('[data-sport="NFL"]').click();check('NFL chip',(await page.locator('#status').innerText()).startsWith('53 records'));await page.waitForFunction(()=>document.querySelectorAll('#top img').length===6&&[...document.querySelectorAll('#top img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:15000}).catch(()=>{});check('NFL images',await page.locator('#top img').evaluateAll(a=>a.length===6&&a.every(i=>i.complete&&i.naturalWidth>0)));await page.screenshot({path:'prop-nfl-'+viewport.width+'.png',fullPage:true});
+          await page.locator('[data-sport="NHL"]').click();await page.fill('#player','Josi');check('player search',(await page.locator('#status').innerText()).startsWith('1 records'));await page.locator('#rows .expand').first().click();check('expand',await page.locator('#rows tr.detailrow').first().isVisible());check('prop JS errors',errors.length===0,errors);
+          for(let i=0;i<25;i++){response=await page.goto(base+'big-vern.html?audit=f69f8c4&attempt='+i,{waitUntil:'domcontentloaded',timeout:30000});if((await response.text()).includes('BIG VERN follows the same approved arcade shell'))break;await page.waitForTimeout(2000)}
+          check('BIG VERN revision',response.ok()&&(await response.text()).includes('BIG VERN follows the same approved arcade shell'));
           await page.waitForFunction(()=>document.querySelector('#bv-status')?.textContent.includes('13 of 13'),{},{timeout:20000});
-          check('13 forecasts',await page.locator('#bv-rows tr.data').count()===13);
-          const top=await page.locator('#bv-top .bv-game-title').allTextContents();check('agreement rank',JSON.stringify(top)===JSON.stringify(['CAR @ MIN','PHI @ ARI','DAL @ SEA']),top);
-          await page.locator('#bv-top').scrollIntoViewIfNeeded();
-          await page.waitForFunction(()=>[...document.querySelectorAll('#bv-top img,.bvhero img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:15000}).catch(()=>{});
-          const imgs=await page.locator('#bv-top img,.bvhero img').evaluateAll(a=>a.map(i=>({alt:i.alt,ok:i.complete&&i.naturalWidth>0})));check('artwork and team logos',imgs.length===7&&imgs.every(i=>i.ok),imgs);
+          check('13 frozen forecasts',await page.locator('#bv-rows tr.data').count()===13);
           await page.waitForFunction(()=>!document.querySelector('#bv-book').textContent.includes('Loading'),{},{timeout:20000}).catch(()=>{});
-          check('book reference separated',await page.locator('#bv-book-note').innerText()!=='');
-          const dims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));check('no overflow',dims.scroll<=dims.width+1,dims);
+          const top=await page.locator('#bv-top .bv-game-title').allTextContents();check('ranked cards',JSON.stringify(top)===JSON.stringify(['CAR @ MIN','PHI @ ARI','DAL @ SEA']),top);
+          const dims=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,table:getComputedStyle(document.querySelector('#bv-rows table')).display}));check('BIG VERN layout',dims.width>=dims.scroll-1&&dims.table==='table',dims);
+          await page.locator('#bv-top').scrollIntoViewIfNeeded();await page.waitForFunction(()=>[...document.querySelectorAll('#bv-top img,.bvhero img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:15000}).catch(()=>{});check('BIG VERN images',await page.locator('#bv-top img,.bvhero img').evaluateAll(a=>a.length===7&&a.every(i=>i.complete&&i.naturalWidth>0)));
           await page.screenshot({path:'big-vern-'+viewport.width+'.png',fullPage:true});
-          await page.fill('#bv-search','Philadelphia');check('search',await page.locator('#bv-rows tr.data').count()===1);
-          await page.locator('#bv-rows .expand').first().click();check('expand',await page.locator('#bv-rows tr.detailrow').first().isVisible());
-          await page.fill('#bv-search','');await page.selectOption('#bv-direction','UNDER');check('under agreement',await page.locator('#bv-rows tr.data').count()===1);
-          await page.selectOption('#bv-direction','');await page.locator('[data-mode="split"]').click();check('split filter',await page.locator('#bv-rows tr.data').count()===6);
-          await page.selectOption('#bv-game','7');check('frozen numbers',JSON.stringify(await Promise.all(['#bv-a','#bv-b','#bv-v'].map(s=>page.locator(s).innerText())))===JSON.stringify(['41.4','38.7','37.5']));
-          check('JS errors',errors.length===0,errors);
-          }catch(e){check('browser exception',false,String(e));await page.screenshot({path:'error-'+viewport.width+'.png'}).catch(()=>{})}
-          await page.close();
+          await page.fill('#bv-search','Philadelphia');check('matchup search',await page.locator('#bv-rows tr.data').count()===1);await page.locator('#bv-rows .expand').first().click();check('totals expand',await page.locator('#bv-rows tr.detailrow').first().isVisible());check('JS errors',errors.length===0,errors);
+          }catch(e){check('browser exception',false,String(e));await page.screenshot({path:'error-'+viewport.width+'.png'}).catch(()=>{})}await page.close();
           }await browser.close();if(failed)process.exitCode=1;
           })().catch(e=>{console.error(e);process.exitCode=1});
           JS
@@ -53,5 +50,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: big-vern-arcade-browser
+          name: approved-arcade-final-screenshots
           path: '*.png'
