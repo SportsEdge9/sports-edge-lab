@@ -22,9 +22,9 @@ jobs:
           const page=await browser.newPage({viewport});
           const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE '+m.text())});page.on('requestfailed',r=>console.log('REQUEST FAILED '+r.url()+' '+r.failure()?.errorText));page.on('response',r=>{if(/\.json|sel-public-research/.test(r.url()))console.log('RESPONSE '+r.status()+' '+r.url())});
           try{
-          const response=await page.goto(base+'prop-finder.html?audit=1689e3a',{waitUntil:'domcontentloaded',timeout:30000});
+          const response=await page.goto(base+'prop-finder.html?audit=f661cee',{waitUntil:'domcontentloaded',timeout:30000});
           check('HTTP '+viewport.width,response.ok(),response.status());
-          console.log('HTML '+(await response.text()).slice(0,300));console.log('DASHBOARD '+await page.locator('#top').count());await page.waitForFunction(()=>document.querySelector('#status')&&!document.querySelector('#status').textContent.includes('Loading'),{},{timeout:20000}).catch(()=>{});console.log('STATUS '+await page.locator('#status').textContent());console.log('ERRORS '+JSON.stringify(errors));await page.screenshot({path:'diagnostic-'+viewport.width+'.png'});
+          console.log('HTML '+(await response.text()).slice(0,300));console.log('DASHBOARD '+await page.locator('#top').count());check('corrected revision', (await response.text()).includes('sel-public-research.js?v=4622b92'));await page.waitForFunction(()=>document.querySelector('#status')&&!document.querySelector('#status').textContent.includes('Loading'),{},{timeout:20000}).catch(()=>{});console.log('STATUS '+await page.locator('#status').textContent());console.log('ERRORS '+JSON.stringify(errors));await page.screenshot({path:'diagnostic-'+viewport.width+'.png'});
           let status=await page.locator('#status').innerText();
           check('all research rows',status.includes('1357 records')&&status.includes('63 priced'),status);
           check('approved banner loaded',await page.locator('header img').evaluate(i=>i.complete&&i.naturalWidth>0));
