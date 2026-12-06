@@ -158,7 +158,7 @@ function renderV14Feature(g,r,key){
   const recommendation=take(groups[0][1]);
   card('Best Edge / Recommendation',{bowmanAssessment:recommendation??'No separate Bowman recommendation supplied',finalReview:chet.decision??summary.decision??'Not supplied',numericalDirection:summary.ml,spreadDirection:summary.pl,confidenceAction:cross.confidenceAction,reason:chet.reason??summary.reason},true);
   card('Matchup Intelligence',{scouting:take(groups[1][1])??unavailable,fiveOnFiveRead:shareSummary||undefined,gameWithinGame:obj.gameWithinGame??unavailable},true);consumed.add('gameWithinGame');
-  take(groups[2][1]);card('Goaltending & Lineup Impact',{personnel:lineup.personnel??obj.personnel??unavailable,goalieStatus:goalieRecords.map(p=>({team:p.team,player:p.playerName,status:p.status})),goaltendingAnalysis:obj.goaltendingAnalysis??obj.goaltending??unavailable},true);
+  const goalieScouting=take(groups[2][1]);card('Goaltending & Lineup Impact',{scouting:goalieScouting??undefined,personnel:lineup.personnel??obj.personnel??unavailable,goalieStatus:goalieRecords.map(p=>({team:p.team,player:p.playerName,status:p.status})),goaltendingAnalysis:obj.goaltendingAnalysis??obj.goaltending??unavailable},true);
   card('Form, Rest & Trends',{reportedRecentForm:formSummary||undefined,scouting:take(groups[3][1])??undefined,restAndTrendEvidence:obj.gameWithinGame?.counterargument??obj.risks??unavailable,dataThrough:audit.teamDataThrough??'Not supplied'},true);
   card('Risk & Alternative Looks',{scouting:take(groups[4][1])??unavailable,counterargument:cross.counterargument,independentMasterCertified:cross.independentMasterCertified,marketExecutable:cross.marketExecutable},true);
   const priced=Array.isArray(market.markets)?market.markets:[];
@@ -174,7 +174,7 @@ function renderV14Feature(g,r,key){
   if(supplied.length)arrays.push(['Scouted players to watch',supplied]);
   if(ranked.length)arrays.push(['Top projected shot volume — research only',ranked]);
   if(Array.isArray(ice.players)&&ice.players.length)arrays.push(['Priced prop research — not official selections',ice.players]);
-  const n=el('section',null,'feature-card feature-wide');n.append(el('h2','Ice Prop Lab'),el('p',projections.length+' imported player projections. Shot-volume leaders below are not betting recommendations. Personnel and market verification remain as supplied.'));n.append(link('View all player projections','nhl-pregame.html?game='+encodeURIComponent(g.id)+'&feature=ice'));grid.append(n);
+  const n=el('section',null,'feature-card feature-wide');n.append(el('h2','Ice Prop Lab'),el('p',projections.length+' imported player projections. Shot-volume leaders below are not betting recommendations. Personnel and market verification remain as supplied.'));n.append(link('View all player projections','nhl-pregame.html?game='+encodeURIComponent(g.id)+'&view=ice&v=bowman05'));grid.append(n);
  }else collect(value,'Player / Prop Records');
  if(Array.isArray(value)&&value.some(p=>!playerInfo(p)))card('Additional Report Evidence',value.filter(p=>!playerInfo(p)),true);
  if(!bow||arrays.length){let section=el('section',null,'feature-card feature-wide');section.append(el('h2',bow?'Players to Watch':'Player Prop Cards'),el('p',arrays.length?'Imported player records · projections, offered odds and edge appear as supplied.':'No verified player records imported. Player headshots require an NHL player ID and team abbreviation.','feature-empty'));grid.append(section);}
