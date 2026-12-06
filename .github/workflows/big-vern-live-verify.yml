@@ -1,0 +1,48 @@
+name: Verify BIG VERN live display
+on:
+  push:
+    branches: [big-vern-live-verification-20261205]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check published page and real pregame market feed
+        run: |
+          python - <<'PY'
+          import json, urllib.request, datetime
+          from pathlib import Path
+          def get(url):
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'*/*'})
+              with urllib.request.urlopen(req,timeout=20) as r: return r.read()
+          base='https://sportsedge9.github.io/sports-edge-lab/'
+          for page,markers in [('big-vern.html',['bv-book','bv-game','bv-book-row-12']),('nfl-schedule.html',['sel-big-vern','big-vern-market.js']),('big-vern-market.js',['fromEvent','overUnder'])]:
+              try:
+                  s=get(base+page).decode()
+                  print('PUBLISHED',page,all(m in s for m in markers))
+              except Exception as e: print('PUBLISHED CHECK FAILED',page,str(e))
+          rows=json.loads(Path('data/big-vern-week13.json').read_text())['forecasts']
+          aliases={'WSH':'WAS','JAC':'JAX','GNB':'GB','NOR':'NO','SFO':'SF','TAM':'TB','KAN':'KC','NWE':'NE'}
+          events={}
+          for d in ('20261206','20261207'):
+              try:
+                  data=json.loads(get('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+d+'&limit=300'))
+                  events.update({str(e['id']):e for e in data.get('events',[])})
+                  print('FEED',d,len(data.get('events',[])))
+              except Exception as e: print('FEED FAILED',d,str(e))
+          matched=quoted=0
+          for g in rows:
+              e=events.get(g['espn_id'],{})
+              c=(e.get('competitions') or [{}])[0]
+              teams={t.get('homeAway'):t.get('team',{}).get('abbreviation') for t in c.get('competitors',[])}
+              dt=lambda v:datetime.datetime.fromisoformat(v.replace('Z','+00:00'))
+              ok=bool(e) and aliases.get(teams.get('away'),teams.get('away'))==g['away'] and aliases.get(teams.get('home'),teams.get('home'))==g['home'] and dt(e['date'])==dt(g['kickoff'])
+              if ok: matched+=1
+              quotes=[(o.get('provider',{}).get('name'),o.get('overUnder')) for o in c.get('odds',[]) if o.get('provider',{}).get('name') and isinstance(o.get('overUnder'),(int,float)) and 0<o['overUnder']<150] if ok and e.get('status',{}).get('type',{}).get('state')=='pre' and datetime.datetime.now(datetime.timezone.utc)<dt(g['kickoff']) else []
+              if quotes: quoted+=1
+              print(g['game_id'],'IDENTITY',ok,'PREGAME QUOTES',quotes)
+          print('SUMMARY matched',matched,'quoted',quoted,'of',len(rows))
+          PY
