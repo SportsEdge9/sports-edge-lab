@@ -5056,6 +5056,2111 @@
         }
       },
       "report": "SPORTS EDGE LAB NHL — DAL at VAN\nArchived pregame evaluation completed 2026-12-05T17:44:36.470047+00:00; publication may occur after the scheduled start. Published archived pregame research; not a qualified wager. No post-start information used. The initial Master scout had incidental market exposure and cannot be certified blind retroactively. Executable prices and final personnel unverified; prop probabilities unvalidated.\n\nCHET3: frozen DAL 3 – VAN 2; original winner probability 69.86%. Fresh through Dec 4: DAL 70.27%, unchanged score. Original Master manual 4–2; software review completed; independence unverified. NHL-001A home probability 27.28%. Hybrid shadow retains A, no independent calibration.\n\nBOWMAN'S BEST / GAME WITHIN THE GAME\nDallas PK 89.1 vs Vancouver 58.8; Vancouver 4.42 GA, back-to-back and xGF 39.4.\nCounterargument: Both goalies unconfirmed. Dallas price expensive; Vancouver numerical value contradicts scouting. No reversal solely from EV.\nGoalies: Jake Oettinger / unconfirmed / Kevin Lankinen / unconfirmed (as reported in archived review).\n\nNHL-002/003 — paired reference market prices and experimental valuation (not executable):\nVAN ML +290 | P 29.73% | break-even 25.64% | fair 236.38 | experimental EV 15.94% | PASS 0u\nDAL ML -375 | P 70.27% | break-even 78.95% | fair -236.38 | experimental EV -10.99% | PASS 0u\nVAN +1.5 +112 | P 56.62% | break-even 47.17% | fair -130.52 | experimental EV 20.03% | PASS 0u\nDAL -1.5 -140 | P 43.38% | break-even 58.33% | fair 130.52 | experimental EV -25.63% | PASS 0u\n\nICE PROP LAB — official player historical screening, not predictive probabilities:\nJason Robertson OVER 3.5 SOG: 12/28 season; 6/10 recent; DraftKings 125; Historical screen only; no validated independent probability; PASS\nBrock Boeser OVER 1.5 SOG: 14/31 season; 7/10 recent; price absent; Historical screen only; no validated independent probability; PASS\nWyatt Johnston OVER 2.5 SOG: 15/26 season; 6/10 recent; price absent; Historical screen only; no validated independent probability; PASS\nGoalie saves profiles: Jake Oettinger: 21 starts, avg saves 21.48, last-five avg 26.6; Kevin Lankinen: 9 starts, avg saves 21.33, last-five avg 22.2; no posted save thresholds or verified prices.\n\nCROSS CHECK / CHET FINAL: REINFORCE directional research assessment; PASS 0 units on all markets. Published archived pregame research; not a qualified wager. No post-start information used. The initial Master scout had incidental market exposure and cannot be certified blind retroactively. Executable prices and final personnel unverified; prop probabilities unvalidated. No totals or parlays."
+    },
+    {
+      "sport": "NHL",
+      "phase": "final_review",
+      "embargo_released": true,
+      "synthetic": false,
+      "identity_verified": true,
+      "game_id": "2026020476",
+      "game_date": "2026-12-06",
+      "away": "SJS",
+      "home": "PIT",
+      "kickoff": "2026-12-06T15:00:00-05:00",
+      "as_of": "2026-12-06T17:53:39.490006+00:00",
+      "freeze_sha256": "ad70e3424f78ff1e67d824dab5953a59b83ccf2100f702859d517064e3d03387",
+      "paper_only": true,
+      "wager_gate_passed": false,
+      "summary": {
+        "away_score": 2,
+        "home_score": 3,
+        "ml": "PIT",
+        "pl": "SJS +1.5",
+        "win_probability": 0.5994382337298446,
+        "pl_probability": 0.6372649093,
+        "probability_status": "uncalibrated",
+        "decision": "PASS",
+        "units": 0,
+        "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate."
+      },
+      "homepage": {
+        "featured": false,
+        "lock": false
+      },
+      "engines": {
+        "chet3": {
+          "frozen": {
+            "asOf": "2026-12-06T17:46:44.988377+00:00",
+            "awayScore": 2,
+            "homeScore": 3,
+            "awayWinProbability": 0.4005617662701554,
+            "dataCutoff": "2026-12-05",
+            "scope": "Locked experimental numerical forecast"
+          }
+        },
+        "master": {
+          "frozen": {
+            "asOf": "2026-12-06T17:48:06.274958+00:00",
+            "awayScore": 4,
+            "homeScore": 3,
+            "scope": "Retained nonblind manual scouting; original Master software review executed"
+          },
+          "originalMasterRecordSHA256": "5e3578336edf15d091ced5fe4b787518a2045bed4477aa2d4fd2b2422586d2f0"
+        },
+        "hybrid": {
+          "status": "SHADOW_NOT_VALIDATED",
+          "scope": "ML agreement; retains A, no independent forecast",
+          "refreshedScore": [
+            2,
+            3
+          ],
+          "homeProbability": 0.5994382337298446
+        },
+        "nhl001": {
+          "homeProbability": 0.5916231708699737,
+          "status": "001A_NUMERICAL_SHADOW",
+          "dataCutoff": "2026-12-05"
+        },
+        "nhl002": {
+          "pairedMarkets": [
+            {
+              "selection": "PIT",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": -133,
+              "probability": 0.59943823373,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.5708154506437768,
+              "fairOdds": -149.64938848555676,
+              "edgePercentagePoints": 2.8622783086223236,
+              "estimatedEV": 0.050143672624736846,
+              "stressedEV": 0.015106078639774534,
+              "rulebookScreen": "VALUE PLAY",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 VALUE PLAY research screen only, not an approved wager."
+            },
+            {
+              "selection": "SJS",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": 119,
+              "probability": 0.40056176627,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.4566210045662101,
+              "fairOdds": 149.6493884855567,
+              "edgePercentagePoints": -5.605923829621007,
+              "estimatedEV": -0.1227697318687,
+              "stressedEV": -0.16656973186870005,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "PIT -1.5",
+              "market": "PL",
+              "book": "Circa",
+              "referenceOdds": 173,
+              "probability": 0.3627350907,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.3663003663003663,
+              "fairOdds": 175.6832811709,
+              "edgePercentagePoints": -0.3565275600366291,
+              "estimatedEV": -0.009733202388999995,
+              "stressedEV": -0.06433320238900009,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "SJS +1.5",
+              "market": "PL",
+              "book": "Circa",
+              "referenceOdds": -198,
+              "probability": 0.6372649093,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6644295302013422,
+              "fairOdds": -175.6832811709,
+              "edgePercentagePoints": -2.7164620901342196,
+              "estimatedEV": -0.04088412640707062,
+              "stressedEV": -0.07098513650808069,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            }
+          ],
+          "scope": "Reference valuation, V2 manual rulebook screen"
+        },
+        "nhl003": {
+          "observedAt": "2026-12-06T16:59:00Z",
+          "source": "https://freeodds.com/nhl/",
+          "executableVerified": false,
+          "trueOpeningVerified": false
+        }
+      },
+      "sections": {
+        "rink": {
+          "officialGameID": "2026020476",
+          "scheduledStart": "2026-12-06T15:00:00-05:00",
+          "originalForecast": "2–3",
+          "refreshedWinner": "PIT",
+          "refreshedWinProbability": 0.5994382337298446,
+          "source": "https://www.nhl.com/gamecenter/sjs-pit/2026/12/06/2026020476"
+        },
+        "lineup": {
+          "goalies": [
+            {
+              "team": "SJS",
+              "playerName": "Yaroslav Askarov",
+              "status": "unconfirmed"
+            },
+            {
+              "team": "PIT",
+              "playerName": "Sergei Murashov",
+              "status": "unconfirmed"
+            }
+          ],
+          "personnel": "Full current lineup and injury verification unavailable",
+          "sources": [
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "market": {
+          "markets": [
+            {
+              "selection": "PIT",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": -133,
+              "probability": 0.59943823373,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.5708154506437768,
+              "fairOdds": -149.64938848555676,
+              "edgePercentagePoints": 2.8622783086223236,
+              "estimatedEV": 0.050143672624736846,
+              "stressedEV": 0.015106078639774534,
+              "rulebookScreen": "VALUE PLAY",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 VALUE PLAY research screen only, not an approved wager."
+            },
+            {
+              "selection": "SJS",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": 119,
+              "probability": 0.40056176627,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.4566210045662101,
+              "fairOdds": 149.6493884855567,
+              "edgePercentagePoints": -5.605923829621007,
+              "estimatedEV": -0.1227697318687,
+              "stressedEV": -0.16656973186870005,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "PIT -1.5",
+              "market": "PL",
+              "book": "Circa",
+              "referenceOdds": 173,
+              "probability": 0.3627350907,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.3663003663003663,
+              "fairOdds": 175.6832811709,
+              "edgePercentagePoints": -0.3565275600366291,
+              "estimatedEV": -0.009733202388999995,
+              "stressedEV": -0.06433320238900009,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "SJS +1.5",
+              "market": "PL",
+              "book": "Circa",
+              "referenceOdds": -198,
+              "probability": 0.6372649093,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6644295302013422,
+              "fairOdds": -175.6832811709,
+              "edgePercentagePoints": -2.7164620901342196,
+              "estimatedEV": -0.04088412640707062,
+              "stressedEV": -0.07098513650808069,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            }
+          ],
+          "marketMovers": "11:59 AM ET published comparison; actual executable price and opening movement unverified",
+          "marketSource": "https://freeodds.com/nhl/",
+          "bookTotal": 6.5,
+          "chet3OverProbability": 0.5082224244542808,
+          "totalsV3": "No eligible forecast: confirmed starters and timing gate pending; audit only"
+        },
+        "bowman": {
+          "matchup": "SJS 5v5 xGF% 46.20, PIT 52.72; last10 xGD -0.13/0.00",
+          "risks": "PIT played yesterday; SJS rested; numerical favorite contradicts earlier manual score",
+          "gameWithinGame": {
+            "advantage": "SJS 5v5 xGF% 46.20, PIT 52.72; last10 xGD -0.13/0.00",
+            "counterargument": "PIT played yesterday; SJS rested; numerical favorite contradicts earlier manual score"
+          },
+          "goalies": [
+            {
+              "team": "SJS",
+              "playerName": "Yaroslav Askarov",
+              "status": "unconfirmed"
+            },
+            {
+              "team": "PIT",
+              "playerName": "Sergei Murashov",
+              "status": "unconfirmed"
+            }
+          ],
+          "sources": [
+            "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "ice": {
+          "status": "Prop Machine V1.3 recovered output, research only",
+          "players": [
+            {
+              "playerName": "Mason Marchment",
+              "playerId": "8478975",
+              "team": "SJS",
+              "selection": "Mason Marchment under 1.5 sog",
+              "referenceOdds": 115,
+              "referenceBook": "espnbet",
+              "modelProbability": 0.5064,
+              "stressProbability": 0.4864,
+              "stressEV": 0.0457,
+              "engineTier": "LEAN",
+              "decision": "PASS",
+              "status": "Recovered Prop Machine V1.3 research; price and current role not certified"
+            }
+          ],
+          "projectionCount": 138,
+          "source": "https://github.com/SportsEdge9/sports-edge-lab/blob/main/data/prop-machine-price-research.json"
+        },
+        "cross": {
+          "confidenceAction": "REINFORCE numerical ML direction only",
+          "counterargument": "PIT played yesterday; SJS rested; numerical favorite contradicts earlier manual score",
+          "independentMasterCertified": false,
+          "marketExecutable": false
+        },
+        "chet": {
+          "decision": "PASS",
+          "units": 0,
+          "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.",
+          "rulebookResearch": "PIT -133: VALUE PLAY candidate, EV 5.01%, stress 1.51%"
+        },
+        "audit": {
+          "originalNumericalSHA256": "ad70e3424f78ff1e67d824dab5953a59b83ccf2100f702859d517064e3d03387",
+          "originalMasterSoftwareSHA256": "5e3578336edf15d091ced5fe4b787518a2045bed4477aa2d4fd2b2422586d2f0",
+          "teamDataThrough": "2026-12-05",
+          "teamRecoveryRun": "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+          "allInputsCertified": false,
+          "originalPredictionsPreserved": true,
+          "officialCohortAdmitted": false
+        }
+      },
+      "report": "SPORTS EDGE LAB NHL — SJS at PIT\nResearch report frozen before puck drop. Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.\n\nCHET3 SJS 2–3 PIT; winner PIT 59.94%. NHL-001A home probability 59.16%. Original Master manual 4–3; nonblind. Hybrid ML agreement only.\n\nBowman: SJS 5v5 xGF% 46.20, PIT 52.72; last10 xGD -0.13/0.00. Counterargument: PIT played yesterday; SJS rested; numerical favorite contradicts earlier manual score. Goalies Yaroslav Askarov (unconfirmed) and Sergei Murashov (unconfirmed).\n\nV2 research: PIT -133: VALUE PLAY candidate, EV 5.01%, stress 1.51%.\nProp Machine: 1 priced research candidates; 138 unpriced projections. No official prop selection. V3 totals: no eligible forecast; book total 6.5, audit-only.\nCHET publication status: no approved wager."
+    },
+    {
+      "sport": "NHL",
+      "phase": "final_review",
+      "embargo_released": true,
+      "synthetic": false,
+      "identity_verified": true,
+      "game_id": "2026020477",
+      "game_date": "2026-12-06",
+      "away": "NSH",
+      "home": "STL",
+      "kickoff": "2026-12-06T17:00:00-05:00",
+      "as_of": "2026-12-06T17:53:39.490006+00:00",
+      "freeze_sha256": "d8651f41e9424cc8329fe94be6005c1166fd054a4bcc72b95850e515a6525da2",
+      "paper_only": true,
+      "wager_gate_passed": false,
+      "summary": {
+        "away_score": 2,
+        "home_score": 3,
+        "ml": "STL",
+        "pl": "NSH +1.5",
+        "win_probability": 0.543706016106456,
+        "pl_probability": 0.703845092589,
+        "probability_status": "uncalibrated",
+        "decision": "PASS",
+        "units": 0,
+        "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate."
+      },
+      "homepage": {
+        "featured": false,
+        "lock": false
+      },
+      "engines": {
+        "chet3": {
+          "frozen": {
+            "asOf": "2026-12-06T17:46:44.989261+00:00",
+            "awayScore": 2,
+            "homeScore": 3,
+            "awayWinProbability": 0.45629398389354403,
+            "dataCutoff": "2026-12-05",
+            "scope": "Locked experimental numerical forecast"
+          }
+        },
+        "master": {
+          "frozen": {
+            "asOf": "2026-12-06T17:48:06.452129+00:00",
+            "awayScore": 2,
+            "homeScore": 3,
+            "scope": "Retained nonblind manual scouting; original Master software review executed"
+          },
+          "originalMasterRecordSHA256": "bb800a111e19d1a25dfbbbb4d491be00d14543d26a7ba3ecf841267ac5a3af52"
+        },
+        "hybrid": {
+          "status": "SHADOW_NOT_VALIDATED",
+          "scope": "ML agreement; retains A, no independent forecast",
+          "refreshedScore": [
+            2,
+            3
+          ],
+          "homeProbability": 0.543706016106456
+        },
+        "nhl001": {
+          "homeProbability": 0.5409416192935638,
+          "status": "001A_NUMERICAL_SHADOW",
+          "dataCutoff": "2026-12-05"
+        },
+        "nhl002": {
+          "pairedMarkets": [
+            {
+              "selection": "STL",
+              "market": "ML",
+              "book": "Golden Nugget",
+              "referenceOdds": -150,
+              "probability": 0.543706016106,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6000000000000001,
+              "fairOdds": -119.15695479173934,
+              "edgePercentagePoints": -5.629398389400009,
+              "estimatedEV": -0.09382330649000004,
+              "stressedEV": -0.12715663982333347,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "NSH",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": 137,
+              "probability": 0.456293983894,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.42194092827004215,
+              "fairOdds": 119.15695479173934,
+              "edgePercentagePoints": 3.435305562395785,
+              "estimatedEV": 0.08141674182878011,
+              "stressedEV": 0.034016741828780006,
+              "rulebookScreen": "VALUE PLAY",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 VALUE PLAY research screen only, not an approved wager."
+            },
+            {
+              "selection": "STL -1.5",
+              "market": "PL",
+              "book": "Circa",
+              "referenceOdds": 165,
+              "probability": 0.296154907411,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.37735849056603776,
+              "fairOdds": 237.66112766526368,
+              "edgePercentagePoints": -8.120358315503779,
+              "estimatedEV": -0.21518949536085008,
+              "stressedEV": -0.2681894953608501,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "NSH +1.5",
+              "market": "PL",
+              "book": "BetMGM",
+              "referenceOdds": -185,
+              "probability": 0.703845092589,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6491228070175439,
+              "fairOdds": -237.6611276652636,
+              "edgePercentagePoints": 5.472228557145609,
+              "estimatedEV": 0.0843018993938649,
+              "stressedEV": 0.05349108858305396,
+              "rulebookScreen": "WAGER",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 WAGER research screen only, not an approved wager."
+            }
+          ],
+          "scope": "Reference valuation, V2 manual rulebook screen"
+        },
+        "nhl003": {
+          "observedAt": "2026-12-06T16:59:00Z",
+          "source": "https://freeodds.com/nhl/",
+          "executableVerified": false,
+          "trueOpeningVerified": false
+        }
+      },
+      "sections": {
+        "rink": {
+          "officialGameID": "2026020477",
+          "scheduledStart": "2026-12-06T17:00:00-05:00",
+          "originalForecast": "2–3",
+          "refreshedWinner": "STL",
+          "refreshedWinProbability": 0.543706016106456,
+          "source": "https://www.nhl.com/gamecenter/nsh-stl/2026/12/06/2026020477"
+        },
+        "lineup": {
+          "goalies": [
+            {
+              "team": "NSH",
+              "playerName": "Justus Annunen",
+              "status": "unconfirmed"
+            },
+            {
+              "team": "STL",
+              "playerName": "Joel Hofer",
+              "status": "unconfirmed"
+            }
+          ],
+          "personnel": "Full current lineup and injury verification unavailable",
+          "sources": [
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "market": {
+          "markets": [
+            {
+              "selection": "STL",
+              "market": "ML",
+              "book": "Golden Nugget",
+              "referenceOdds": -150,
+              "probability": 0.543706016106,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6000000000000001,
+              "fairOdds": -119.15695479173934,
+              "edgePercentagePoints": -5.629398389400009,
+              "estimatedEV": -0.09382330649000004,
+              "stressedEV": -0.12715663982333347,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "NSH",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": 137,
+              "probability": 0.456293983894,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.42194092827004215,
+              "fairOdds": 119.15695479173934,
+              "edgePercentagePoints": 3.435305562395785,
+              "estimatedEV": 0.08141674182878011,
+              "stressedEV": 0.034016741828780006,
+              "rulebookScreen": "VALUE PLAY",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 VALUE PLAY research screen only, not an approved wager."
+            },
+            {
+              "selection": "STL -1.5",
+              "market": "PL",
+              "book": "Circa",
+              "referenceOdds": 165,
+              "probability": 0.296154907411,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.37735849056603776,
+              "fairOdds": 237.66112766526368,
+              "edgePercentagePoints": -8.120358315503779,
+              "estimatedEV": -0.21518949536085008,
+              "stressedEV": -0.2681894953608501,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "NSH +1.5",
+              "market": "PL",
+              "book": "BetMGM",
+              "referenceOdds": -185,
+              "probability": 0.703845092589,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6491228070175439,
+              "fairOdds": -237.6611276652636,
+              "edgePercentagePoints": 5.472228557145609,
+              "estimatedEV": 0.0843018993938649,
+              "stressedEV": 0.05349108858305396,
+              "rulebookScreen": "WAGER",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 WAGER research screen only, not an approved wager."
+            }
+          ],
+          "marketMovers": "11:59 AM ET published comparison; actual executable price and opening movement unverified",
+          "marketSource": "https://freeodds.com/nhl/",
+          "bookTotal": 6.5,
+          "chet3OverProbability": 0.4782400122301107,
+          "totalsV3": "No eligible forecast: confirmed starters and timing gate pending; audit only"
+        },
+        "bowman": {
+          "matchup": "NSH 5v5 xGF% 48.34, STL 49.57; last10 xGD 0.30/-0.18",
+          "risks": "NSH recent xG differential better; STL rest advantage",
+          "gameWithinGame": {
+            "advantage": "NSH 5v5 xGF% 48.34, STL 49.57; last10 xGD 0.30/-0.18",
+            "counterargument": "NSH recent xG differential better; STL rest advantage"
+          },
+          "goalies": [
+            {
+              "team": "NSH",
+              "playerName": "Justus Annunen",
+              "status": "unconfirmed"
+            },
+            {
+              "team": "STL",
+              "playerName": "Joel Hofer",
+              "status": "unconfirmed"
+            }
+          ],
+          "sources": [
+            "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "ice": {
+          "status": "Prop Machine V1.3 recovered output, research only",
+          "players": [
+            {
+              "playerName": "Jimmy Snuggerud",
+              "playerId": "8483516",
+              "team": "STL",
+              "selection": "Jimmy Snuggerud under 0.5 points",
+              "referenceOdds": 165,
+              "referenceBook": "draftkings",
+              "modelProbability": 0.4577,
+              "stressProbability": 0.4088,
+              "stressEV": 0.0834,
+              "engineTier": "LEAN",
+              "decision": "PASS",
+              "status": "Recovered Prop Machine V1.3 research; price and current role not certified"
+            },
+            {
+              "playerName": "Roman Josi",
+              "playerId": "8474600",
+              "team": "NSH",
+              "selection": "Roman Josi under 2.5 sog",
+              "referenceOdds": -130,
+              "referenceBook": "espnbet",
+              "modelProbability": 0.5913,
+              "stressProbability": 0.5689,
+              "stressEV": 0.0066,
+              "engineTier": "PASS",
+              "decision": "PASS",
+              "status": "Recovered Prop Machine V1.3 research; price and current role not certified"
+            }
+          ],
+          "projectionCount": 142,
+          "source": "https://github.com/SportsEdge9/sports-edge-lab/blob/main/data/prop-machine-price-research.json"
+        },
+        "cross": {
+          "confidenceAction": "REINFORCE numerical ML direction only",
+          "counterargument": "NSH recent xG differential better; STL rest advantage",
+          "independentMasterCertified": false,
+          "marketExecutable": false
+        },
+        "chet": {
+          "decision": "PASS",
+          "units": 0,
+          "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.",
+          "rulebookResearch": "NSH +137: VALUE PLAY candidate, EV 8.14%, stress 3.40%; NSH +1.5 -185: WAGER candidate, EV 8.43%, stress 5.35%"
+        },
+        "audit": {
+          "originalNumericalSHA256": "d8651f41e9424cc8329fe94be6005c1166fd054a4bcc72b95850e515a6525da2",
+          "originalMasterSoftwareSHA256": "bb800a111e19d1a25dfbbbb4d491be00d14543d26a7ba3ecf841267ac5a3af52",
+          "teamDataThrough": "2026-12-05",
+          "teamRecoveryRun": "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+          "allInputsCertified": false,
+          "originalPredictionsPreserved": true,
+          "officialCohortAdmitted": false
+        }
+      },
+      "report": "SPORTS EDGE LAB NHL — NSH at STL\nResearch report frozen before puck drop. Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.\n\nCHET3 NSH 2–3 STL; winner STL 54.37%. NHL-001A home probability 54.09%. Original Master manual 2–3; nonblind. Hybrid ML agreement only.\n\nBowman: NSH 5v5 xGF% 48.34, STL 49.57; last10 xGD 0.30/-0.18. Counterargument: NSH recent xG differential better; STL rest advantage. Goalies Justus Annunen (unconfirmed) and Joel Hofer (unconfirmed).\n\nV2 research: NSH +137: VALUE PLAY candidate, EV 8.14%, stress 3.40%; NSH +1.5 -185: WAGER candidate, EV 8.43%, stress 5.35%.\nProp Machine: 2 priced research candidates; 142 unpriced projections. No official prop selection. V3 totals: no eligible forecast; book total 6.5, audit-only.\nCHET publication status: no approved wager."
+    },
+    {
+      "sport": "NHL",
+      "phase": "final_review",
+      "embargo_released": true,
+      "synthetic": false,
+      "identity_verified": true,
+      "game_id": "2026020478",
+      "game_date": "2026-12-06",
+      "away": "OTT",
+      "home": "MTL",
+      "kickoff": "2026-12-06T19:00:00-05:00",
+      "as_of": "2026-12-06T17:53:39.490006+00:00",
+      "freeze_sha256": "ff0dad408298f40cb01ec3abdd7f42afac07802487911998d70579cf2e1569b6",
+      "paper_only": true,
+      "wager_gate_passed": false,
+      "summary": {
+        "away_score": 3,
+        "home_score": 2,
+        "ml": "OTT",
+        "pl": "OTT +1.5",
+        "win_probability": 0.5489965532168826,
+        "pl_probability": 0.771290987351,
+        "probability_status": "uncalibrated",
+        "decision": "PASS",
+        "units": 0,
+        "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate."
+      },
+      "homepage": {
+        "featured": false,
+        "lock": false
+      },
+      "engines": {
+        "chet3": {
+          "frozen": {
+            "asOf": "2026-12-06T17:46:44.989535+00:00",
+            "awayScore": 3,
+            "homeScore": 2,
+            "awayWinProbability": 0.5489965532168826,
+            "dataCutoff": "2026-12-05",
+            "scope": "Locked experimental numerical forecast"
+          }
+        },
+        "master": {
+          "frozen": {
+            "asOf": "2026-12-06T17:48:06.616140+00:00",
+            "awayScore": 4,
+            "homeScore": 3,
+            "scope": "Retained nonblind manual scouting; original Master software review executed"
+          },
+          "originalMasterRecordSHA256": "d23818ef2f8201e11f43da08ae3948f475c01dfd987c5a1faf626dc85484ac4c"
+        },
+        "hybrid": {
+          "status": "SHADOW_NOT_VALIDATED",
+          "scope": "ML agreement; retains A, no independent forecast",
+          "refreshedScore": [
+            3,
+            2
+          ],
+          "homeProbability": 0.4510034467831175
+        },
+        "nhl001": {
+          "homeProbability": 0.445523324362456,
+          "status": "001A_NUMERICAL_SHADOW",
+          "dataCutoff": "2026-12-05"
+        },
+        "nhl002": {
+          "pairedMarkets": [
+            {
+              "selection": "MTL",
+              "market": "ML",
+              "book": "DraftKings",
+              "referenceOdds": -112,
+              "probability": 0.451003446783,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.5283018867924528,
+              "fairOdds": 121.72779545987581,
+              "edgePercentagePoints": -7.729844000945285,
+              "estimatedEV": -0.14631490430360727,
+              "stressedEV": -0.18417204716075009,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "OTT",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": 101,
+              "probability": 0.548996553217,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.49751243781094534,
+              "fairOdds": -121.72779545987581,
+              "edgePercentagePoints": 5.148411540605469,
+              "estimatedEV": 0.1034830719661699,
+              "stressedEV": 0.06328307196616989,
+              "rulebookScreen": "WAGER",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 WAGER research screen only, not an approved wager."
+            },
+            {
+              "selection": "MTL -1.5",
+              "market": "PL",
+              "book": "Golden Nugget",
+              "referenceOdds": 220,
+              "probability": 0.228709012649,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.3125,
+              "fairOdds": 337.2368138962242,
+              "edgePercentagePoints": -8.3790987351,
+              "estimatedEV": -0.2681311595231999,
+              "stressedEV": -0.33213115952319994,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "OTT +1.5",
+              "market": "PL",
+              "book": "BetMGM",
+              "referenceOdds": -250,
+              "probability": 0.771290987351,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.7142857142857143,
+              "fairOdds": -337.2368138962242,
+              "edgePercentagePoints": 5.700527306528569,
+              "estimatedEV": 0.07980738229139983,
+              "stressedEV": 0.051807382291399806,
+              "rulebookScreen": "WAGER",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 WAGER research screen only, not an approved wager."
+            }
+          ],
+          "scope": "Reference valuation, V2 manual rulebook screen"
+        },
+        "nhl003": {
+          "observedAt": "2026-12-06T16:59:00Z",
+          "source": "https://freeodds.com/nhl/",
+          "executableVerified": false,
+          "trueOpeningVerified": false
+        }
+      },
+      "sections": {
+        "rink": {
+          "officialGameID": "2026020478",
+          "scheduledStart": "2026-12-06T19:00:00-05:00",
+          "originalForecast": "3–2",
+          "refreshedWinner": "OTT",
+          "refreshedWinProbability": 0.5489965532168826,
+          "source": "https://www.nhl.com/gamecenter/ott-mtl/2026/12/06/2026020478"
+        },
+        "lineup": {
+          "goalies": [
+            {
+              "team": "OTT",
+              "playerName": "Samuel Ersson",
+              "status": "likely"
+            },
+            {
+              "team": "MTL",
+              "playerName": "Jakub Dobes",
+              "status": "confirmed"
+            }
+          ],
+          "personnel": "Full current lineup and injury verification unavailable",
+          "sources": [
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "market": {
+          "markets": [
+            {
+              "selection": "MTL",
+              "market": "ML",
+              "book": "DraftKings",
+              "referenceOdds": -112,
+              "probability": 0.451003446783,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.5283018867924528,
+              "fairOdds": 121.72779545987581,
+              "edgePercentagePoints": -7.729844000945285,
+              "estimatedEV": -0.14631490430360727,
+              "stressedEV": -0.18417204716075009,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "OTT",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": 101,
+              "probability": 0.548996553217,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.49751243781094534,
+              "fairOdds": -121.72779545987581,
+              "edgePercentagePoints": 5.148411540605469,
+              "estimatedEV": 0.1034830719661699,
+              "stressedEV": 0.06328307196616989,
+              "rulebookScreen": "WAGER",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 WAGER research screen only, not an approved wager."
+            },
+            {
+              "selection": "MTL -1.5",
+              "market": "PL",
+              "book": "Golden Nugget",
+              "referenceOdds": 220,
+              "probability": 0.228709012649,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.3125,
+              "fairOdds": 337.2368138962242,
+              "edgePercentagePoints": -8.3790987351,
+              "estimatedEV": -0.2681311595231999,
+              "stressedEV": -0.33213115952319994,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "OTT +1.5",
+              "market": "PL",
+              "book": "BetMGM",
+              "referenceOdds": -250,
+              "probability": 0.771290987351,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.7142857142857143,
+              "fairOdds": -337.2368138962242,
+              "edgePercentagePoints": 5.700527306528569,
+              "estimatedEV": 0.07980738229139983,
+              "stressedEV": 0.051807382291399806,
+              "rulebookScreen": "WAGER",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 WAGER research screen only, not an approved wager."
+            }
+          ],
+          "marketMovers": "11:59 AM ET published comparison; actual executable price and opening movement unverified",
+          "marketSource": "https://freeodds.com/nhl/",
+          "bookTotal": 5.5,
+          "chet3OverProbability": null,
+          "totalsV3": "No eligible forecast: confirmed starters and timing gate pending; audit only"
+        },
+        "bowman": {
+          "matchup": "OTT 5v5 xGF% 55.18, MTL 51.93; last10 xGD 0.37/0.31",
+          "risks": "Both goalies have weak reported save percentages; MTL recent xG positive",
+          "gameWithinGame": {
+            "advantage": "OTT 5v5 xGF% 55.18, MTL 51.93; last10 xGD 0.37/0.31",
+            "counterargument": "Both goalies have weak reported save percentages; MTL recent xG positive"
+          },
+          "goalies": [
+            {
+              "team": "OTT",
+              "playerName": "Samuel Ersson",
+              "status": "likely"
+            },
+            {
+              "team": "MTL",
+              "playerName": "Jakub Dobes",
+              "status": "confirmed"
+            }
+          ],
+          "sources": [
+            "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "ice": {
+          "status": "Prop Machine V1.3 recovered output, research only",
+          "players": [],
+          "projectionCount": 134,
+          "source": "https://github.com/SportsEdge9/sports-edge-lab/blob/main/data/prop-machine-price-research.json"
+        },
+        "cross": {
+          "confidenceAction": "REINFORCE numerical ML direction only",
+          "counterargument": "Both goalies have weak reported save percentages; MTL recent xG positive",
+          "independentMasterCertified": false,
+          "marketExecutable": false
+        },
+        "chet": {
+          "decision": "PASS",
+          "units": 0,
+          "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.",
+          "rulebookResearch": "OTT +101: WAGER candidate, EV 10.35%, stress 6.33%; OTT +1.5 -250: WAGER candidate, EV 7.98%, stress 5.18%"
+        },
+        "audit": {
+          "originalNumericalSHA256": "ff0dad408298f40cb01ec3abdd7f42afac07802487911998d70579cf2e1569b6",
+          "originalMasterSoftwareSHA256": "d23818ef2f8201e11f43da08ae3948f475c01dfd987c5a1faf626dc85484ac4c",
+          "teamDataThrough": "2026-12-05",
+          "teamRecoveryRun": "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+          "allInputsCertified": false,
+          "originalPredictionsPreserved": true,
+          "officialCohortAdmitted": false
+        }
+      },
+      "report": "SPORTS EDGE LAB NHL — OTT at MTL\nResearch report frozen before puck drop. Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.\n\nCHET3 OTT 3–2 MTL; winner OTT 54.90%. NHL-001A home probability 44.55%. Original Master manual 4–3; nonblind. Hybrid ML agreement only.\n\nBowman: OTT 5v5 xGF% 55.18, MTL 51.93; last10 xGD 0.37/0.31. Counterargument: Both goalies have weak reported save percentages; MTL recent xG positive. Goalies Samuel Ersson (likely) and Jakub Dobes (confirmed).\n\nV2 research: OTT +101: WAGER candidate, EV 10.35%, stress 6.33%; OTT +1.5 -250: WAGER candidate, EV 7.98%, stress 5.18%.\nProp Machine: 0 priced research candidates; 134 unpriced projections. No official prop selection. V3 totals: no eligible forecast; book total 5.5, audit-only.\nCHET publication status: no approved wager."
+    },
+    {
+      "sport": "NHL",
+      "phase": "final_review",
+      "embargo_released": true,
+      "synthetic": false,
+      "identity_verified": true,
+      "game_id": "2026020479",
+      "game_date": "2026-12-06",
+      "away": "EDM",
+      "home": "CHI",
+      "kickoff": "2026-12-06T19:00:00-05:00",
+      "as_of": "2026-12-06T17:53:39.490006+00:00",
+      "freeze_sha256": "305354af4fa4c2261417b666440c7deb675330bb51824378deda08c971c66003",
+      "paper_only": true,
+      "wager_gate_passed": false,
+      "summary": {
+        "away_score": 3,
+        "home_score": 2,
+        "ml": "EDM",
+        "pl": "CHI +1.5",
+        "win_probability": 0.6068133512816771,
+        "pl_probability": 0.639693760813,
+        "probability_status": "uncalibrated",
+        "decision": "PASS",
+        "units": 0,
+        "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate."
+      },
+      "homepage": {
+        "featured": true,
+        "lock": false
+      },
+      "engines": {
+        "chet3": {
+          "frozen": {
+            "asOf": "2026-12-06T17:46:44.989803+00:00",
+            "awayScore": 3,
+            "homeScore": 2,
+            "awayWinProbability": 0.6068133512816771,
+            "dataCutoff": "2026-12-05",
+            "scope": "Locked experimental numerical forecast"
+          }
+        },
+        "master": {
+          "frozen": {
+            "asOf": "2026-12-06T17:48:06.838406+00:00",
+            "awayScore": 4,
+            "homeScore": 2,
+            "scope": "Retained nonblind manual scouting; original Master software review executed"
+          },
+          "originalMasterRecordSHA256": "26599ba3973c945889f3c261e265fffa3ba2be60e985edbbca36c8ed5e93f954"
+        },
+        "hybrid": {
+          "status": "SHADOW_NOT_VALIDATED",
+          "scope": "ML agreement; retains A, no independent forecast",
+          "refreshedScore": [
+            3,
+            2
+          ],
+          "homeProbability": 0.3931866487183229
+        },
+        "nhl001": {
+          "homeProbability": 0.3800382338088932,
+          "status": "001A_NUMERICAL_SHADOW",
+          "dataCutoff": "2026-12-05"
+        },
+        "nhl002": {
+          "pairedMarkets": [
+            {
+              "selection": "CHI",
+              "market": "ML",
+              "book": "DraftKings",
+              "referenceOdds": 180,
+              "probability": 0.393186648718,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.35714285714285715,
+              "fairOdds": 154.33213545285372,
+              "edgePercentagePoints": 3.6043791575142867,
+              "estimatedEV": 0.10092261641040001,
+              "stressedEV": 0.04492261641039996,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "EDM",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": -200,
+              "probability": 0.606813351282,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6666666666666666,
+              "fairOdds": -154.33213545285372,
+              "edgePercentagePoints": -5.985331538466665,
+              "estimatedEV": -0.08977997307700003,
+              "stressedEV": -0.11977997307700006,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "CHI +1.5",
+              "market": "PL",
+              "book": "BetMGM",
+              "referenceOdds": -135,
+              "probability": 0.639693760813,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.574468085106383,
+              "fairOdds": -177.54168294626646,
+              "edgePercentagePoints": 6.522567570661697,
+              "estimatedEV": 0.11354099104485194,
+              "stressedEV": 0.07872617623003708,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "EDM -1.5",
+              "market": "PL",
+              "book": "Circa",
+              "referenceOdds": 125,
+              "probability": 0.360306239187,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.4444444444444444,
+              "fairOdds": 177.54168294626646,
+              "edgePercentagePoints": -8.413820525744441,
+              "estimatedEV": -0.18931096182925,
+              "stressedEV": -0.23431096182925004,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            }
+          ],
+          "scope": "Reference valuation, V2 manual rulebook screen"
+        },
+        "nhl003": {
+          "observedAt": "2026-12-06T16:59:00Z",
+          "source": "https://freeodds.com/nhl/",
+          "executableVerified": false,
+          "trueOpeningVerified": false
+        }
+      },
+      "sections": {
+        "rink": {
+          "officialGameID": "2026020479",
+          "scheduledStart": "2026-12-06T19:00:00-05:00",
+          "originalForecast": "3–2",
+          "refreshedWinner": "EDM",
+          "refreshedWinProbability": 0.6068133512816771,
+          "source": "https://www.nhl.com/gamecenter/edm-chi/2026/12/06/2026020479"
+        },
+        "lineup": {
+          "goalies": [
+            {
+              "team": "EDM",
+              "playerName": "Devon Levi",
+              "status": "likely"
+            },
+            {
+              "team": "CHI",
+              "playerName": "Spencer Knight",
+              "status": "likely"
+            }
+          ],
+          "personnel": "Full current lineup and injury verification unavailable",
+          "sources": [
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "market": {
+          "markets": [
+            {
+              "selection": "CHI",
+              "market": "ML",
+              "book": "DraftKings",
+              "referenceOdds": 180,
+              "probability": 0.393186648718,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.35714285714285715,
+              "fairOdds": 154.33213545285372,
+              "edgePercentagePoints": 3.6043791575142867,
+              "estimatedEV": 0.10092261641040001,
+              "stressedEV": 0.04492261641039996,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "EDM",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": -200,
+              "probability": 0.606813351282,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6666666666666666,
+              "fairOdds": -154.33213545285372,
+              "edgePercentagePoints": -5.985331538466665,
+              "estimatedEV": -0.08977997307700003,
+              "stressedEV": -0.11977997307700006,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "CHI +1.5",
+              "market": "PL",
+              "book": "BetMGM",
+              "referenceOdds": -135,
+              "probability": 0.639693760813,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.574468085106383,
+              "fairOdds": -177.54168294626646,
+              "edgePercentagePoints": 6.522567570661697,
+              "estimatedEV": 0.11354099104485194,
+              "stressedEV": 0.07872617623003708,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "EDM -1.5",
+              "market": "PL",
+              "book": "Circa",
+              "referenceOdds": 125,
+              "probability": 0.360306239187,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.4444444444444444,
+              "fairOdds": 177.54168294626646,
+              "edgePercentagePoints": -8.413820525744441,
+              "estimatedEV": -0.18931096182925,
+              "stressedEV": -0.23431096182925004,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            }
+          ],
+          "marketMovers": "11:59 AM ET published comparison; actual executable price and opening movement unverified",
+          "marketSource": "https://freeodds.com/nhl/",
+          "bookTotal": 6.5,
+          "chet3OverProbability": 0.4605450124588647,
+          "totalsV3": "No eligible forecast: confirmed starters and timing gate pending; audit only"
+        },
+        "bowman": {
+          "matchup": "EDM 5v5 xGF% 47.44, CHI 41.95; last10 xGD -0.22/-0.72",
+          "risks": "EDM better special teams; expensive ML and lower cover probability",
+          "gameWithinGame": {
+            "advantage": "EDM 5v5 xGF% 47.44, CHI 41.95; last10 xGD -0.22/-0.72",
+            "counterargument": "EDM better special teams; expensive ML and lower cover probability"
+          },
+          "goalies": [
+            {
+              "team": "EDM",
+              "playerName": "Devon Levi",
+              "status": "likely"
+            },
+            {
+              "team": "CHI",
+              "playerName": "Spencer Knight",
+              "status": "likely"
+            }
+          ],
+          "sources": [
+            "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "ice": {
+          "status": "Prop Machine V1.3 recovered output, research only",
+          "players": [],
+          "projectionCount": 130,
+          "source": "https://github.com/SportsEdge9/sports-edge-lab/blob/main/data/prop-machine-price-research.json"
+        },
+        "cross": {
+          "confidenceAction": "REINFORCE numerical ML direction only",
+          "counterargument": "EDM better special teams; expensive ML and lower cover probability",
+          "independentMasterCertified": false,
+          "marketExecutable": false
+        },
+        "chet": {
+          "decision": "PASS",
+          "units": 0,
+          "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.",
+          "rulebookResearch": "No supported V2 candidate"
+        },
+        "audit": {
+          "originalNumericalSHA256": "305354af4fa4c2261417b666440c7deb675330bb51824378deda08c971c66003",
+          "originalMasterSoftwareSHA256": "26599ba3973c945889f3c261e265fffa3ba2be60e985edbbca36c8ed5e93f954",
+          "teamDataThrough": "2026-12-05",
+          "teamRecoveryRun": "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+          "allInputsCertified": false,
+          "originalPredictionsPreserved": true,
+          "officialCohortAdmitted": false
+        }
+      },
+      "report": "SPORTS EDGE LAB NHL — EDM at CHI\nResearch report frozen before puck drop. Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.\n\nCHET3 EDM 3–2 CHI; winner EDM 60.68%. NHL-001A home probability 38.00%. Original Master manual 4–2; nonblind. Hybrid ML agreement only.\n\nBowman: EDM 5v5 xGF% 47.44, CHI 41.95; last10 xGD -0.22/-0.72. Counterargument: EDM better special teams; expensive ML and lower cover probability. Goalies Devon Levi (likely) and Spencer Knight (likely).\n\nV2 research: No supported V2 candidate.\nProp Machine: 0 priced research candidates; 130 unpriced projections. No official prop selection. V3 totals: no eligible forecast; book total 6.5, audit-only.\nCHET publication status: no approved wager."
+    },
+    {
+      "sport": "NHL",
+      "phase": "final_review",
+      "embargo_released": true,
+      "synthetic": false,
+      "identity_verified": true,
+      "game_id": "2026020480",
+      "game_date": "2026-12-06",
+      "away": "WPG",
+      "home": "ANA",
+      "kickoff": "2026-12-06T20:00:00-05:00",
+      "as_of": "2026-12-06T17:53:39.490006+00:00",
+      "freeze_sha256": "351998c705ddd86040bc87ba30dc168ef2e6faa694ff875e0da1e55f8567a751",
+      "paper_only": true,
+      "wager_gate_passed": false,
+      "summary": {
+        "away_score": 4,
+        "home_score": 3,
+        "ml": "WPG",
+        "pl": "WPG +1.5",
+        "win_probability": 0.5052720981517997,
+        "pl_probability": 0.731269993544,
+        "probability_status": "uncalibrated",
+        "decision": "PASS",
+        "units": 0,
+        "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate."
+      },
+      "homepage": {
+        "featured": false,
+        "lock": false
+      },
+      "engines": {
+        "chet3": {
+          "frozen": {
+            "asOf": "2026-12-06T17:46:44.990143+00:00",
+            "awayScore": 4,
+            "homeScore": 3,
+            "awayWinProbability": 0.5052720981517997,
+            "dataCutoff": "2026-12-05",
+            "scope": "Locked experimental numerical forecast"
+          }
+        },
+        "master": {
+          "frozen": {
+            "asOf": "2026-12-06T17:48:06.998058+00:00",
+            "awayScore": 3,
+            "homeScore": 4,
+            "scope": "Retained nonblind manual scouting; original Master software review executed"
+          },
+          "originalMasterRecordSHA256": "721fa065eacce5f6a375e55ca0b0ed7a8cdf7badab272cf105ba08683242c86f"
+        },
+        "hybrid": {
+          "status": "SHADOW_NOT_VALIDATED",
+          "scope": "ML agreement; retains A, no independent forecast",
+          "refreshedScore": [
+            4,
+            3
+          ],
+          "homeProbability": 0.49472790184820026
+        },
+        "nhl001": {
+          "homeProbability": 0.48806023487297573,
+          "status": "001A_NUMERICAL_SHADOW",
+          "dataCutoff": "2026-12-05"
+        },
+        "nhl002": {
+          "pairedMarkets": [
+            {
+              "selection": "ANA",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": -138,
+              "probability": 0.494727901848,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.5798319327731092,
+              "fairOdds": 102.13131223539513,
+              "edgePercentagePoints": -8.51040309251092,
+              "estimatedEV": -0.146773618552,
+              "stressedEV": -0.18126637217518848,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "WPG",
+              "market": "ML",
+              "book": "BetMGM",
+              "referenceOdds": 125,
+              "probability": 0.505272098152,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.4444444444444444,
+              "fairOdds": -102.13131223539513,
+              "edgePercentagePoints": 6.082765370755561,
+              "estimatedEV": 0.13686222084200006,
+              "stressedEV": 0.09186222084200013,
+              "rulebookScreen": "VALUE PLAY",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 VALUE PLAY research screen only, not an approved wager."
+            },
+            {
+              "selection": "ANA -1.5",
+              "market": "PL",
+              "book": "Circa",
+              "referenceOdds": 165,
+              "probability": 0.268730006456,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.37735849056603776,
+              "fairOdds": 272.12070702038744,
+              "edgePercentagePoints": -10.862848411003778,
+              "estimatedEV": -0.2878654828916001,
+              "stressedEV": -0.3408654828916,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "WPG +1.5",
+              "market": "PL",
+              "book": "Golden Nugget",
+              "referenceOdds": -180,
+              "probability": 0.731269993544,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6428571428571428,
+              "fairOdds": -272.12070702038744,
+              "edgePercentagePoints": 8.841285068685723,
+              "estimatedEV": 0.13753110106844457,
+              "stressedEV": 0.10641998995733326,
+              "rulebookScreen": "WAGER",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 WAGER research screen only, not an approved wager."
+            }
+          ],
+          "scope": "Reference valuation, V2 manual rulebook screen"
+        },
+        "nhl003": {
+          "observedAt": "2026-12-06T16:59:00Z",
+          "source": "https://freeodds.com/nhl/",
+          "executableVerified": false,
+          "trueOpeningVerified": false
+        }
+      },
+      "sections": {
+        "rink": {
+          "officialGameID": "2026020480",
+          "scheduledStart": "2026-12-06T20:00:00-05:00",
+          "originalForecast": "4–3",
+          "refreshedWinner": "WPG",
+          "refreshedWinProbability": 0.5052720981517997,
+          "source": "https://www.nhl.com/gamecenter/wpg-ana/2026/12/06/2026020480"
+        },
+        "lineup": {
+          "goalies": [
+            {
+              "team": "WPG",
+              "playerName": "Stuart Skinner",
+              "status": "unconfirmed"
+            },
+            {
+              "team": "ANA",
+              "playerName": "Lukas Dostal",
+              "status": "unconfirmed"
+            }
+          ],
+          "personnel": "Full current lineup and injury verification unavailable",
+          "sources": [
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "market": {
+          "markets": [
+            {
+              "selection": "ANA",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": -138,
+              "probability": 0.494727901848,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.5798319327731092,
+              "fairOdds": 102.13131223539513,
+              "edgePercentagePoints": -8.51040309251092,
+              "estimatedEV": -0.146773618552,
+              "stressedEV": -0.18126637217518848,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "WPG",
+              "market": "ML",
+              "book": "BetMGM",
+              "referenceOdds": 125,
+              "probability": 0.505272098152,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.4444444444444444,
+              "fairOdds": -102.13131223539513,
+              "edgePercentagePoints": 6.082765370755561,
+              "estimatedEV": 0.13686222084200006,
+              "stressedEV": 0.09186222084200013,
+              "rulebookScreen": "VALUE PLAY",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 VALUE PLAY research screen only, not an approved wager."
+            },
+            {
+              "selection": "ANA -1.5",
+              "market": "PL",
+              "book": "Circa",
+              "referenceOdds": 165,
+              "probability": 0.268730006456,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.37735849056603776,
+              "fairOdds": 272.12070702038744,
+              "edgePercentagePoints": -10.862848411003778,
+              "estimatedEV": -0.2878654828916001,
+              "stressedEV": -0.3408654828916,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "WPG +1.5",
+              "market": "PL",
+              "book": "Golden Nugget",
+              "referenceOdds": -180,
+              "probability": 0.731269993544,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6428571428571428,
+              "fairOdds": -272.12070702038744,
+              "edgePercentagePoints": 8.841285068685723,
+              "estimatedEV": 0.13753110106844457,
+              "stressedEV": 0.10641998995733326,
+              "rulebookScreen": "WAGER",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 WAGER research screen only, not an approved wager."
+            }
+          ],
+          "marketMovers": "11:59 AM ET published comparison; actual executable price and opening movement unverified",
+          "marketSource": "https://freeodds.com/nhl/",
+          "bookTotal": 6.5,
+          "chet3OverProbability": 0.5464326945772648,
+          "totalsV3": "No eligible forecast: confirmed starters and timing gate pending; audit only"
+        },
+        "bowman": {
+          "matchup": "WPG 5v5 xGF% 48.38, ANA 46.14; last10 xGD -0.02/-0.11",
+          "risks": "WPG back-to-back; ANA rest and Gauthier scoring",
+          "gameWithinGame": {
+            "advantage": "WPG 5v5 xGF% 48.38, ANA 46.14; last10 xGD -0.02/-0.11",
+            "counterargument": "WPG back-to-back; ANA rest and Gauthier scoring"
+          },
+          "goalies": [
+            {
+              "team": "WPG",
+              "playerName": "Stuart Skinner",
+              "status": "unconfirmed"
+            },
+            {
+              "team": "ANA",
+              "playerName": "Lukas Dostal",
+              "status": "unconfirmed"
+            }
+          ],
+          "sources": [
+            "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "ice": {
+          "status": "Prop Machine V1.3 recovered output, research only",
+          "players": [
+            {
+              "playerName": "Jackson LaCombe",
+              "playerId": "8481605",
+              "team": "ANA",
+              "selection": "Jackson LaCombe over 0.5 points",
+              "referenceOdds": -125,
+              "referenceBook": "betmgm",
+              "modelProbability": 0.5912,
+              "stressProbability": 0.5697,
+              "stressEV": 0.0255,
+              "engineTier": "LEAN",
+              "decision": "PASS",
+              "status": "Recovered Prop Machine V1.3 research; price and current role not certified"
+            },
+            {
+              "playerName": "Leo Carlsson",
+              "playerId": "8484153",
+              "team": "ANA",
+              "selection": "Leo Carlsson over 0.5 assists",
+              "referenceOdds": 110,
+              "referenceBook": "betmgm",
+              "modelProbability": 0.5053,
+              "stressProbability": 0.4882,
+              "stressEV": 0.0252,
+              "engineTier": "LEAN",
+              "decision": "PASS",
+              "status": "Recovered Prop Machine V1.3 research; price and current role not certified"
+            },
+            {
+              "playerName": "Beckett Sennecke",
+              "playerId": "8484762",
+              "team": "ANA",
+              "selection": "Beckett Sennecke under 2.5 sog",
+              "referenceOdds": -115,
+              "referenceBook": "draftkings",
+              "modelProbability": 0.5568,
+              "stressProbability": 0.5312,
+              "stressEV": -0.0068,
+              "engineTier": "PASS",
+              "decision": "PASS",
+              "status": "Recovered Prop Machine V1.3 research; price and current role not certified"
+            },
+            {
+              "playerName": "Leo Carlsson",
+              "playerId": "8484153",
+              "team": "ANA",
+              "selection": "Leo Carlsson under 2.5 sog",
+              "referenceOdds": -182,
+              "referenceBook": "betmgm",
+              "modelProbability": 0.6491,
+              "stressProbability": 0.6355,
+              "stressEV": -0.0153,
+              "engineTier": "PASS",
+              "decision": "PASS",
+              "status": "Recovered Prop Machine V1.3 research; price and current role not certified"
+            },
+            {
+              "playerName": "Mikael Granlund",
+              "playerId": "8475798",
+              "team": "ANA",
+              "selection": "Mikael Granlund over 1.5 sog",
+              "referenceOdds": -161,
+              "referenceBook": "betmgm",
+              "modelProbability": 0.6142,
+              "stressProbability": 0.6044,
+              "stressEV": -0.0203,
+              "engineTier": "PASS",
+              "decision": "PASS",
+              "status": "Recovered Prop Machine V1.3 research; price and current role not certified"
+            },
+            {
+              "playerName": "Beckett Sennecke",
+              "playerId": "8484762",
+              "team": "ANA",
+              "selection": "Beckett Sennecke over 0.5 assists",
+              "referenceOdds": 125,
+              "referenceBook": "betmgm",
+              "modelProbability": 0.4527,
+              "stressProbability": 0.4311,
+              "stressEV": -0.0301,
+              "engineTier": "PASS",
+              "decision": "PASS",
+              "status": "Recovered Prop Machine V1.3 research; price and current role not certified"
+            },
+            {
+              "playerName": "Dawson Mercer",
+              "playerId": "8482110",
+              "team": "WPG",
+              "selection": "Dawson Mercer under 0.5 points",
+              "referenceOdds": -180,
+              "referenceBook": "draftkings",
+              "modelProbability": 0.6008,
+              "stressProbability": 0.6093,
+              "stressEV": -0.0522,
+              "engineTier": "PASS",
+              "decision": "PASS",
+              "status": "Recovered Prop Machine V1.3 research; price and current role not certified"
+            }
+          ],
+          "projectionCount": 138,
+          "source": "https://github.com/SportsEdge9/sports-edge-lab/blob/main/data/prop-machine-price-research.json"
+        },
+        "cross": {
+          "confidenceAction": "REINFORCE numerical ML direction only",
+          "counterargument": "WPG back-to-back; ANA rest and Gauthier scoring",
+          "independentMasterCertified": false,
+          "marketExecutable": false
+        },
+        "chet": {
+          "decision": "PASS",
+          "units": 0,
+          "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.",
+          "rulebookResearch": "WPG +125: VALUE PLAY candidate, EV 13.69%, stress 9.19%; WPG +1.5 -180: WAGER candidate, EV 13.75%, stress 10.64%"
+        },
+        "audit": {
+          "originalNumericalSHA256": "351998c705ddd86040bc87ba30dc168ef2e6faa694ff875e0da1e55f8567a751",
+          "originalMasterSoftwareSHA256": "721fa065eacce5f6a375e55ca0b0ed7a8cdf7badab272cf105ba08683242c86f",
+          "teamDataThrough": "2026-12-05",
+          "teamRecoveryRun": "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+          "allInputsCertified": false,
+          "originalPredictionsPreserved": true,
+          "officialCohortAdmitted": false
+        }
+      },
+      "report": "SPORTS EDGE LAB NHL — WPG at ANA\nResearch report frozen before puck drop. Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.\n\nCHET3 WPG 4–3 ANA; winner WPG 50.53%. NHL-001A home probability 48.81%. Original Master manual 3–4; nonblind. Hybrid ML agreement only.\n\nBowman: WPG 5v5 xGF% 48.38, ANA 46.14; last10 xGD -0.02/-0.11. Counterargument: WPG back-to-back; ANA rest and Gauthier scoring. Goalies Stuart Skinner (unconfirmed) and Lukas Dostal (unconfirmed).\n\nV2 research: WPG +125: VALUE PLAY candidate, EV 13.69%, stress 9.19%; WPG +1.5 -180: WAGER candidate, EV 13.75%, stress 10.64%.\nProp Machine: 7 priced research candidates; 138 unpriced projections. No official prop selection. V3 totals: no eligible forecast; book total 6.5, audit-only.\nCHET publication status: no approved wager."
+    },
+    {
+      "sport": "NHL",
+      "phase": "final_review",
+      "embargo_released": true,
+      "synthetic": false,
+      "identity_verified": true,
+      "game_id": "2026020481",
+      "game_date": "2026-12-06",
+      "away": "BUF",
+      "home": "SEA",
+      "kickoff": "2026-12-06T20:00:00-05:00",
+      "as_of": "2026-12-06T17:53:39.490006+00:00",
+      "freeze_sha256": "a69c74df4fbd5e70989e97ec8c59b195acc6523bd373b3b849e038cc53803dcd",
+      "paper_only": true,
+      "wager_gate_passed": false,
+      "summary": {
+        "away_score": 3,
+        "home_score": 2,
+        "ml": "BUF",
+        "pl": "SEA +1.5",
+        "win_probability": 0.5467776498658214,
+        "pl_probability": 0.701436519112,
+        "probability_status": "uncalibrated",
+        "decision": "PASS",
+        "units": 0,
+        "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate."
+      },
+      "homepage": {
+        "featured": false,
+        "lock": false
+      },
+      "engines": {
+        "chet3": {
+          "frozen": {
+            "asOf": "2026-12-06T17:46:44.990528+00:00",
+            "awayScore": 3,
+            "homeScore": 2,
+            "awayWinProbability": 0.5467776498658214,
+            "dataCutoff": "2026-12-05",
+            "scope": "Locked experimental numerical forecast"
+          }
+        },
+        "master": {
+          "frozen": {
+            "asOf": "2026-12-06T17:48:07.149457+00:00",
+            "awayScore": 3,
+            "homeScore": 2,
+            "scope": "Retained nonblind manual scouting; original Master software review executed"
+          },
+          "originalMasterRecordSHA256": "9a90ca6d5950e8d831af51a5b618f7d6b4a1c27aa04dedef844915c4d6f64550"
+        },
+        "hybrid": {
+          "status": "SHADOW_NOT_VALIDATED",
+          "scope": "ML agreement; retains A, no independent forecast",
+          "refreshedScore": [
+            3,
+            2
+          ],
+          "homeProbability": 0.4532223501341785
+        },
+        "nhl001": {
+          "homeProbability": 0.4434658511272248,
+          "status": "001A_NUMERICAL_SHADOW",
+          "dataCutoff": "2026-12-05"
+        },
+        "nhl002": {
+          "pairedMarkets": [
+            {
+              "selection": "SEA",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": 144,
+              "probability": 0.453222350134,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.4098360655737705,
+              "fairOdds": 120.64225202140614,
+              "edgePercentagePoints": 4.338628456022947,
+              "estimatedEV": 0.10586253432695991,
+              "stressedEV": 0.05706253432695996,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "BUF",
+              "market": "ML",
+              "book": "Golden Nugget",
+              "referenceOdds": -160,
+              "probability": 0.546777649866,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6153846153846154,
+              "fairOdds": -120.64225202140612,
+              "edgePercentagePoints": -6.860696551861545,
+              "estimatedEV": -0.11148631896775008,
+              "stressedEV": -0.14398631896775005,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "SEA +1.5",
+              "market": "PL",
+              "book": "BetMGM",
+              "referenceOdds": -160,
+              "probability": 0.701436519112,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6153846153846154,
+              "fairOdds": -234.93714536880336,
+              "edgePercentagePoints": 8.605190372738459,
+              "estimatedEV": 0.13983434355699997,
+              "stressedEV": 0.107334343557,
+              "rulebookScreen": "WAGER",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 WAGER research screen only, not an approved wager."
+            },
+            {
+              "selection": "BUF -1.5",
+              "market": "PL",
+              "book": "DraftKings",
+              "referenceOdds": 145,
+              "probability": 0.298563480888,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.4081632653061224,
+              "fairOdds": 234.93714536880336,
+              "edgePercentagePoints": -10.95997844181224,
+              "estimatedEV": -0.26851947182439995,
+              "stressedEV": -0.3175194718244,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            }
+          ],
+          "scope": "Reference valuation, V2 manual rulebook screen"
+        },
+        "nhl003": {
+          "observedAt": "2026-12-06T16:59:00Z",
+          "source": "https://freeodds.com/nhl/",
+          "executableVerified": false,
+          "trueOpeningVerified": false
+        }
+      },
+      "sections": {
+        "rink": {
+          "officialGameID": "2026020481",
+          "scheduledStart": "2026-12-06T20:00:00-05:00",
+          "originalForecast": "3–2",
+          "refreshedWinner": "BUF",
+          "refreshedWinProbability": 0.5467776498658214,
+          "source": "https://www.nhl.com/gamecenter/buf-sea/2026/12/06/2026020481"
+        },
+        "lineup": {
+          "goalies": [
+            {
+              "team": "BUF",
+              "playerName": "Ukko-Pekka Luukkonen",
+              "status": "unconfirmed"
+            },
+            {
+              "team": "SEA",
+              "playerName": "Joey Daccord",
+              "status": "unconfirmed"
+            }
+          ],
+          "personnel": "Full current lineup and injury verification unavailable",
+          "sources": [
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "market": {
+          "markets": [
+            {
+              "selection": "SEA",
+              "market": "ML",
+              "book": "Circa",
+              "referenceOdds": 144,
+              "probability": 0.453222350134,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.4098360655737705,
+              "fairOdds": 120.64225202140614,
+              "edgePercentagePoints": 4.338628456022947,
+              "estimatedEV": 0.10586253432695991,
+              "stressedEV": 0.05706253432695996,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "BUF",
+              "market": "ML",
+              "book": "Golden Nugget",
+              "referenceOdds": -160,
+              "probability": 0.546777649866,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6153846153846154,
+              "fairOdds": -120.64225202140612,
+              "edgePercentagePoints": -6.860696551861545,
+              "estimatedEV": -0.11148631896775008,
+              "stressedEV": -0.14398631896775005,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            },
+            {
+              "selection": "SEA +1.5",
+              "market": "PL",
+              "book": "BetMGM",
+              "referenceOdds": -160,
+              "probability": 0.701436519112,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.6153846153846154,
+              "fairOdds": -234.93714536880336,
+              "edgePercentagePoints": 8.605190372738459,
+              "estimatedEV": 0.13983434355699997,
+              "stressedEV": 0.107334343557,
+              "rulebookScreen": "WAGER",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 WAGER research screen only, not an approved wager."
+            },
+            {
+              "selection": "BUF -1.5",
+              "market": "PL",
+              "book": "DraftKings",
+              "referenceOdds": 145,
+              "probability": 0.298563480888,
+              "probabilityStatus": "uncalibrated",
+              "breakEven": 0.4081632653061224,
+              "fairOdds": 234.93714536880336,
+              "edgePercentagePoints": -10.95997844181224,
+              "estimatedEV": -0.26851947182439995,
+              "stressedEV": -0.3175194718244,
+              "rulebookScreen": "PASS",
+              "decision": "PASS",
+              "units": 0,
+              "executable": false,
+              "observedAt": "2026-12-06T16:59:00Z",
+              "source": "https://freeodds.com/nhl/",
+              "reason": "Published price reference; V2 PASS research screen only, not an approved wager."
+            }
+          ],
+          "marketMovers": "11:59 AM ET published comparison; actual executable price and opening movement unverified",
+          "marketSource": "https://freeodds.com/nhl/",
+          "bookTotal": 6.5,
+          "chet3OverProbability": 0.5022133887806357,
+          "totalsV3": "No eligible forecast: confirmed starters and timing gate pending; audit only"
+        },
+        "bowman": {
+          "matchup": "BUF 5v5 xGF% 48.41, SEA 44.85; last10 xGD -0.41/-0.62",
+          "risks": "BUF recent xG negative; SEA home ice and goalie uncertainty",
+          "gameWithinGame": {
+            "advantage": "BUF 5v5 xGF% 48.41, SEA 44.85; last10 xGD -0.41/-0.62",
+            "counterargument": "BUF recent xG negative; SEA home ice and goalie uncertainty"
+          },
+          "goalies": [
+            {
+              "team": "BUF",
+              "playerName": "Ukko-Pekka Luukkonen",
+              "status": "unconfirmed"
+            },
+            {
+              "team": "SEA",
+              "playerName": "Joey Daccord",
+              "status": "unconfirmed"
+            }
+          ],
+          "sources": [
+            "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+            "https://www.dailyfaceoff.com/starting-goalies/2026-12-06"
+          ]
+        },
+        "ice": {
+          "status": "Prop Machine V1.3 recovered output, research only",
+          "players": [],
+          "projectionCount": 134,
+          "source": "https://github.com/SportsEdge9/sports-edge-lab/blob/main/data/prop-machine-price-research.json"
+        },
+        "cross": {
+          "confidenceAction": "REINFORCE numerical ML direction only",
+          "counterargument": "BUF recent xG negative; SEA home ice and goalie uncertainty",
+          "independentMasterCertified": false,
+          "marketExecutable": false
+        },
+        "chet": {
+          "decision": "PASS",
+          "units": 0,
+          "reason": "Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.",
+          "rulebookResearch": "SEA +1.5 -160: WAGER candidate, EV 13.98%, stress 10.73%"
+        },
+        "audit": {
+          "originalNumericalSHA256": "a69c74df4fbd5e70989e97ec8c59b195acc6523bd373b3b849e038cc53803dcd",
+          "originalMasterSoftwareSHA256": "9a90ca6d5950e8d831af51a5b618f7d6b4a1c27aa04dedef844915c4d6f64550",
+          "teamDataThrough": "2026-12-05",
+          "teamRecoveryRun": "https://github.com/SportsEdge9/sports-edge-lab/actions/runs/47680390173",
+          "allInputsCertified": false,
+          "originalPredictionsPreserved": true,
+          "officialCohortAdmitted": false
+        }
+      },
+      "report": "SPORTS EDGE LAB NHL — BUF at SEA\nResearch report frozen before puck drop. Final pregame research report only. V2 numerical screening reproduced from recovered rulebook, not original executable parity or official cohort admission. Current personnel and executable prices not certified. No approved wager. Totals V3 awaits confirmed goalie pair and timing gate.\n\nCHET3 BUF 3–2 SEA; winner BUF 54.68%. NHL-001A home probability 44.35%. Original Master manual 3–2; nonblind. Hybrid ML agreement only.\n\nBowman: BUF 5v5 xGF% 48.41, SEA 44.85; last10 xGD -0.41/-0.62. Counterargument: BUF recent xG negative; SEA home ice and goalie uncertainty. Goalies Ukko-Pekka Luukkonen (unconfirmed) and Joey Daccord (unconfirmed).\n\nV2 research: SEA +1.5 -160: WAGER candidate, EV 13.98%, stress 10.73%.\nProp Machine: 0 priced research candidates; 134 unpriced projections. No official prop selection. V3 totals: no eligible forecast; book total 6.5, audit-only.\nCHET publication status: no approved wager."
     }
   ]
 }
