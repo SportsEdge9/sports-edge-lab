@@ -19,7 +19,7 @@ jobs:
           python - <<'PY'
           import csv,datetime,json,hashlib,urllib.request,pathlib,collections,time
           p=pathlib.Path('intake')
-          cutoff=20261204
+          cutoff=20261205
           with open('/tmp/all_teams.csv',newline='') as f, (p/'teams_2026.csv').open('w',newline='') as out:
               reader=csv.DictReader(f); writer=csv.DictWriter(out,fieldnames=reader.fieldnames); writer.writeheader()
               ids=set(); dates=[]; n=0; start=None
@@ -28,7 +28,7 @@ jobs:
                   writer.writerow(row); ids.add(int(row['gameId'])); dates.append(int(row['gameDate'])); n+=1
           if not dates or max(dates)!=cutoff: raise SystemExit('MoneyPuck cutoff not current: '+str(max(dates,default=None)))
           first=datetime.datetime.strptime(str(min(dates)),'%Y%m%d').date()
-          last=datetime.date(2026,12,4); d=first; finals=[]; errors=[]
+          last=datetime.date(2026,12,5); d=first; finals=[]; errors=[]
           while d<=last:
               url='https://api-web.nhle.com/v1/score/'+str(d)
               try:
@@ -51,7 +51,7 @@ jobs:
       - name: Store raw input and reconciliation receipt
         uses: actions/upload-artifact@v4
         with:
-          name: nhl-inputs-20261205
+          name: nhl-inputs-20261206
           path: intake/
-          retention-days: 1
+          retention-days: 7
           if-no-files-found: error
