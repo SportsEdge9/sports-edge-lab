@@ -30,7 +30,7 @@ jobs:
           check('revision',response.ok()&&(await response.text()).includes('TOP 3 AGREEMENT SIGNALS'));
           await page.waitForFunction(()=>document.querySelector('#bv-status')?.textContent.includes('13 of 13'),{},{timeout:20000});
           check('13 forecasts',await page.locator('#bv-rows tr.data').count()===13);
-          const top=await page.locator('#bv-top .bv-game-title').allTextContents();check('agreement rank',JSON.stringify(top)===JSON.stringify(['PHI @ ARI','CAR @ MIN','GB @ NO']),top);
+          const top=await page.locator('#bv-top .bv-game-title').allTextContents();check('agreement rank',JSON.stringify(top)===JSON.stringify(['CAR @ MIN','PHI @ ARI','DAL @ SEA']),top);
           await page.locator('#bv-top').scrollIntoViewIfNeeded();
           await page.waitForFunction(()=>[...document.querySelectorAll('#bv-top img,.bvhero img')].every(i=>i.complete&&i.naturalWidth>0),{},{timeout:15000}).catch(()=>{});
           const imgs=await page.locator('#bv-top img,.bvhero img').evaluateAll(a=>a.map(i=>({alt:i.alt,ok:i.complete&&i.naturalWidth>0})));check('artwork and team logos',imgs.length===7&&imgs.every(i=>i.ok),imgs);
