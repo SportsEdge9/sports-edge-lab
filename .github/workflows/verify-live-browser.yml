@@ -1,65 +1,40 @@
-name: Read-only approved Prop Finder browser audit
+name: Build verified NFL portrait map
 on:
   push:
     branches: [verify-live-browser-20261206]
 permissions:
   contents: read
 jobs:
-  smoke:
+  map:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - run: |
-          npm install --no-save playwright
-          cat > smoke.cjs <<'JS'
-          const {chromium}=require('playwright');
-          (async()=>{
-          const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
-          const base='https://sportsedge9.github.io/sports-edge-lab/';
-          let failed=false;
-          function check(label,ok,details){console.log(JSON.stringify({label,ok,details}));if(!ok)failed=true}
-          for(const viewport of [{width:390,height:844},{width:1440,height:1000}]){
-          const page=await browser.newPage({viewport});
-          const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE '+m.text())});page.on('requestfailed',r=>console.log('REQUEST FAILED '+r.url()+' '+r.failure()?.errorText));page.on('response',r=>{if(/\.json|sel-public-research/.test(r.url()))console.log('RESPONSE '+r.status()+' '+r.url())});
-          try{
-          const response=await page.goto(base+'prop-finder.html?audit=f661cee',{waitUntil:'domcontentloaded',timeout:30000});
-          check('HTTP '+viewport.width,response.ok(),response.status());
-          console.log('HTML '+(await response.text()).slice(0,300));console.log('DASHBOARD '+await page.locator('#top').count());check('corrected revision', (await response.text()).includes('sel-public-research.js?v=4622b92'));await page.waitForFunction(()=>document.querySelector('#status')&&!document.querySelector('#status').textContent.includes('Loading'),{},{timeout:20000}).catch(()=>{});console.log('STATUS '+await page.locator('#status').textContent());console.log('ERRORS '+JSON.stringify(errors));await page.screenshot({path:'diagnostic-'+viewport.width+'.png'});
-          let status=await page.locator('#status').innerText();
-          check('all research rows',status.includes('1357 records')&&status.includes('63 priced'),status);
-          check('approved banner loaded',await page.locator('header img').evaluate(i=>i.complete&&i.naturalWidth>0));
-          await page.selectOption('#sport','NHL');
-          await page.selectOption('#price','priced');
-          status=await page.locator('#status').innerText();
-          check('NHL price filter',status.startsWith('10 records'),status);
-          check('three cards',await page.locator('#top .card').count()===3);
-          await page.locator('#top .card').first().scrollIntoViewIfNeeded();
-          await page.waitForTimeout(2000);
-          const images=await page.locator('#top img').evaluateAll(a=>a.map(i=>({alt:i.alt,ok:i.complete&&i.naturalWidth>0})));
-          check('NHL photos and logos',images.length===6&&images.every(i=>i.ok),images);
-          check('no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-          await page.screenshot({path:'prop-nhl-'+viewport.width+'.png',fullPage:true});
-          await page.fill('#player','Josi');
-          check('search', (await page.locator('#status').innerText()).startsWith('1 records'));
-          await page.locator('.expand').first().click();
-          check('expand',await page.locator('tr.detailrow').first().isVisible());
-          await page.fill('#player','');
-          await page.selectOption('#sport','NFL');
-          await page.waitForTimeout(2000);
-          check('NFL priced',(await page.locator('#status').innerText()).startsWith('53 records'));
-          await page.screenshot({path:'prop-nfl-'+viewport.width+'.png'});
-          await page.locator('[data-mode="paper"]').click();
-          check('paper mode', (await page.locator('#listtitle').innerText()).startsWith('PAPER TEST'));
-          check('JS errors',errors.length===0,errors);
-          }catch(e){check('browser exception',false,String(e));console.log('ERRORS '+JSON.stringify(errors));console.log('BODY '+(await page.locator('body').innerText()).slice(0,500));await page.screenshot({path:'error-'+viewport.width+'.png'}).catch(()=>{});}
-          await page.close();
-          }
-          await browser.close();if(failed)process.exitCode=1;
-          })().catch(e=>{console.error(e);process.exitCode=1});
-          JS
-          node smoke.cjs
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/checkout@v4
         with:
-          name: approved-prop-finder-browser
-          path: '*.png'
+          ref: main
+      - run: |
+          python - <<'PY'
+          import urllib.request,csv,io,json
+          d=json.load(open('data/prop-machine-research.json'))
+          wanted={a[4]:a[5] for a in d['leagues']['NFL']['rows']}
+          year=int(d['date'][:4])
+          result={}
+          def norm(s):return ''.join(c.lower() for c in s if c.isalnum())
+          for url in [f'https://github.com/nflverse/nflverse-data/releases/download/rosters/roster_{year}.csv','https://github.com/nflverse/nflverse-data/releases/download/players/players.csv']:
+            try:
+              with urllib.request.urlopen(url,timeout=35) as f: rows=csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig'))
+              # reader needs open stream; reopen for actual processing
+              with urllib.request.urlopen(url,timeout=35) as f:
+                for r in csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig')):
+                  ident=r.get('gsis_id') or r.get('gsis')
+                  name=r.get('full_name') or r.get('display_name') or r.get('football_name') or ''
+                  photo=r.get('headshot_url') or ''
+                  espn=r.get('espn_id') or ''
+                  if ident not in wanted or norm(name)!=norm(wanted[ident]): continue
+                  if not photo.startswith('https://') and espn.isdigit():photo='https://a.espncdn.com/i/headshots/nfl/players/full/'+espn+'.png'
+                  if photo.startswith('https://') and ident not in result:result[ident]={'name':wanted[ident],'url':photo}
+            except Exception as e:print('SOURCE_ERROR',repr(e))
+          print('COVERAGE',len(result),len(wanted))
+          print('MISSING',json.dumps({k:v for k,v in wanted.items() if k not in result}))
+          print('PORTRAIT_MAP',json.dumps(result,separators=(',',':')))
+          PY
