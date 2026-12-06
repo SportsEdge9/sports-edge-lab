@@ -1,0 +1,19 @@
+name: Prop Machine OddsPapi adapter smoke
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/prop-machine-oddspapi-smoke.yml'
+      - 'scripts/oddspapi_prop_machine.py'
+permissions:
+  contents: read
+jobs:
+  provider-adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Normalize actual pregame prop quotes (aggregate counts only)
+        env:
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+        run: python scripts/oddspapi_prop_machine.py --max-games 1 --hours 36
