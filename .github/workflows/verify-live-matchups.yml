@@ -1,0 +1,45 @@
+name: Read-only matchup prop panel audit
+on:
+  push:
+    branches: [verify-live-browser-20261206]
+    paths: ['.github/workflows/verify-live-matchups.yml']
+permissions:
+  contents: read
+jobs:
+  matchup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          npm install --no-save playwright
+          cat > matchup.cjs <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+          const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+          const base='https://sportsedge9.github.io/sports-edge-lab/';
+          const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true});
+          const errors=[];page.on('pageerror',e=>errors.push(e.message));
+          let failed=false;
+          for(const [sport,path,player] of [['NFL','nfl-schedule.html?sport=NFL&game=401873105&date=2026-12-06','Hunter Henry'],['NHL','nhl-pregame.html?game=2026020476','Evgeni Malkin']]){
+          try{
+          if(sport==='NHL'){await page.goto(base+'nhl-schedule.html',{waitUntil:'domcontentloaded'});await page.waitForTimeout(2500);}
+          let r=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:30000});
+          let panel=page.getByRole('heading',{name:'PROP MACHINE · Research projections',exact:true});
+          await panel.first().waitFor({state:'visible',timeout:20000}).catch(()=>{});
+          let found=await panel.count()>0,visible=found&&await panel.first().isVisible();
+          let playerVisible=await page.getByText(player,{exact:true}).first().isVisible().catch(()=>false);
+          let body=(await page.locator('body').innerText()).slice(-2200);
+          console.log(JSON.stringify({sport,http:r.status(),panel:visible,matchingPlayer:playerVisible,body:visible?'':body}));
+          if(!r.ok()||!visible||!playerVisible)failed=true;
+          await page.screenshot({path:sport+'-matchup.png',fullPage:true});
+          }catch(e){failed=true;console.log(JSON.stringify({sport,error:String(e)}))}
+          }
+          console.log('Page errors: '+JSON.stringify(errors));await browser.close();if(failed)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node matchup.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: matchup-browser-screenshots
+          path: '*-matchup.png'
