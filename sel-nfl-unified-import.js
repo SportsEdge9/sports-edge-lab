@@ -14,6 +14,49 @@ function validateReport(r){const d=r.research_display;if(d==null)return;const ba
 }
 // Existing forecast records may receive display-only metadata, never replacement scores or reports.
 function enrich(old,entry,canon){if(old.research_display||!entry.research_display||old.frozen||entry.frozen||old.homepage!=null||old.summary?.edge_points!=null)return null;validateReport(entry);const strip=r=>{const x={...r,summary:{...r.summary}};delete x.imported_at;delete x.research_display;delete x.homepage;delete x.summary.edge_points;return x;};if(JSON.stringify(canon(strip(old)))!==JSON.stringify(canon(strip(entry))))return null;return {...old,summary:{...old.summary,edge_points:entry.summary.edge_points},homepage:entry.homepage,research_display:entry.research_display};}
+// Direct intake: availability/eligibility checks never reject an otherwise readable report.
+// Official publication and wager eligibility remain separate. Preserve supplied values and original freezes.
+const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;
+const teamKey=x=>String(x??'').trim().toLowerCase().replace(/[^a-z0-9]/g,'');
+const parseDay=x=>Number.isFinite(Date.parse(x))?day(Date.parse(x)):'';
+const sameTime=(a,b)=>Number.isFinite(Date.parse(a))&&Number.isFinite(Date.parse(b))?Date.parse(a)===Date.parse(b):String(a??'')===String(b??'');
+function directPlan(raw,games=[],prior=[]){
+ const list=Array.isArray(raw)?raw:Array.isArray(raw?.reports)?raw.reports:Array.isArray(raw?.source?.reports)?raw.source.reports:[raw];
+ const next=prior.slice(),added=[],duplicates=[],warnings=[],pending=[];
+ for(const original of list){
+  if(!original||typeof original!=='object'||Array.isArray(original)||original.sport!=='NFL'){pending.push(original);warnings.push('Non-NFL or unreadable entry retained separately');continue;}
+  const r={...original},match=(t,n)=>[t?.name,t?.abbr].some(x=>teamKey(x)&&teamKey(x)===teamKey(n));
+  const suppliedDay=r.game_date||parseDay(r.kickoff);
+  const candidates=games.filter(g=>g?.sport==='NFL'&&parseDay(g.date)===suppliedDay&&match(g.away,r.away)&&match(g.home,r.home)&&(!r.game_id||String(g.id)===String(r.game_id)));
+  const g=candidates.length===1?candidates[0]:null;
+  if(!g)warnings.push((r.away||'?')+' @ '+(r.home||'?')+': schedule match pending; supplied identity retained');
+  if(!g&&(!blank(String(r.game_id??''))||!blank(r.away)||!blank(r.home)||!/^\d{4}-\d{2}-\d{2}$/.test(suppliedDay||''))){pending.push(original);continue;}
+  const entry={...r,game_id:String(g?.id??r.game_id),away:g?.away.name??r.away,home:g?.home.name??r.home,game_date:suppliedDay,import_preview:true};
+  // Do not replace source kickoff when the supplied time conflicts.
+  if(!entry.kickoff&&g)entry.kickoff=g.date;
+  if(g&&entry.kickoff&&!sameTime(entry.kickoff,g.date))warnings.push(entry.game_id+': kickoff differs; original retained');
+  if(!blank(entry.report))entry.report='';
+  if(!Array.isArray(entry.engines)||entry.engines.some(e=>!e||typeof e!=='object')){entry.engines=Array.isArray(entry.engines)?entry.engines.filter(e=>e&&typeof e==='object'):[];entry.import_source=original;}
+  if(entry.summary!=null&&(typeof entry.summary!=='object'||Array.isArray(entry.summary))){entry.import_source=original;delete entry.summary;}
+  if(!Number.isFinite(Date.parse(entry.as_of)))warnings.push(entry.game_id+': timestamp unavailable; not a certified pregame forecast');
+  if(entry.phase!=='results'&&Number.isFinite(Date.parse(entry.as_of))&&Number.isFinite(Date.parse(entry.kickoff))&&Date.parse(entry.as_of)>=Date.parse(entry.kickoff))warnings.push(entry.game_id+': post-kickoff timestamp; not a certified pregame forecast');
+  delete entry.imported_at;
+  const old=next.find(x=>x.game_id===entry.game_id&&x.phase===entry.phase&&sameTime(x.as_of,entry.as_of));
+  const clean=x=>{const z={...x};delete z.imported_at;delete z.import_preview;return z;};
+  if(old){
+   if(JSON.stringify(canonical(clean(old)))===JSON.stringify(canonical(clean(entry)))){duplicates.push(entry);continue;}
+   // A same-timestamp addition may add missing display metadata without replacing scores.
+   let enriched=null;try{enriched=enrich(old,entry,canonical);}catch(_){}
+   if(enriched){next[next.indexOf(old)]={...enriched,import_preview:true};added.push(enriched);continue;}
+   pending.push(original);warnings.push(entry.game_id+': conflicting revision retained separately; original unchanged');continue;
+  }
+  if(entry.frozen===true&&next.some(x=>x.game_id===entry.game_id&&x.frozen===true&&((x.phase==='final_review')===(entry.phase==='final_review')))){pending.push(original);warnings.push(entry.game_id+': original freeze retained; alternate revision saved separately');continue;}
+  entry.imported_at=new Date().toISOString();next.push(entry);added.push(entry);
+ }
+ return {next,added,duplicates,warnings,pending};
+}
+function retainPending(pending){if(!pending.length)return;const key=KEY+'_pending';let old=[];try{const x=JSON.parse(root.localStorage.getItem(key)||'[]');if(Array.isArray(x))old=x;}catch(_){}const seen=new Set(old.map(x=>JSON.stringify(canonical(x))));for(const r of pending){const k=JSON.stringify(canonical(r));if(!seen.has(k)){old.push(r);seen.add(k);}}root.localStorage.setItem(key,JSON.stringify(old));}
+function installDirectIntake(){if(typeof root.selReportPlan!=='function')return;root.selReportPlan=function(raw,games,prior){const plan=directPlan(raw,games,prior);retainPending(plan.pending);root.setTimeout(()=>{const msg=root.document?.getElementById('selReportMessage');if(msg&&plan.warnings.length){msg.append(root.document.createTextNode(' '+plan.warnings.length+' note(s); '+plan.pending.length+' alternate/unmatched records retained separately. No full-slate rejection.'));msg.title=plan.warnings.join('\n');}},0);return plan;};}
 let archivedRows=[], archiveDay='', archivePending=null;const archivePath=d=>'./nfl-archived-research-'+d.replace(/-/g,'')+'.json';
 function archiveRows(feed,now=Date.now()){const d=feed?.source;if(feed?.schema!=='SEL_NFL_ARCHIVED_RESEARCH_V1'||feed.research_only!==true||feed.official_cohort_eligible!==false||d?.schema!=='SEL_NFL_REPORT_V1'||d.research_only!==true||d.official_wagers!==0||!Array.isArray(d.reports)||d.reports.length>200)throw Error('Invalid NFL research archive');const seen=new Set();for(const r of d.reports){const key=[r.game_id,r.phase,r.as_of].join('|');if(seen.has(key)||r.sport!=='NFL'||r.frozen!==false||r.publication_allowed!==false||r.official_cohort_eligible!==false||r.homepage?.picks?.length||![r.game_id,r.source_game_id,r.away,r.home,r.report].every(blank)||!['deep_dive','market_check','props','final_review'].includes(r.phase)||!num(Date.parse(r.as_of))||!num(Date.parse(r.kickoff))||Date.parse(r.as_of)>=Date.parse(r.kickoff)||Date.parse(r.as_of)>now||day(Date.parse(r.kickoff))!==r.game_date)throw Error('Invalid archived NFL report');seen.add(key);if(r.phase==='final_review')validateReport(r);}return d.reports;}
 function mergeArchive(rows){const key=r=>[r.game_id,r.phase,Date.parse(r.as_of)].join('|'),seen=new Set(rows.map(key));return [...rows,...archivedRows.filter(r=>!seen.has(key(r))&&!rows.some(x=>x.game_id===r.game_id&&x.phase===r.phase&&x.frozen))];}
@@ -35,6 +78,6 @@ function render(now=Date.now()){if(!root.document)return;const d=root.document, 
  // Preserve native all-sport ranking; show the exact imported NFL frozen ranking separately.
  section(get('sel-top-5')?.parentElement,'sel-import-v2-top','Imported NFL top five · frozen numerical rankings',v.lines.map(r=>({r,label:r.research_display.line_rank+'. '+r.summary.ats,detail:r.summary.edge_points.toFixed(2)+' point discrepancy · research forecast'})),false);
 }
-root.SEL_NFL_UNIFIED_IMPORT=Object.freeze({validateReport,enrich,current,view,render,archiveRows,mergeArchive,loadArchive,ledger,archivePath,editionView:(now=Date.now())=>view(ledger(),now)});
-if(root.document){const run=()=>{try{render()}catch(e){console.warn('SEL unified preview:',e)}};root.addEventListener('pageshow',run);root.addEventListener('storage',e=>{if(e.key===KEY)run()});root.document.addEventListener('DOMContentLoaded',()=>{run();root.setInterval(run,2000);loadArchive().then(()=>{run();if(typeof selReportRead==='function'&&typeof selReportFor==='function'){const originalRead=selReportRead,originalFor=selReportFor;selReportRead=function(){return mergeArchive(originalRead());};selReportFor=function(g){return originalFor(g).filter(r=>!archivedRows.includes(r)||Date.parse(r.kickoff)===Date.parse(g.date));};if(typeof renderGameCenter==='function')renderGameCenter();if(typeof state!=='undefined'&&state.selected?.sport==='NFL'){if(state.view==='pregame'&&typeof renderPregame==='function')renderPregame();else if(state.view==='nfl-live'&&typeof renderNFLLive==='function')renderNFLLive(state.selected);else if(state.view==='nfl-final'&&typeof renderNFLFinal==='function')renderNFLFinal(state.selected);}}}).catch(e=>console.warn('NFL archived research unavailable:',e));});}
+root.SEL_NFL_UNIFIED_IMPORT=Object.freeze({validateReport,enrich,directPlan,retainPending,installDirectIntake,current,view,render,archiveRows,mergeArchive,loadArchive,ledger,archivePath,editionView:(now=Date.now())=>view(ledger(),now)});
+if(root.document){const run=()=>{try{render()}catch(e){console.warn('SEL unified preview:',e)}};root.addEventListener('pageshow',run);root.addEventListener('storage',e=>{if(e.key===KEY)run()});root.document.addEventListener('DOMContentLoaded',()=>{installDirectIntake();run();root.setInterval(run,2000);loadArchive().then(()=>{run();if(typeof selReportRead==='function'&&typeof selReportFor==='function'){const originalRead=selReportRead,originalFor=selReportFor;selReportRead=function(){return mergeArchive(originalRead());};selReportFor=function(g){return originalFor(g).filter(r=>!archivedRows.includes(r)||Date.parse(r.kickoff)===Date.parse(g.date));};if(typeof renderGameCenter==='function')renderGameCenter();if(typeof state!=='undefined'&&state.selected?.sport==='NFL'){if(state.view==='pregame'&&typeof renderPregame==='function')renderPregame();else if(state.view==='nfl-live'&&typeof renderNFLLive==='function')renderNFLLive(state.selected);else if(state.view==='nfl-final'&&typeof renderNFLFinal==='function')renderNFLFinal(state.selected);}}}).catch(e=>console.warn('NFL archived research unavailable:',e));});}
 })(typeof window==='undefined'?globalThis:window);
