@@ -4,7 +4,7 @@
 const time=x=>typeof x==='string'&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(x)&&Number.isFinite(Date.parse(x));
 const hash=x=>/^[a-f0-9]{64}$/i.test(x||'');
 const text=x=>typeof x==='string'&&x.trim();
-const versions=new Set(['SEL Prop Machine v1.1','SEL Prop Machine v1.2']);
+const versions=new Set(['SEL Prop Machine v1.1','SEL Prop Machine v1.2','SEL Prop Machine v1.3']);
 const day=x=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(x));
 function nflReports(feed,now=Date.now()){
  if(feed?.schema!=='SEL_NFL_REPORT_V1'||!Array.isArray(feed.reports))throw Error('Invalid NFL report feed');
@@ -35,7 +35,7 @@ function renderProps(target,sport,id,kickoff){
   const rows=all.filter(p=>p.sport===sport&&String(p.game_id)===String(id)&&Date.parse(p.kickoff)===Date.parse(kickoff));
   const unique=new Map();for(const p of rows.sort((a,b)=>Date.parse(b.frozen_at)-Date.parse(a.frozen_at))){const k=p.player_id+'|'+p.market+'|'+p.line+'|'+p.side;if(!unique.has(k))unique.set(k,p);}
   status.textContent=unique.size?'Frozen research · paper only · prices are historical snapshots.':'No matching verified PROP MACHINE records published.';
-  for(const p of unique.values()){const card=node('div','');card.style.cssText='padding:10px 0;border-top:1px solid #38545d';card.append(node('strong',p.selection+' · PAPER '+p.tier),node('p',p.book+' '+(p.odds>0?'+':'')+p.odds+' · Projection '+p.projection+' · '+(p.final_p*100).toFixed(1)+'% model · '+(p.ev*100).toFixed(1)+'% est. EV'),node('small',p.engine+' · quote '+p.quote_time+' · freeze '+p.frozen_at));section.append(card);}
+  for(const p of unique.values()){const card=node('div','');card.style.cssText='padding:10px 0;border-top:1px solid #38545d';card.append(node('strong',p.player+' · '+p.selection+' · PAPER '+p.tier),node('p',p.book+' '+(p.odds>0?'+':'')+p.odds+' · Projection '+p.projection+' · '+(p.final_p*100).toFixed(1)+'% model · '+(p.ev*100).toFixed(1)+'% est. EV'),node('small',p.engine+' · quote '+p.quote_time+' · freeze '+p.frozen_at));section.append(card);}
  }).catch(()=>{status.textContent='PROP MACHINE feed unavailable; no values substituted.';});
 }
 root.SEL_PUBLIC_RESEARCH=Object.freeze({nflReports,mergeNFL,propValid,renderProps});
