@@ -30,7 +30,7 @@ jobs:
         run: |
           cd archive
           python3 - <<'PY'
-          import datetime as dt, hashlib, json, os, pathlib, re, subprocess, time, urllib.parse, urllib.request
+          import datetime as dt, hashlib, hmac, json, os, pathlib, re, subprocess, time, urllib.parse, urllib.request
           P=pathlib.Path
           UTC=dt.timezone.utc
           now=lambda:dt.datetime.now(UTC)
@@ -41,7 +41,10 @@ jobs:
           meta.mkdir(parents=True,exist_ok=True)
           key=os.environ.get('ODDSPAPI_API_KEY','')
           public=os.environ.get('RAW_PUBLIC')=='true'
-          encrypted=bool(os.environ.get('ARCHIVE_KEY'))
+          key_mode='dedicated_archive_secret' if os.environ.get('ARCHIVE_KEY') else 'domain_separated_api_secret'
+          if not public and not os.environ.get('ARCHIVE_KEY') and key:
+              os.environ['ARCHIVE_KEY']=hmac.new(key.encode(),b'SEL-ODDSPAPI-PRIVATE-ARCHIVE-v1',hashlib.sha256).hexdigest()
+          encrypted=bool(os.environ.get('ARCHIVE_KEY')) and not public
           diagnostic=os.environ.get('EVENT_NAME')!='schedule'
           if not (public or encrypted or diagnostic):
               print('Scheduled capture not activated: private archive encryption or authorized public storage required.')
@@ -80,7 +83,7 @@ jobs:
                       import tempfile
                       with tempfile.TemporaryDirectory() as temp:
                           plain=P(temp)/'raw.json';plain.write_bytes(raw)
-                          subprocess.run(['gpg','--batch','--yes','--pinentry-mode','loopback','--passphrase-fd','0','--cipher-algo','AES256','--symmetric','--output',str(path),str(plain)],input=os.environ['ARCHIVE_KEY'].encode()+b'\n',check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                          subprocess.run(['gpg','--batch','--yes','--pinentry-mode','loopback','--passphrase-fd','0','--cipher-algo','AES256','--compress-algo','zlib','--symmetric','--output',str(path),str(plain)],input=os.environ['ARCHIVE_KEY'].encode()+b'\n',check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                       # Verify exact bytes before retention.
                       result=subprocess.run(['gpg','--batch','--yes','--pinentry-mode','loopback','--passphrase-fd','0','--decrypt',str(path)],input=os.environ['ARCHIVE_KEY'].encode()+b'\n',check=True,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                       if result.stdout!=raw:
@@ -100,11 +103,11 @@ jobs:
                       legs=[]
                       for o in c.get('outcomes',[]):
                           leg=m.get('outcomes',{}).get(str(o['outcomeId']),{}).get('players',{}).get('0',{})
-                          legs.append(dict(outcome=o.get('outcomeName'),mainLine=leg.get('mainLine'),active=leg.get('active'),has_price=bool(leg.get('price')),changedAt=leg.get('changedAt')))
+                          legs.append(dict(outcome=o.get('outcomeName'),outcome_id=o.get('outcomeId'),mainLine=leg.get('mainLine'),active=leg.get('active'),has_price=bool(leg.get('price')),priceAmerican=leg.get('priceAmerican') if diagnostic and leg.get('mainLine') is True else None,changedAt=leg.get('changedAt')))
                       if any(l['mainLine'] is True for l in legs):
-                          rows.append(dict(book=slug,market_id=mid,market_active=m.get('marketActive'),book_active=b.get('bookmakerIsActive'),suspended=b.get('suspended'),outcomes=legs,paired_main=len(legs)==2 and all(l['mainLine'] is True and l['active'] is True and l['has_price'] for l in legs)))
+                          rows.append(dict(book=slug,market_id=mid,catalog_handicap=c.get('handicap'),market_active=m.get('marketActive'),book_active=b.get('bookmakerIsActive'),suspended=b.get('suspended'),outcomes=legs,paired_main=len(legs)==2 and all(l['mainLine'] is True and l['active'] is True and l['has_price'] for l in legs)))
               return rows
-          report={'started_at':started.isoformat(),'event':os.environ.get('EVENT_NAME'),'status':'DIAGNOSTIC_ONLY','captures':[],'errors':[],'orientation':'UNVERIFIED: compare participant mapping and handicap on 3 games independently','close_definition':'T-10 minutes proxy, not actual closing line','quota_reserve':reserve}
+          report={'archive_key_mode':('authorized_public' if public else key_mode),'started_at':started.isoformat(),'event':os.environ.get('EVENT_NAME'),'status':'DIAGNOSTIC_ONLY','captures':[],'errors':[],'orientation':'UNVERIFIED: compare participant mapping and handicap on 3 games independently','close_definition':'T-10 minutes proxy, not actual closing line','quota_reserve':reserve}
           try:
               cache=meta/'fixtures.json'
               c=json.loads(cache.read_text()) if cache.exists() else {}
@@ -138,17 +141,23 @@ jobs:
                   due=[(f,'DIAGNOSTIC') for f in upcoming[:3]]
               due.sort(key=lambda pair:parse(pair[0]['startTime']))
               if due:
-                  raw,t,catalog=fetch('markets',language='en')
-                  report['catalog_receipt']=retain(raw,t,'markets')
-                  if not isinstance(catalog,list):raise RuntimeError('catalog schema mismatch')
-                  catalog={str(c['marketId']):c for c in catalog if str(c.get('sportId'))=='14' and c.get('marketName')=='Handicap (incl. overtime)' and c.get('playerProp') is not True}
+                  catalog_path=meta/'spread_catalog.json'
+                  cc=json.loads(catalog_path.read_text()) if catalog_path.exists() else {}
+                  if diagnostic or not cc.get('received_at') or (now()-parse(cc['received_at'])).days>=7:
+                      raw,t,catalog=fetch('markets',language='en')
+                      report['catalog_receipt']=retain(raw,t,'markets')
+                      if not isinstance(catalog,list):raise RuntimeError('catalog schema mismatch')
+                      catalog={str(c['marketId']):c for c in catalog if str(c.get('sportId'))=='14' and c.get('marketName')=='Handicap (incl. overtime)' and c.get('playerProp') is not True}
+                      save_json(catalog_path,{'received_at':t.isoformat(),'catalog':catalog,'receipt':report['catalog_receipt']})
+                  else:
+                      catalog=cc['catalog']; report['catalog_receipt']=cc['receipt']
                   for f,target in due:
                       fid=f['fixtureId']
                       if not re.fullmatch(r'[A-Za-z0-9_-]+',fid):continue
                       if parse(f['startTime'])<=now():continue
                       if target!='DIAGNOSTIC' and stage(f,now())!=target:continue
                       time.sleep(1.1)
-                      raw,t,o=fetch('odds',fixtureId=fid,language='en',verbosity=3)
+                      raw,t,o=fetch('odds',fixtureId=fid,bookmakers='pinnacle,fanduel,draftkings',language='en',verbosity=3)
                       receipt=retain(raw,t,fid)
                       b=o.get('bookmakerOdds',{})
                       valid=(o.get('fixtureId')==fid and str(o.get('sportId'))=='14' and str(o.get('tournamentId'))=='31' and o.get('participant1Id')==f.get('participant1Id') and o.get('participant2Id')==f.get('participant2Id') and str(o.get('statusId'))=='0' and t<parse(o['startTime']) and not o.get('trueStartTime'))
