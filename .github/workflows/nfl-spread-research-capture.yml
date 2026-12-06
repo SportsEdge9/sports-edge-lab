@@ -1,0 +1,184 @@
+name: NFL spread research capture
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,17,27,37,47,57 0-5,12-23 * * *'
+  push:
+    branches: [main]
+    paths: [.github/workflows/nfl-spread-research-capture.yml]
+permissions:
+  contents: write
+concurrency:
+  group: nfl-spread-research-capture
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: data-capture
+          path: archive
+      - name: Capture raw odds (research only)
+        env:
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+          RAW_PUBLIC: ${{ vars.SEL_RAW_ODDS_PUBLIC_AUTHORIZED }}
+          ARCHIVE_KEY: ${{ secrets.SEL_ODDS_ARCHIVE_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+        shell: bash
+        run: |
+          cd archive
+          python3 - <<'PY'
+          import datetime as dt, hashlib, json, os, pathlib, re, subprocess, time, urllib.parse, urllib.request
+          P=pathlib.Path
+          UTC=dt.timezone.utc
+          now=lambda:dt.datetime.now(UTC)
+          stamp=lambda t:t.strftime('%Y%m%dT%H%M%S%fZ')
+          parse=lambda x:dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+          base=P('data/raw/oddspapi')
+          meta=P('data/nfl-spread-research')
+          meta.mkdir(parents=True,exist_ok=True)
+          key=os.environ.get('ODDSPAPI_API_KEY','')
+          public=os.environ.get('RAW_PUBLIC')=='true'
+          encrypted=bool(os.environ.get('ARCHIVE_KEY'))
+          diagnostic=os.environ.get('EVENT_NAME')!='schedule'
+          if not (public or encrypted or diagnostic):
+              print('Scheduled capture not activated: private archive encryption or authorized public storage required.')
+              raise SystemExit(0)
+          if not key: raise SystemExit('ODDSPAPI_API_KEY missing')
+          started=now()
+          requests=0
+          charged=0
+          reserve=40
+          remaining=None
+          def fetch(endpoint,**params):
+              global requests,charged
+              if endpoint!='account' and (remaining is None or remaining-charged<=reserve or charged>=20):
+                  raise RuntimeError('quota reserve/per-run request cap')
+              requests+=1
+              if endpoint!='account': charged+=1
+              url='https://api.oddspapi.io/v4/'+endpoint+'?'+urllib.parse.urlencode(dict(params,apiKey=key))
+              try:
+                  with urllib.request.urlopen(url,timeout=25) as resp:
+                      raw=resp.read()
+                  return raw,now(),json.loads(raw)
+              except Exception as e:
+                  raise RuntimeError(endpoint+' request failed: '+type(e).__name__) from None
+          def save_json(path,obj):
+              path.parent.mkdir(parents=True,exist_ok=True)
+              path.write_text(json.dumps(obj,indent=2,sort_keys=True)+'\n')
+          def retain(raw,t,tag):
+              digest=hashlib.sha256(raw).hexdigest()
+              folder=base/t.strftime('%Y-%m-%d')
+              path=folder/(tag+'_'+stamp(t)+'.json')
+              storage='HASH_ONLY_DIAGNOSTIC'
+              if encrypted or public:
+                  folder.mkdir(parents=True,exist_ok=True)
+                  if encrypted:
+                      path=P(str(path)+'.gpg')
+                      import tempfile
+                      with tempfile.TemporaryDirectory() as temp:
+                          plain=P(temp)/'raw.json';plain.write_bytes(raw)
+                          subprocess.run(['gpg','--batch','--yes','--pinentry-mode','loopback','--passphrase-fd','0','--cipher-algo','AES256','--symmetric','--output',str(path),str(plain)],input=os.environ['ARCHIVE_KEY'].encode()+b'\n',check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                      # Verify exact bytes before retention.
+                      result=subprocess.run(['gpg','--batch','--yes','--pinentry-mode','loopback','--passphrase-fd','0','--decrypt',str(path)],input=os.environ['ARCHIVE_KEY'].encode()+b'\n',check=True,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                      if result.stdout!=raw:
+                          path.unlink(missing_ok=True);raise RuntimeError('encrypted archive verification failed')
+                      storage='ENCRYPTED_RAW'
+                  else:
+                      if key.encode() in raw: raise RuntimeError('credential in response; not archived')
+                      path.write_bytes(raw);storage='RAW'
+              return dict(sha256=digest,received_at=t.isoformat(),bytes=len(raw),storage=storage,path=str(path) if storage!='HASH_ONLY_DIAGNOSTIC' else None)
+          def market_report(board,catalog):
+              rows=[]
+              for slug,b in board.items():
+                  if not any(slug==x or slug.startswith(x+'+') for x in ('pinnacle','fanduel','draftkings')):continue
+                  for mid,m in b.get('markets',{}).items():
+                      c=catalog.get(str(mid))
+                      if not c:continue
+                      legs=[]
+                      for o in c.get('outcomes',[]):
+                          leg=m.get('outcomes',{}).get(str(o['outcomeId']),{}).get('players',{}).get('0',{})
+                          legs.append(dict(outcome=o.get('outcomeName'),mainLine=leg.get('mainLine'),active=leg.get('active'),has_price=bool(leg.get('price')),changedAt=leg.get('changedAt')))
+                      if any(l['mainLine'] is True for l in legs):
+                          rows.append(dict(book=slug,market_id=mid,market_active=m.get('marketActive'),book_active=b.get('bookmakerIsActive'),suspended=b.get('suspended'),outcomes=legs,paired_main=len(legs)==2 and all(l['mainLine'] is True and l['active'] is True and l['has_price'] for l in legs)))
+              return rows
+          report={'started_at':started.isoformat(),'event':os.environ.get('EVENT_NAME'),'status':'DIAGNOSTIC_ONLY','captures':[],'errors':[],'orientation':'UNVERIFIED: compare participant mapping and handicap on 3 games independently','close_definition':'T-10 minutes proxy, not actual closing line','quota_reserve':reserve}
+          try:
+              cache=meta/'fixtures.json'
+              c=json.loads(cache.read_text()) if cache.exists() else {}
+              refresh=diagnostic or c.get('day')!=started.date().isoformat()
+              fixtures=c.get('fixtures',[])
+              # Never infer a missed target was captured; use receipt-time windows.
+              def stage(f,t):
+                  if str(f.get('statusId'))!='0':return None
+                  left=(parse(f['startTime'])-t).total_seconds()/60
+                  for name,lo,hi in [('T24H',1425,1445),('T90M',75,95),('T10M',1,13)]:
+                      if lo<=left<=hi:return name
+                  return None
+              indexpath=meta/'captured_windows.json'
+              index=json.loads(indexpath.read_text()) if indexpath.exists() else {}
+              due=[(f,stage(f,started)) for f in fixtures if stage(f,started) and f['fixtureId']+'|'+stage(f,started) not in index]
+              if not refresh and not due:
+                  print('No due fixture windows; no API calls.');raise SystemExit(0)
+              _,_,account=fetch('account')
+              plans=[x for x in account.get('subscriptions',[]) if x.get('is_active') is True and 14 in x.get('sport_ids',[])]
+              if not plans:raise RuntimeError('active NFL entitlement unavailable')
+              remaining=min(int(x['request_limit'])-int(x['request_count']) for x in plans)
+              report['quota_remaining_at_start']=remaining
+              if refresh:
+                  raw,t,fixtures=fetch('fixtures',sportId=14,tournamentId=31,**{'from':started.isoformat(),'to':(started+dt.timedelta(days=8)).isoformat()},language='en')
+                  if not isinstance(fixtures,list):raise RuntimeError('fixtures schema mismatch')
+                  fixtures=[{k:f.get(k) for k in ('fixtureId','sportId','tournamentId','statusId','startTime','participant1Id','participant2Id','participant1Name','participant2Name','hasOdds')} for f in fixtures if str(f.get('sportId'))=='14' and str(f.get('tournamentId'))=='31' and f.get('fixtureId') and f.get('startTime')]
+                  save_json(cache,{'day':started.date().isoformat(),'fixtures':fixtures})
+              due=[(f,stage(f,now())) for f in fixtures if stage(f,now()) and f['fixtureId']+'|'+stage(f,now()) not in index]
+              if diagnostic:
+                  upcoming=sorted([f for f in fixtures if str(f.get('statusId'))=='0' and parse(f['startTime'])>now()],key=lambda f:parse(f['startTime']))
+                  due=[(f,'DIAGNOSTIC') for f in upcoming[:3]]
+              due.sort(key=lambda pair:parse(pair[0]['startTime']))
+              if due:
+                  raw,t,catalog=fetch('markets',language='en')
+                  report['catalog_receipt']=retain(raw,t,'markets')
+                  if not isinstance(catalog,list):raise RuntimeError('catalog schema mismatch')
+                  catalog={str(c['marketId']):c for c in catalog if str(c.get('sportId'))=='14' and c.get('marketName')=='Handicap (incl. overtime)' and c.get('playerProp') is not True}
+                  for f,target in due:
+                      fid=f['fixtureId']
+                      if not re.fullmatch(r'[A-Za-z0-9_-]+',fid):continue
+                      if parse(f['startTime'])<=now():continue
+                      if target!='DIAGNOSTIC' and stage(f,now())!=target:continue
+                      time.sleep(1.1)
+                      raw,t,o=fetch('odds',fixtureId=fid,language='en',verbosity=3)
+                      receipt=retain(raw,t,fid)
+                      b=o.get('bookmakerOdds',{})
+                      valid=(o.get('fixtureId')==fid and str(o.get('sportId'))=='14' and str(o.get('tournamentId'))=='31' and o.get('participant1Id')==f.get('participant1Id') and o.get('participant2Id')==f.get('participant2Id') and str(o.get('statusId'))=='0' and t<parse(o['startTime']) and not o.get('trueStartTime'))
+                      actual=stage(f,t)
+                      entry={'fixture_id':fid,'kickoff':f['startTime'],'participant1':f['participant1Name'],'participant2':f['participant2Name'],'target':target,'actual_window':actual,'minutes_to_kickoff':round((parse(f['startTime'])-t).total_seconds()/60,3),'receipt':receipt,'identity_and_pregame_pass':valid,'pinnacle_present':any(s=='pinnacle' or s.startswith('pinnacle+') for s in b),'book_slugs':sorted(s for s in b if any(s==x or s.startswith(x+'+') for x in ('pinnacle','fanduel','draftkings'))),'main_line_markets':market_report(b,catalog),'orientation':'UNVERIFIED'}
+                      report['captures'].append(entry)
+                      if valid and target==actual and receipt['storage']!='HASH_ONLY_DIAGNOSTIC':
+                          index[fid+'|'+target]=receipt
+                          save_json(indexpath,index)
+          except Exception as e:
+              report['errors'].append(str(e) if isinstance(e,RuntimeError) else type(e).__name__)
+          finally:
+              report['api_requests_attempted']=requests
+              report['quota_charged_calls_attempted']=charged
+              report['finished_at']=now().isoformat()
+              if requests:
+                  save_json(meta/'reports'/(stamp(started)+'.json'),report)
+                  print(json.dumps(report,indent=2))
+          if report['errors']:raise SystemExit(1)
+          PY
+      - name: Commit timestamped receipts and authorized archives
+        if: always()
+        shell: bash
+        run: |
+          cd archive
+          git config user.name "Sports Edge Lab capture bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ -d data/nfl-spread-research ]; then git add -- data/nfl-spread-research; fi
+          if [ -d data/raw/oddspapi ]; then git add -- data/raw/oddspapi; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "NFL spread research capture receipts"
+            git push origin HEAD:data-capture
+          fi
