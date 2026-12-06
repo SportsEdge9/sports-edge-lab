@@ -46,3 +46,50 @@ jobs:
               print('The Odds API sports endpoint HTTP:',status)
               print('Player-prop entitlement not established by sports endpoint')
           PY
+
+      - name: Confirm actual NFL and NHL pregame prop coverage (one game per sport)
+        env:
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import datetime as d, os, json, urllib.parse, urllib.request, urllib.error, time
+          key=os.getenv('ODDSPAPI_API_KEY')
+          if not key: raise SystemExit('Missing configured secret')
+          def get(path,**p):
+              try:
+                  with urllib.request.urlopen('https://api.oddspapi.io/v4/'+path+'?'+urllib.parse.urlencode(dict(p,apiKey=key)),timeout=20) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  print(path,'HTTP',e.code); return None
+              except Exception:
+                  print(path,'request failed'); return None
+          sports=get('sports') or []
+          markets=get('markets') or []
+          cat={str(m['marketId']):m for m in markets if isinstance(m,dict) and 'marketId' in m}
+          now=d.datetime.now(d.timezone.utc)
+          z=lambda t:t.strftime('%Y-%m-%dT%H:%M:%SZ')
+          for league,words in [('NFL',('americanfootball','american-football','american football')),('NHL',('icehockey','ice-hockey','ice hockey'))]:
+              sport=next((s for s in sports if str(s.get('slug','')).lower() in words or str(s.get('sportName','')).lower() in words),None)
+              if not sport: print(league,'sport not identified'); continue
+              fixtures=get('fixtures',sportId=sport['sportId'],statusId=0,hasOdds='true',**{'from':z(now),'to':z(now+d.timedelta(hours=36))}) or []
+              fs=[f for f in fixtures if f.get('tournamentName','').strip().upper()==league or f.get('tournamentSlug','').strip().lower()==league.lower()]
+              print(league,'upcoming fixtures:',len(fs))
+              if fs:
+                  f=min(fs,key=lambda x:x['startTime'])
+                  data=get('odds',fixtureId=f['fixtureId'],oddsFormat='american',verbosity=3) or {}
+                  counts={}; books=set(); shape=set()
+                  for book,b in data.get('bookmakerOdds',{}).items():
+                      if b.get('bookmakerIsActive') is not True or b.get('suspended'): continue
+                      for mid,m in b.get('markets',{}).items():
+                          c=cat.get(mid,{})
+                          if c.get('playerProp') is not True or m.get('marketActive') is not True: continue
+                          for o in m.get('outcomes',{}).values():
+                              for p in o.get('players',{}).values():
+                                  if p.get('active') is True and p.get('playerName') and p.get('priceAmerican') and p.get('changedAt'):
+                                      books.add(book); n=c.get('marketName','unknown'); counts[n]=counts.get(n,0)+1
+                                      shape.update(p.keys())
+                  print(league,'active player quote rows:',sum(counts.values()),'book count:',len(books))
+                  print(league,'market names:',json.dumps(sorted(counts)))
+                  print(league,'quote field names:',json.dumps(sorted(shape)))
+              time.sleep(2.1)
+          PY
