@@ -44,7 +44,26 @@ function mergeReports(previous,incoming,api,now=Date.now(),research=null){
   for(const id of seen){const ice=byId.get(id)?.sections?.ice;if(Array.isArray(ice?.projections)&&ice.projections.length){receipt.projectionGames++;receipt.projectionRows+=ice.projections.reduce((n,p)=>n+(Array.isArray(p.markets)?p.markets.length:0),0);}}
   return {feed,receipt};
 }
-module.exports={enrichIceProjections,mergeReports:(previous,incoming,now,research)=>mergeReports(previous,incoming,api,now,research)};
+
+function mergePropHandoff(previousResearch,previousPrices,incoming,now=Date.now()){
+ const {mergePropResearch}=require('./nhl-prop-research-merge.cjs');
+ const r=incoming.prop_research,p=incoming.prop_price_research;
+ if(!r&&!p)return null;
+ if(!r||!p||r.date!==p.date)throw Error('Incomplete PROP MACHINE handoff');
+ const games=new Map(incoming.reports.filter(x=>api.reportOK(x,now)).map(x=>[x.game_id,x]));
+ const n=r.leagues?.NHL,w=p.leagues?.NHL;
+ if(!Array.isArray(n?.rows)||!Array.isArray(w?.rows))throw Error('Missing NHL prop rows');
+ const projections=n.rows.filter(a=>{const g=games.get(String(a[0]));return g&&a[1]===g.away&&a[2]===g.home&&Date.parse(a[3])===Date.parse(g.kickoff)&&Date.parse(n.generated_at)<=Date.parse(g.as_of)&&[g.home,g.away].includes(a[6]);});
+ const matches=new Set(projections.map(a=>[String(a[0]),String(a[4]),a[7]].join('|')));
+ const priced=w.rows.filter(a=>{const g=games.get(String(a[0])),k=JSON.stringify([String(a[0]),String(a[1]),a[2],a[3],a[4]]),m=w.row_meta?.[k]||{},frozen=m.frozen_at||w.frozen_at;return g&&matches.has([String(a[0]),String(a[1]),a[2]].join('|'))&&Date.parse(frozen)<=Date.parse(g.as_of)&&Date.parse(frozen)<Date.parse(g.kickoff);});
+ const proj=mergePropResearch(previousResearch,{...r,leagues:{NHL:{...n,rows:projections}}},'SEL_PROP_MACHINE_RESEARCH_PUBLIC_V1',now);
+ const price=mergePropResearch(previousPrices,{...p,leagues:{NHL:{...w,rows:priced}}},'SEL_PROP_MACHINE_PRICE_RESEARCH_PUBLIC_V1',now);
+ const receipt={projectionMarkets:projections.length,pricedLines:priced.length,pricedMarkets:new Set(priced.map(a=>[String(a[0]),String(a[1]),a[2]].join('|'))).size,projectionRowsAdded:proj.added,priceRowsAdded:price.added,retainedPriceRows:price.retained,rejected:n.rows.length-projections.length+w.rows.length-priced.length+proj.rejected+price.rejected};
+ receipt.unpricedMarkets=receipt.projectionMarkets-receipt.pricedMarkets;
+ return {research:proj.feed,prices:price.feed,receipt};
+}
+
+module.exports={mergePropHandoff,enrichIceProjections,mergeReports:(previous,incoming,now,research)=>mergeReports(previous,incoming,api,now,research)};
 if(require.main===module){
  const fs=require('node:fs'),path=require('node:path');
  const source=process.argv[2]||path.join(__dirname,'runtime','nhl','latest.json');
@@ -54,5 +73,12 @@ if(require.main===module){
  const research=incoming.prop_research??(fs.existsSync(researchPath)?JSON.parse(fs.readFileSync(researchPath,'utf8')):null);
  const result=module.exports.mergeReports(JSON.parse(fs.readFileSync(target,'utf8')),incoming,Date.now(),research);
  if(result.receipt.added||result.receipt.updated){const tmp=target+'.tmp';fs.writeFileSync(tmp,JSON.stringify(result.feed,null,2)+'\n');fs.renameSync(tmp,target);}
+ const pricedTarget=path.join(__dirname,'data','prop-machine-price-research.json');
+ const propTarget=path.join(__dirname,'data','prop-machine-research.json');
+ if(incoming.prop_research||incoming.prop_price_research){
+  const p=mergePropHandoff(JSON.parse(fs.readFileSync(propTarget,'utf8')),JSON.parse(fs.readFileSync(pricedTarget,'utf8')),incoming);
+  for(const [target,feed] of [[propTarget,p.research],[pricedTarget,p.prices]]){const tmp=target+'.tmp';fs.writeFileSync(tmp,JSON.stringify(feed,null,2)+'\n');fs.renameSync(tmp,target);}
+  result.receipt.propMachine=p.receipt;
+ }
  console.log(JSON.stringify(result.receipt));
 }
