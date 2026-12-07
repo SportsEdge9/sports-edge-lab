@@ -15,7 +15,7 @@ export async function extractTickets(input,capture,root,catalog,hash){
  if(r?.storage!=='ENCRYPTED_RAW'||!r.path?.endsWith('.gpg'))continue;
  const base=resolve(root,'data/raw/oddspapi'),path=resolve(root,r.path);
  if(!path.startsWith(base+sep))throw Error('Invalid archive path');
- const enc=await readFile(path);
+ await readFile(path);
  const dec=spawnSync('gpg',['--batch','--pinentry-mode','loopback','--passphrase-fd','0','--decrypt',path],{input:key+'\n',maxBuffer:32*1024*1024,env:{...process.env,SEL_ODDS_ARCHIVE_KEY:''}});
  if(dec.status!==0||createHash('sha256').update(dec.stdout).digest('hex')!==r.sha256||dec.stdout.length!==r.bytes)throw Error('Archive authentication failed');
  const o=JSON.parse(dec.stdout);
@@ -28,7 +28,7 @@ export async function extractTickets(input,capture,root,catalog,hash){
  for(const [id,m] of Object.entries(b.markets??{})){
  const cat=catalog[id];if(!cat||cat.marketName!=='Handicap (incl. overtime)'||m.marketActive!==true)continue;
  const legs=cat.outcomes?.map(x=>({outcome:x.outcomeName,id:x.outcomeId,leg:m.outcomes?.[String(x.outcomeId)]?.players?.['0']}));
- if(legs?.length!==2||!legs.every(x=>x.leg?.mainLine===true&&x.leg.active===true&&americanOdds(x.leg.priceAmerican)!==null))continue;
+ if(legs?.length!==2||new Set(legs.map(x=>String(x.outcome))).size!==2||!legs.some(x=>String(x.outcome)==='1')||!legs.some(x=>String(x.outcome)==='2')||!legs.every(x=>x.leg?.mainLine===true&&x.leg.active===true&&americanOdds(x.leg.priceAmerican)!==null))continue;
  rows.push({market_id:id,legs});
  }
  }
