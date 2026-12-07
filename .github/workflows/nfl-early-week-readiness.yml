@@ -55,3 +55,21 @@ jobs:
           console.log('Modules loaded:',typeof exportSniper,typeof extractTickets);
           console.log('Signed handicap orientation remains uncertified; no ticket publication.');
           JS
+      - name: Authenticate retained catalog bytes
+        env:
+          ARCHIVE_KEY: ${{ secrets.SEL_ODDS_ARCHIVE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, hashlib, subprocess, os
+          root=pathlib.Path('retained-archive').resolve()
+          c=json.loads((root/'data/nfl-spread-research/spread_catalog.json').read_text())
+          r=c['receipt']
+          p=(root/r['path']).resolve()
+          assert p.is_relative_to(root/'data/raw/oddspapi')
+          assert r['storage']=='ENCRYPTED_RAW'
+          raw=subprocess.run(['gpg','--batch','--pinentry-mode','loopback','--passphrase-fd','0','--decrypt',str(p)],input=(os.environ['ARCHIVE_KEY']+'\n').encode(),capture_output=True,check=True).stdout
+          assert len(raw)==r['bytes'] and hashlib.sha256(raw).hexdigest()==r['sha256']
+          print('Retained catalog archive receipt authenticated. No odds API requests.')
+          PY
