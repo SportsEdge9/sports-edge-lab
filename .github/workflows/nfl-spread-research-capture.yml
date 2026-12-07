@@ -167,6 +167,14 @@ jobs:
                       leans=g.get('leans',{})
                       if set(leans)!=set(sources):raise RuntimeError('every listed source needs a row for every game')
                       for name,l in leans.items():
+                          # Week 14 preregistration: reason fields are part of the original sealed bytes.
+                          if l.get('status')=='LEAN':
+                              if l.get('reason_code') not in ('INFO','OVERREACTION','KEY_NUMBER','WEATHER','MODEL') or not isinstance(l.get('reason_note'),str) or not l['reason_note'].strip():
+                                  raise RuntimeError('missing or invalid reason code/note')
+                              if l.get('confidence')==3 and l['reason_code'] not in ('INFO','OVERREACTION','WEATHER'):
+                                  raise RuntimeError('confidence 3 requires INFO, OVERREACTION or WEATHER')
+                          elif l.get('status')=='UNAVAILABLE' and l.get('reason_code') is not None:
+                              raise RuntimeError('UNAVAILABLE reason_code must be null')
                           if l.get('status')=='UNAVAILABLE':
                               if not l.get('reason') or l.get('side') is not None or l.get('confidence') is not None:raise RuntimeError('invalid unavailable lean')
                           elif l.get('status')=='LEAN':
