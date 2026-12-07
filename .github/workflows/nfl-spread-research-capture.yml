@@ -56,16 +56,12 @@ jobs:
           meta.mkdir(parents=True,exist_ok=True)
           key=os.environ.get('ODDSPAPI_API_KEY','')
           public=os.environ.get('RAW_PUBLIC')=='true'
-          key_mode='dedicated_archive_secret' if os.environ.get('ARCHIVE_KEY') else 'domain_separated_api_secret'
-          if not public and not os.environ.get('ARCHIVE_KEY') and key:
-              os.environ['ARCHIVE_KEY']=hmac.new(key.encode(),b'SEL-ODDSPAPI-PRIVATE-ARCHIVE-v1',hashlib.sha256).hexdigest()
-          encrypted=bool(os.environ.get('ARCHIVE_KEY')) and not public
+          key_mode='dedicated_archive_secret'
+          encrypted=bool(os.environ.get('ARCHIVE_KEY'))
+          public=False  # Never publish raw provider odds.
           pick_mode=os.environ.get('EVENT_NAME') in ('workflow_dispatch','push')
           diagnostic=False
           et=ZoneInfo('America/New_York')
-          if not (public or encrypted or diagnostic):
-              print('Scheduled capture not activated: private archive encryption or authorized public storage required.')
-              raise SystemExit(0)
           if not key: raise SystemExit('ODDSPAPI_API_KEY missing')
           started=now()
           requests=0
@@ -192,11 +188,17 @@ jobs:
                   if not due:
                       print('No due closing captures; no API requests.');raise SystemExit(0)
                   report['weeks_due']=sorted({f['cohort_week'] for f,_ in due})
+              if not encrypted:raise RuntimeError('SEL_ODDS_ARCHIVE_KEY missing; no paid capture permitted')
+              calibration=meta/'calibration'/'margin_calibration.json'
+              calibration_sha=hashlib.sha256(calibration.read_bytes()).hexdigest()
+              if calibration_sha!='b7c2e770f61c9c88d7a0a26b6e21241602b4762ace52229c62d3f365017943d7':raise RuntimeError('frozen margin calibration mismatch')
+              report['calibration_sha256']=calibration_sha
               _,_,account=fetch('account')
               plans=[x for x in account.get('subscriptions',[]) if x.get('is_active') is True and 14 in x.get('sport_ids',[])]
               if not plans:raise RuntimeError('active NFL entitlement unavailable')
               remaining=min(int(x['request_limit'])-int(x['request_count']) for x in plans)
               report['quota_remaining_at_start']=remaining
+              report['quota_reset_policy']='free: first day of month 00:00 UTC; paid: subscription renewal'
               if pick_mode:
                   start_et=dt.datetime.combine(monday+dt.timedelta(days=2),dt.time.min,tzinfo=et)
                   end_et=dt.datetime.combine(monday+dt.timedelta(days=9),dt.time.min,tzinfo=et)
@@ -270,5 +272,28 @@ jobs:
           if [ -d data/raw/oddspapi ]; then git add -- data/raw/oddspapi; fi
           if ! git diff --cached --quiet; then
             git commit -m "NFL early-week research capture receipts"
-            git push origin HEAD:data-capture
+            # Preserve the original paid response; never fetch again for a push retry.
+            for attempt in 1 2 3 4 5; do
+              if git pull --rebase origin data-capture; then
+                if git push origin HEAD:data-capture; then exit 0; fi
+              else
+                git rebase --abort || true
+              fi
+              sleep $((attempt * 3))
+            done
+            echo 'Capture push failed; retain encrypted recovery artifact. Do not recapture.' >&2
+            exit 1
           fi
+      - name: Retain encrypted recovery artifact if commit failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: early-week-capture-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            archive/data/raw/oddspapi/**/*.json.gpg
+            archive/data/nfl-early-week/reports/*.json
+            archive/data/nfl-early-week/frozen/*.json
+            archive/data/nfl-early-week/slates/*.json
+            archive/data/nfl-early-week/capture_index.json
+          if-no-files-found: ignore
+          retention-days: 14
