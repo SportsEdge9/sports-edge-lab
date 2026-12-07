@@ -1,0 +1,17 @@
+name: NFL execution display test
+on:
+  push:
+    branches: [nfl-execution-display-test]
+    paths: ['.github/workflows/nfl-execution-display-test.yml','tests/nfl-execution-display.test.cjs','sel-public-research.js','nfl-schedule.html']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/nfl-execution-display.test.cjs
