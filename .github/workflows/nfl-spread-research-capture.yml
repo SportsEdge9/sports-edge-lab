@@ -200,10 +200,10 @@ jobs:
                       raise RuntimeError('lean template does not match complete provider slate; no odds capture')
                   for g in games:
                       f=by_id[g['fixture_id']]
-                      if g.get('home')!=f['participant1Name'] or g.get('away')!=f['participant2Name']:
-                          raise RuntimeError('team orientation does not match fixture')
+                      if g.get('home')!=f['participant1Name'] or g.get('away')!=f['participant2Name'] or not g.get('kickoff_utc') or parse(g['kickoff_utc'])!=parse(f['startTime']):
+                          raise RuntimeError('team orientation or kickoff does not match fixture')
                       for l in g['leans'].values():
-                          if l['status']=='LEAN' and parse(l['source_frozen_at_utc'])>=parse(f['startTime']):raise RuntimeError('postkickoff lean')
+                          if l['status']=='LEAN' and (parse(l['source_frozen_at_utc'])>=parse(f['startTime']) or parse(l['source_frozen_at_utc']).astimezone(et).date() not in (monday,monday+dt.timedelta(days=1))):raise RuntimeError('lean outside Monday/Tuesday freeze or postkickoff')
                   if remaining-charged-reserve<len(fixtures)+1 or len(fixtures)+charged+1>20:
                       raise RuntimeError('insufficient quota for full slate; no pick odds capture')
                   due=[(f,'PICK') for f in fixtures]
