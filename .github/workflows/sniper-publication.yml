@@ -28,6 +28,7 @@ jobs:
       - name: Export and merge authenticated weekly report
         env:
           SEL_ODDS_ARCHIVE_KEY: ${{ secrets.SEL_ODDS_ARCHIVE_KEY }}
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
           WEEK_START: ${{ inputs.week_start }}
         run: |
           if [ -z "$WEEK_START" ]; then
