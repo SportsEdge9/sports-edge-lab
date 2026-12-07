@@ -2,6 +2,7 @@
   "schema": "SEL_NFL_EARLY_WEEK_LEANS_V1",
   "week_start": "YYYY-MM-DD",
   "sources": [
+    "SNIPER",
     "SCOUT",
     "CHET3",
     "CHET4",
@@ -14,7 +15,7 @@
     "PPR_001"
   ],
   "games": [],
-  "notes": "TEMPLATE ONLY. Fill one game per provider fixture; all sources read-only. Each LEAN includes reason_code and reason_note. UNAVAILABLE reason_code is null. BIG_VERN optional only if an authentic spread lean exists.",
+  "notes": "TEMPLATE ONLY. One game per provider fixture; SNIPER primary synthesis and independent SCOUT secondary recorded separately. Existing engine sources read-only; no invented leans or numerical weighting. Each LEAN includes reason_code and reason_note. Book disagreement alone is not a selection reason. UNAVAILABLE reason_code is null. BIG_VERN optional only if an authentic spread lean exists.",
   "rules_version": "REASON_CODES_V1_1",
   "lean_example": {
     "status": "LEAN",
@@ -32,5 +33,6 @@
     "reason": "No authentic frozen output",
     "reason_code": null,
     "reason_note": null
-  }
+  },
+  "primary_source": "SNIPER"
 }

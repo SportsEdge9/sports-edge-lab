@@ -1,6 +1,6 @@
 # NFL Early-Week Spread Program — reason-code preregistration V1.1
 Effective December 6, 2026 ET, before the Week 14 freeze. Research only. Locked for the cohort; no mid-cohort tuning.
-Primary endpoint unchanged: SCOUT, all games, exact FanDuel ticket CLV_EV versus Pinnacle T−10 close proxy. FanDuel secondary. No new models, stale-line scanner, or protected engine changes.
+Pre-freeze amendment December 6, 2026 ET: primary endpoint is SNIPER, all games, exact FanDuel ticket CLV_EV versus Pinnacle T−10 close proxy. SCOUT is a separately recorded secondary source; FanDuel is the secondary reference. SNIPER synthesizes authentic independent early-week evidence without a weighting formula. Book disagreement alone is not a reason code or selection trigger; the Pinnacle check is a confidence-3 filter only. No new models, stale-line scanner, or protected engine changes.
 ## Lean fields
 Retain status, side, confidence, evidence_ref, source_frozen_at_utc. LEAN requires exactly one reason_code and a nonempty one-sentence reason_note. INFO: named news expected by Sunday not priced Monday. OVERREACTION: at least 2 points of movement from verified look-ahead line mainly attributed to previous result; cite evidence, do not infer from current line alone. KEY_NUMBER: favorable side of 3 or 7. WEATHER: forecast-driven. MODEL: numerical output without named external reason. UNAVAILABLE: null reason_code; no invented lean. BIG_VERN optional only with genuine frozen spread output.
 ## Confidence 3

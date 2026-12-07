@@ -155,9 +155,9 @@ jobs:
                       raise RuntimeError('weekly lean schema/date mismatch')
                   sources=weekly.get('sources',[])
                   games=weekly.get('games',[])
-                  if not isinstance(sources,list) or 'SCOUT' not in sources or len(sources)!=len(set(sources)) or not games:
+                  if not isinstance(sources,list) or not {'SNIPER','SCOUT'}.issubset(set(sources)) or len(sources)!=len(set(sources)) or not games or weekly.get('primary_source')!='SNIPER':
                       raise RuntimeError('invalid sources or no games')
-                  required={'SCOUT','CHET3','CHET4','VEGAS_BREAKER','FRANKENSTEIN','COMPONENT_002','MADDEN_EFFECT','CHET_FINAL','MASTER_INTEGRATION','PPR_001'}
+                  required={'SNIPER','SCOUT','CHET3','CHET4','VEGAS_BREAKER','FRANKENSTEIN','COMPONENT_002','MADDEN_EFFECT','CHET_FINAL','MASTER_INTEGRATION','PPR_001'}
                   if not required.issubset(set(sources)):raise RuntimeError('required read-only source rows missing')
                   for g in games:
                       leans=g.get('leans',{})
