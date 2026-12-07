@@ -88,6 +88,22 @@ jobs:
           else:
               raise RuntimeError('Neither documented encryption mode authenticated the retained catalog')
           PY
+      - name: Verify production archive reader against retained receipt
+        env:
+          SEL_ODDS_ARCHIVE_KEY: ${{ secrets.SEL_ODDS_ARCHIVE_KEY }}
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {resolve,sep} from 'node:path';
+          import {authenticateArchive} from './scripts/sniper-archive-reader.mjs';
+          const root=resolve('retained-archive');
+          const r=JSON.parse(readFileSync(resolve(root,'data/nfl-spread-research/spread_catalog.json'))).receipt;
+          const p=resolve(root,r.path);
+          if(!p.startsWith(resolve(root,'data/raw/oddspapi')+sep))throw Error('Invalid path');
+          authenticateArchive(p,r);
+          console.log('Production archive reader authenticated retained receipt.');
+          JS
       - name: Test native report adapter without publishing
         if: always()
         shell: bash
