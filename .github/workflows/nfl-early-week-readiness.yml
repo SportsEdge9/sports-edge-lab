@@ -1,4 +1,4 @@
-name: NFL early-week readiness check
+name: NFL SNIPER readiness check
 on:
   push:
     branches: [main]
@@ -10,25 +10,20 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - name: Check archive secret presence and free quota endpoint
+      - name: Verify dedicated archive secret without revealing it or calling OddsPapi
         env:
           ARCHIVE_KEY: ${{ secrets.SEL_ODDS_ARCHIVE_KEY }}
           ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+        shell: bash
         run: |
-          python3 - <<'PY'
-          import json, os, urllib.parse, urllib.request
-          print("dedicated_archive_secret_present:", bool(os.environ.get("ARCHIVE_KEY")))
-          key=os.environ.get("ODDSPAPI_API_KEY")
-          print("oddspapi_secret_present:",bool(key))
-          if not key: raise SystemExit(1)
-          try:
-              with urllib.request.urlopen("https://api.oddspapi.io/v4/account?"+urllib.parse.urlencode({"apiKey":key}), timeout=20) as r:
-                  a=json.load(r)
-          except Exception as e:
-              print("account check failed:",type(e).__name__); raise SystemExit(1)
-          for s in a.get("subscriptions",[]):
-              if s.get("is_active") and 14 in s.get("sport_ids",[]):
-                  print(json.dumps({k:s.get(k) for k in ("price","valid_from","valid_until","auto_renew","request_limit","request_count")}))
-                  print("remaining:",int(s["request_limit"])-int(s["request_count"]))
-          print("Paid odds requests made: 0")
-          PY
+          set -euo pipefail
+          test -n "$ARCHIVE_KEY" || { echo 'Dedicated archive secret missing'; exit 1; }
+          test -n "$ODDSPAPI_API_KEY" || { echo 'OddsPapi secret missing'; exit 1; }
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          printf 'SNIPER readiness fixture' > "$work/plain"
+          printf '%s\n' "$ARCHIVE_KEY" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --cipher-algo AES256 --symmetric --output "$work/test.gpg" "$work/plain"
+          printf '%s\n' "$ARCHIVE_KEY" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --decrypt --output "$work/decoded" "$work/test.gpg"
+          cmp "$work/plain" "$work/decoded"
+          echo 'Dedicated archive secret present; encryption/decryption round trip passed.'
+          echo 'OddsPapi secret present. API requests: 0.'
