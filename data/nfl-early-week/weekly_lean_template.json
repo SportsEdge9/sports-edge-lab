@@ -14,5 +14,23 @@
     "PPR_001"
   ],
   "games": [],
-  "notes": "TEMPLATE ONLY: fill one game per provider fixture. No R3 re-runs. Read-only engine evidence required."
+  "notes": "TEMPLATE ONLY. Fill one game per provider fixture; all sources read-only. Each LEAN includes reason_code and reason_note. UNAVAILABLE reason_code is null. BIG_VERN optional only if an authentic spread lean exists.",
+  "rules_version": "REASON_CODES_V1_1",
+  "lean_example": {
+    "status": "LEAN",
+    "side": "HOME",
+    "confidence": 2,
+    "evidence_ref": "<verified frozen evidence>",
+    "source_frozen_at_utc": "<Monday/Tuesday ISO timestamp>",
+    "reason_code": "INFO",
+    "reason_note": "<one sentence naming expected information and why it is not priced>"
+  },
+  "unavailable_example": {
+    "status": "UNAVAILABLE",
+    "side": null,
+    "confidence": null,
+    "reason": "No authentic frozen output",
+    "reason_code": null,
+    "reason_note": null
+  }
 }
