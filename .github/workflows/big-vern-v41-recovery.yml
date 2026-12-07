@@ -21,7 +21,7 @@ jobs:
         run: |
           mkdir -p recovery/data
           python - <<'PY'
-          import concurrent.futures, datetime, hashlib, json, pathlib, subprocess
+          import concurrent.futures, csv, datetime, hashlib, json, pathlib, subprocess
           import pyarrow.parquet as pq
           root=pathlib.Path('recovery'); base='https://github.com/nflverse/nflverse-data/releases/download/'
           pbp=set('game_id season week season_type posteam defteam home_team away_team fixed_drive fixed_drive_result game_seconds_remaining wp score_differential play_type epa success pass rush qb_kneel qb_spike yardline_100 down qtr xpass no_huddle interception fumble_lost yards_gained total_home_score total_away_score wind temp weather passer_player_id rusher_player_id qb_dropback qb_epa'.split())
@@ -46,14 +46,27 @@ jobs:
                   missing=sorted(cols-set(pf.schema_arrow.names))
                   row.update(rows=pf.metadata.num_rows,bytes=p.stat().st_size,sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest(),missing_columns=missing)
                   if not missing and pf.metadata.num_rows>0: row['status']='OK'
+                  elif not missing and target=='snap_counts_2012.parquet' and pf.metadata.num_rows==0:
+                      alt=root/'snap_counts_2012_source.csv'
+                      alturl=url.replace('.parquet','.csv')
+                      subprocess.run(['curl','--fail','--location','--retry','2','--connect-timeout','15','--max-time','180','--silent','--show-error',alturl,'-o',str(alt)],check=True,capture_output=True)
+                      with alt.open(newline='') as f:
+                          reader=csv.DictReader(f); n=sum(1 for _ in reader); colok=cols.issubset(reader.fieldnames or [])
+                      row.update(alternative_url=alturl,alternative_rows=n,alternative_sha256=hashlib.file_digest(alt.open('rb'),'sha256').hexdigest())
+                      if n==0 and colok:row['status']='SOURCE_EMPTY_CONFIRMED'
+                      elif n>0 and colok:
+                          import pandas as pd
+                          pd.read_csv(alt).to_parquet(p,index=False)
+                          row.update(status='OK',rows=n,sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest(),bytes=p.stat().st_size,conversion='official CSV to parquet')
               except Exception as e:row['error']=str(e)
               print(target,row['status'],row.get('rows'),row.get('missing_columns',[]),flush=True)
               return row
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex: rows=list(ex.map(fetch,specs))
-          manifest={'purpose':'fresh public-data recovery candidates; NOT original freeze vintage or forecasts','files':rows,'ok':sum(r['status']=='OK' for r in rows),'required':len(rows),'odds_api_requests':0}
+          manifest={'purpose':'fresh public-data recovery candidates; NOT original freeze vintage or forecasts','files':rows,'ok':sum(r['status']=='OK' for r in rows),'source_empty':sum(r['status']=='SOURCE_EMPTY_CONFIRMED' for r in rows),'required':len(rows),'odds_api_requests':0}
           (root/'manifest.json').write_text(json.dumps(manifest,indent=2))
           print('VERIFIED INPUT FILES',manifest['ok'],'/',manifest['required'])
-          if manifest['ok']!=manifest['required']:raise SystemExit('Incomplete public data recovery; no model run permitted')
+          print('CONFIRMED SOURCE EMPTY',manifest['source_empty'])
+          if manifest['ok']+manifest['source_empty']!=manifest['required']:raise SystemExit('Incomplete public data recovery; no model run permitted')
           PY
       - name: Save recovery manifest
         if: always()
