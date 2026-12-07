@@ -55,7 +55,7 @@ function mergePropHandoff(previousResearch,previousPrices,incoming,now=Date.now(
  if(!Array.isArray(n?.rows)||!Array.isArray(w?.rows))throw Error('Missing NHL prop rows');
  const projections=n.rows.filter(a=>{const g=games.get(String(a[0]));return g&&a[1]===g.away&&a[2]===g.home&&Date.parse(a[3])===Date.parse(g.kickoff)&&Date.parse(n.generated_at)<=Date.parse(g.as_of)&&[g.home,g.away].includes(a[6]);});
  const matches=new Set(projections.map(a=>[String(a[0]),String(a[4]),a[7]].join('|')));
- const priced=w.rows.filter(a=>{const g=games.get(String(a[0])),k=JSON.stringify([String(a[0]),String(a[1]),a[2],a[3],a[4]]),m=w.row_meta?.[k]||{},frozen=m.frozen_at||w.frozen_at;return g&&matches.has([String(a[0]),String(a[1]),a[2]].join('|'))&&Date.parse(frozen)<=Date.parse(g.as_of)&&Date.parse(frozen)<Date.parse(g.kickoff);});
+ const priced=w.rows.filter(a=>{const g=games.get(String(a[0])),k=JSON.stringify([String(a[0]),String(a[1]),a[2],a[3],a[4]]),m=w.row_meta?.[k]||{},frozen=m.frozen_at||w.frozen_at;return g&&matches.has([String(a[0]),String(a[1]),a[2]].join('|'))&&Date.parse(frozen)<=now&&Date.parse(frozen)<Date.parse(g.kickoff);});
  const proj=mergePropResearch(previousResearch,{...r,leagues:{NHL:{...n,rows:projections}}},'SEL_PROP_MACHINE_RESEARCH_PUBLIC_V1',now);
  const price=mergePropResearch(previousPrices,{...p,leagues:{NHL:{...w,rows:priced}}},'SEL_PROP_MACHINE_PRICE_RESEARCH_PUBLIC_V1',now);
  const receipt={projectionMarkets:projections.length,pricedLines:priced.length,pricedMarkets:new Set(priced.map(a=>[String(a[0]),String(a[1]),a[2]].join('|'))).size,projectionRowsAdded:proj.added,priceRowsAdded:price.added,retainedPriceRows:price.retained,rejected:n.rows.length-projections.length+w.rows.length-priced.length+proj.rejected+price.rejected};
