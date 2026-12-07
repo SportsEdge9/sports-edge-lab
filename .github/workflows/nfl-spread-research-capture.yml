@@ -6,6 +6,9 @@ on:
         description: 'Monday date (ET) of the sealed early-week lean file, YYYY-MM-DD'
         required: true
         type: string
+  push:
+    branches: [data-capture]
+    paths: ['data/nfl-early-week/inputs/*.json']
   schedule:
     # EST only; regular and special-game kickoff slots, with backup checks.
     # No API requests unless an uncaptured fixture is due.
@@ -57,7 +60,7 @@ jobs:
           if not public and not os.environ.get('ARCHIVE_KEY') and key:
               os.environ['ARCHIVE_KEY']=hmac.new(key.encode(),b'SEL-ODDSPAPI-PRIVATE-ARCHIVE-v1',hashlib.sha256).hexdigest()
           encrypted=bool(os.environ.get('ARCHIVE_KEY')) and not public
-          pick_mode=os.environ.get('EVENT_NAME')=='workflow_dispatch'
+          pick_mode=os.environ.get('EVENT_NAME') in ('workflow_dispatch','push')
           diagnostic=False
           et=ZoneInfo('America/New_York')
           if not (public or encrypted or diagnostic):
@@ -141,7 +144,7 @@ jobs:
               weekly=None
               if pick_mode:
                   local=started.astimezone(et)
-                  week=os.environ.get('WEEK_START','')
+                  week=os.environ.get('WEEK_START','') or (local.date()-dt.timedelta(days=local.weekday())).isoformat()
                   if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',week):raise RuntimeError('week_start must be YYYY-MM-DD')
                   monday=dt.date.fromisoformat(week)
                   if monday.weekday()!=0 or local.date() not in (monday,monday+dt.timedelta(days=1)):
@@ -173,7 +176,7 @@ jobs:
                   raw_input=src.read_bytes()
                   report['week_start']=week
                   report['lean_sha256']=hashlib.sha256(raw_input).hexdigest()
-                  report['lean_input_commit']=subprocess.check_output(['git','log','-1','--format=%H','--',str(src)],text=True).strip()
+                  report['lean_input_commit']=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
                   if not report['lean_input_commit']:raise RuntimeError('lean input not committed')
                   due=[]
               else:
