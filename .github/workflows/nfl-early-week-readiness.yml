@@ -118,3 +118,30 @@ jobs:
           assert.throws(()=>mergeSniper(feed,{schema,reports:[{sniper:{...s,games:[{signal:'TARGET_LOCKED'}]}}]}));
           console.log('Six import checks passed; no publication.');
           JS
+      - name: Verify append-only review and executable importer
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {appendReview} from './scripts/sniper-import.mjs';
+          import {mkdtempSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+          import {tmpdir} from 'node:os';
+          import {join} from 'node:path';
+          import {execFileSync} from 'node:child_process';
+          const s={status:'FROZEN',research_only:true,week:'TEST',source_ref:'test',freeze_time:'2026-01-01T00:00:00Z',lean_sha256:'a'.repeat(64),games:[{game_id:'test',signal:'TRACKING'}]};
+          const feed={schema:'SEL_NFL_REPORT_V1',reports:[{sniper:s}]};
+          const review={week:s.week,lean_sha256:s.lean_sha256,observations:[{game_id:'test',book:'FanDuel',line:-3,evidence_ref:'synthetic',observed_at:'2026-01-02T00:00:00Z'}]};
+          const result=appendReview(feed,review);
+          assert.deepEqual(result.reports[0].sniper,s);
+          assert.deepEqual(appendReview(result,review),result);
+          assert.throws(()=>appendReview(result,{...review,observations:[{...review.observations[0],line:-4}]}));
+          assert.throws(()=>appendReview(feed,{...review,lean_sha256:'wrong'}));
+          const dir=mkdtempSync(join(tmpdir(),'sniper-test-'));
+          try {
+            const f=join(dir,'feed.json'),i=join(dir,'review.json');
+            writeFileSync(f,JSON.stringify(feed));writeFileSync(i,JSON.stringify(review));
+            execFileSync('node',['scripts/sniper-import-cli.mjs','review',f,i]);
+            assert.deepEqual(JSON.parse(readFileSync(f,'utf8')),result);
+          } finally {rmSync(dir,{recursive:true,force:true});}
+          console.log('Five review and CLI checks passed; no publication.');
+          JS
