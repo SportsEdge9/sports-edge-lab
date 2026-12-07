@@ -1,5 +1,8 @@
 # NHL production operating commands — V2.0 (2026-12-06 ET)
 
+## Mandatory command dispatch — authoritative V2.2 (December 7)
+This section takes precedence over every older instruction below. RUN NHL and RUN IMPORT are paired commands, not separate development projects. On every invocation read this contract first. RUN NHL retrieves only the canonical private production runtime /SEL_NHL_PRODUCTION_RUNTIME.zip (backing file file_00000000674081fd92c91556b9275269; verify the pinned SHA below), not the December 1 standalone archive or individual legacy engine ZIPs. Execute run_nhl_production.py with fresh intake and ChatGPT-collected evidence, including both independent matchup deep dives, BOWMAN BEST, Master/Hybrid, NHL001/002/003, CHET FINAL, Universal V2, PROP MACHINE and totals audit. All evaluation and prop pricing research occurs in ChatGPT; website is display only. Save the native SEL_NHL_REPORT_V1 and companion evidence/feeds in the single latest handoff slot specified below. RUN IMPORT consumes that exact dated actual evaluation handoff, validates and merges using the existing importer; no re-evaluation, live odds fetching, new API, routine upload or redesign. Preserve frozen forecasts and other sports. Do not silently fall back to legacy workflows. Report genuine missing evidence once and distinguish partial from complete; do not claim end-to-end certification without actual validation. No repeated approval prompts.
+
 User interface: RUN NHL and RUN IMPORT (in the NHL project). No routine user uploads, diagnostic prompts, manual conversions, or approval loops.
 
 ## RUN NHL
