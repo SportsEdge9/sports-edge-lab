@@ -1,0 +1,72 @@
+name: BIG VERN public data restoration
+on:
+  push:
+    branches: [big-vern-v41-recovery]
+    paths: ['.github/workflows/big-vern-v41-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore parquet reader
+        run: python -m pip install 'pyarrow==19.0.1' 'pandas==2.2.3' 'numpy==2.2.3' 'scipy==1.15.2' 'scikit-learn==1.6.1'
+      - name: Download and check original model input families
+        shell: bash
+        run: |
+          mkdir -p recovery/data
+          python - <<'PY'
+          import concurrent.futures, datetime, hashlib, json, pathlib, subprocess
+          import pyarrow.parquet as pq
+          root=pathlib.Path('recovery'); base='https://github.com/nflverse/nflverse-data/releases/download/'
+          pbp=set('game_id season week season_type posteam defteam home_team away_team fixed_drive fixed_drive_result game_seconds_remaining wp score_differential play_type epa success pass rush qb_kneel qb_spike yardline_100 down qtr xpass no_huddle interception fumble_lost yards_gained total_home_score total_away_score wind temp weather passer_player_id rusher_player_id qb_dropback qb_epa'.split())
+          specs=[]
+          def add(tag,filename,target,cols):specs.append((tag,filename,target,cols))
+          for y in range(2011,2027):
+              add('pbp',f'play_by_play_{y}.parquet',f'pbp_{y}.parquet',pbp)
+          for y in range(2012,2027):
+              add('weekly_rosters',f'roster_weekly_{y}.parquet',f'roster_weekly_{y}.parquet',set('season week team gsis_id position status'.split()))
+              add('depth_charts',f'depth_charts_{y}.parquet',f'depth_charts_{y}.parquet',set(('club_code position depth_position gsis_id game_type week season depth_team' if y<=2024 else 'dt pos_abb gsis_id team pos_rank').split()))
+              add('snap_counts',f'snap_counts_{y}.parquet',f'snap_counts_{y}.parquet',set('season week pfr_player_id position defense_pct offense_pct'.split()))
+              add('injuries',f'injuries_{y}.parquet',f'injuries_{y}.parquet',set('season week gsis_id report_status position team'.split()))
+          add('players','players.parquet','players.parquet',set('gsis_id pfr_id display_name'.split()))
+          def fetch(s):
+              tag,name,target,cols=s
+              url=base+tag+'/'+name
+              p=root/'data'/target
+              row={'url':url,'file':target,'retrieved_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'FAILED'}
+              try:
+                  subprocess.run(['curl','--fail','--location','--retry','2','--connect-timeout','15','--max-time','180','--silent','--show-error',url,'-o',str(p)],check=True,capture_output=True)
+                  pf=pq.ParquetFile(p)
+                  missing=sorted(cols-set(pf.schema_arrow.names))
+                  row.update(rows=pf.metadata.num_rows,bytes=p.stat().st_size,sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest(),missing_columns=missing)
+                  if not missing and pf.metadata.num_rows>0: row['status']='OK'
+              except Exception as e:row['error']=str(e)
+              print(target,row['status'],row.get('rows'),row.get('missing_columns',[]),flush=True)
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex: rows=list(ex.map(fetch,specs))
+          manifest={'purpose':'fresh public-data recovery candidates; NOT original freeze vintage or forecasts','files':rows,'ok':sum(r['status']=='OK' for r in rows),'required':len(rows),'odds_api_requests':0}
+          (root/'manifest.json').write_text(json.dumps(manifest,indent=2))
+          print('VERIFIED INPUT FILES',manifest['ok'],'/',manifest['required'])
+          if manifest['ok']!=manifest['required']:raise SystemExit('Incomplete public data recovery; no model run permitted')
+          PY
+      - name: Save recovery manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: big-vern-public-data-manifest
+          path: recovery/manifest.json
+          retention-days: 30
+      - name: Save verified candidate data
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: big-vern-public-data-candidates
+          path: recovery/
+          compression-level: 0
+          retention-days: 7
