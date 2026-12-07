@@ -1,11 +1,16 @@
-name: NFL spread research capture
+name: NFL early-week spread research capture
 on:
   workflow_dispatch:
+    inputs:
+      week_start:
+        description: 'Monday date (ET) of the sealed early-week lean file, YYYY-MM-DD'
+        required: true
+        type: string
   schedule:
-    - cron: '7,17,27,37,47,57 0-5,12-23 * * *'
-  push:
-    branches: [main]
-    paths: [.github/workflows/nfl-spread-research-capture.yml]
+    # EST winter cohort: kickoff clusters plus backup opportunities. Local cache check only when no close is due.
+    - cron: '5,10,15,20,35,40,45,50,55 0,1,2 * * 0,1,2,5,6'
+    - cron: '45,50,55 13,14,16,17,18,19,20,21,22,23 * * 0,1,4,5,6'
+    - cron: '10,15,20,25,35,40 17,18,19,20,21,22,23 * * 0,1,4,5,6'
 permissions:
   contents: write
 concurrency:
@@ -14,7 +19,7 @@ concurrency:
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,18 +31,20 @@ jobs:
           RAW_PUBLIC: ${{ vars.SEL_RAW_ODDS_PUBLIC_AUTHORIZED }}
           ARCHIVE_KEY: ${{ secrets.SEL_ODDS_ARCHIVE_KEY }}
           EVENT_NAME: ${{ github.event_name }}
+          WEEK_START: ${{ inputs.week_start }}
         shell: bash
         run: |
           cd archive
           python3 - <<'PY'
           import datetime as dt, hashlib, hmac, json, os, pathlib, re, subprocess, time, urllib.parse, urllib.request
+          from zoneinfo import ZoneInfo
           P=pathlib.Path
           UTC=dt.timezone.utc
           now=lambda:dt.datetime.now(UTC)
           stamp=lambda t:t.strftime('%Y%m%dT%H%M%S%fZ')
           parse=lambda x:dt.datetime.fromisoformat(x.replace('Z','+00:00'))
           base=P('data/raw/oddspapi')
-          meta=P('data/nfl-spread-research')
+          meta=P('data/nfl-early-week')
           meta.mkdir(parents=True,exist_ok=True)
           key=os.environ.get('ODDSPAPI_API_KEY','')
           public=os.environ.get('RAW_PUBLIC')=='true'
@@ -45,7 +52,9 @@ jobs:
           if not public and not os.environ.get('ARCHIVE_KEY') and key:
               os.environ['ARCHIVE_KEY']=hmac.new(key.encode(),b'SEL-ODDSPAPI-PRIVATE-ARCHIVE-v1',hashlib.sha256).hexdigest()
           encrypted=bool(os.environ.get('ARCHIVE_KEY')) and not public
-          diagnostic=os.environ.get('EVENT_NAME')!='schedule'
+          pick_mode=os.environ.get('EVENT_NAME')=='workflow_dispatch'
+          diagnostic=False
+          et=ZoneInfo('America/New_York')
           if not (public or encrypted or diagnostic):
               print('Scheduled capture not activated: private archive encryption or authorized public storage required.')
               raise SystemExit(0)
@@ -103,47 +112,96 @@ jobs:
                       legs=[]
                       for o in c.get('outcomes',[]):
                           leg=m.get('outcomes',{}).get(str(o['outcomeId']),{}).get('players',{}).get('0',{})
-                          legs.append(dict(outcome=o.get('outcomeName'),outcome_id=o.get('outcomeId'),mainLine=leg.get('mainLine'),active=leg.get('active'),has_price=bool(leg.get('price')),priceAmerican=leg.get('priceAmerican') if diagnostic and leg.get('mainLine') is True else None,changedAt=leg.get('changedAt')))
+                          legs.append(dict(outcome=o.get('outcomeName'),outcome_id=o.get('outcomeId'),mainLine=leg.get('mainLine'),active=leg.get('active'),has_price=bool(leg.get('price')),priceAmerican=leg.get('priceAmerican') if public and leg.get('mainLine') is True else None,changedAt=leg.get('changedAt')))
                       if any(l['mainLine'] is True for l in legs):
                           rows.append(dict(book=slug,market_id=mid,catalog_handicap=c.get('handicap'),market_active=m.get('marketActive'),book_active=b.get('bookmakerIsActive'),suspended=b.get('suspended'),outcomes=legs,paired_main=len(legs)==2 and all(l['mainLine'] is True and l['active'] is True and l['has_price'] for l in legs)))
               return rows
-          report={'archive_key_mode':('authorized_public' if public else key_mode),'started_at':started.isoformat(),'event':os.environ.get('EVENT_NAME'),'status':'DIAGNOSTIC_ONLY','captures':[],'errors':[],'orientation':'UNVERIFIED: compare participant mapping and handicap on 3 games independently','close_definition':'T-10 minutes proxy, not actual closing line','quota_reserve':reserve}
+          report={'archive_key_mode':('authorized_public' if public else key_mode),'started_at':started.isoformat(),'event':os.environ.get('EVENT_NAME'),'status':'PICK_CAPTURE' if pick_mode else 'CLOSE_CAPTURE','captures':[],'errors':[],'orientation':'Outcome 1 = participant 1 per prior three-game check; row-level mapping still checked against frozen fixture; no price certification inferred','close_definition':'T-10 minutes proxy, not actual closing line','quota_reserve':reserve}
           try:
-              cache=meta/'fixtures.json'
-              c=json.loads(cache.read_text()) if cache.exists() else {}
-              refresh=diagnostic or c.get('day')!=started.date().isoformat()
-              fixtures=c.get('fixtures',[])
-              # Never infer a missed target was captured; use receipt-time windows.
+              # Only the manual weekly session refreshes the slate. Closing jobs never fetch a broad board.
+              cache=meta/'active_slate.json'
+              state=json.loads(cache.read_text()) if cache.exists() else {}
+              fixtures=state.get('fixtures',[])
+              indexpath=meta/'capture_index.json'
+              index=json.loads(indexpath.read_text()) if indexpath.exists() else {}
               def stage(f,t):
                   if str(f.get('statusId'))!='0':return None
                   left=(parse(f['startTime'])-t).total_seconds()/60
-                  for name,lo,hi in [('T24H',1425,1445),('T90M',75,95),('T10M',1,13)]:
-                      if lo<=left<=hi:return name
-                  return None
-              indexpath=meta/'captured_windows.json'
-              index=json.loads(indexpath.read_text()) if indexpath.exists() else {}
-              due=[(f,stage(f,started)) for f in fixtures if stage(f,started) and f['fixtureId']+'|'+stage(f,started) not in index]
-              if not refresh and not due:
-                  print('No due fixture windows; no API calls.');raise SystemExit(0)
+                  return 'CLOSE_PROXY' if 1<=left<=13 else None
+              weekly=None
+              if pick_mode:
+                  local=started.astimezone(et)
+                  week=os.environ.get('WEEK_START','')
+                  if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',week):raise RuntimeError('week_start must be YYYY-MM-DD')
+                  monday=dt.date.fromisoformat(week)
+                  if monday.weekday()!=0 or local.date() not in (monday,monday+dt.timedelta(days=1)):
+                      raise RuntimeError('weekly research freezes only on Monday or Tuesday ET')
+                  if state.get('week_start')==week:
+                      raise RuntimeError('weekly capture already initialized; no recapture')
+                  src=meta/'inputs'/(week+'.json')
+                  if not src.exists():raise RuntimeError('sealed weekly lean input missing; no API calls made')
+                  weekly=json.loads(src.read_text())
+                  if weekly.get('schema')!='SEL_NFL_EARLY_WEEK_LEANS_V1' or weekly.get('week_start')!=week:
+                      raise RuntimeError('weekly lean schema/date mismatch')
+                  sources=weekly.get('sources',[])
+                  games=weekly.get('games',[])
+                  if not isinstance(sources,list) or 'SCOUT' not in sources or len(sources)!=len(set(sources)) or not games:
+                      raise RuntimeError('invalid sources or no games')
+                  required={'SCOUT','CHET3','CHET4','VEGAS_BREAKER','FRANKENSTEIN','COMPONENT_002','MADDEN_EFFECT','CHET_FINAL','MASTER_INTEGRATION','PPR_001'}
+                  if not required.issubset(set(sources)):raise RuntimeError('required read-only source rows missing')
+                  for g in games:
+                      leans=g.get('leans',{})
+                      if set(leans)!=set(sources):raise RuntimeError('every listed source needs a row for every game')
+                      for name,l in leans.items():
+                          if l.get('status')=='UNAVAILABLE':
+                              if not l.get('reason') or l.get('side') is not None or l.get('confidence') is not None:raise RuntimeError('invalid unavailable lean')
+                          elif l.get('status')=='LEAN':
+                              if l.get('side') not in ('HOME','AWAY') or type(l.get('confidence')) is not int or l['confidence'] not in (1,2,3) or not l.get('evidence_ref') or not l.get('source_frozen_at_utc') or parse(l['source_frozen_at_utc'])>started:
+                                  raise RuntimeError('invalid or future lean evidence')
+                          else:raise RuntimeError('lean status must be LEAN or UNAVAILABLE')
+                  raw_input=src.read_bytes()
+                  report['week_start']=week
+                  report['lean_sha256']=hashlib.sha256(raw_input).hexdigest()
+                  report['lean_input_commit']=subprocess.check_output(['git','log','-1','--format=%H','--',str(src)],text=True).strip()
+                  if not report['lean_input_commit']:raise RuntimeError('lean input not committed')
+                  due=[]
+              else:
+                  due=[(f,'CLOSE_PROXY') for f in fixtures if stage(f,started) and f['fixtureId']+'|CLOSE_PROXY' not in index and f['fixtureId']+'|PICK' in index]
+                  if not due:
+                      print('No due closing captures; no API requests.');raise SystemExit(0)
+                  report['week_start']=state.get('week_start')
               _,_,account=fetch('account')
               plans=[x for x in account.get('subscriptions',[]) if x.get('is_active') is True and 14 in x.get('sport_ids',[])]
               if not plans:raise RuntimeError('active NFL entitlement unavailable')
               remaining=min(int(x['request_limit'])-int(x['request_count']) for x in plans)
               report['quota_remaining_at_start']=remaining
-              if refresh:
-                  raw,t,fixtures=fetch('fixtures',sportId=14,tournamentId=31,**{'from':started.isoformat(),'to':(started+dt.timedelta(days=8)).isoformat()},language='en')
-                  if not isinstance(fixtures,list):raise RuntimeError('fixtures schema mismatch')
-                  fixtures=[{k:f.get(k) for k in ('fixtureId','sportId','tournamentId','statusId','startTime','participant1Id','participant2Id','participant1Name','participant2Name','hasOdds')} for f in fixtures if str(f.get('sportId'))=='14' and str(f.get('tournamentId'))=='31' and f.get('fixtureId') and f.get('startTime')]
-                  save_json(cache,{'day':started.date().isoformat(),'fixtures':fixtures})
-              due=[(f,stage(f,now())) for f in fixtures if stage(f,now()) and f['fixtureId']+'|'+stage(f,now()) not in index]
-              if diagnostic:
-                  upcoming=sorted([f for f in fixtures if str(f.get('statusId'))=='0' and parse(f['startTime'])>now()],key=lambda f:parse(f['startTime']))
-                  due=[(f,'DIAGNOSTIC') for f in upcoming[:3]]
+              if pick_mode:
+                  start_et=dt.datetime.combine(monday+dt.timedelta(days=2),dt.time.min,tzinfo=et)
+                  end_et=dt.datetime.combine(monday+dt.timedelta(days=9),dt.time.min,tzinfo=et)
+                  raw,t,all_fixtures=fetch('fixtures',sportId=14,tournamentId=31,**{'from':start_et.astimezone(UTC).isoformat(),'to':end_et.astimezone(UTC).isoformat()},language='en')
+                  if not isinstance(all_fixtures,list):raise RuntimeError('fixtures schema mismatch')
+                  fixtures=[{k:f.get(k) for k in ('fixtureId','sportId','tournamentId','statusId','startTime','participant1Id','participant2Id','participant1Name','participant2Name','hasOdds')} for f in all_fixtures if str(f.get('sportId'))=='14' and str(f.get('tournamentId'))=='31' and str(f.get('statusId'))=='0' and f.get('fixtureId') and f.get('startTime') and start_et<=parse(f['startTime']).astimezone(et)<end_et]
+                  by_id={f['fixtureId']:f for f in fixtures}
+                  if len(games)!=len(fixtures) or {g.get('fixture_id') for g in games}!=set(by_id):
+                      raise RuntimeError('lean template does not match complete provider slate; no odds capture')
+                  for g in games:
+                      f=by_id[g['fixture_id']]
+                      if g.get('home')!=f['participant1Name'] or g.get('away')!=f['participant2Name']:
+                          raise RuntimeError('team orientation does not match fixture')
+                      for l in g['leans'].values():
+                          if l['status']=='LEAN' and parse(l['source_frozen_at_utc'])>=parse(f['startTime']):raise RuntimeError('postkickoff lean')
+                  if remaining-charged-reserve<len(fixtures)+1 or len(fixtures)+charged+1>20:
+                      raise RuntimeError('insufficient quota for full slate; no pick odds capture')
+                  due=[(f,'PICK') for f in fixtures]
+                  # Lock the slate before any paid odds calls; partial captures never silently restart.
+                  save_json(cache,{'week_start':week,'fixtures':fixtures,'lean_sha256':report['lean_sha256'],'lean_input_commit':report['lean_input_commit']})
+                  frozen=meta/'frozen'/(week+'.json')
+                  frozen.parent.mkdir(parents=True,exist_ok=True);frozen.write_bytes(raw_input)
               due.sort(key=lambda pair:parse(pair[0]['startTime']))
               if due:
-                  catalog_path=meta/'spread_catalog.json'
+                  catalog_path=P('data/nfl-spread-research/spread_catalog.json')
                   cc=json.loads(catalog_path.read_text()) if catalog_path.exists() else {}
-                  if diagnostic or not cc.get('received_at') or (now()-parse(cc['received_at'])).days>=7:
+                  if not cc.get('received_at') or (now()-parse(cc['received_at'])).days>=7:
                       raw,t,catalog=fetch('markets',language='en')
                       report['catalog_receipt']=retain(raw,t,'markets')
                       if not isinstance(catalog,list):raise RuntimeError('catalog schema mismatch')
@@ -155,25 +213,25 @@ jobs:
                       fid=f['fixtureId']
                       if not re.fullmatch(r'[A-Za-z0-9_-]+',fid):continue
                       if parse(f['startTime'])<=now():continue
-                      if target!='DIAGNOSTIC' and stage(f,now())!=target:continue
+                      if target=='CLOSE_PROXY' and stage(f,now())!=target:continue
+                      if fid+'|'+target in index:continue
                       time.sleep(1.1)
                       raw,t,o=fetch('odds',fixtureId=fid,bookmakers='pinnacle,fanduel,draftkings',language='en',verbosity=3)
                       receipt=retain(raw,t,fid)
                       b=o.get('bookmakerOdds',{})
                       valid=(o.get('fixtureId')==fid and str(o.get('sportId'))=='14' and str(o.get('tournamentId'))=='31' and o.get('participant1Id')==f.get('participant1Id') and o.get('participant2Id')==f.get('participant2Id') and str(o.get('statusId'))=='0' and t<parse(o['startTime']) and not o.get('trueStartTime'))
-                      actual=stage(f,t)
+                      actual='PICK' if target=='PICK' and t.astimezone(et).date() in (monday,monday+dt.timedelta(days=1)) else stage(f,t)
                       entry={'fixture_id':fid,'kickoff':f['startTime'],'participant1':f['participant1Name'],'participant2':f['participant2Name'],'target':target,'actual_window':actual,'minutes_to_kickoff':round((parse(f['startTime'])-t).total_seconds()/60,3),'receipt':receipt,'identity_and_pregame_pass':valid,'pinnacle_present':any(s=='pinnacle' or s.startswith('pinnacle+') for s in b),'book_slugs':sorted(s for s in b if any(s==x or s.startswith(x+'+') for x in ('pinnacle','fanduel','draftkings'))),'main_line_markets':market_report(b,catalog),'orientation':'UNVERIFIED'}
                       report['captures'].append(entry)
-                      if valid and target==actual and receipt['storage']!='HASH_ONLY_DIAGNOSTIC':
-                          index[fid+'|'+target]=receipt
-                          save_json(indexpath,index)
+                      index[fid+'|'+target]={'receipt':receipt,'valid':bool(valid and target==actual and receipt['storage']!='HASH_ONLY_DIAGNOSTIC'),'report':stamp(started),'pinnacle_present':entry['pinnacle_present']}
+                      save_json(indexpath,index)
           except Exception as e:
               report['errors'].append(str(e) if isinstance(e,RuntimeError) else type(e).__name__)
           finally:
               report['api_requests_attempted']=requests
               report['quota_charged_calls_attempted']=charged
               report['finished_at']=now().isoformat()
-              if requests:
+              if requests or report['errors']:
                   save_json(meta/'reports'/(stamp(started)+'.json'),report)
                   print(json.dumps(report,indent=2))
           if report['errors']:raise SystemExit(1)
@@ -186,8 +244,9 @@ jobs:
           git config user.name "Sports Edge Lab capture bot"
           git config user.email "actions@users.noreply.github.com"
           if [ -d data/nfl-spread-research ]; then git add -- data/nfl-spread-research; fi
+          if [ -d data/nfl-early-week ]; then git add -- data/nfl-early-week; fi
           if [ -d data/raw/oddspapi ]; then git add -- data/raw/oddspapi; fi
           if ! git diff --cached --quiet; then
-            git commit -m "NFL spread research capture receipts"
+            git commit -m "NFL early-week research capture receipts"
             git push origin HEAD:data-capture
           fi
