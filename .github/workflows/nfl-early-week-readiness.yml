@@ -27,3 +27,31 @@ jobs:
           cmp "$work/plain" "$work/decoded"
           echo 'Dedicated archive secret present; encryption/decryption round trip passed.'
           echo 'OddsPapi secret present. API requests: 0.'
+      - name: Check out SNIPER source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check out retained capture archive
+        uses: actions/checkout@v4
+        with:
+          ref: data-capture
+          path: retained-archive
+          persist-credentials: false
+      - name: Validate exporter modules and retained catalog
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check scripts/sniper-export.mjs
+          node --check scripts/sniper-archive-reader.mjs
+          node --check scripts/sniper-report-adapter.mjs
+          node --input-type=module <<'JS'
+          import {readFile} from 'node:fs/promises';
+          import {exportSniper} from './scripts/sniper-report-adapter.mjs';
+          import {extractTickets} from './scripts/sniper-archive-reader.mjs';
+          const c=JSON.parse(await readFile('retained-archive/data/nfl-spread-research/spread_catalog.json','utf8'));
+          const rows=Object.values(c.catalog).filter(x=>x.marketName==='Handicap (incl. overtime)');
+          if(!rows.length||!rows.every(x=>Number.isFinite(x.handicap)&&x.outcomes.map(y=>String(y.outcomeName)).sort().join(',')==='1,2'))throw Error('Catalog validation failed');
+          console.log('Retained catalog validated; spread markets:',rows.length);
+          console.log('Modules loaded:',typeof exportSniper,typeof extractTickets);
+          console.log('Signed handicap orientation remains uncertified; no ticket publication.');
+          JS
