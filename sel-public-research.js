@@ -93,5 +93,56 @@ function renderProps(target,sport,id,kickoff,away,home){
  }).catch(()=>{status.textContent='Verified selection feed unavailable; no values substituted.';});
  research().then(all=>{if(!section.isConnected)return;const rows=all.filter(r=>matchResearch(r,sport,id,kickoff,away,home));const box=node('div','');box.append(node('h3','PROP MACHINE · Research projections'),node('p','Research only — current personnel and game context not independently verified. Reference lines are not book lines; real price snapshots are not live quotes.'));renderResearchRows(box,rows);section.append(box);}).catch(()=>{if(section.isConnected)section.append(node('p','Research projection feed unavailable.'));});
 }
-root.SEL_PUBLIC_RESEARCH=Object.freeze({nflReports,nflArchiveReports,mergeNFL,propValid,props,renderProps,researchJoin,research,matchResearch,renderResearchRows});
+
+/* Read-only, per-game execution evidence. Never calculate or promote selections. */
+const diveSections=[['game_flow','Game Flow'],['tactical_battle','Tactical Battle'],['why_the_pick','Why the Pick'],['upset_risk','Upset / Risk Factors'],['betting_implication','Betting Implication']];
+function executionView(row){
+ const e=row?.execution_evidence;
+ if(!e||typeof e!=='object'||Array.isArray(e))return null;
+ const stages=e.stages||{},gaps=e.gaps||{};
+ const clean=v=>typeof v==='string'&&v.trim()?v.trim():null;
+ const dives=['MADDEN_EFFECT_I','MADDEN_EFFECT_II'].map((key,i)=>{
+  const s=stages[key]||{},sections=diveSections.map(([k,label])=>({label,value:clean(s.sections?.[k])}));
+  const ok=s.status==='EXECUTED'&&!gaps[key]&&time(s.recorded_at)&&time(row.kickoff)&&Date.parse(s.recorded_at)<Date.parse(row.kickoff)&&sections.every(x=>x.value);
+  return {key,title:'THE MADDEN EFFECT '+(i?'II — Second deep dive':'I — Independent scouting'),status:ok?'Recorded · not independently certified':'Incomplete',recorded_at:time(s.recorded_at)?s.recorded_at:null,sections,ml:clean(s.directions?.ML),ats:clean(s.directions?.ATS),ml_action:clean(s.actions?.ML),ats_action:clean(s.actions?.ATS),counterargument:clean(s.counterargument),gap:clean(gaps[key])};
+ });
+ if(dives.every(d=>d.status.startsWith('Recorded'))&&(Date.parse(dives[0].recorded_at)>=Date.parse(dives[1].recorded_at)||JSON.stringify(dives[0].sections)===JSON.stringify(dives[1].sections))){dives[1].status='Incomplete';dives[1].gap='Separate chronological second dive not established';}
+ const a=e.sniper||{},original=a.original||{};
+ const sniper={status:'Unavailable',reason:clean(a.reason)||clean(gaps.SNIPER),week:clean(a.week_start),leans:[],price_note:'Exact ticket prices require authenticated, publishable original capture evidence.'};
+ if(a.status==='EARLY_WEEK_RESEARCH_ONLY'&&time(original.kickoff_utc)&&time(row.kickoff)&&Date.parse(original.kickoff_utc)===Date.parse(row.kickoff)){
+  sniper.status='Early-week research only';
+  for(const [engine,v] of Object.entries(original.leans||{})){
+   if(!v||typeof v!=='object'||Array.isArray(v))continue;
+   sniper.leans.push({engine,side:clean(v.side)||clean(v.selection)||'Unavailable',confidence:typeof v.confidence==='number'||typeof v.confidence==='string'?String(v.confidence):null,reason:clean(v.reason_code)});
+  }
+ }
+ return {status:'Recorded evidence — not independent certification',dives,sniper,gaps:Object.keys(gaps)};
+}
+function renderExecution(target,row){
+ if(!target)return;
+ target.querySelectorAll('.sel-nfl-execution-evidence').forEach(n=>n.remove());
+ const v=executionView(row);if(!v)return;
+ const d=target.ownerDocument||root.document;
+ const node=(tag,t)=>{const n=d.createElement(tag);if(t!==null&&t!==undefined)n.textContent=t;return n;};
+ const box=node('section');box.className='sel-native-section sel-nfl-execution-evidence';box.style.cssText='margin:12px 0;color:inherit;overflow-wrap:anywhere';
+ box.append(node('h3','NFL EXECUTION EVIDENCE'),node('p',v.status));
+ for(const dive of v.dives){
+  const det=node('details');det.className='sel-native-section';det.append(node('summary',dive.title+' · '+dive.status));
+  if(dive.recorded_at)det.append(node('small','Recorded '+dive.recorded_at));
+  if(dive.gap)det.append(node('p',dive.gap));
+  for(const s of dive.sections){if(!s.value)continue;const child=node('details');child.className='sel-madden-detail';child.append(node('summary',s.label),node('p',s.value));det.append(child);}
+  if(dive.ml||dive.ats)det.append(node('p','ML: '+(dive.ml||'Unavailable')+' · ATS: '+(dive.ats||'Unavailable')));
+  if(dive.ml_action||dive.ats_action)det.append(node('p','ML review: '+(dive.ml_action||'Unavailable')+' · ATS review: '+(dive.ats_action||'Unavailable')));
+  if(dive.counterargument)det.append(node('p','Counterargument: '+dive.counterargument));
+  box.append(det);
+ }
+ const sn=node('details');sn.className='sel-native-section';sn.append(node('summary','SNIPER · '+v.sniper.status));
+ if(v.sniper.week)sn.append(node('p','Week of '+v.sniper.week));
+ if(v.sniper.reason)sn.append(node('p',v.sniper.reason));
+ for(const l of v.sniper.leans)sn.append(node('p',l.engine+' · '+l.side+(l.confidence?' · confidence '+l.confidence:'')+(l.reason?' · '+l.reason:'')));
+ sn.append(node('small',v.sniper.price_note));box.append(sn);
+ if(v.gaps.length)box.append(node('p','Missing or incomplete: '+v.gaps.join(', ')));
+ target.append(box);
+}
+root.SEL_PUBLIC_RESEARCH=Object.freeze({nflReports,nflArchiveReports,mergeNFL,propValid,props,renderProps,researchJoin,research,matchResearch,renderResearchRows,executionView,renderExecution});
 })(window);
