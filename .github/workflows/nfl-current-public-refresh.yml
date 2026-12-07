@@ -2,7 +2,7 @@ name: NFL current public data refresh
 on:
   push:
     branches: [big-vern-v41-recovery]
-    paths: ['.github/workflows/nfl-current-public-refresh.yml']
+    paths: ['.github/workflows/nfl-current-public-refresh.yml', 'nfl-refresh-request.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,17 +21,21 @@ jobs:
           mkdir -p refresh/data
           python - <<'PY'
           import datetime, hashlib, json, pathlib, subprocess, concurrent.futures
+          from zoneinfo import ZoneInfo
+          now=datetime.datetime.now(datetime.timezone.utc)
+          et=now.astimezone(ZoneInfo('America/New_York'))
+          season=et.year if et.month>=3 else et.year-1
           import pandas as pd
           import pyarrow.parquet as pq
           root=pathlib.Path('refresh')
           base='https://github.com/nflverse/nflverse-data/releases/download/'
           specs={
-            'play_by_play_2026.parquet':base+'pbp/play_by_play_2026.parquet',
-            'snap_counts_2026.parquet':base+'snap_counts/snap_counts_2026.parquet',
+            f'play_by_play_{season}.parquet':base+f'pbp/play_by_play_{season}.parquet',
+            f'snap_counts_{season}.parquet':base+f'snap_counts/snap_counts_{season}.parquet',
             'games.csv':'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
-            'injuries_2026.parquet':base+'injuries/injuries_2026.parquet',
-            'roster_weekly_2026.parquet':base+'weekly_rosters/roster_weekly_2026.parquet',
-            'depth_charts_2026.parquet':base+'depth_charts/depth_charts_2026.parquet'}
+            f'injuries_{season}.parquet':base+f'injuries/injuries_{season}.parquet',
+            f'roster_weekly_{season}.parquet':base+f'weekly_rosters/roster_weekly_{season}.parquet',
+            f'depth_charts_{season}.parquet':base+f'depth_charts/depth_charts_{season}.parquet'}
           def get(item):
               name,url=item
               p=root/'data'/name
@@ -48,20 +52,22 @@ jobs:
               except Exception as e:row.update(status='FAILED',error=str(e))
               return row
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:rows=list(ex.map(get,specs.items()))
-          receipt={'files':rows,'odds_api_requests':0,'coverage':{}}
+          receipt={'files':rows,'odds_api_requests':0,'season':season,'as_of_utc':now.isoformat(),'coverage':{}}
           try:
               d=root/'data'
               games=pd.read_csv(d/'games.csv')
-              cutoff=pd.Timestamp('2026-12-08T01:15:00Z')
+              cutoff=pd.Timestamp(now)
               kickoff=pd.to_datetime(games.gameday.astype(str)+' '+games.gametime.astype(str),errors='coerce').dt.tz_localize('America/New_York',ambiguous='NaT',nonexistent='NaT').dt.tz_convert('UTC')
-              target=games[(games.season==2026)&(games.game_type=='REG')&(pd.to_datetime(games.gameday,errors='coerce').dt.date<pd.Timestamp('2026-12-07').date())]
+              played=(games.home_score.notna()&games.away_score.notna())
+              eligible=(kickoff<cutoff)&(played|(kickoff<=cutoff-pd.Timedelta(hours=4)))
+              target=games[(games.season==season)&(games.game_type.isin(['REG','WC','DIV','CON','SB']))&eligible]
               finished=target[target.home_score.notna()&target.away_score.notna()]
               expected=set(target.game_id)
               final=set(finished.game_id)
-              pbp=set(pd.read_parquet(d/'play_by_play_2026.parquet',columns=['game_id']).game_id.dropna())
-              snap=pq.ParquetFile(d/'snap_counts_2026.parquet')
+              pbp=set(pd.read_parquet(d/f'play_by_play_{season}.parquet',columns=['game_id']).game_id.dropna())
+              snap=pq.ParquetFile(d/f'snap_counts_{season}.parquet')
               col='game_id' if 'game_id' in snap.schema_arrow.names else 'pfr_game_id'
-              ids=set(pd.read_parquet(d/'snap_counts_2026.parquet',columns=[col])[col].dropna())
+              ids=set(pd.read_parquet(d/f'snap_counts_{season}.parquet',columns=[col])[col].dropna())
               if col!='game_id':
                   ids=set(games.loc[games.pfr.eq(games.pfr)&games.pfr.isin(ids),'game_id'])
               receipt['coverage']={'expected_prior_games':len(expected),'final_results':len(final),'pbp_covered':len(expected&pbp),'snap_covered':len(expected&ids),'missing_results':sorted(expected-final),'missing_pbp':sorted(expected-pbp),'missing_snap':sorted(expected-ids)}
@@ -69,6 +75,7 @@ jobs:
           (root/'receipt.json').write_text(json.dumps(receipt,indent=2))
           print(json.dumps(receipt['coverage'],indent=2))
           if 'coverage_error' in receipt:print(receipt['coverage_error'])
+          if any(r['status']!='OK' for r in rows) or 'coverage_error' in receipt:raise SystemExit('Source retrieval or coverage audit failed; inspect artifact receipt')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
