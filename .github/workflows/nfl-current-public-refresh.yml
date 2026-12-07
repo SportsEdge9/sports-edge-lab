@@ -1,0 +1,79 @@
+name: NFL current public data refresh
+on:
+  push:
+    branches: [big-vern-v41-recovery]
+    paths: ['.github/workflows/nfl-current-public-refresh.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyarrow==19.0.1 pandas==2.2.3
+      - name: Fetch and validate current season data
+        shell: bash
+        run: |
+          mkdir -p refresh/data
+          python - <<'PY'
+          import datetime, hashlib, json, pathlib, subprocess, concurrent.futures
+          import pandas as pd
+          import pyarrow.parquet as pq
+          root=pathlib.Path('refresh')
+          base='https://github.com/nflverse/nflverse-data/releases/download/'
+          specs={
+            'play_by_play_2026.parquet':base+'pbp/play_by_play_2026.parquet',
+            'snap_counts_2026.parquet':base+'snap_counts/snap_counts_2026.parquet',
+            'games.csv':base+'schedules/games.csv',
+            'injuries_2026.parquet':base+'injuries/injuries_2026.parquet',
+            'roster_weekly_2026.parquet':base+'weekly_rosters/roster_weekly_2026.parquet',
+            'depth_charts_2026.parquet':base+'depth_charts/depth_charts_2026.parquet'}
+          def get(item):
+              name,url=item
+              p=root/'data'/name
+              row={'source':url,'file':name,'retrieved_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+              try:
+                  subprocess.run(['curl','-fLsS','--retry','2','--connect-timeout','15','--max-time','120',url,'-o',str(p)],check=True)
+                  row.update(sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest(),bytes=p.stat().st_size)
+                  if name.endswith('.parquet'):
+                      pf=pq.ParquetFile(p);row.update(rows=pf.metadata.num_rows,columns=pf.schema_arrow.names)
+                      if not row['rows']:raise ValueError('empty source')
+                  else:
+                      df=pd.read_csv(p);row.update(rows=len(df),columns=list(df.columns))
+                  row['status']='OK'
+              except Exception as e:row.update(status='FAILED',error=str(e))
+              return row
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:rows=list(ex.map(get,specs.items()))
+          receipt={'files':rows,'odds_api_requests':0,'coverage':{}}
+          try:
+              d=root/'data'
+              games=pd.read_csv(d/'games.csv')
+              cutoff=pd.Timestamp('2026-12-08T01:15:00Z')
+              kickoff=pd.to_datetime(games.gameday.astype(str)+' '+games.gametime.astype(str),errors='coerce').dt.tz_localize('America/New_York',ambiguous='NaT',nonexistent='NaT').dt.tz_convert('UTC')
+              target=games[(games.season==2026)&(games.game_type=='REG')&(kickoff<cutoff)]
+              finished=target[target.home_score.notna()&target.away_score.notna()]
+              expected=set(target.game_id)
+              final=set(finished.game_id)
+              pbp=set(pd.read_parquet(d/'play_by_play_2026.parquet',columns=['game_id']).game_id.dropna())
+              snap=pq.ParquetFile(d/'snap_counts_2026.parquet')
+              col='game_id' if 'game_id' in snap.schema_arrow.names else 'pfr_game_id'
+              ids=set(pd.read_parquet(d/'snap_counts_2026.parquet',columns=[col])[col].dropna())
+              if col!='game_id':
+                  ids=set(games.loc[games.pfr.eq(games.pfr)&games.pfr.isin(ids),'game_id'])
+              receipt['coverage']={'expected_prior_games':len(expected),'final_results':len(final),'pbp_covered':len(expected&pbp),'snap_covered':len(expected&ids),'missing_results':sorted(expected-final),'missing_pbp':sorted(expected-pbp),'missing_snap':sorted(expected-ids)}
+          except Exception as e:receipt['coverage_error']=str(e)
+          (root/'receipt.json').write_text(json.dumps(receipt,indent=2))
+          print(json.dumps(receipt['coverage'],indent=2))
+          if 'coverage_error' in receipt:print(receipt['coverage_error'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nfl-current-public-refresh
+          path: refresh/
+          compression-level: 0
+          retention-days: 7
