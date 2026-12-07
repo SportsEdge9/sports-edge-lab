@@ -39,15 +39,22 @@ function researchJoin(d,p){
  const result=[];
  for(const sport of ['NFL','NHL']){
   const v=d.leagues[sport];if(!v||!versions.has(v.engine)||!hash(v.source_sha256)||!time(v.generated_at)||!Array.isArray(v.rows))continue;
-  const w=p?.schema==='SEL_PROP_MACHINE_PRICE_RESEARCH_PUBLIC_V1'&&p.mode==='RESEARCH_ONLY'&&p.date===d.date?p.leagues?.[sport]:null;
+  const edition=v.date||d.date;
+  const w=p?.schema==='SEL_PROP_MACHINE_PRICE_RESEARCH_PUBLIC_V1'&&p.mode==='RESEARCH_ONLY'&&((p.leagues?.[sport]?.date||p.date)===edition)?p.leagues?.[sport]:null;
   const prices=new Map();if(w&&hash(w.freeze_sha256)&&time(w.frozen_at)&&Array.isArray(w.rows))for(const a of w.rows){
-   if(a.length!==12||!['over','under'].includes(a[4])||!Number.isInteger(a[6])||Math.abs(a[6])<100||![a[3],a[7],a[8],a[9],a[10]].every(Number.isFinite)||![a[7],a[8]].every(x=>x>0&&x<1))continue;
-   if(Math.abs(a[8]*(a[6]>0?a[6]/100:100/-a[6])-(1-a[8])-a[9])>.0003)continue;
-   prices.set([String(a[0]),String(a[1]),a[2]].join('|'),{line:a[3],side:a[4],book:a[5],odds:a[6],modelP:a[7],blendedP:a[8],ev:a[9],projection:a[10],asOf:w.frozen_at});
+   if(!Array.isArray(a)||a.length!==12||!['over','under'].includes(a[4])||!Number.isInteger(a[6])||Math.abs(a[6])<100||![a[3],a[7],a[8],a[9],a[10]].every(Number.isFinite)||![a[7],a[8]].every(x=>x>=0&&x<=1))continue;
+   const profit=a[6]>0?a[6]/100:100/-a[6];if(Math.abs(a[8]*profit-(1-a[8])-a[9])>Math.max(.0003,.000051*(2+profit)))continue;
+   const k=[String(a[0]),String(a[1]),a[2]].join('|'),mk=JSON.stringify([String(a[0]),String(a[1]),a[2],a[3],a[4]]),meta=w.row_meta?.[mk]||{},asOf=meta.frozen_at||w.frozen_at;
+   if(!time(asOf)||!hash(meta.freeze_sha256||w.freeze_sha256)||Date.parse(asOf)>Date.now())continue;
+   if(!prices.has(k))prices.set(k,new Map());prices.get(k).set(mk,{line:a[3],side:a[4],book:a[5],odds:a[6],modelP:a[7],blendedP:a[8],ev:a[9],projection:a[10],asOf,tier:a[11]});
   }
   for(const a of v.rows){
-   if(!Array.isArray(a)||a.length!==12||![a[0],a[1],a[2],a[4],a[5],a[6],a[7]].every(text)||!time(a[3])||day(a[3])!==d.date||![a[8],a[9],a[10]].every(Number.isFinite)||a[10]<0||a[10]>1)continue;
-   const q=prices.get([a[0],a[4],a[7]].join('|'));result.push({sport,id:a[0],away:a[1],home:a[2],kickoff:a[3],playerId:a[4],player:a[5],team:a[6],market:a[7],projection:a[8],reference:a[9],prob:a[10],generated:v.generated_at,price:q&&Date.parse(q.asOf)<Date.parse(a[3])?q:null});
+   if(!Array.isArray(a)||a.length!==12||![a[0],a[1],a[2],a[4],a[5],a[6],a[7]].every(text)||!time(a[3])||day(a[3])!==edition||![a[8],a[9],a[10]].every(Number.isFinite)||a[10]<0||a[10]>1)continue;
+   const meta=v.row_meta?.[JSON.stringify([String(a[0]),String(a[4]),a[7]])]||{},generated=meta.generated_at||v.generated_at;
+   if(!time(generated)||!hash(meta.source_sha256||v.source_sha256)||Date.parse(generated)>=Date.parse(a[3]))continue;
+   const base={sport,id:a[0],away:a[1],home:a[2],kickoff:a[3],playerId:a[4],player:a[5],team:a[6],market:a[7],projection:a[8],reference:a[9],prob:a[10],generated};
+   const matched=[...(prices.get([a[0],a[4],a[7]].join('|'))?.values()||[])].filter(q=>Date.parse(q.asOf)<Date.parse(a[3]));
+   if(matched.length)for(const q of matched)result.push({...base,price:q});else result.push({...base,price:null});
   }
  }
  return result;
