@@ -58,6 +58,7 @@ jobs:
       - name: Authenticate retained catalog bytes
         env:
           ARCHIVE_KEY: ${{ secrets.SEL_ODDS_ARCHIVE_KEY }}
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
         shell: bash
         run: |
           set -euo pipefail
@@ -71,14 +72,21 @@ jobs:
           assert r['storage']=='ENCRYPTED_RAW'
           assert p.is_file(), 'Encrypted catalog file missing from checkout'
           assert p.stat().st_size>0, 'Encrypted catalog file empty'
-          result=subprocess.run(['gpg','--batch','--pinentry-mode','loopback','--passphrase-fd','0','--decrypt',str(p)],input=(os.environ['ARCHIVE_KEY']+'\n').encode(),capture_output=True,check=False)
-          if result.returncode:
-              err=result.stderr.lower()
-              category='bad passphrase or key mismatch' if b'bad session key' in err or b'bad passphrase' in err else 'invalid encrypted packet' if b'invalid packet' in err or b'no valid openpgp' in err else 'other GPG failure'
-              raise RuntimeError(category)
-          raw=result.stdout
-          assert len(raw)==r['bytes'] and hashlib.sha256(raw).hexdigest()==r['sha256']
-          print('Retained catalog archive receipt authenticated. No odds API requests.')
+          import hmac, tempfile
+          candidates=[('dedicated',os.environ['ARCHIVE_KEY']),('legacy_hmac',hmac.new(os.environ['ODDSPAPI_API_KEY'].encode(),b'SEL-ODDSPAPI-PRIVATE-ARCHIVE-v1',hashlib.sha256).hexdigest())]
+          for mode,key in candidates:
+              with tempfile.TemporaryDirectory() as home:
+                  result=subprocess.run(['gpg','--homedir',home,'--batch','--no-symkey-cache','--pinentry-mode','loopback','--passphrase-fd','0','--decrypt',str(p)],input=(key+'\n').encode(),capture_output=True,check=False)
+              if result.returncode:
+                  print(mode+': decryption failed')
+                  continue
+              if len(result.stdout)!=r['bytes'] or hashlib.sha256(result.stdout).hexdigest()!=r['sha256']:
+                  print(mode+': receipt mismatch')
+                  continue
+              print(mode+': retained catalog SHA-256 and byte count verified. No odds API requests.')
+              break
+          else:
+              raise RuntimeError('Neither documented encryption mode authenticated the retained catalog')
           PY
       - name: Test native report adapter without publishing
         if: always()
