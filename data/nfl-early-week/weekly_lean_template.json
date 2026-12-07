@@ -1,0 +1,18 @@
+{
+  "schema": "SEL_NFL_EARLY_WEEK_LEANS_V1",
+  "week_start": "YYYY-MM-DD",
+  "sources": [
+    "SCOUT",
+    "CHET3",
+    "CHET4",
+    "VEGAS_BREAKER",
+    "FRANKENSTEIN",
+    "COMPONENT_002",
+    "MADDEN_EFFECT",
+    "CHET_FINAL",
+    "MASTER_INTEGRATION",
+    "PPR_001"
+  ],
+  "games": [],
+  "notes": "TEMPLATE ONLY: fill one game per provider fixture. No R3 re-runs. Read-only engine evidence required."
+}
