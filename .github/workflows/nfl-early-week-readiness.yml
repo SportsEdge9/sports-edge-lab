@@ -99,3 +99,22 @@ jobs:
           assert.throws(()=>exportSniper(input,capture,'b'.repeat(64)));
           console.log('Five synthetic adapter checks passed; no publication.');
           JS
+      - name: Verify SNIPER import preservation and idempotence
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {mergeSniper} from './scripts/sniper-import.mjs';
+          const schema='SEL_NFL_REPORT_V1';
+          const feed={schema,reports:[{game_id:'existing',score:24}]};
+          const s={status:'FROZEN',research_only:true,week:'TEST',source_ref:'test',freeze_time:'2026-01-01T00:00:00Z',lean_sha256:'a'.repeat(64),games:[{signal:'TRACKING'}]};
+          const incoming={schema,reports:[{sniper:s}]};
+          const merged=mergeSniper(feed,incoming);
+          assert.deepEqual(merged.reports[0],feed.reports[0]);
+          assert.equal(feed.reports.length,1);
+          assert.equal(merged.reports.length,2);
+          assert.deepEqual(mergeSniper(merged,incoming),merged);
+          assert.throws(()=>mergeSniper(merged,{schema,reports:[{sniper:{...s,source_ref:'changed'}}]}));
+          assert.throws(()=>mergeSniper(feed,{schema,reports:[{sniper:{...s,games:[{signal:'TARGET_LOCKED'}]}}]}));
+          console.log('Six import checks passed; no publication.');
+          JS
