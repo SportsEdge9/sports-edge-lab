@@ -1,0 +1,6 @@
+# SNIPER FINAL DESIGN V1.0 — LOCKED
+Approved December 7, 2026.
+Reference: full-page rendering gen_id d5b0c10b-7bfd-437d-99c8-6cfc3db8bda7; signal artwork gen_id f3fc65bb-edc1-4b6a-a53d-f8d07c99c465. Reference image bytes not stored by this commit.
+Preserve exact approved visual direction: black/teal/metallic gold, metallic bold italic sports typography, approved SNIPER logo, NFL hero, gold circular scope with ATS record/win rate/average CLV/ROI, four signal cards beside scope on desktop, ranked Targets of the Week with team logos, Market Movers artwork and Weekly Matchup Board. Responsive mobile stacking. No unauthorized redesigns.
+Signals: green TARGET LOCKED = authorized wager only; gold TARGET ACQUIRED = research monitor only; teal TRACKING = awaiting information; red NO SHOT = pass/no bet. SNIPER remains prospective ATS-only research; no independent wager authorization or changes to preregistration. Illustrative mockup values must never be published as real data. Preserve positive move_since_open = market moved toward SNIPER side, worse number.
+Status: design approved; full final rendering implementation pending; live deployment unverified. Earlier partial production scope commit 1b945d4c4b5410938515ea43a2e9a2734fc9fb6d. Next: implement approved full design and verify actual live deployment, using verified frozen reports only. No model changes.
