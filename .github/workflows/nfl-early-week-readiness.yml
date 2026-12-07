@@ -80,3 +80,22 @@ jobs:
           assert len(raw)==r['bytes'] and hashlib.sha256(raw).hexdigest()==r['sha256']
           print('Retained catalog archive receipt authenticated. No odds API requests.')
           PY
+      - name: Test native report adapter without publishing
+        if: always()
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {exportSniper} from './scripts/sniper-report-adapter.mjs';
+          const hash='a'.repeat(64);
+          const input={schema:'SEL_NFL_EARLY_WEEK_LEANS_V1',primary_source:'SNIPER',week_start:'TEST',games:[{fixture_id:'test',home:'Home',away:'Away',leans:{SNIPER:{status:'LEAN',side:'HOME',source_frozen_at_utc:'2026-01-01T00:00:00Z',evidence_ref:'synthetic-test'}}}]};
+          const capture={status:'PICK_CAPTURE',week_start:'TEST',lean_sha256:hash,calibration_sha256:'b7c2e770f61c9c88d7a0a26b6e21241602b4762ace52229c62d3f365017943d7',lean_input_commit:'test',errors:[]};
+          const ticket={fixture_id:'test',side:'HOME',verified:true,lean_sha256:hash,book:'FanDuel',line:-3,price:-110};
+          const row=(tickets)=>exportSniper(input,capture,hash,tickets).reports[0].sniper.games[0];
+          assert.equal(row([]).line,null);
+          assert.equal(row([ticket]).line,-3);
+          assert.equal(row([ticket,ticket]).line,null);
+          assert.equal(row([{...ticket,price:0}]).line,null);
+          assert.throws(()=>exportSniper(input,capture,'b'.repeat(64)));
+          console.log('Five synthetic adapter checks passed; no publication.');
+          JS
