@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
 // Direct ChatGPT evaluation adapter; no network or archive dependencies.
 export function directReport(input){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(input.week)||!Number.isFinite(Date.parse(input.freeze_time))||!input.source_ref||!Array.isArray(input.games)||!input.games.length)throw Error('Invalid evaluation');
@@ -24,4 +25,4 @@ export function directReport(input){
  const lean_sha256=createHash('sha256').update(JSON.stringify(input)).digest('hex');
  return {schema:'SEL_NFL_REPORT_V1',reports:[{sniper:{status:'FROZEN',research_only:true,week:input.week,source_ref:input.source_ref,freeze_time:input.freeze_time,lean_sha256,games}}]};
 }
-if(process.argv[1]&&import.meta.url===new URL('file:'+process.argv[1]).href){const [src,dst]=process.argv.slice(2);writeFileSync(dst,JSON.stringify(directReport(JSON.parse(readFileSync(src,'utf8'))),null,2)+'\n',{flag:'wx'});}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){const [src,dst]=process.argv.slice(2);writeFileSync(dst,JSON.stringify(directReport(JSON.parse(readFileSync(src,'utf8'))),null,2)+'\n',{flag:'wx'});}
