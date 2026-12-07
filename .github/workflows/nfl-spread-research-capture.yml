@@ -7,10 +7,15 @@ on:
         required: true
         type: string
   schedule:
-    # EST winter cohort: kickoff clusters plus backup opportunities. Local cache check only when no close is due.
-    - cron: '5,10,15,20,35,40,45,50,55 0,1,2 * * 0,1,2,5,6'
-    - cron: '45,50,55 13,14,16,17,18,19,20,21,22,23 * * 0,1,4,5,6'
-    - cron: '10,15,20,25,35,40 17,18,19,20,21,22,23 * * 0,1,4,5,6'
+    # EST only; regular and special-game kickoff slots, with backup checks.
+    # No API requests unless an uncaptured fixture is due.
+    - cron: '5,10,15 1 * * 0,1,2,5,6'
+    - cron: '50,55 17 * * 0,4,5,6'
+    - cron: '55 20 * * 0,4,5,6'
+    - cron: '0,15,20,25 21 * * 0,4,5,6'
+    - cron: '50,55 0 * * 0,1,2,5,6'
+    - cron: '50,55 16,19 * * 0,4,5,6'
+    - cron: '20,25 23 * * 0,4,5,6'
 permissions:
   contents: write
 concurrency:
@@ -119,9 +124,14 @@ jobs:
           report={'archive_key_mode':('authorized_public' if public else key_mode),'started_at':started.isoformat(),'event':os.environ.get('EVENT_NAME'),'status':'PICK_CAPTURE' if pick_mode else 'CLOSE_CAPTURE','captures':[],'errors':[],'orientation':'Outcome 1 = participant 1 per prior three-game check; row-level mapping still checked against frozen fixture; no price certification inferred','close_definition':'T-10 minutes proxy, not actual closing line','quota_reserve':reserve}
           try:
               # Only the manual weekly session refreshes the slate. Closing jobs never fetch a broad board.
-              cache=meta/'active_slate.json'
-              state=json.loads(cache.read_text()) if cache.exists() else {}
-              fixtures=state.get('fixtures',[])
+              slate_dir=meta/'slates'
+              slate_dir.mkdir(parents=True,exist_ok=True)
+              fixtures=[]
+              for saved in sorted(slate_dir.glob('*.json')):
+                  state=json.loads(saved.read_text())
+                  for f in state['fixtures']:
+                      fixtures.append(dict(f,cohort_week=state['week_start']))
+              # A new Monday freeze must never replace last week's Monday-night game.
               indexpath=meta/'capture_index.json'
               index=json.loads(indexpath.read_text()) if indexpath.exists() else {}
               def stage(f,t):
@@ -136,7 +146,8 @@ jobs:
                   monday=dt.date.fromisoformat(week)
                   if monday.weekday()!=0 or local.date() not in (monday,monday+dt.timedelta(days=1)):
                       raise RuntimeError('weekly research freezes only on Monday or Tuesday ET')
-                  if state.get('week_start')==week:
+                  cache=slate_dir/(week+'.json')
+                  if cache.exists():
                       raise RuntimeError('weekly capture already initialized; no recapture')
                   src=meta/'inputs'/(week+'.json')
                   if not src.exists():raise RuntimeError('sealed weekly lean input missing; no API calls made')
@@ -166,10 +177,10 @@ jobs:
                   if not report['lean_input_commit']:raise RuntimeError('lean input not committed')
                   due=[]
               else:
-                  due=[(f,'CLOSE_PROXY') for f in fixtures if stage(f,started) and f['fixtureId']+'|CLOSE_PROXY' not in index and f['fixtureId']+'|PICK' in index]
+                  due=[(f,'CLOSE_PROXY') for f in fixtures if stage(f,started) and f['fixtureId']+'|CLOSE_PROXY' not in index and index.get(f['fixtureId']+'|PICK',{}).get('valid') is True]
                   if not due:
                       print('No due closing captures; no API requests.');raise SystemExit(0)
-                  report['week_start']=state.get('week_start')
+                  report['weeks_due']=sorted({f['cohort_week'] for f,_ in due})
               _,_,account=fetch('account')
               plans=[x for x in account.get('subscriptions',[]) if x.get('is_active') is True and 14 in x.get('sport_ids',[])]
               if not plans:raise RuntimeError('active NFL entitlement unavailable')
@@ -201,7 +212,7 @@ jobs:
               if due:
                   catalog_path=P('data/nfl-spread-research/spread_catalog.json')
                   cc=json.loads(catalog_path.read_text()) if catalog_path.exists() else {}
-                  if not cc.get('received_at') or (now()-parse(cc['received_at'])).days>=7:
+                  if not cc.get('received_at') or (pick_mode and (now()-parse(cc['received_at'])).days>=7):
                       raw,t,catalog=fetch('markets',language='en')
                       report['catalog_receipt']=retain(raw,t,'markets')
                       if not isinstance(catalog,list):raise RuntimeError('catalog schema mismatch')
@@ -221,7 +232,7 @@ jobs:
                       b=o.get('bookmakerOdds',{})
                       valid=(o.get('fixtureId')==fid and str(o.get('sportId'))=='14' and str(o.get('tournamentId'))=='31' and o.get('participant1Id')==f.get('participant1Id') and o.get('participant2Id')==f.get('participant2Id') and str(o.get('statusId'))=='0' and t<parse(o['startTime']) and not o.get('trueStartTime'))
                       actual='PICK' if target=='PICK' and t.astimezone(et).date() in (monday,monday+dt.timedelta(days=1)) else stage(f,t)
-                      entry={'fixture_id':fid,'kickoff':f['startTime'],'participant1':f['participant1Name'],'participant2':f['participant2Name'],'target':target,'actual_window':actual,'minutes_to_kickoff':round((parse(f['startTime'])-t).total_seconds()/60,3),'receipt':receipt,'identity_and_pregame_pass':valid,'pinnacle_present':any(s=='pinnacle' or s.startswith('pinnacle+') for s in b),'book_slugs':sorted(s for s in b if any(s==x or s.startswith(x+'+') for x in ('pinnacle','fanduel','draftkings'))),'main_line_markets':market_report(b,catalog),'orientation':'UNVERIFIED'}
+                      entry={'fixture_id':fid,'kickoff':f['startTime'],'participant1':f['participant1Name'],'participant2':f['participant2Name'],'target':target,'actual_window':actual,'minutes_to_kickoff':round((parse(f['startTime'])-t).total_seconds()/60,3),'receipt':receipt,'identity_and_pregame_pass':valid,'pinnacle_present':any(s=='pinnacle' or s.startswith('pinnacle+') for s in b),'book_slugs':sorted(s for s in b if any(s==x or s.startswith(x+'+') for x in ('pinnacle','fanduel','draftkings'))),'main_line_markets':market_report(b,catalog),'orientation':'fixture identity checked; independent home/away evidence required','cohort_week':week if pick_mode else f['cohort_week']}
                       report['captures'].append(entry)
                       index[fid+'|'+target]={'receipt':receipt,'valid':bool(valid and target==actual and receipt['storage']!='HASH_ONLY_DIAGNOSTIC'),'report':stamp(started),'pinnacle_present':entry['pinnacle_present']}
                       save_json(indexpath,index)
