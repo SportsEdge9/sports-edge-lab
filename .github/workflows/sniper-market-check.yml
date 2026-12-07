@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'scripts/sniper-market.test.mjs'
+      - 'scripts/sniper-clv.test.mjs'
       - 'scripts/sniper-import.mjs'
       - 'scripts/sniper-direct-report.mjs'
       - '.github/workflows/sniper-market-check.yml'
@@ -18,3 +19,4 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/sniper-market.test.mjs
+      - run: node scripts/sniper-clv.test.mjs
