@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {directReport} from './sniper-direct-report.mjs';
+import {mergeSniper} from './sniper-import.mjs';
+const t='2099-01-05T21:00:00Z';
+const q={team:'BUF',opponent:'NYJ',line:-2.5,opponent_line:2.5,price:-110,evidence_ref:'synthetic test only',observed_at:t};
+const g={game_id:'fixture',home_team:'BUF',away_team:'NYJ',classification:'LEAN',current_ats_direction:'HOME',reason_code:'INFO',reason:'synthetic',evidence_ref:'synthetic',confidence:3,fanduel:q,pinnacle:{...q,line:-3}};
+const input={week:'2099-01-05',freeze_time:'2099-01-05T22:00:00Z',source_ref:'synthetic test only',games:[g]};
+const run=x=>directReport({...input,games:[x]});
+const report=run(g);assert.match(report.reports[0].sniper.lean_sha256,/^[a-f0-9]{64}$/);
+assert.equal(report.reports[0].sniper.games[0].confidence,3);
+assert.throws(()=>run({...g,fanduel:{...q,team:'NYJ'}}));
+assert.equal(run({...g,pinnacle:null}).reports[0].sniper.games[0].confidence,2);
+assert.equal(run({...g,fanduel:null}).reports[0].sniper.games[0].signal,'TRACKING');
+assert.equal(run({...g,reason_code:'MODEL'}).reports[0].sniper.games[0].confidence,2);
+const feed={schema:'SEL_NFL_REPORT_V1',reports:[{existing:true}]};
+const merged=mergeSniper(feed,report);assert.deepEqual(merged.reports[0],feed.reports[0]);assert.equal(mergeSniper(merged,report),merged);assert.equal(feed.reports.length,1);
+assert.throws(()=>mergeSniper(merged,run({...g,reason:'changed'})));
+console.log('SNIPER offline native integration assertions passed; no publication');
