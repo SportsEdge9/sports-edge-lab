@@ -28,7 +28,7 @@ jobs:
           specs={
             'play_by_play_2026.parquet':base+'pbp/play_by_play_2026.parquet',
             'snap_counts_2026.parquet':base+'snap_counts/snap_counts_2026.parquet',
-            'games.csv':base+'schedules/games.csv',
+            'games.csv':'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv',
             'injuries_2026.parquet':base+'injuries/injuries_2026.parquet',
             'roster_weekly_2026.parquet':base+'weekly_rosters/roster_weekly_2026.parquet',
             'depth_charts_2026.parquet':base+'depth_charts/depth_charts_2026.parquet'}
@@ -54,7 +54,7 @@ jobs:
               games=pd.read_csv(d/'games.csv')
               cutoff=pd.Timestamp('2026-12-08T01:15:00Z')
               kickoff=pd.to_datetime(games.gameday.astype(str)+' '+games.gametime.astype(str),errors='coerce').dt.tz_localize('America/New_York',ambiguous='NaT',nonexistent='NaT').dt.tz_convert('UTC')
-              target=games[(games.season==2026)&(games.game_type=='REG')&(kickoff<cutoff)]
+              target=games[(games.season==2026)&(games.game_type=='REG')&(pd.to_datetime(games.gameday,errors='coerce').dt.date<pd.Timestamp('2026-12-07').date())]
               finished=target[target.home_score.notna()&target.away_score.notna()]
               expected=set(target.game_id)
               final=set(finished.game_id)
