@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import {appendCLV,appendReview} from './sniper-import.mjs';
+import {directReport} from './sniper-direct-report.mjs';
+const game={game_id:'test-clv',home_team:'BUF',away_team:'NYJ',kickoff_utc:'2026-12-13T18:00:00Z',classification:'LEAN',current_ats_direction:'HOME',reason_code:'MODEL',reason:'test fixture',evidence_ref:'test-only',confidence:2,fanduel:{team:'BUF',opponent:'NYJ',line:-2.5,opponent_line:2.5,price:-110,evidence_ref:'test-only',observed_at:'2026-12-07T21:00:00Z'}};
+const native=directReport({week:'2026-12-07',freeze_time:'2026-12-07T22:00:00Z',source_ref:'test-only',games:[game]});
+const s=native.reports[0].sniper;
+const o={game_id:game.game_id,team:'BUF',opponent:'NYJ',book:'FanDuel',line:-4,opponent_line:4,price:-105,evidence_ref:'test-only',observed_at:'2026-12-13T17:59:00Z',closing_verified:true,closing_basis:'isolated fixture'};
+const feed=appendReview({schema:native.schema,reports:[{unrelated:true},...native.reports]},{week:s.week,lean_sha256:s.lean_sha256,review_time:'2026-12-08T20:00:00Z',observations:[{...o,line:-3,opponent_line:3,observed_at:'2026-12-08T19:00:00Z'}],coverage:[{game_id:game.game_id,status:'OBSERVED',reason:'test'}]});
+const snapshot={week:s.week,lean_sha256:s.lean_sha256,capture_time:'2026-12-13T18:05:00Z',observations:[o],coverage:[{game_id:game.game_id,status:'OBSERVED',reason:'test'}]};
+const before=JSON.stringify(feed),out=appendCLV(feed,snapshot);
+assert.equal(JSON.stringify(feed),before);
+assert.deepEqual(out.reports[1].sniper,s);
+assert.deepEqual(out.reports[1].sniper_reviews,feed.reports[1].sniper_reviews);
+assert.deepEqual(out.reports[0],feed.reports[0]);
+assert.equal(out.reports[1].sniper_closes[0].clv,1.5);
+assert.deepEqual(appendCLV(out,snapshot),out);
+for(const patch of [{line:-1.5,opponent_line:1.5},{line:-2.5,opponent_line:2.5}]){const res=appendCLV(feed,{...snapshot,observations:[{...o,...patch}]});assert.equal(res.reports[1].sniper_closes[0].clv,-2.5-patch.line)}
+for(const patch of [{team:'NYJ'},{book:'Other'},{opponent_line:-4},{price:-50},{closing_verified:false},{closing_basis:''},{evidence_ref:''},{observed_at:game.kickoff_utc}])assert.throws(()=>appendCLV(feed,{...snapshot,observations:[{...o,...patch}]}));
+assert.throws(()=>appendCLV(feed,{...snapshot,coverage:[]}));
+assert.throws(()=>appendCLV(feed,{...snapshot,lean_sha256:'wrong'}));
+assert.throws(()=>appendCLV(out,{...snapshot,observations:[{...o,price:-115}]}));
+const pending=appendCLV(feed,{...snapshot,observations:[],coverage:[{game_id:game.game_id,status:'PENDING',reason:'test'}]});assert.equal(pending.reports[1].sniper_closes.length,0);
+console.log('SNIPER CLV isolated tests passed');
