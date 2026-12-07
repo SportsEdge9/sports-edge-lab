@@ -1,5 +1,7 @@
 name: SNIPER weekly publication
 on:
+  schedule:
+    - cron: '30 23 * * 1'
   workflow_dispatch:
     inputs:
       week_start:
@@ -27,7 +29,11 @@ jobs:
         env:
           SEL_ODDS_ARCHIVE_KEY: ${{ secrets.SEL_ODDS_ARCHIVE_KEY }}
           WEEK_START: ${{ inputs.week_start }}
-        run: node scripts/sniper-publish-week.mjs retained-archive "$WEEK_START" nfl-public-reports.json
+        run: |
+          if [ -z "$WEEK_START" ]; then
+            WEEK_START=$(TZ=America/New_York date +%F)
+          fi
+          node scripts/sniper-publish-week.mjs retained-archive "$WEEK_START" nfl-public-reports.json
       - name: Publish only NFL feed
         run: |
           git config user.name "github-actions[bot]"
