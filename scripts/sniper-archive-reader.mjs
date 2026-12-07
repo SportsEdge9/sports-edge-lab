@@ -1,10 +1,24 @@
 import {readFile} from 'node:fs/promises';
-import {createHash} from 'node:crypto';
+import {createHash,createHmac} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {resolve,sep} from 'node:path';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {resolve,sep,join} from 'node:path';
 function americanOdds(v){if(typeof v==='string'&&/^[+-]?\d+$/.test(v.trim()))v=Number(v);return Number.isSafeInteger(v)&&Math.abs(v)>=100?v:null;}
+export function authenticateArchive(path,r){
+ const keys=[process.env.SEL_ODDS_ARCHIVE_KEY];
+ if(process.env.ODDSPAPI_API_KEY)keys.push(createHmac('sha256',process.env.ODDSPAPI_API_KEY).update('SEL-ODDSPAPI-PRIVATE-ARCHIVE-v1').digest('hex'));
+ for(const key of new Set(keys.filter(Boolean))){
+ const home=mkdtempSync(join(tmpdir(),'sniper-gpg-'));
+ try{
+ const env={...process.env};delete env.SEL_ODDS_ARCHIVE_KEY;delete env.ODDSPAPI_API_KEY;
+ const dec=spawnSync('gpg',['--homedir',home,'--batch','--no-symkey-cache','--pinentry-mode','loopback','--passphrase-fd','0','--decrypt',path],{input:key+'\n',maxBuffer:32*1024*1024,env});
+ if(dec.status===0&&dec.stdout.length===r.bytes&&createHash('sha256').update(dec.stdout).digest('hex')===r.sha256)return dec.stdout;
+ }finally{rmSync(home,{recursive:true,force:true});}
+ }
+ throw Error('Archive authentication failed');
+}
 export async function extractTickets(input,capture,root,catalog,hash){
- const key=process.env.SEL_ODDS_ARCHIVE_KEY;if(!key)throw Error('Archive secret missing');
  if(capture.lean_sha256!==hash||capture.errors?.length)throw Error('Capture integrity failure');
  const tickets=[];
  for(const g of input.games){
@@ -16,9 +30,7 @@ export async function extractTickets(input,capture,root,catalog,hash){
  const base=resolve(root,'data/raw/oddspapi'),path=resolve(root,r.path);
  if(!path.startsWith(base+sep))throw Error('Invalid archive path');
  await readFile(path);
- const dec=spawnSync('gpg',['--batch','--pinentry-mode','loopback','--passphrase-fd','0','--decrypt',path],{input:key+'\n',maxBuffer:32*1024*1024,env:{...process.env,SEL_ODDS_ARCHIVE_KEY:''}});
- if(dec.status!==0||createHash('sha256').update(dec.stdout).digest('hex')!==r.sha256||dec.stdout.length!==r.bytes)throw Error('Archive authentication failed');
- const o=JSON.parse(dec.stdout);
+ const o=JSON.parse(authenticateArchive(path,r));
  if(o.fixtureId!==g.fixture_id||c.participant1!==g.home||c.participant2!==g.away||String(o.statusId)!=='0'||o.trueStartTime||Date.parse(r.received_at)>=Date.parse(g.kickoff_utc))continue;
  // Outcome orientation and signed handicap must be independently certified by settlement decoder.
  // Do not infer either from provider outcome ordering or catalog handicap.
