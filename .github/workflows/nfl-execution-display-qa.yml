@@ -1,0 +1,54 @@
+name: NFL report website handoff QA
+on:
+  push:
+    branches: [nfl-execution-display-qa]
+    paths: ['.github/workflows/nfl-execution-display-qa.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test actual checked-in import and render code (no feed writes)
+        run: |
+          node <<'JS'
+          const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+          const ctx={console,Intl,Date,JSON,Map,Set};ctx.window=ctx;
+          vm.createContext(ctx);
+          for(const f of ['sel-public-research.js','sel-nfl-unified-import.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx,{filename:f});
+          const pub=ctx.SEL_PUBLIC_RESEARCH,imp=ctx.SEL_NFL_UNIFIED_IMPORT;
+          const archive=JSON.parse(fs.readFileSync('nfl-archived-research-20261206.json'));
+          const original=archive.source.reports.find(r=>r.phase==='final_review');
+          assert(original);
+          const r=structuredClone(original);
+          const iso=m=>new Date(Date.parse(r.kickoff)-m*60000).toISOString();
+          const sections=Object.fromEntries(['game_flow','tactical_battle','why_the_pick','upset_risk','betting_implication'].map(k=>[k,'QA_ONLY first '+k]));
+          r.execution_evidence={status:'RECORDED_NOT_INDEPENDENTLY_CERTIFIED',gaps:{},stages:{
+            MADDEN_EFFECT_I:{status:'EXECUTED',recorded_at:iso(100),sections,directions:{ML:'HOME',ATS:'AWAY'}},
+            MADDEN_EFFECT_II:{status:'EXECUTED',recorded_at:iso(80),sections:Object.fromEntries(Object.keys(sections).map(k=>[k,'QA_ONLY second '+k])),directions:{ML:'AWAY',ATS:'HOME'},actions:{ML:'REVERSE',ATS:'REINFORCE'},counterargument:'QA_ONLY counterargument'}},
+            sniper:{status:'EARLY_WEEK_RESEARCH_ONLY',week_start:'2026-11-30',original:{kickoff_utc:r.kickoff,leans:{SCOUT:{status:'LEAN',side:'AWAY',confidence:2,reason_code:'INFO'}}}}};
+          const eq=(a,b)=>assert.equal(JSON.stringify(a),JSON.stringify(b));
+          let count=0;
+          function test(n,f){f();count++;console.log('PASS '+n);}
+          test('native importer retains both dive records and SNIPER',()=>{const p=imp.directPlan({schema:'SEL_NFL_REPORT_V1',reports:[r]},[],[]);assert.equal(p.added.length,1);eq(p.added[0].execution_evidence,r.execution_evidence);eq(p.added[0].summary,r.summary);});
+          test('repeat import is idempotent',()=>{const a=imp.directPlan({reports:[r]},[],[]);const b=imp.directPlan({reports:[r]},[],a.next);assert.equal(b.duplicates.length,1);assert.equal(b.next.length,1);});
+          test('changed same-timestamp forecast cannot replace original',()=>{const a=imp.directPlan({reports:[r]},[],[]);const changed=structuredClone(r);changed.summary.away_score+=10;const b=imp.directPlan({reports:[changed]},[],a.next);assert.equal(b.pending.length,1);eq(b.next[0].summary,r.summary);});
+          test('archive keeps execution fields and zero official picks',()=>{const a=structuredClone(archive);a.source.reports=[r];const rows=imp.archiveRows(a);assert.equal(rows.length,1);eq(rows[0].execution_evidence,r.execution_evidence);assert.equal(rows[0].official_cohort_eligible,false);assert.equal(rows[0].homepage.picks.length,0);});
+          test('research report is not official',()=>{assert.equal(pub.nflReports({schema:'SEL_NFL_REPORT_V1',reports:[r]}).length,0);});
+          test('two distinct dives and SNIPER read correctly',()=>{const v=pub.executionView(r);assert.equal(v.dives.length,2);assert(v.dives.every(x=>x.status.startsWith('Recorded')));assert.equal(v.dives[1].ml_action,'REVERSE');assert.equal(v.sniper.leans[0].side,'AWAY');assert.equal(v.sniper.status,'Early-week research only');});
+          test('duplicate or late second dive marked incomplete',()=>{const a=structuredClone(r);a.execution_evidence.stages.MADDEN_EFFECT_II.sections=a.execution_evidence.stages.MADDEN_EFFECT_I.sections;assert.equal(pub.executionView(a).dives[1].status,'Incomplete');a.execution_evidence.stages.MADDEN_EFFECT_II.recorded_at=r.kickoff;assert.equal(pub.executionView(a).dives[1].status,'Incomplete');});
+          test('missing data not substituted',()=>{const a=structuredClone(r);delete a.execution_evidence.stages.MADDEN_EFFECT_I;delete a.execution_evidence.sniper;const v=pub.executionView(a);assert.equal(v.dives[0].status,'Incomplete');assert.equal(v.sniper.status,'Unavailable');});
+          test('wrong kickoff cannot match SNIPER',()=>{const a=structuredClone(r);a.execution_evidence.sniper.original.kickoff_utc=iso(10);assert.equal(pub.executionView(a).sniper.status,'Unavailable');});
+          test('real schedule page calls read-only renderer',()=>{const h=fs.readFileSync('nfl-schedule.html','utf8');assert(h.includes('window.SEL_PUBLIC_RESEARCH.renderExecution(panel,latest)'));assert(h.includes('src="./sel-public-research.js"'));});
+          test('render uses separate expandable sections without altering report',()=>{
+            class N{constructor(tag){this.tagName=tag;this.children=[];this.style={};this.className='';this.textContent='';}append(...xs){this.children.push(...xs);for(const x of xs)x.parent=this;}querySelectorAll(s){return this.children.filter(x=>'.'+x.className.split(' ').at(-1)===s);}remove(){this.parent.children=this.parent.children.filter(x=>x!==this);}}
+            const d={createElement:t=>new N(t)},target=new N('div');target.ownerDocument=d;const before=JSON.stringify(r);
+            pub.renderExecution(target,r);assert.equal(target.children.length,1);const box=target.children[0];const det=box.children.filter(x=>x.tagName==='details');assert.equal(det.length,3);assert(det[0].children[0].textContent.includes('EFFECT I'));assert(det[1].children[0].textContent.includes('EFFECT II'));assert(det[2].children[0].textContent.includes('SNIPER'));pub.renderExecution(target,r);assert.equal(target.children.length,1);assert.equal(JSON.stringify(r),before);
+          });
+          console.log('TOTAL '+count+'/11 passed. Synthetic metadata only; no production feed writes or odds requests.');
+          JS
+          git diff --exit-code
