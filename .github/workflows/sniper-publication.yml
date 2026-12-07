@@ -1,45 +1,11 @@
-name: SNIPER weekly publication
+name: SNIPER legacy publication (retired)
 on:
-  schedule:
-    - cron: '30 23 * * 1'
   workflow_dispatch:
-    inputs:
-      week_start:
-        description: Frozen cohort week (YYYY-MM-DD)
-        required: true
-        type: string
 permissions:
-  contents: write
-concurrency:
-  group: sniper-publication
-  cancel-in-progress: false
+  contents: read
 jobs:
-  publish:
+  retired:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/checkout@v4
-        with:
-          ref: data-capture
-          path: retained-archive
-          persist-credentials: false
-      - name: Export and merge authenticated weekly report
-        env:
-          SEL_ODDS_ARCHIVE_KEY: ${{ secrets.SEL_ODDS_ARCHIVE_KEY }}
-          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
-          WEEK_START: ${{ inputs.week_start }}
-        run: |
-          if [ -z "$WEEK_START" ]; then
-            WEEK_START=$(TZ=America/New_York date +%F)
-          fi
-          node scripts/sniper-publish-week.mjs retained-archive "$WEEK_START" nfl-public-reports.json
-      - name: Publish only NFL feed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- nfl-public-reports.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish verified SNIPER weekly research"
-          git push origin HEAD:main
+      - name: Direct report publication notice
+        run: echo 'Retired. Use ChatGPT RUN SNIPER and IMPORT SNIPER per SNIPER_OPERATIONS_V1.md. No archive or sportsbook API access.'
