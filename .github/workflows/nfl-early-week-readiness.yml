@@ -69,7 +69,14 @@ jobs:
           p=(root/r['path']).resolve()
           assert p.is_relative_to(root/'data/raw/oddspapi')
           assert r['storage']=='ENCRYPTED_RAW'
-          raw=subprocess.run(['gpg','--batch','--pinentry-mode','loopback','--passphrase-fd','0','--decrypt',str(p)],input=(os.environ['ARCHIVE_KEY']+'\n').encode(),capture_output=True,check=True).stdout
+          assert p.is_file(), 'Encrypted catalog file missing from checkout'
+          assert p.stat().st_size>0, 'Encrypted catalog file empty'
+          result=subprocess.run(['gpg','--batch','--pinentry-mode','loopback','--passphrase-fd','0','--decrypt',str(p)],input=(os.environ['ARCHIVE_KEY']+'\n').encode(),capture_output=True,check=False)
+          if result.returncode:
+              err=result.stderr.lower()
+              category='bad passphrase or key mismatch' if b'bad session key' in err or b'bad passphrase' in err else 'invalid encrypted packet' if b'invalid packet' in err or b'no valid openpgp' in err else 'other GPG failure'
+              raise RuntimeError(category)
+          raw=result.stdout
           assert len(raw)==r['bytes'] and hashlib.sha256(raw).hexdigest()==r['sha256']
           print('Retained catalog archive receipt authenticated. No odds API requests.')
           PY
