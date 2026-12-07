@@ -12,7 +12,7 @@ concurrency:
 jobs:
   intake:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Collect current official schedule and results, and MoneyPuck rows
@@ -68,6 +68,44 @@ jobs:
           receipt=dict(date=str(date),retrieved_at=dt.datetime.now(dt.timezone.utc).isoformat(),season=season,cutoff=max(dates),official_games=len(results),raw_game_ids=len(groups),official_reconciled=bool(ok),hashes=hashes)
           (p/'receipt.json').write_text(json.dumps(receipt,indent=2));print(receipt)
           if not ok:raise RuntimeError('Incomplete official reconciliation; preserve previous frozen reports')
+          PY
+      - name: Refresh raw player and totals inputs (no model execution)
+        if: success()
+        shell: bash
+        run: |
+          set -u
+          season=$(python -c "import json;print(json.load(open('intake/receipt.json'))['season']+1)")
+          sd=https://github.com/sportsdataverse/sportsdataverse-data/releases/download
+          mkdir -p intake/prop_data intake/totals_current intake/wheels
+          for spec in "nhl_skater_boxscores skater_box skater" "nhl_goalie_boxscores goalie_box goalie" "nhl_team_boxscores team_box team" "nhl_schedules nhl_schedule sched" "nhl_rosters rosters rosters"; do
+            read -r release name localname <<< "$spec"
+            target="intake/prop_data/${localname}_${season}.csv"
+            curl -fsSL --retry 1 --max-time 45 "$sd/$release/${name}_${season}.csv" -o "$target.tmp" && mv "$target.tmp" "$target" || rm -f "$target.tmp"
+          done
+          raw=https://raw.githubusercontent.com/sportsdataverse/fastRhockey-nhl-data/main/nhl
+          for spec in "game_info game_info" "goalie_box goalie_box" "team_box team_box" "skater_box skater_box" "schedules nhl_schedule" "game_rosters game_rosters"; do
+            read -r folder name <<< "$spec"
+            target="intake/totals_current/$folder/parquet/${name}_${season}.parquet"
+            mkdir -p "$(dirname "$target")"
+            curl -fsSL --retry 1 --max-time 45 "$raw/$folder/parquet/${name}_${season}.parquet" -o "$target.tmp" && mv "$target.tmp" "$target" || rm -f "$target.tmp"
+          done
+          python -m pip download --only-binary=:all: --no-deps --platform manylinux_2_28_x86_64 --implementation cp --python-version 313 --abi cp313 pyarrow==26.0.1 -d intake/wheels || true
+          python - <<'PY'
+          import json,pathlib,hashlib,csv
+          root=pathlib.Path('intake')
+          receipt=json.loads((root/'receipt.json').read_text())
+          season=receipt['season']+1
+          expected={str(row['gameId']) for row in csv.DictReader((root/'official_finals.csv').open())}
+          details={}
+          for path in sorted((root/'prop_data').glob('*.csv')):
+              with path.open() as f:
+                  rows=csv.DictReader(f); ids=set(); maxdate=''
+                  for row in rows:
+                      if row.get('game_date','')<receipt['date'] and row.get('game_id'):
+                          ids.add(row['game_id']);maxdate=max(maxdate,row.get('game_date',''))
+              details[path.name]=dict(covered_finals=len(ids&expected),expected_finals=len(expected),last_pre_slate_date=maxdate)
+          receipt['supplemental']={'player_files':details,'hashes':{str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for d in ['prop_data','totals_current','wheels'] for p in (root/d).rglob('*') if p.is_file()}}
+          (root/'receipt.json').write_text(json.dumps(receipt,indent=2))
           PY
       - uses: actions/upload-artifact@v4
         if: always()
