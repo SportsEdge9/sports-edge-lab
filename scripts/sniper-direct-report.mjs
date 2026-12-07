@@ -16,7 +16,7 @@ export function directReport(input){
  const valid=active&&q&&kickoff&&Date.parse(input.freeze_time)<Date.parse(kickoff)&&q.team===side&&q.opponent===(side===g.home_team?g.away_team:g.home_team)&&Number.isFinite(q.line)&&q.opponent_line===-q.line&&Number.isSafeInteger(q.price)&&Math.abs(q.price)>=100&&q.evidence_ref&&Number.isFinite(Date.parse(q.observed_at))&&Date.parse(q.observed_at)<=Date.parse(input.freeze_time);
  if(q&&active&&!valid)throw Error('Invalid FanDuel team/quote assignment');
  const p=g.pinnacle;
- const bookOk=!!(valid&&p&&p.team===side&&Number.isFinite(p.line)&&p.evidence_ref&&Number.isFinite(Date.parse(p.observed_at))&&p.observed_at===q.observed_at&&q.line>=p.line);
+ const bookOk=!!(valid&&p&&p.team===side&&Number.isFinite(p.line)&&p.evidence_ref&&Number.isFinite(Date.parse(p.observed_at))&&((p.capture_session&&p.capture_session===q.capture_session)||Math.abs(Date.parse(p.observed_at)-Date.parse(q.observed_at))<=60000)&&q.line>=p.line);
  const a=valid?Math.abs(q.line):null;
  const keyOk=valid&&[3,7].every(k=>Math.abs(a-k)>1||(q.line>0?a>k:a<k));
  const confidence=active?Math.min(g.confidence,g.confidence===3&&(!['INFO','OVERREACTION','WEATHER'].includes(g.reason_code)||!keyOk||!bookOk)?2:3):null;
