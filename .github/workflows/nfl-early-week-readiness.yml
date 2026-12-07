@@ -1,0 +1,34 @@
+name: NFL early-week readiness check
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/nfl-early-week-readiness.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check archive secret presence and free quota endpoint
+        env:
+          ARCHIVE_KEY: ${{ secrets.SEL_ODDS_ARCHIVE_KEY }}
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          print("dedicated_archive_secret_present:", bool(os.environ.get("ARCHIVE_KEY")))
+          key=os.environ.get("ODDSPAPI_API_KEY")
+          print("oddspapi_secret_present:",bool(key))
+          if not key: raise SystemExit(1)
+          try:
+              with urllib.request.urlopen("https://api.oddspapi.io/v4/account?"+urllib.parse.urlencode({"apiKey":key}), timeout=20) as r:
+                  a=json.load(r)
+          except Exception as e:
+              print("account check failed:",type(e).__name__); raise SystemExit(1)
+          for s in a.get("subscriptions",[]):
+              if s.get("is_active") and 14 in s.get("sport_ids",[]):
+                  print(json.dumps({k:s.get(k) for k in ("price","valid_from","valid_until","auto_renew","request_limit","request_count")}))
+                  print("remaining:",int(s["request_limit"])-int(s["request_count"]))
+          print("Paid odds requests made: 0")
+          PY
