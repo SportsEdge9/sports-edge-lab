@@ -1,0 +1,24 @@
+name: BIG VERN offline runtime dependency
+on:
+  push:
+    branches: [big-vern-v41-recovery]
+    paths: ['.github/workflows/big-vern-v41-wheel.yml']
+permissions:
+  contents: read
+jobs:
+  wheel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: |
+          mkdir wheels
+          python -m pip download --only-binary=:all: --no-deps --dest wheels 'pyarrow==19.0.1'
+          sha256sum wheels/*.whl | tee wheels/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: big-vern-parquet-wheel
+          path: wheels/
+          retention-days: 7
