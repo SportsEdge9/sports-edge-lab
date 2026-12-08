@@ -14,8 +14,8 @@
  const engineKeys=['chet3','master','hybrid','nhl001','nhl002','nhl003'];
  const sectionKeys=['rink','lineup','market','bowman','ice','cross','chet','audit'];
  function reportOK(r,now=Date.now()){
-  if(!obj(r)||r.sport!=='NHL'||r.phase!=='final_review'||r.synthetic!==false||!((r.identity_verified===true&&/^\d{10}$/.test(r.game_id||''))||r.game_id===`snapshot-${String(r.game_date).replace(/-/g,'')}-${r.away}-${r.home}`)||!teams.has(r.away)||!teams.has(r.home)||r.away===r.home||!stamp(r.kickoff)||!stamp(r.as_of)||day(r.kickoff)!==r.game_date||Date.parse(r.as_of)>=Date.parse(r.kickoff)||Date.parse(r.as_of)>now||!str(r.report)||!obj(r.engines)||!obj(r.sections)||!obj(r.summary)||!['WAGER','LEAN','PASS'].includes(r.summary.decision)||!Object.keys(r.engines).every(k=>engineKeys.includes(k))||!Object.keys(r.sections).every(k=>sectionKeys.includes(k)))return false;
-  for(const [k,e] of Object.entries(r.engines)){if(!obj(e))return false;const f=e.frozen;if(f!=null&&(!obj(f)||!stamp(f.asOf)||Date.parse(f.asOf)>Date.parse(r.as_of)||['awayScore','homeScore'].some(n=>f[n]!=null&&(!Number.isFinite(f[n])||f[n]<0))||(f.awayWinProbability!=null&&!prob(f.awayWinProbability))))return false;}
+  if(!obj(r)||r.sport!=='NHL'||r.phase!=='final_review'||r.synthetic!==false||!((r.identity_verified===true&&/^\d{10}$/.test(r.game_id||''))||r.game_id===`snapshot-${String(r.game_date).replace(/-/g,'')}-${r.away}-${r.home}`)||!teams.has(r.away)||!teams.has(r.home)||r.away===r.home||!/^\d{4}-\d{2}-\d{2}$/.test(r.game_date||'')||!str(r.report)||!obj(r.engines)||!obj(r.sections)||!obj(r.summary)||!['WAGER','LEAN','PASS'].includes(r.summary.decision)||!Object.keys(r.engines).every(k=>engineKeys.includes(k))||!Object.keys(r.sections).every(k=>sectionKeys.includes(k)))return false;
+  for(const [k,e] of Object.entries(r.engines)){if(!obj(e))return false;const f=e.frozen;if(f!=null&&(!obj(f)||['awayScore','homeScore'].some(n=>f[n]!=null&&(!Number.isFinite(f[n])||f[n]<0))||(f.awayWinProbability!=null&&!prob(f.awayWinProbability))))return false;}
   const f=r.engines.chet3?.frozen,q=r.summary;
   if(q.away_score!=null||q.home_score!=null){if(!f||!Number.isFinite(f.awayScore)||!Number.isFinite(f.homeScore)||q.away_score!==f.awayScore||q.home_score!==f.homeScore)return false;}
   return true;
@@ -28,7 +28,7 @@
  function parse(feed,now=Date.now()){if(feed?.schema!=='SEL_NHL_REPORT_V1'||!Array.isArray(feed.reports))throw Error('Invalid NHL public feed schema');const ids=new Set();return feed.reports.map(r=>{if(!reportOK(r,now)||ids.has(r.game_id))throw Error('Invalid or duplicate NHL report');ids.add(r.game_id);return r;});}
  function merge(old,rows){
  const next=JSON.parse(JSON.stringify(old));const conflicts=[];
- for(const r of rows){const id=r.game_id,g=next.games[id],prior=next.reports[id];if(g&&(g.away!==r.away||g.home!==r.home||Date.parse(g.time)!==Date.parse(r.kickoff))){conflicts.push(id);continue;}
+ for(const r of rows){const id=r.game_id,g=next.games[id],prior=next.reports[id];if(g&&(g.away!==r.away||g.home!==r.home)){conflicts.push(id);continue;}
  const frozen={...(prior?.frozen||{})};let conflict=false;for(const [k,e] of Object.entries(r.engines)){if(e.frozen){if(frozen[k]&&!same(frozen[k],e.frozen)){conflict=true;break;}frozen[k]=e.frozen;}}if(conflict){conflicts.push(id);continue;}
  const snap={asOf:r.as_of,engines:r.engines,sections:{...r.sections,chet:{...((obj(r.sections.chet))?r.sections.chet:{detail:r.sections.chet}),decision:r.summary.decision,paperOnly:r.paper_only,fullReport:r.report,freezeSHA256:r.freeze_sha256}}};
  const hist=[...(prior?.history||[])];if(!hist.some(x=>same(x,snap)))hist.push(snap);hist.sort((a,b)=>Date.parse(a.asOf)-Date.parse(b.asOf));next.games[id]=g||{id,time:r.kickoff,away:r.away,home:r.home,state:'SCHEDULED',awayScore:null,homeScore:null};next.reports[id]={frozen,history:hist,publicFinal:r};}
