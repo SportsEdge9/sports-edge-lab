@@ -10,3 +10,6 @@ Effective 2026-12-08. Command: IMPORT NHL.
 Official NHL ID dependency removed from report validation in ee20f49059fbca363b3571aeb336285f2fc0dfdf and homepage wager eligibility in 8b771593310ba03af80a6d6fad75ffc8463d658b. All other wager criteria remain unchanged. No changes to engines, NFL or NCAA. This procedure documents the command; successful end-to-end import and deployment have not yet been demonstrated.
 
 2026-12-08 simplification: commit e4ab1f6ffba662908d6be39729e5323d053d8e47 removes mandatory freeze hashes, embargo release and complete sections. Personal research publication must not depend on unnecessary certification, repeated approvals or complete prop prices. Preserve genuine wager criteria and historical records. End-to-end import remains untested.
+
+## On-demand operation
+All NHL commands may run at any time and repeatedly during the day. Previous suggested daily times are optional guidance, not prerequisites. Missing timestamps must not block publication; retain actual timestamps when available and never invent them. Pregame and postgame information must remain distinguishable. This instruction supersedes earlier mandatory timing procedures. Implementation of remaining timestamp validator changes is pending.
