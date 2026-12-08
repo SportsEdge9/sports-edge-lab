@@ -1,7 +1,19 @@
 /* NHL direct import: merge native reports using the existing website contract. No model or wager promotion. */
 'use strict';
 const api=require('./nhl-public-report-v1.js');
+function mergeUnpriced(previous, v){
+ if(!v || !Array.isArray(v.rows)) throw Error('Expected NHL projection rows');
+ const groups=new Map();
+ for(const x of v.rows){if(!x.game||!x.player||!Number.isFinite(x.probability)||x.probability<.5||x.probability>1)continue; if(!groups.has(x.game))groups.set(x.game,[]);groups.get(x.game).push(x);}
+ const rows=[...groups.values()].flatMap(a=>a.sort((a,b)=>b.probability-a.probability).slice(0,20));
+ return {...previous,nhl_v12_unpriced:{...v,minimum_probability:.5,max_per_game:20,rows}};
+}
 function enrichIceProjections(report,research){
+ const simple=research?.nhl_v12_unpriced;
+ if(simple?.date===report.game_date && Array.isArray(simple.rows)){
+  const rows=mergeUnpriced({},simple).nhl_v12_unpriced.rows.filter(x=>x.game===report.away+'–'+report.home);
+  if(rows.length){const old=report.sections.ice??{},groups=new Map();for(const x of rows){const key=x.team+'|'+x.player;if(!groups.has(key))groups.set(key,{playerName:x.player,team:x.team,status:'RESEARCH ONLY',markets:[]});groups.get(key).markets.push({market:({sog:'Shots on goal',goals:'Goals',assists:'Assists',points:'Points',saves:'Saves'})[x.market]??x.market,projection:x.projection,modelReferenceLine:x.line,modelOverProbability:x.probability,bookPrice:'Not available'});}return {...report,sections:{...report.sections,ice:{...old,projectionCount:rows.length,projectionSourceStatus:'Unpriced V1.2 research',projections:[...groups.values()]}}};}
+ }
  const v=research?.leagues?.NHL;
  if(research?.schema!=='SEL_PROP_MACHINE_RESEARCH_PUBLIC_V1'||research.mode!=='UNPRICED_RESEARCH_ONLY'||research.date!==report.game_date||!Array.isArray(v?.rows)||!/^SEL Prop Machine v1\.\d+$/.test(v.engine)||!/^[a-f0-9]{64}$/i.test(v.source_sha256||''))return report;
  const groups=new Map(),seen=new Set(),marketLabels={sog:'Shots on goal',goals:'Goals',assists:'Assists',points:'Points',saves:'Saves'};
@@ -48,6 +60,7 @@ function mergeReports(previous,incoming,api,now=Date.now(),research=null){
 function mergePropHandoff(previousResearch,previousPrices,incoming,now=Date.now()){
  const {mergePropResearch}=require('./nhl-prop-research-merge.cjs');
  const r=incoming.prop_research,p=incoming.prop_price_research;
+ if(r?.nhl_v12_unpriced || incoming.nhl_v12_unpriced){const research=mergeUnpriced(previousResearch,r?.nhl_v12_unpriced??incoming.nhl_v12_unpriced);return {research,prices:previousPrices,receipt:{projectionMarkets:research.nhl_v12_unpriced.rows.length,unpricedMarkets:research.nhl_v12_unpriced.rows.length}};}
  if(!r&&!p)return null;
  if(!r||!p||r.date!==p.date)throw Error('Incomplete PROP MACHINE handoff');
  const games=new Map(incoming.reports.filter(x=>api.reportOK(x,now)).map(x=>[x.game_id,x]));
@@ -63,7 +76,7 @@ function mergePropHandoff(previousResearch,previousPrices,incoming,now=Date.now(
  return {research:proj.feed,prices:price.feed,receipt};
 }
 
-module.exports={mergePropHandoff,enrichIceProjections,mergeReports:(previous,incoming,now,research)=>mergeReports(previous,incoming,api,now,research)};
+module.exports={mergeUnpriced,mergePropHandoff,enrichIceProjections,mergeReports:(previous,incoming,now,research)=>mergeReports(previous,incoming,api,now,research)};
 if(require.main===module){
  const fs=require('node:fs'),path=require('node:path');
  const source=process.argv[2]||path.join(__dirname,'runtime','nhl','latest.json');
@@ -71,6 +84,7 @@ if(require.main===module){
  const incoming=JSON.parse(fs.readFileSync(source,'utf8'));
  const researchPath=process.argv[3]||path.join(__dirname,'data','prop-machine-research.json');
  const research=incoming.prop_research??(fs.existsSync(researchPath)?JSON.parse(fs.readFileSync(researchPath,'utf8')):null);
+ if(incoming.nhl_v12_unpriced||incoming.prop_research?.nhl_v12_unpriced){const propTarget=path.join(__dirname,'data','prop-machine-research.json');const feed=mergeUnpriced(JSON.parse(fs.readFileSync(propTarget,'utf8')),incoming.nhl_v12_unpriced??incoming.prop_research.nhl_v12_unpriced);fs.writeFileSync(propTarget+'.tmp',JSON.stringify(feed,null,2)+'\n');fs.renameSync(propTarget+'.tmp',propTarget);console.log(JSON.stringify({projectionMarkets:feed.nhl_v12_unpriced.rows.length}));if(!Array.isArray(incoming.reports))process.exit(0);}
  const result=module.exports.mergeReports(JSON.parse(fs.readFileSync(target,'utf8')),incoming,Date.now(),research);
  if(result.receipt.added||result.receipt.updated){const tmp=target+'.tmp';fs.writeFileSync(tmp,JSON.stringify(result.feed,null,2)+'\n');fs.renameSync(tmp,target);}
  const pricedTarget=path.join(__dirname,'data','prop-machine-price-research.json');
