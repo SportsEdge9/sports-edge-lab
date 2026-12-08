@@ -13,6 +13,12 @@ These instructions supersede all previous NHL prop publishing procedures, includ
 
 The current NHL workflow is flexible: no required execution window, extra approvals, manual website uploads, or mandatory live pricing. Do not fall back to older NHL publishing procedures when current results are available.
 
+## Optional post-publication pricing enhancement — UPDATE NHL PROP PRICES
+
+Run this command in the same conversation only after IMPORT PROPS — NHL has completed and the projections are visible on the website. It is a separate optional process, never a prerequisite or automatic stage of import. Read the published current NHL slate, seek actual FanDuel quotes first and other accessible books second, and match exact player, game, market, line and side. Calculate EV and break-even only from actual odds and applicable model probability. Do not substitute a probability from another line. Preserve every original projection, probability, selection, and NFL record. Missing quotes remain unpriced. No new CSV upload or engine rerun is required for exact-line enrichment.
+
+Implement and test pricing as an isolated overlay before enabling production writes. The overlay must enrich both website destinations without changing the working import, base projection feed, or frozen engine. If collection, matching, or overlay publication fails, leave the existing published slate intact. Repeat updates are optional. Never invent prices. This section authorizes the separate workflow design, not a claim that the pricing collector or overlay is already implemented.
+
 ## Legacy paper-test and NFL reference
 The following historical contract remains for separately validated paper-test publishing and existing NFL integrations only. It is NOT the daily NHL research import procedure.
 
