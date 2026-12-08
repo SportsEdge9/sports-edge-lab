@@ -34,7 +34,7 @@ async function props(){
 }
 let researchCache=null;
 const pmLabels={pass_yds:'Passing yards',pass_att:'Pass attempts',pass_comp:'Completions',pass_td:'Passing TD',rush_yds:'Rushing yards',rush_att:'Rush attempts',rec_yds:'Receiving yards',receptions:'Receptions',anytime_td:'Anytime TD',sog:'Shots on goal',goals:'Goals',assists:'Assists',points:'Points',saves:'Saves'};
-function researchJoin(d,p){
+function researchJoin(d,p,overlay){
  if(d?.schema!=='SEL_PROP_MACHINE_RESEARCH_PUBLIC_V1'||d.mode!=='UNPRICED_RESEARCH_ONLY'||!d.leagues||!/^\d{4}-\d{2}-\d{2}$/.test(d.date))throw Error('Invalid research feed');
  const result=[];
  for(const sport of ['NFL','NHL']){
@@ -58,6 +58,7 @@ function researchJoin(d,p){
   }
  }
  const current=d.nhl_v12_unpriced;
+ const overlayRows=overlay?.schema==='SEL_NHL_PRICE_OVERLAY_V1'&&overlay.date===current?.date&&Array.isArray(overlay.rows)?overlay.rows:[];
  if(current?.date===day(Date.now())&&Array.isArray(current.rows)){
   const oldIds=new Map(result.filter(r=>r.sport==='NHL').map(r=>[r.player.toLowerCase(),r.playerId]));
   for(let i=result.length-1;i>=0;i--)if(result[i].sport==='NHL'&&day(result[i].kickoff)!==current.date)result.splice(i,1);
@@ -66,13 +67,13 @@ function researchJoin(d,p){
    if(!x||typeof x.game!=='string'||!text(x.player)||!text(x.team)||!text(x.market)||![x.line,x.projection,x.probability].every(Number.isFinite)||x.probability<.5||x.probability>1)continue;
    const [away,home]=x.game.split('–');if(!away||!home)continue;
    const key=[away,home,x.player,x.market,x.line].join('|');if(seen.has(key))continue;seen.add(key);
-   result.push({sport:'NHL',id:'snapshot-'+current.date.replace(/-/g,'')+'-'+away+'-'+home,away,home,kickoff:current.date+'T00:00:00-05:00',playerId:oldIds.get(x.player.toLowerCase())||'',player:x.player,team:x.team,market:x.market,projection:x.projection,reference:x.line,prob:x.probability,price:null});
+   result.push({sport:'NHL',id:'snapshot-'+current.date.replace(/-/g,'')+'-'+away+'-'+home,away,home,kickoff:current.date+'T00:00:00-05:00',playerId:oldIds.get(x.player.toLowerCase())||'',player:x.player,team:x.team,market:x.market,projection:x.projection,reference:x.line,prob:x.probability,price:(()=>{const q=overlayRows.find(q=>q.game===x.game&&q.player===x.player&&q.market===x.market&&q.line===x.line&&q.side==='over'&&Number.isInteger(q.odds)&&Math.abs(q.odds)>=100&&q.book);if(!q)return null;const profit=q.odds>0?q.odds/100:-100/q.odds;return {line:x.line,side:'over',book:q.book,odds:q.odds,modelP:x.probability,blendedP:x.probability,ev:x.probability*profit-(1-x.probability),breakEven:1/(1+profit),projection:x.projection,asOf:q.observed_at||'Public quote',tier:'RESEARCH'};})()});
   }
  }
  return result;
 }
 async function research(){
- if(!researchCache)researchCache=Promise.all([fetch('./data/prop-machine-research.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Research feed unavailable');return r.json()}),fetch('./data/prop-machine-price-research.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,p])=>researchJoin(d,p)).catch(e=>{researchCache=null;throw e;});return researchCache;
+ if(!researchCache)researchCache=Promise.all([fetch('./data/prop-machine-research.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Research feed unavailable');return r.json()}),fetch('./data/prop-machine-price-research.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('./data/nhl-prop-price-overlay.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,p,o])=>researchJoin(d,p,o)).catch(e=>{researchCache=null;throw e;});return researchCache;
 }
 function canonTeam(s,sport){s=String(s||'').trim().toUpperCase();const aliases=sport==='NFL'?{WSH:'WAS',JAC:'JAX',LAR:'LA'}:{SJ:'SJS',LA:'LAK',NJ:'NJD',TB:'TBL',MON:'MTL',UTAH:'UTA',WAS:'WSH',VEG:'VGK'};return aliases[s]||s;}
 function matchResearch(r,sport,id,kickoff,away,home){
