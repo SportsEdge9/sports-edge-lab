@@ -57,6 +57,18 @@ function researchJoin(d,p){
    if(matched.length)for(const q of matched)result.push({...base,price:q});else result.push({...base,price:null});
   }
  }
+ const current=d.nhl_v12_unpriced;
+ if(current?.date===day(Date.now())&&Array.isArray(current.rows)){
+  const oldIds=new Map(result.filter(r=>r.sport==='NHL').map(r=>[r.player.toLowerCase(),r.playerId]));
+  for(let i=result.length-1;i>=0;i--)if(result[i].sport==='NHL'&&day(result[i].kickoff)!==current.date)result.splice(i,1);
+  const seen=new Set(result.filter(r=>r.sport==='NHL').map(r=>[r.away,r.home,r.player,r.market,r.reference].join('|')));
+  for(const x of current.rows){
+   if(!x||typeof x.game!=='string'||!text(x.player)||!text(x.team)||!text(x.market)||![x.line,x.projection,x.probability].every(Number.isFinite)||x.probability<.5||x.probability>1)continue;
+   const [away,home]=x.game.split('–');if(!away||!home)continue;
+   const key=[away,home,x.player,x.market,x.line].join('|');if(seen.has(key))continue;seen.add(key);
+   result.push({sport:'NHL',id:'snapshot-'+current.date.replace(/-/g,'')+'-'+away+'-'+home,away,home,kickoff:current.date+'T00:00:00-05:00',playerId:oldIds.get(x.player.toLowerCase())||'',player:x.player,team:x.team,market:x.market,projection:x.projection,reference:x.line,prob:x.probability,price:null});
+  }
+ }
  return result;
 }
 async function research(){
