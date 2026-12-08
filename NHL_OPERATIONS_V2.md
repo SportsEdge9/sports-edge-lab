@@ -63,3 +63,5 @@ Every RUN NHL prompt must explicitly instruct: Recover and materialize `SEL_NHL_
 
 ## NHL prop publication limit — December 8
 For IMPORT PROPS — NHL, retain full raw engine results separately. Publish at most 20 over projections per matchup with model probability >= 0.50, sorted descending by probability. Do not require pricing, timestamps, freeze hashes, certification or V1.3 for unpriced V1.2 research. Use existing data/prop-machine-research.json field nhl_v12_unpriced with date, engine, minimum_probability, max_per_game and rows. Preserve other feeds and official wager eligibility. Homepage shows at most three distinct players. No reruns.
+
+For IMPORT PROPS — NHL, first read the current-date nhl_v12_unpriced results directly from GitHub data/prop-machine-research.json. If present, use them to populate matching existing matchup reports; do not retrieve the original CSV or rerun models. Only obtain a new source export when the requested date has no published results. Preserve unmatched projections in the research feed.
