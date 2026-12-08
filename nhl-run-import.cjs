@@ -3,10 +3,10 @@
 const api=require('./nhl-public-report-v1.js');
 function enrichIceProjections(report,research){
  const v=research?.leagues?.NHL;
- if(research?.schema!=='SEL_PROP_MACHINE_RESEARCH_PUBLIC_V1'||research.mode!=='UNPRICED_RESEARCH_ONLY'||research.date!==report.game_date||!Array.isArray(v?.rows)||!/^SEL Prop Machine v1\.\d+$/.test(v.engine)||!/^[a-f0-9]{64}$/i.test(v.source_sha256||'')||!Number.isFinite(Date.parse(v.generated_at))||Date.parse(v.generated_at)>Date.parse(report.as_of)||Date.parse(v.generated_at)>=Date.parse(report.kickoff))return report;
+ if(research?.schema!=='SEL_PROP_MACHINE_RESEARCH_PUBLIC_V1'||research.mode!=='UNPRICED_RESEARCH_ONLY'||research.date!==report.game_date||!Array.isArray(v?.rows)||!/^SEL Prop Machine v1\.\d+$/.test(v.engine)||!/^[a-f0-9]{64}$/i.test(v.source_sha256||''))return report;
  const groups=new Map(),seen=new Set(),marketLabels={sog:'Shots on goal',goals:'Goals',assists:'Assists',points:'Points',saves:'Saves'};
  for(const a of v.rows){
-  if(!Array.isArray(a)||a.length!==12||String(a[0])!==report.game_id||a[1]!==report.away||a[2]!==report.home||Date.parse(a[3])!==Date.parse(report.kickoff)||![report.away,report.home].includes(a[6])||!/^\d{5,10}$/.test(String(a[4]))||typeof a[5]!=='string'||!a[5].trim()||!Object.hasOwn(marketLabels,a[7])||![a[8],a[9],a[10]].every(Number.isFinite)||a[8]<0||a[9]<0||a[10]<0||a[10]>1)continue;
+  if(!Array.isArray(a)||a.length!==12||String(a[0])!==report.game_id||a[1]!==report.away||a[2]!==report.home||![report.away,report.home].includes(a[6])||!/^\d{5,10}$/.test(String(a[4]))||typeof a[5]!=='string'||!a[5].trim()||!Object.hasOwn(marketLabels,a[7])||![a[8],a[9],a[10]].every(Number.isFinite)||a[8]<0||a[9]<0||a[10]<0||a[10]>1)continue;
   const key=String(a[4])+'|'+a[6],rowKey=key+'|'+a[7];if(seen.has(rowKey))continue;seen.add(rowKey);
   if(!groups.has(key))groups.set(key,{playerName:a[5],playerId:String(a[4]),team:a[6],status:'RESEARCH ONLY — current personnel not independently verified',markets:[]});
   groups.get(key).markets.push({market:marketLabels[a[7]],projection:a[8],modelReferenceLine:a[9],modelOverProbability:a[10],snapshotRole:a[11]??'UNKNOWN',bookPrice:'Not verified'});
@@ -35,8 +35,8 @@ function mergeReports(previous,incoming,api,now=Date.now(),research=null){
     if(prior&&same(prior,{...r,sections:{...r.sections,ice:prior.sections.ice}})&&Date.parse(r.as_of)===Date.parse(prior.as_of)&&!same(prior.sections.ice,r.sections.ice)&&r.sections.ice?.projections?.length){byId.set(id,r);receipt.updated++;continue;}
     if(!prior){byId.set(id,r);receipt.added++;continue;}
     if(same(prior,r)){receipt.unchanged++;continue;}
-    if(prior.away!==r.away||prior.home!==r.home||Date.parse(prior.kickoff)!==Date.parse(r.kickoff)||prior.freeze_sha256!==r.freeze_sha256||Object.entries(prior.engines).some(([k,v])=>v.frozen&&!same(v.frozen,r.engines[k]?.frozen))){receipt.retained.push({game_id:id,reason:"Existing identity or frozen forecast protected"});continue;}
-    if(Date.parse(r.as_of)<=Date.parse(prior.as_of)){receipt.retained.push({game_id:id,reason:"Existing newer or same-time report retained"});continue;}
+    if(prior.away!==r.away||prior.home!==r.home||Object.entries(prior.engines).some(([k,v])=>v.frozen&&!same(v.frozen,r.engines[k]?.frozen))){receipt.retained.push({game_id:id,reason:"Existing identity or frozen forecast protected"});continue;}
+    if(Number.isFinite(Date.parse(r.as_of))&&Number.isFinite(Date.parse(prior.as_of))&&Date.parse(r.as_of)<Date.parse(prior.as_of)){receipt.retained.push({game_id:id,reason:"Existing newer or same-time report retained"});continue;}
     byId.set(id,r);receipt.updated++;
   }
   const feed={...previous,reports:[...byId.values()]};
