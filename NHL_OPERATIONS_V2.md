@@ -4,13 +4,16 @@ This is the authoritative production workflow. Supersedes prior mandatory dispat
 
 ## Daily workflow (ET)
 - Night before: record FanDuel ML, puck lines, totals and prices as baseline.
-- 11 AM: RUN NHL — individual matchup; MASTER first, with CHET3 and HYBRID outputs retained separately for later cross-check. Collect current lines, morning skates, goalies, injuries, team form and matchup evidence. Compare early and current FanDuel lines; market direction REINFORCE / CONFLICT / NEUTRAL relative to independent prediction. Market direction informs but never automatically overrides CHET FINAL.
-- Noon: CHET independent second deep dive, automatic recording of independent predictions, cross-check and CHET FINAL.
+- 11 AM: RUN NHL — entire daily slate, evaluating each matchup individually; MASTER first, with CHET3 and HYBRID outputs retained separately for later cross-check. Collect current lines, morning skates, goalies, injuries, team form and matchup evidence. Compare early and current FanDuel lines; market direction REINFORCE / CONFLICT / NEUTRAL relative to independent prediction. Market direction informs but never automatically overrides CHET FINAL.
+- Noon: SECOND DEEP DIVE — entire daily slate, CHET independent second deep dive, automatic recording of independent predictions, cross-check and CHET FINAL.
 - 12:30 PM: PROP MACHINE, emphasizing shots on goal, goals and goalie saves.
 - 1 PM: IMPORT NHL (RUN IMPORT alias), publish completed reports.
 - 5:30 PM: quick goalie, injury and odds update; reassess affected games only. No full rerun.
 
 Times are guidance, not gates. No routine uploads, separate approvals, mandatory APIs, certifications, manual freezes, or full-slate prerequisite. Missing inputs or engine access affect only the relevant section. Continue available analysis and label actual engine output separately from AI scouting. No invented forecasts, prices or model execution. Totals research only; no parlays.
+
+## Command scope
+RUN NHL and SECOND DEEP DIVE each execute the entire daily slate by default, with individual matchup analysis internally. Automatically advance between games without user prompts. An explicitly named matchup limits scope only when requested. Missing inputs for one game do not stop other games. PROP MACHINE and IMPORT NHL likewise cover the slate. NHL UPDATE performs the evening quick review only. No full-slate completion prerequisite for saving or publishing valid sections.
 
 ## Authoritative evaluation sequence
 1. MASTER: first comprehensive independent matchup evaluation.
