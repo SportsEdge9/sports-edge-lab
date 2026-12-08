@@ -656,7 +656,7 @@ function matchupSignal(g){const s=String(g.signal||g.classification||'').trim().
 function renderMatchupSignal(g){const [title,detail,cls]=matchupSignal(g);const row=E('div',undefined,'sn-signal '+cls);const copy=E('div');copy.append(E('h3',title),E('strong',detail));row.append(E('b',cls==='pass'?'✕':'◎','sn-icon'),copy);return row}
 function snLogo(team){const code=String(team||'').toUpperCase();if(!/^[A-Z]{2,3}$/.test(code))return E('span',shown(team));const img=E('img',undefined,'sn-teamlogo');img.src='https://a.espncdn.com/i/teamlogos/nfl/500/'+({JAX:'jac'}[code]||code.toLowerCase())+'.png';img.alt=code;img.loading='lazy';img.addEventListener('error',()=>img.replaceWith(E('span',code)));return img}
 function snLine(v){return Number.isFinite(v)?(v>0?'+':'')+v:'—'}
-function snMove(g){return Number.isFinite(g.line)&&Number.isFinite(g.public_review_line)&&g.public_review_evidence_ref?g.line-g.public_review_line:null}
+function snMove(g){return Number.isFinite(g.line)&&Number.isFinite(g.public_review_line)?g.line-g.public_review_line:null}
 function snPick(g){return g.side&&Number.isFinite(g.line)?g.side+' '+snLine(g.line):'—'}
 function snValue(v){return v==null||v===''?'Not available':typeof v==='object'?JSON.stringify(v,null,2):String(v)}
 function snAction(g){const a=String(g.action||'').trim().toUpperCase().replace(/[_-]+/g,' ');return ['BET NOW','WAIT','PASS'].includes(a)?a:'NOT ASSIGNED'}
