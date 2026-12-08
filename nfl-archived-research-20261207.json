@@ -1,0 +1,139 @@
+{
+  "schema": "SEL_NFL_ARCHIVED_RESEARCH_V1",
+  "research_only": true,
+  "official_cohort_eligible": false,
+  "source": {
+    "schema": "SEL_NFL_REPORT_V1",
+    "reports": [
+      {
+        "sport": "NFL",
+        "away": "Dallas Cowboys",
+        "home": "Seattle Seahawks",
+        "game_date": "2026-12-07",
+        "game_id": "dfdecb93-a9af-4b40-920b-d480b22eca48",
+        "source_game_id": "2026_13_DAL_SEA",
+        "kickoff": "2026-12-07T20:15:00-05:00",
+        "research_only": true,
+        "official_cohort_eligible": false,
+        "frozen": false,
+        "phase": "deep_dive",
+        "report": "Component 001: Seattle 28–24. Second Madden dive: Seattle 27–24. Seattle rushing against Dallas run defense; Dallas passing keeps game competitive. Dallas pass protection and Seattle offensive-line absences counter Seattle's secondary and Smith-Njigba advantages. Original SEA 28–24; second dive SEA 27–24. REINFORCE Dallas ATS. Seattle controls possession and limits Prescott; Dallas missing Ferguson and Turpin. Dallas +6.5 research LEAN; WAIT; no calibrated EV.",
+        "madden": {
+          "game_flow": "Seattle rushing against Dallas run defense; Dallas passing keeps game competitive.",
+          "tactical_battle": "Dallas pass protection and Seattle offensive-line absences counter Seattle's secondary and Smith-Njigba advantages.",
+          "why_the_pick": "Original SEA 28–24; second dive SEA 27–24. REINFORCE Dallas ATS.",
+          "upset_risk": "Seattle controls possession and limits Prescott; Dallas missing Ferguson and Turpin.",
+          "betting_implication": "Dallas +6.5 research LEAN; WAIT; no calibrated EV."
+        }
+      },
+      {
+        "sport": "NFL",
+        "away": "Dallas Cowboys",
+        "home": "Seattle Seahawks",
+        "game_date": "2026-12-07",
+        "game_id": "dfdecb93-a9af-4b40-920b-d480b22eca48",
+        "source_game_id": "2026_13_DAL_SEA",
+        "kickoff": "2026-12-07T20:15:00-05:00",
+        "research_only": true,
+        "official_cohort_eligible": false,
+        "frozen": false,
+        "phase": "market_check",
+        "report": "FanDuel user screenshot: DAL +6.5 -120, ML +215; SEA -6.5 +100, ML -260; total 51.5 over -105 under -115. Dallas ATS break-even 54.55%; EV unavailable.",
+        "market": {
+          "away_spread": 6.5,
+          "home_spread": -6.5,
+          "away_ats_odds": -120,
+          "home_ats_odds": 100,
+          "away_ml": 215,
+          "home_ml": -260,
+          "total": 51.5,
+          "book": "FanDuel"
+        }
+      },
+      {
+        "sport": "NFL",
+        "away": "Dallas Cowboys",
+        "home": "Seattle Seahawks",
+        "game_date": "2026-12-07",
+        "game_id": "dfdecb93-a9af-4b40-920b-d480b22eca48",
+        "source_game_id": "2026_13_DAL_SEA",
+        "kickoff": "2026-12-07T20:15:00-05:00",
+        "research_only": true,
+        "official_cohort_eligible": false,
+        "frozen": false,
+        "phase": "props",
+        "report": "Manual research candidates only: Pickens receiving over 65.5, Flournoy receiving over 26.5, Wilson rushing over 19.5. PROP MACHINE not executed; prices unavailable."
+      },
+      {
+        "sport": "NFL",
+        "away": "Dallas Cowboys",
+        "home": "Seattle Seahawks",
+        "game_date": "2026-12-07",
+        "game_id": "dfdecb93-a9af-4b40-920b-d480b22eca48",
+        "source_game_id": "2026_13_DAL_SEA",
+        "kickoff": "2026-12-07T20:15:00-05:00",
+        "research_only": true,
+        "official_cohort_eligible": false,
+        "frozen": false,
+        "phase": "final_review",
+        "report": "CHET FINAL research: SEA 28–24; Dallas +6.5 (-120). CHET3 SEA -0.85, edge 5.65; retained Nov 27 inputs and prior-game QB proxy. Madden REINFORCE. V2 research LEAN, WAIT; calibrated probability and EV unavailable. BIG VERN not executed; manual total 52, book 51.5. No official wagers.",
+        "summary": {
+          "away_score": 24,
+          "home_score": 28,
+          "ml": "SEA",
+          "ats": "DAL +6.5",
+          "confidence": "Research only",
+          "decision": "LEAN — research only; WAIT",
+          "edge_points": 2.5,
+          "away_win_probability": null,
+          "home_win_probability": null
+        },
+        "engines": [
+          {
+            "name": "CHET3",
+            "notes": "Reported margin SEA -0.85; stale inputs",
+            "decision": "RESEARCH ONLY"
+          },
+          {
+            "name": "Component 001",
+            "away_score": 24,
+            "home_score": 28
+          },
+          {
+            "name": "MADDEN EFFECT",
+            "away_score": 24,
+            "home_score": 27,
+            "decision": "REINFORCE"
+          }
+        ],
+        "madden": {
+          "game_flow": "Seattle rushing against Dallas run defense; Dallas passing keeps game competitive.",
+          "tactical_battle": "Dallas pass protection and Seattle offensive-line absences counter Seattle's secondary and Smith-Njigba advantages.",
+          "why_the_pick": "Original SEA 28–24; second dive SEA 27–24. REINFORCE Dallas ATS.",
+          "upset_risk": "Seattle controls possession and limits Prescott; Dallas missing Ferguson and Turpin.",
+          "betting_implication": "Dallas +6.5 research LEAN; WAIT; no calibrated EV."
+        },
+        "homepage": {
+          "featured": true,
+          "kickoff": "2026-12-07T20:15:00-05:00",
+          "picks": []
+        },
+        "research_display": {
+          "schema": "SEL_NFL_RESEARCH_DISPLAY_V2",
+          "research_only": true,
+          "official_cohort_eligible": false,
+          "line_rank": 1,
+          "v2": [],
+          "props": [],
+          "big_vern": {
+            "book": 51.5,
+            "a_v41": null,
+            "b_v41": null
+          }
+        }
+      }
+    ],
+    "research_only": true,
+    "official_wagers": []
+  }
+}
