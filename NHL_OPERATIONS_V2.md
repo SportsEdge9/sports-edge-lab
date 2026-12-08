@@ -15,8 +15,8 @@ Times are guidance, not gates. No routine uploads, separate approvals, mandatory
 ## Command scope
 RUN NHL and SECOND DEEP DIVE evaluate one requested game at a time. No full-slate prerequisite. Save each completed game independently. PROP MACHINE and IMPORT NHL retain their existing scope. NHL UPDATE performs the evening quick review only.
 
-## MASTER input simplification
-Automatically prepare independent scouting inputs from current matchup research. Remove manually prepared scouting-request files, mandatory reconciliation and certification, dependencies on other engines completing first, and full-slate prerequisites. Preserve existing predictive formulas. Actual missing data must be disclosed, never fabricated. These are implementation requirements, not a claim that executable repairs have passed testing.
+## MASTER V2.5 — approved production runtime
+Automatically prepare independent scouting inputs from current matchup research. Remove manually prepared scouting-request files, mandatory reconciliation and certification, dependencies on other engines completing first, and full-slate prerequisites. Preserve existing predictive formulas. Actual missing data must be disclosed, never fabricated. V2.5 is the approved runtime version. Independent numerical execution was reported successful on a historical matchup; complete live scouting and current data retrieval remain unverified. Do not reintroduce removed administrative prerequisites.
 
 ## Authoritative evaluation sequence
 1. MASTER: first comprehensive independent matchup evaluation.
@@ -26,7 +26,7 @@ Automatically prepare independent scouting inputs from current matchup research.
 5. CHET FINAL: REINFORCE, REVERSE, NEUTRAL or PASS, followed by final market evaluation including overnight and current FanDuel moneyline, puck line, total and all prices, market direction, implied and projected probability, fair odds and expected value where supported. PASS retains directional predictions. Preserve independent predictions separately.
 
 ## Existing runtime and implementation references
-Canonical private runtime /SEL_NHL_PRODUCTION_RUNTIME.zip, Library ID libfile_e708edbe7da08191a97a7d83386d501f, backing file file_000000008944820e8fd33aba64b679c6. Use run_nhl_production.py and existing protected engines when available: CHET3, Master/Hybrid, NHL001/002/003, CHET FINAL, Universal V2, PROP MACHINE V1.3 and totals audit. Raw intake helper is optional when needed; use current data. No mandatory archive retrieval before independent scouting. Preserve actual source and schema metadata internally, without user-facing gates.
+Canonical private runtime /SEL_NHL_PRODUCTION_RUNTIME.zip, Library ID libfile_e708edbe7da08191a97a7d83386d501f, backing file file_0000000043c4820eaf885b8fa613dad2. Use run_nhl_production.py and existing protected engines when available: CHET3, Master/Hybrid, NHL001/002/003, CHET FINAL, Universal V2, PROP MACHINE V1.3 and totals audit. Raw intake helper is optional when needed; use current data. No mandatory archive retrieval before independent scouting. Preserve actual source and schema metadata internally, without user-facing gates.
 
 ## Report and import
 Use existing SEL_NHL_REPORT_V1 native schema and nhl-run-import.cjs merge semantics. Save completed individual reports as they become available; merge same-date games without overwriting unrelated reports. Existing compact handoff paths /NHL/Reports/NHL_MATCHUPS.json, NHL_PROP_PROJECTIONS.json, NHL_PROP_PRICES.json are preferred when accessible; same-run report is equally acceptable. No required ZIP handoff. Import valid sections independently; preserve earlier forecasts, other sports and artwork. Publish to main using current file SHAs. Report actual publication outcome; do not claim deployment without evidence.
