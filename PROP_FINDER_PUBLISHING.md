@@ -1,4 +1,21 @@
-# Prop Finder publishing contract
+# Prop Finder publishing contract — CURRENT NHL workflow (2026-12-08)
+
+## Authoritative NHL instructions
+These instructions supersede all previous NHL prop publishing procedures, including the V1.1 paper-only workflow below. Do not apply legacy paper eligibility, freeze, hash, timestamp, API, or execution-window requirements to the daily NHL research import.
+
+1. Attach current-season MoneyPuck all_teams.csv, skaters.csv and goalies.csv (numbered download filenames accepted).
+2. Run `RUN PROP MACHINE — NHL` using Prop_Machine_v1.2_FROZEN.zip (canonical backing file ID file_0000000017c081f5; resolve the actual package rather than assuming a filename is executable).
+3. In the same conversation run `IMPORT PROPS — NHL`. Reuse the completed actual V1.2 results; do not rerun the engine or request another upload solely for publishing.
+4. Publish the current slate to main in data/prop-machine-research.json, using nhl_v12_unpriced with date (Eastern slate date), engine, minimum_probability: 0.5, max_per_game: 20, and rows. Preserve the existing schema and all NFL data. Rows carry game (AWAY–HOME), team, player, market, line, projection, probability and available genuine source fields. Rank by model probability and retain up to 20 eligible selections per game, at least 50% probability. Never pad with fabricated results. Preserve actual player IDs when available.
+5. Publish actual available prices in the existing compatible price-research feed, retaining unpriced selections when prices are unavailable. Never fabricate odds or EV; model reference lines are not sportsbook quotes. Research selections are not automatically official paper wagers.
+6. The homepage Prop Finder and dedicated prop-finder.html must consume the same current NHL slate. The dedicated page reads nhl_v12_unpriced via sel-public-research.js (fix 8a6ba4f). Suppress prior-day NHL rows from the current view. Preserve NFL, artwork, portraits, filters and rankings. No separate website import command.
+7. Report the actual publishing outcome, including any unavailable data or deployment issue. Check both destinations against the current slate when accessible; this is a post-publish check, not a prerequisite or approval gate.
+
+The current NHL workflow is flexible: no required execution window, extra approvals, manual website uploads, or mandatory live pricing. Do not fall back to older NHL publishing procedures when current results are available.
+
+## Legacy paper-test and NFL reference
+The following historical contract remains for separately validated paper-test publishing and existing NFL integrations only. It is NOT the daily NHL research import procedure.
+
 Prop Finder retains its approved artwork. Prop Machine V1.1 is a separate paper-test engine.
 After each NFL/NHL prop run, save the complete raw frozen result and verified identity/game/quote metadata. Run `python scripts/publish_prop_machine.py result.json metadata.json` from the site repository, review the output and publish prop-machine-public.json to main. Preserve the other sport's picks. A PASS-only slate clears that slate's prior records. The homepage polls the feed every 60 seconds and displays at most three distinct upcoming players, engine WAGER then LEAN (paper labels only), then existing audited research fallback. Stale quotes (>2h), started games, synthetic rows, integer lines and invalid hashes/metadata are not eligible. Engine results remain unmodified. Current V1.1 EV is not validated for integer pushes; those are excluded. The existing game-report feeds are independent. No sample picks are published.
 The live data collector and scheduled invocation are not included; a real run must supply actual market quotes, timestamps, source links, player IDs and kickoff times. NFL headshots require ESPN IDs; NHL headshots require official 7-digit IDs and team abbreviation. Raw evidence must be retained externally; the site checks metadata, not sportsbook provenance itself.
