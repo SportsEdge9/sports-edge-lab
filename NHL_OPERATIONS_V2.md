@@ -39,3 +39,6 @@ Existing feeds: nhl-public-reports.json; universal-paper-reports-v2.json (offici
 Bowman exports game-specific matchup, five-on-five, special teams, goaltending, personnel, injuries, lines, form, rest/travel, tactical advantage/counterargument, players to watch, risks and independent verdict. Show CHET FINAL and CHET3 directions separately when actually available. Preserve approved artwork and historical records. No daily HTML edits.
 
 Historical implementation details remain available in Git history, not active operating instructions.
+
+## Runtime recovery — verified December 8, 2026
+For each new RUN NHL chat, read this GitHub file first and automatically materialize the canonical backing file `file_0000000043c4820eaf885b8fa613dad2` using Files raw-file materialization. This exact ID successfully returned the 82,643,870-byte `SEL_NHL_PRODUCTION_RUNTIME.zip` at `/mnt/data/files/SEL_NHL_PRODUCTION_RUNTIME.zip` on December 8. Use the returned local path (not a presumed persistent sandbox path), inspect/extract the package and execute its existing entry point. Do not substitute the V24 archive or ask for routine user uploads. This confirms raw-byte recovery, not live engine execution or future-chat access. If recovery fails, continue available analysis and disclose the affected engines only. No changes to model formulas or daily workflow.
