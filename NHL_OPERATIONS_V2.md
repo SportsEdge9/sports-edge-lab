@@ -5,12 +5,19 @@ This is the authoritative production workflow. Supersedes prior mandatory dispat
 ## Daily workflow (ET)
 - Night before: record FanDuel ML, puck lines, totals and prices as baseline.
 - 11 AM: RUN NHL — individual matchup. Collect current lines, morning skates, goalies, injuries, team form and matchup evidence. Compare early and current FanDuel lines; market direction REINFORCE / CONFLICT / NEUTRAL relative to independent prediction. Market direction informs but never automatically overrides CHET FINAL.
-- Noon: SECOND DEEP DIVE (Bowman's Best), independent matchup review and CHET FINAL.
+- Noon: CHET independent second deep dive, automatic recording of independent predictions, cross-check and CHET FINAL.
 - 12:30 PM: PROP MACHINE, emphasizing shots on goal, goals and goalie saves.
 - 1 PM: IMPORT NHL (RUN IMPORT alias), publish completed reports.
 - 5:30 PM: quick goalie, injury and odds update; reassess affected games only. No full rerun.
 
 Times are guidance, not gates. No routine uploads, separate approvals, mandatory APIs, certifications, manual freezes, or full-slate prerequisite. Missing inputs or engine access affect only the relevant section. Continue available analysis and label actual engine output separately from AI scouting. No invented forecasts, prices or model execution. Totals research only; no parlays.
+
+## Authoritative evaluation sequence
+1. MASTER: first comprehensive independent matchup evaluation.
+2. CHET: second independent deep dive with fresh research into goaltending, injuries, line combinations, recent form, special teams, rest and tactical matchups. Do not expose MASTER, CHET3 or HYBRID predictions to CHET before its independent forecast.
+3. Automatically freeze CHET's independent score, moneyline and puck-line predictions. This is internal recording, not a manual approval or publication gate.
+4. Cross-check CHET against MASTER, CHET3 and HYBRID.
+5. CHET FINAL: REINFORCE, REVERSE, NEUTRAL or PASS, followed by final market evaluation including market direction. Preserve independent predictions separately.
 
 ## Existing runtime and implementation references
 Canonical private runtime /SEL_NHL_PRODUCTION_RUNTIME.zip, Library ID libfile_e708edbe7da08191a97a7d83386d501f, backing file file_00000000674081fd92c91556b9275269. Use run_nhl_production.py and existing protected engines when available: CHET3, Master/Hybrid, NHL001/002/003, CHET FINAL, Universal V2, PROP MACHINE V1.3 and totals audit. Raw intake helper is optional when needed; use current data. No mandatory archive retrieval before independent scouting. Preserve actual source and schema metadata internally, without user-facing gates.
