@@ -21,7 +21,7 @@
   return true;
  }
  function pick(r,now=Date.now()){
-  if(!reportOK(r,now)||r.identity_verified!==true||!/^\d{10}$/.test(r.game_id||'')||r.summary.decision!=='WAGER'||r.wager_gate_passed!==true||r.paper_only!==false||Date.parse(r.kickoff)<=now)return null;
+  if(!reportOK(r,now)||r.summary.decision!=='WAGER'||r.wager_gate_passed!==true||r.paper_only!==false||Date.parse(r.kickoff)<=now)return null;
   const p=r.homepage?.pick;if(!obj(p)||p.decision!=='WAGER'||!['ML','PL'].includes(p.market)||!teams.has(p.team)||![r.away,r.home].includes(p.team)||!str(p.selection)||!validOdds(p.odds)||p.book!=='FanDuel'||p.executable!==true||!str(p.source)||!/^https:\/\//i.test(p.source)||!stamp(p.quoted_at)||day(p.quoted_at)!==day(now)||Date.parse(p.quoted_at)>Date.parse(r.as_of)||!prob(p.probability)||!['calibrated','uncalibrated'].includes(p.probability_status)||p.model_agreement!==true||!Number.isFinite(p.units)||p.units<=0||(p.market==='PL'&&!Number.isFinite(p.line))||ev(p.probability,p.odds)<=0)return null;
   return {...p,tier:'WAGER',prob:p.probability,ev:ev(p.probability,p.odds),edge:p.probability-be(p.odds),confidence:'WAGER · '+(p.probability*100).toFixed(1)+'% '+p.probability_status,lock:r.homepage?.lock===true};
  }
