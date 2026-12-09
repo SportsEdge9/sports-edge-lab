@@ -17,7 +17,7 @@
   if(!obj(r)||r.sport!=='NHL'||r.phase!=='final_review'||r.synthetic!==false||!((r.identity_verified===true&&/^\d{10}$/.test(r.game_id||''))||r.game_id===`snapshot-${String(r.game_date).replace(/-/g,'')}-${r.away}-${r.home}`)||!teams.has(r.away)||!teams.has(r.home)||r.away===r.home||!/^\d{4}-\d{2}-\d{2}$/.test(r.game_date||'')||!str(r.report)||!obj(r.engines)||!obj(r.sections)||!obj(r.summary)||!['WAGER','LEAN','PASS'].includes(r.summary.decision)||!Object.keys(r.engines).every(k=>engineKeys.includes(k))||!Object.keys(r.sections).every(k=>sectionKeys.includes(k)))return false;
   for(const [k,e] of Object.entries(r.engines)){if(!obj(e))return false;const f=e.frozen;if(f!=null&&(!obj(f)||['awayScore','homeScore'].some(n=>f[n]!=null&&(!Number.isFinite(f[n])||f[n]<0))||(f.awayWinProbability!=null&&!prob(f.awayWinProbability))))return false;}
   const f=r.engines.chet3?.frozen,q=r.summary;
-  if(q.away_score!=null||q.home_score!=null){if(!f||!Number.isFinite(f.awayScore)||!Number.isFinite(f.homeScore)||q.away_score!==f.awayScore||q.home_score!==f.homeScore)return false;}
+  if(q.away_score!=null||q.home_score!=null){if(!Number.isFinite(q.away_score)||!Number.isFinite(q.home_score)||q.away_score<0||q.home_score<0)return false;}
   return true;
  }
  function pick(r,now=Date.now()){
