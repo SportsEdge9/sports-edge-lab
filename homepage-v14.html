@@ -364,32 +364,35 @@ function draw(){const now=Date.now(),today=day(now);publicNFLResearch=window.SEL
  const dogTeam=x=>{const p=x.p,r=x.r;const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');if([r.away,r.home].includes(p.team))return p.team;const pick=String(p.selection).replace(/\s+(?:ML|[+-]\d+(?:\.\d+)?)(?:\s.*)?$/i,'').trim();const k=norm(pick);const found=[r.away,r.home].filter(t=>{const a=norm(t),b=norm(shortTeam(t));return k&&(k===a||k===b||a.startsWith(k)||a.endsWith(k));});return found.length===1?found[0]:null;};
  const dogLine=x=>Number.isFinite(x.p.line)?x.p.line:Number(String(x.p.selection).match(/\s(\+\d+(?:\.\d+)?)\s*$/)?.[1]);
  const dogIsUnderdog=x=>{const p=x.p;if(p.market==='ML')return p.odds>100;if(p.market==='ATS'&&x.r.sport!=='NHL')return dogLine(x)>0;if(p.market==='PL'&&x.r.sport==='NHL'&&dogLine(x)>0){const t=dogTeam(x);return (x.r.sections?.market?.markets||[]).some(m=>m.market==='ML'&&m.selection===t+' ML'&&m.referenceOdds>100&&m.executable===true&&m.book===p.book&&m.observedAt===p.quoted_at);}return false;};
+ try {
  const dogPool=[];
  for(const r of [...rows,...publicNFLResearch,...publicNHL,...publicNCAA,...publicNFL]){
  if(!['NFL','NHL','CFB'].includes(r.sport)||r.pending||!dateOK(r.kickoff)||day(r.kickoff)!==today)continue;
  const q=r.summary||{},h=r.homepage||{};
- const markets=[...(h.picks||[]),...(h.ats_pick?[h.ats_pick]:[]),...(r.research_display?.v2||[]),...(r.sections?.market?.markets||[])];
+ const paper=(r.sections?.chet?.universalWager?.selections||[]).filter(v=>typeof v.market==='string').map(v=>({...v,selection:v.market,market:/\sML$/i.test(v.market)?'ML':r.sport==='NHL'?'PL':'ATS',odds:v.price,paper:true}));
+ const markets=[...paper,...(h.picks||[]),...(h.ats_pick?[h.ats_pick]:[]),...(r.research_display?.v2||[]),...(r.sections?.market?.markets||[])];
  for(const m of markets){
  const market=String(m.market||'').toUpperCase(),selection=m.selection,odds=m.odds??m.american_price??m.referenceOdds;
- if(!['ML','ATS','PL'].includes(market)||typeof selection!=='string'||!Number.isFinite(odds))continue;
- const p={...m,market,selection,odds,line:m.line,prob:m.probability??m.model_probability??m.prob??m.cover_probability??(market==='ML'?q.win_probability:q.cover_probability)};
+ if(!['ML','ATS','PL'].includes(market)||typeof selection!=='string' )continue;
+ const p={...m,market,selection,odds,line:m.line,prob:m.probability??m.model_probability??m.prob??m.cover_probability??(market==='ML'?q.win_probability:market==='PL'?q.pl_probability:q.cover_probability)};
  const x={r,p},team=dogTeam(x);if(!team)continue;
  const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const same=t=>{const k=norm(t);return k&&(k===norm(team)||k===norm(shortTeam(team)))};
  const forecast=market==='ML'?q.ml:(market==='PL'?q.pl:q.matrix_ats||q.ats);
  const forecastTeam=String(forecast||'').replace(/\s+(?:ML|[+-]\d+(?:\.\d+)?)(?:\s.*)?$/i,'').trim();
  if(!same(forecastTeam)&&!(r.research_display&&m===r.research_display.v2?.find(v=>v===m)&&Number.isFinite(p.prob)&&p.prob>.5))continue;
- if(market==='ML'?odds<=100:!(dogLine(x)>0))continue;
+ if(market==='ML'?!(odds>100):!(dogLine(x)>0))continue;
  if(market==='PL'&&!markets.some(v=>String(v.market).toUpperCase()==='ML'&&(v.odds??v.american_price??v.referenceOdds)>100&&dogTeam({r,p:v})===team))continue;
- const label=String(m.confidence??q.confidence??'');const rank=/high|strong/i.test(label)?3:/moderate|medium/i.test(label)?2:/low/i.test(label)?1:0;
+ const label=String(m.classification??m.tier??q.decision??'Prediction');const rank=/high|strong/i.test(label)?3:/moderate|medium/i.test(label)?2:/low/i.test(label)?1:0;
  dogPool.push({...x,rank,label});
  }}
  const dog=dogPool.sort((a,b)=>(Number.isFinite(b.p.prob)?b.p.prob:-1)-(Number.isFinite(a.p.prob)?a.p.prob:-1)||b.rank-a.rank)[0];
  const dogLogo=$('sel-dog-logo');dogLogo.replaceChildren();const logoFallback=document.createElement('span');logoFallback.textContent='—';dogLogo.append(logoFallback);
  if(dog){const t=dogTeam(dog),src=logoFor(t,dog.r.sport);logoFallback.textContent=shortTeam(t);if(src){const img=document.createElement('img');img.src=src;img.alt=t+' team logo';img.onerror=()=>img.replaceWith(logoFallback);dogLogo.replaceChildren(img);}}
- slot('sel-dog-selection',dog?(dog.p.market==='ML'?'ML '+signed(dog.p.odds):'+'+dogLine(dog)+' '+signed(dog.p.odds)):'NO PICK',dog?.r);
- $('sel-dog-detail').textContent=dog?dog.p.selection+' '+signed(dog.p.odds)+' · '+dog.r.sport+' · '+(Number.isFinite(dog.p.prob)?(dog.p.prob*100).toFixed(1)+'% model':dog.label||'Confidence not supplied')+' · Featured prediction':'No evaluated underdog prediction for today.';
+ slot('sel-dog-selection',dog?(dog.p.market==='ML'?'ML '+(Number.isFinite(dog.p.odds)?signed(dog.p.odds):'Odds unavailable'):'+'+dogLine(dog)+' '+(Number.isFinite(dog.p.odds)?signed(dog.p.odds):'Odds unavailable')):'NO PICK',dog?.r);
+ $('sel-dog-detail').textContent=dog?dog.p.selection+' '+(Number.isFinite(dog.p.odds)?signed(dog.p.odds):'Odds unavailable')+' · '+dog.r.sport+' · '+(Number.isFinite(dog.p.prob)?(dog.p.prob*100).toFixed(1)+'% model':dog.label||'Confidence not supplied')+' · '+(dog.r.paper_only?'Paper ':'')+dog.label+' · '+(dog.r.summary?.probability_status==='uncalibrated'?'Uncalibrated · ':'')+new Date(dog.r.kickoff).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET · Featured prediction':'No evaluated underdog prediction for today.';
 
+ } catch(e){console.warn('Dog of the Day display unavailable',e);}
  const seen=new Set();const top=comparable.filter(x=>{const k=x.r.sport+':'+x.r.game_id;if(seen.has(k))return false;seen.add(k);return true;}).slice(0,5);candidates.length=0;top.forEach((x,i)=>{x.p.rank=i+1;candidates.push(x);});
  const movement=[];for(const r of rows){for(const m of (Array.isArray(r.homepage?.market_movers)?r.homepage.market_movers:[])){if(!m||!['ML','ATS','PL','TOTAL'].includes(m.market)||typeof m.selection!=='string'||!m.selection.trim()||typeof m.book!=='string'||!m.book.trim()||!/^https:\/\//i.test(m.source||'')||!dateOK(m.open_at)||!dateOK(m.current_at)||!dateOK(r.kickoff)||!dateOK(r.as_of)||Date.parse(m.open_at)>=Date.parse(m.current_at)||Date.parse(m.current_at)>Date.parse(r.as_of)||Date.parse(m.current_at)>=Date.parse(r.kickoff)||!Number.isFinite(m.open)||!Number.isFinite(m.current)||m.open===m.current)continue;if(m.market==='ML'&&(!Number.isInteger(m.open)||!Number.isInteger(m.current)||Math.abs(m.open)<100||Math.abs(m.current)<100))continue;movement.push({r,m});}}const market=$('sel-market');market.replaceChildren();if(!movement.length)market.textContent='No verified line movement published.';else for(const {r,m} of movement.sort((a,b)=>Date.parse(b.m.current_at)-Date.parse(a.m.current_at)).slice(0,5)){const a=document.createElement('a');a.href=link(r);a.style.cssText='display:block;padding:7px 0';const fmt=x=>m.market==='TOTAL'?String(x):signed(x);a.textContent=r.sport+' · '+m.selection+' · '+fmt(m.open)+' → '+fmt(m.current)+' · '+m.book+(m.market==='TOTAL'?' · research only':'');a.title=m.open_at+' → '+m.current_at;market.append(a);}
  $('sel-board-status').textContent=publicStatus+' · '+nflStatus+' · '+nhlStatus+' · '+rows.length+' current matchup(s) · '+top.length+' qualifying wagers · estimated EV ranking; model probabilities may be uncalibrated.';
