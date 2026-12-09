@@ -72,8 +72,18 @@ function researchJoin(d,p,overlay){
  }
  return result;
 }
+async function enrichResearch(rows){
+ const get=async url=>{try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(4500)});return r.ok?await r.json():null}catch{return null}};
+ const nhl=rows.filter(r=>r.sport==='NHL');if(!nhl.length)return rows;
+ const dates=[...new Set(nhl.map(r=>day(r.kickoff)).filter(Boolean))];
+ const teams=[...new Set(nhl.map(r=>r.team).filter(Boolean))];
+ const [report,...data]=await Promise.all([get('./nhl-public-reports.json'),...dates.map(d=>get('https://api-web.nhle.com/v1/schedule/'+d)),...teams.map(t=>get('https://api-web.nhle.com/v1/roster/'+encodeURIComponent(t)+'/current'))]);
+ const games=[...(report?.reports||[]).map(g=>({id:g.game_id,away:g.away,home:g.home,start:g.kickoff})),...data.slice(0,dates.length).flatMap(d=>(d?.gameWeek||[]).flatMap(w=>(w.games||[]).map(g=>({id:g.id,away:g.awayTeam?.abbrev,home:g.homeTeam?.abbrev,start:g.startTimeUTC}))))];
+ const names=new Map();teams.forEach((t,i)=>{const roster=data[dates.length+i];for(const p of [...(roster?.forwards||[]),...(roster?.defensemen||[]),...(roster?.goalies||[])])names.set(t+'|'+(p.firstName?.default+' '+p.lastName?.default).toLowerCase(),String(p.id));});
+ return rows.map(r=>{if(r.sport!=='NHL')return r;const g=games.find(g=>g.away===r.away&&g.home===r.home&&time(g.start)&&day(g.start)===day(r.kickoff));return {...r,kickoff:g?.start||(r.id.startsWith('snapshot-')?null:r.kickoff),playerId:names.get(r.team+'|'+r.player.toLowerCase())||r.playerId};});
+}
 async function research(){
- if(!researchCache)researchCache=Promise.all([fetch('./data/prop-machine-research.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Research feed unavailable');return r.json()}),fetch('./data/prop-machine-price-research.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('./data/nhl-prop-price-overlay.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,p,o])=>researchJoin(d,p,o)).catch(e=>{researchCache=null;throw e;});return researchCache;
+ if(!researchCache)researchCache=Promise.all([fetch('./data/prop-machine-research.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Research feed unavailable');return r.json()}),fetch('./data/prop-machine-price-research.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('./data/nhl-prop-price-overlay.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,p,o])=>enrichResearch(researchJoin(d,p,o))).catch(e=>{researchCache=null;throw e;});return researchCache;
 }
 function canonTeam(s,sport){s=String(s||'').trim().toUpperCase();const aliases=sport==='NFL'?{WSH:'WAS',JAC:'JAX',LAR:'LA'}:{SJ:'SJS',LA:'LAK',NJ:'NJD',TB:'TBL',MON:'MTL',UTAH:'UTA',WAS:'WSH',VEG:'VGK'};return aliases[s]||s;}
 function matchResearch(r,sport,id,kickoff,away,home){
