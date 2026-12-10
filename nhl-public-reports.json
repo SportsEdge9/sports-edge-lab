@@ -40549,7 +40549,7 @@
    "away": "ANA",
    "home": "MTL",
    "kickoff": "2026-12-11T00:00:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -40587,7 +40587,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4242,
       "scope": "S1-R engine output"
      }
@@ -40613,25 +40613,7 @@
      ]
     },
     "market": {
-     "markets": [],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: -162 → -162",
-       "fanduel: -166 → -160"
-      ],
-      "home_pl": [
-       "draftkings: +150 → +150 (-1.5)",
-       "fanduel: +142 → +148 (-1.5)"
-      ],
-      "away_ml": [
-       "draftkings: +136 → +136",
-       "fanduel: +138 → +132"
-      ],
-      "away_pl": [
-       "draftkings: -180 → -180 (1.5)",
-       "fanduel: -176 → -184 (1.5)"
-      ]
-     }
+     "markets": []
     },
     "chet": {
      "decision": "PASS",
@@ -40646,9 +40628,12 @@
     },
     "ice": {
      "props": [
-      "LEAN: L. Hutson (MTL) OVER 1.5 sog -130 · proj 2.0 · engine 58.7% / market 56.0% · EV +3.8%",
-      "LEAN: S. Solberg (ANA) OVER 0.5 points +165 · proj 0.51 · engine 39.1% / market 33.7% · EV +3.7%",
-      "LEAN: N. Suzuki (MTL) OVER 2.5 sog +126 · proj 2.0 · engine 45.6% / market 42.6% · EV +3.0%"
+      "LEAN: L. Hutson (MTL) OVER 1.5 sog -130 · proj 2.0 · engine 59.3% / market 56.4% · EV +4.8%",
+      "LEAN: J. Evans (MTL) OVER 0.5 points +185 · proj 0.54 · engine 36.5% / market 31.0% · EV +3.9%",
+      "LEAN: C. Caufield (MTL) UNDER 1.5 points -240 · proj 0.76 · engine 73.3% / market 67.7% · EV +3.9%",
+      "LEAN: J. Evans (MTL) OVER 0.5 assists +340 · proj 0.35 · engine 23.6% / market 18.7% · EV +3.7%",
+      "LEAN: S. Solberg (ANA) OVER 0.5 points +175 · proj 0.5 · engine 37.4% / market 32.3% · EV +2.9%",
+      "LEAN: N. Suzuki (MTL) OVER 2.5 sog +120 · proj 2.0 · engine 46.7% / market 44.0% · EV +2.6%"
      ]
     }
    },
@@ -40665,7 +40650,7 @@
    "away": "VGK",
    "home": "OTT",
    "kickoff": "2026-12-11T00:00:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -40703,7 +40688,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4498,
       "scope": "S1-R engine output"
      }
@@ -40729,25 +40714,7 @@
      ]
     },
     "market": {
-     "markets": [],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: -120 → -130",
-       "fanduel: -126 → -132"
-      ],
-      "home_pl": [
-       "draftkings: +195 → +195 (-1.5)",
-       "fanduel: +198 → +194 (-1.5)"
-      ],
-      "away_ml": [
-       "draftkings: +100 → +110",
-       "fanduel: +105 → +110"
-      ],
-      "away_pl": [
-       "draftkings: -238 → -238 (1.5)",
-       "fanduel: -250 → -245 (1.5)"
-      ]
-     }
+     "markets": []
     },
     "chet": {
      "decision": "PASS",
@@ -40759,11 +40726,6 @@
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
-    },
-    "ice": {
-     "props": [
-      "LEAN: J. Eichel (VGK) UNDER 1.5 points -245 · proj 0.79 · engine 73.0% / market 68.3% · EV +2.9%"
-     ]
     }
    },
    "report": "VGK at OTT — S1-R pick OTT · Clear Favourite ★ · win VGK 45.0% / OTT 55.0% · projected total 6.44."
@@ -40779,7 +40741,7 @@
    "away": "WSH",
    "home": "SEA",
    "kickoff": "2026-12-11T02:30:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -40817,7 +40779,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.6289,
       "scope": "S1-R engine output"
      }
@@ -40843,25 +40805,7 @@
      ]
     },
     "market": {
-     "markets": [],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: +140 → +150",
-       "fanduel: +155 → +150"
-      ],
-      "home_pl": [
-       "draftkings: -185 → -155 (1.5)",
-       "fanduel: -160 → -164 (1.5)"
-      ],
-      "away_ml": [
-       "draftkings: -166 → -180",
-       "fanduel: -188 → -182"
-      ],
-      "away_pl": [
-       "draftkings: +154 → +130 (-1.5)",
-       "fanduel: +130 → +134 (-1.5)"
-      ]
-     }
+     "markets": []
     },
     "chet": {
      "decision": "PASS",
@@ -40876,11 +40820,12 @@
     },
     "ice": {
      "props": [
-      "LEAN: B. McMann (SEA) UNDER 2.5 sog -122 · proj 2.0 · engine 57.0% / market 52.0% · EV +3.7%",
-      "LEAN: M. Roy (WSH) OVER 0.5 points +185 · proj 0.46 · engine 36.3% / market 31.2% · EV +3.5%",
-      "LEAN: B. Jenner (WSH) OVER 1.5 sog -144 · proj 2.0 · engine 61.0% / market 58.3% · EV +3.4%",
-      "LEAN: R. Leonard (WSH) OVER 0.5 assists +158 · proj 0.52 · engine 39.9% / market 36.9% · EV +3.0%",
-      "LEAN: A. Protas (WSH) OVER 1.5 sog -132 · proj 2.0 · engine 58.5% / market 56.4% · EV +2.8%"
+      "WAGER: B. Montour (SEA) UNDER 2.5 sog -145 · proj 1.0 · engine 62.7% / market 58.0% · EV +6.0%",
+      "LEAN: B. Jenner (WSH) OVER 1.5 sog -140 · proj 2.0 · engine 61.7% / market 59.2% · EV +5.7%",
+      "LEAN: A. Protas (WSH) OVER 1.5 sog -130 · proj 2.0 · engine 59.5% / market 57.8% · EV +5.2%",
+      "LEAN: J. Daccord (SEA) OVER 24.5 saves -112 · proj 27.3 · engine 54.7% / market 49.3% · EV +3.5%",
+      "LEAN: B. McMann (SEA) UNDER 2.5 sog -128 · proj 2.0 · engine 57.9% / market 53.4% · EV +3.2%",
+      "LEAN: M. Roy (WSH) OVER 0.5 points +185 · proj 0.48 · engine 36.1% / market 31.2% · EV +2.9%"
      ]
     }
    },
@@ -40897,7 +40842,7 @@
    "away": "STL",
    "home": "UTA",
    "kickoff": "2026-12-11T02:00:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -40935,7 +40880,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4316,
       "scope": "S1-R engine output"
      }
@@ -40961,25 +40906,7 @@
      ]
     },
     "market": {
-     "markets": [],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: -148 → -142",
-       "fanduel: -138 → -146"
-      ],
-      "home_pl": [
-       "draftkings: +164 → +185 (-1.5)",
-       "fanduel: +180 → +168 (-1.5)"
-      ],
-      "away_ml": [
-       "draftkings: +124 → +120",
-       "fanduel: +115 → +122"
-      ],
-      "away_pl": [
-       "draftkings: -198 → -225 (1.5)",
-       "fanduel: -225 → -210 (1.5)"
-      ]
-     }
+     "markets": []
     },
     "chet": {
      "decision": "PASS",
@@ -40994,10 +40921,8 @@
     },
     "ice": {
      "props": [
-      "LEAN: L. Mailloux (STL) OVER 0.5 points +180 · proj 0.45 · engine 37.5% / market 33.7% · EV +5.1%",
-      "LEAN: L. Mailloux (STL) OVER 0.5 assists +240 · proj 0.37 · engine 30.8% / market 28.2% · EV +4.9%",
-      "LEAN: J. Barron (STL) OVER 0.5 assists +360 · proj 0.27 · engine 22.7% / market 19.9% · EV +4.3%",
-      "LEAN: A. Lee (UTA) OVER 0.5 points +135 · proj 0.62 · engine 43.9% / market 38.8% · EV +3.1%"
+      "LEAN: J. Barron (STL) OVER 0.5 assists +390 · proj 0.27 · engine 21.5% / market 18.7% · EV +5.5%",
+      "LEAN: A. Lee (UTA) OVER 0.5 points +135 · proj 0.63 · engine 43.6% / market 38.8% · EV +2.5%"
      ]
     }
    },
@@ -41014,7 +40939,7 @@
    "away": "PIT",
    "home": "FLA",
    "kickoff": "2026-12-11T00:00:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -41028,7 +40953,7 @@
     "probability_status": "engine",
     "decision": "LEAN",
     "units": 0,
-    "reason": "LEAN: PIT ML +155 (fanduel) · engine 46.1% / market 37.9% · EV +7.2%; LEAN: PIT +1.5 -154 (fanduel) · engine 67.3% / market 58.6% · EV +3.9%"
+    "reason": "LEAN: PIT ML +168 (fanduel) · engine 46.1% / market 36.0% · EV +10.1%; LEAN: PIT +1.5 -142 (draftkings) · engine 67.3% / market 56.7% · EV +5.7%"
    },
    "homepage": {
     "featured": false,
@@ -41052,7 +40977,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4614,
       "scope": "S1-R engine output"
      }
@@ -41062,11 +40987,11 @@
       {
        "selection": "PIT ML",
        "market": "ML",
-       "referenceOdds": 155,
+       "referenceOdds": 168,
        "book": "fanduel",
        "probability": 0.4614,
-       "marketProbability": 0.3794,
-       "estimatedEV": 0.0721,
+       "marketProbability": 0.36,
+       "estimatedEV": 0.1007,
        "fairOdds": 117,
        "decision": "LEAN",
        "executable": false
@@ -41074,11 +40999,11 @@
       {
        "selection": "PIT +1.5",
        "market": "PL",
-       "referenceOdds": -154,
-       "book": "fanduel",
+       "referenceOdds": -142,
+       "book": "draftkings",
        "probability": 0.6735,
-       "marketProbability": 0.5857,
-       "estimatedEV": 0.0385,
+       "marketProbability": 0.5673,
+       "estimatedEV": 0.0573,
        "fairOdds": -206,
        "decision": "LEAN",
        "executable": false
@@ -41110,11 +41035,11 @@
       {
        "selection": "PIT ML",
        "market": "ML",
-       "referenceOdds": 155,
+       "referenceOdds": 168,
        "book": "fanduel",
        "probability": 0.4614,
-       "marketProbability": 0.3794,
-       "estimatedEV": 0.0721,
+       "marketProbability": 0.36,
+       "estimatedEV": 0.1007,
        "fairOdds": 117,
        "decision": "LEAN",
        "executable": false
@@ -41122,41 +41047,23 @@
       {
        "selection": "PIT +1.5",
        "market": "PL",
-       "referenceOdds": -154,
-       "book": "fanduel",
+       "referenceOdds": -142,
+       "book": "draftkings",
        "probability": 0.6735,
-       "marketProbability": 0.5857,
-       "estimatedEV": 0.0385,
+       "marketProbability": 0.5673,
+       "estimatedEV": 0.0573,
        "fairOdds": -206,
        "decision": "LEAN",
        "executable": false
       }
-     ],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: -185 → -180",
-       "fanduel: -184 → -188"
-      ],
-      "home_pl": [
-       "draftkings: +130 → +136 (-1.5)",
-       "fanduel: +128 → +126 (-1.5)"
-      ],
-      "away_ml": [
-       "draftkings: +154 → +150",
-       "fanduel: +152 → +155"
-      ],
-      "away_pl": [
-       "draftkings: -155 → -162 (1.5)",
-       "fanduel: -158 → -154 (1.5)"
-      ]
-     }
+     ]
     },
     "chet": {
      "decision": "LEAN",
      "units": 0,
      "ml": "FLA ML",
      "pl": "PIT +1.5",
-     "reason": "LEAN: PIT ML +155 (fanduel) · engine 46.1% / market 37.9% · EV +7.2%; LEAN: PIT +1.5 -154 (fanduel) · engine 67.3% / market 58.6% · EV +3.9%",
+     "reason": "LEAN: PIT ML +168 (fanduel) · engine 46.1% / market 36.0% · EV +10.1%; LEAN: PIT +1.5 -142 (draftkings) · engine 67.3% / market 56.7% · EV +5.7%",
      "verdict": null
     },
     "audit": {
@@ -41164,15 +41071,14 @@
     },
     "ice": {
      "props": [
-      "LEAN: B. Marchand (FLA) OVER 0.5 assists +240 · proj 0.48 · engine 31.9% / market 25.6% · EV +8.5%",
-      "LEAN: B. Marchand (FLA) OVER 0.5 points +110 · proj 0.74 · engine 49.7% / market 43.6% · EV +4.4%",
-      "LEAN: A. Lundell (FLA) OVER 1.5 sog -135 · proj 2.0 · engine 59.4% / market 58.7% · EV +3.5%",
-      "LEAN: G. Forsling (FLA) OVER 1.5 sog +118 · proj 1.0 · engine 47.1% / market 44.6% · EV +2.7%",
-      "LEAN: A. Ekblad (FLA) OVER 0.5 points +180 · proj 0.47 · engine 36.6% / market 31.5% · EV +2.6%"
+      "LEAN: S. Bennett (FLA) OVER 0.5 points -113 · proj 0.8 · engine 55.6% / market 51.6% · EV +4.8%",
+      "LEAN: B. Marchand (FLA) OVER 0.5 assists +215 · proj 0.5 · engine 33.2% / market 27.6% · EV +4.6%",
+      "LEAN: M. Tkachuk (FLA) OVER 0.5 assists -138 · proj 0.84 · engine 59.5% / market 58.7% · EV +2.6%",
+      "LEAN: B. Rust (PIT) UNDER 1.5 sog +136 · proj 1.0 · engine 43.4% / market 39.6% · EV +2.5%"
      ]
     }
    },
-   "report": "PIT at FLA — S1-R pick FLA · Slight Edge  · win PIT 46.1% / FLA 53.9% · projected total 6.55.\nLEAN: PIT ML +155 (fanduel) · engine 46.1% / market 37.9% · EV +7.2%\nLEAN: PIT +1.5 -154 (fanduel) · engine 67.3% / market 58.6% · EV +3.9%"
+   "report": "PIT at FLA — S1-R pick FLA · Slight Edge  · win PIT 46.1% / FLA 53.9% · projected total 6.55.\nLEAN: PIT ML +168 (fanduel) · engine 46.1% / market 36.0% · EV +10.1%\nLEAN: PIT +1.5 -142 (draftkings) · engine 67.3% / market 56.7% · EV +5.7%"
   },
   {
    "sport": "NHL",
@@ -41185,7 +41091,7 @@
    "away": "CHI",
    "home": "WPG",
    "kickoff": "2026-12-11T00:00:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -41199,7 +41105,7 @@
     "probability_status": "engine",
     "decision": "LEAN",
     "units": 0,
-    "reason": "LEAN: CHI ML +190 (draftkings) · engine 43.6% / market 33.2% · EV +11.4%; LEAN: CHI +1.5 -135 (draftkings) · engine 65.0% / market 55.5% · EV +4.9%"
+    "reason": "LEAN: CHI ML +185 (draftkings) · engine 43.6% / market 33.7% · EV +10.2%; LEAN: CHI +1.5 -135 (draftkings) · engine 65.0% / market 55.2% · EV +4.7%"
    },
    "homepage": {
     "featured": false,
@@ -41223,7 +41129,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4365,
       "scope": "S1-R engine output"
      }
@@ -41233,11 +41139,11 @@
       {
        "selection": "CHI ML",
        "market": "ML",
-       "referenceOdds": 190,
+       "referenceOdds": 185,
        "book": "draftkings",
        "probability": 0.4365,
-       "marketProbability": 0.3318,
-       "estimatedEV": 0.114,
+       "marketProbability": 0.3367,
+       "estimatedEV": 0.1019,
        "fairOdds": 129,
        "decision": "LEAN",
        "executable": false
@@ -41248,8 +41154,8 @@
        "referenceOdds": -135,
        "book": "draftkings",
        "probability": 0.6502,
-       "marketProbability": 0.5552,
-       "estimatedEV": 0.0491,
+       "marketProbability": 0.5522,
+       "estimatedEV": 0.0465,
        "fairOdds": -186,
        "decision": "LEAN",
        "executable": false
@@ -41281,11 +41187,11 @@
       {
        "selection": "CHI ML",
        "market": "ML",
-       "referenceOdds": 190,
+       "referenceOdds": 185,
        "book": "draftkings",
        "probability": 0.4365,
-       "marketProbability": 0.3318,
-       "estimatedEV": 0.114,
+       "marketProbability": 0.3367,
+       "estimatedEV": 0.1019,
        "fairOdds": 129,
        "decision": "LEAN",
        "executable": false
@@ -41296,38 +41202,20 @@
        "referenceOdds": -135,
        "book": "draftkings",
        "probability": 0.6502,
-       "marketProbability": 0.5552,
-       "estimatedEV": 0.0491,
+       "marketProbability": 0.5522,
+       "estimatedEV": 0.0465,
        "fairOdds": -186,
        "decision": "LEAN",
        "executable": false
       }
-     ],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: -245 → -230",
-       "fanduel: -215 → -230"
-      ],
-      "home_pl": [
-       "draftkings: +105 → +114 (-1.5)",
-       "fanduel: +122 → +116 (-1.5)"
-      ],
-      "away_ml": [
-       "draftkings: +200 → +190",
-       "fanduel: +176 → +188"
-      ],
-      "away_pl": [
-       "draftkings: -125 → -135 (1.5)",
-       "fanduel: -150 → -142 (1.5)"
-      ]
-     }
+     ]
     },
     "chet": {
      "decision": "LEAN",
      "units": 0,
      "ml": "WPG ML",
      "pl": "CHI +1.5",
-     "reason": "LEAN: CHI ML +190 (draftkings) · engine 43.6% / market 33.2% · EV +11.4%; LEAN: CHI +1.5 -135 (draftkings) · engine 65.0% / market 55.5% · EV +4.9%",
+     "reason": "LEAN: CHI ML +185 (draftkings) · engine 43.6% / market 33.7% · EV +10.2%; LEAN: CHI +1.5 -135 (draftkings) · engine 65.0% / market 55.2% · EV +4.7%",
      "verdict": null
     },
     "audit": {
@@ -41335,12 +41223,13 @@
     },
     "ice": {
      "props": [
-      "WAGER: D. Samberg (WPG) OVER 0.5 points +210 · proj 0.53 · engine 36.3% / market 28.2% · EV +12.4%",
-      "LEAN: D. Samberg (WPG) OVER 0.5 assists +250 · proj 0.43 · engine 29.9% / market 24.6% · EV +4.6%"
+      "WAGER: D. Samberg (WPG) OVER 0.5 points +205 · proj 0.58 · engine 37.1% / market 28.6% · EV +13.3%",
+      "LEAN: D. Samberg (WPG) OVER 0.5 assists +250 · proj 0.47 · engine 30.4% / market 24.6% · EV +6.3%",
+      "LEAN: A. Lowry (WPG) OVER 0.5 points +165 · proj 0.56 · engine 38.8% / market 33.4% · EV +2.8%"
      ]
     }
    },
-   "report": "CHI at WPG — S1-R pick WPG · Clear Favourite ★ · win CHI 43.6% / WPG 56.4% · projected total 6.56.\nLEAN: CHI ML +190 (draftkings) · engine 43.6% / market 33.2% · EV +11.4%\nLEAN: CHI +1.5 -135 (draftkings) · engine 65.0% / market 55.5% · EV +4.9%"
+   "report": "CHI at WPG — S1-R pick WPG · Clear Favourite ★ · win CHI 43.6% / WPG 56.4% · projected total 6.56.\nLEAN: CHI ML +185 (draftkings) · engine 43.6% / market 33.7% · EV +10.2%\nLEAN: CHI +1.5 -135 (draftkings) · engine 65.0% / market 55.2% · EV +4.7%"
   },
   {
    "sport": "NHL",
@@ -41353,7 +41242,7 @@
    "away": "CGY",
    "home": "NYI",
    "kickoff": "2026-12-11T00:00:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -41367,7 +41256,7 @@
     "probability_status": "engine",
     "decision": "LEAN",
     "units": 0,
-    "reason": "LEAN: CGY ML +145 (draftkings) · engine 48.1% / market 39.3% · EV +7.0%"
+    "reason": "LEAN: CGY ML +150 (draftkings) · engine 48.1% / market 38.3% · EV +8.0%"
    },
    "homepage": {
     "featured": false,
@@ -41391,7 +41280,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4808,
       "scope": "S1-R engine output"
      }
@@ -41401,11 +41290,11 @@
       {
        "selection": "CGY ML",
        "market": "ML",
-       "referenceOdds": 145,
+       "referenceOdds": 150,
        "book": "draftkings",
        "probability": 0.4808,
-       "marketProbability": 0.393,
-       "estimatedEV": 0.0704,
+       "marketProbability": 0.3831,
+       "estimatedEV": 0.0799,
        "fairOdds": 108,
        "decision": "LEAN",
        "executable": false
@@ -41437,41 +41326,23 @@
       {
        "selection": "CGY ML",
        "market": "ML",
-       "referenceOdds": 145,
+       "referenceOdds": 150,
        "book": "draftkings",
        "probability": 0.4808,
-       "marketProbability": 0.393,
-       "estimatedEV": 0.0704,
+       "marketProbability": 0.3831,
+       "estimatedEV": 0.0799,
        "fairOdds": 108,
        "decision": "LEAN",
        "executable": false
       }
-     ],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: -180 → -175",
-       "fanduel: -184 → -172"
-      ],
-      "home_pl": [
-       "draftkings: +140 → +150 (-1.5)",
-       "fanduel: +138 → +148 (-1.5)"
-      ],
-      "away_ml": [
-       "draftkings: +150 → +145",
-       "fanduel: +152 → +142"
-      ],
-      "away_pl": [
-       "draftkings: -166 → -180 (1.5)",
-       "fanduel: -170 → -188 (1.5)"
-      ]
-     }
+     ]
     },
     "chet": {
      "decision": "LEAN",
      "units": 0,
      "ml": "NYI ML",
      "pl": "CGY +1.5",
-     "reason": "LEAN: CGY ML +145 (draftkings) · engine 48.1% / market 39.3% · EV +7.0%",
+     "reason": "LEAN: CGY ML +150 (draftkings) · engine 48.1% / market 38.3% · EV +8.0%",
      "verdict": null
     },
     "audit": {
@@ -41479,12 +41350,12 @@
     },
     "ice": {
      "props": [
-      "LEAN: S. Holmstrom (NYI) OVER 0.5 points +110 · proj 0.72 · engine 49.7% / market 44.0% · EV +4.5%",
-      "LEAN: S. Holmstrom (NYI) OVER 1.5 sog +110 · proj 2.0 · engine 48.6% / market 44.0% · EV +2.2%"
+      "LEAN: M. Frost (CGY) UNDER 0.5 points -125 · proj 0.39 · engine 57.0% / market 52.2% · EV +2.6%",
+      "LEAN: S. Holmstrom (NYI) OVER 1.5 sog +110 · proj 2.0 · engine 48.6% / market 44.0% · EV +2.0%"
      ]
     }
    },
-   "report": "CGY at NYI — S1-R pick NYI · Slight Edge  · win CGY 48.1% / NYI 51.9% · projected total 6.68.\nLEAN: CGY ML +145 (draftkings) · engine 48.1% / market 39.3% · EV +7.0%"
+   "report": "CGY at NYI — S1-R pick NYI · Slight Edge  · win CGY 48.1% / NYI 51.9% · projected total 6.68.\nLEAN: CGY ML +150 (draftkings) · engine 48.1% / market 38.3% · EV +8.0%"
   },
   {
    "sport": "NHL",
@@ -41497,7 +41368,7 @@
    "away": "NSH",
    "home": "VAN",
    "kickoff": "2026-12-11T02:00:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -41509,9 +41380,9 @@
     "win_probability": 0.6058,
     "pl_probability": 0.6067,
     "probability_status": "engine",
-    "decision": "WAGER",
+    "decision": "LEAN",
     "units": 0,
-    "reason": "WAGER: VAN ML +235 (fanduel) · engine 39.4% / market 28.8% · EV +14.3%; LEAN: VAN +1.5 -108 (fanduel) · engine 60.7% / market 50.3% · EV +6.9%"
+    "reason": "LEAN: VAN ML +230 (draftkings) · engine 39.4% / market 29.0% · EV +13.0%; LEAN: VAN +1.5 -110 (draftkings) · engine 60.7% / market 50.0% · EV +5.6%"
    },
    "homepage": {
     "featured": false,
@@ -41535,7 +41406,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.6058,
       "scope": "S1-R engine output"
      }
@@ -41545,23 +41416,23 @@
       {
        "selection": "VAN ML",
        "market": "ML",
-       "referenceOdds": 235,
-       "book": "fanduel",
+       "referenceOdds": 230,
+       "book": "draftkings",
        "probability": 0.3942,
-       "marketProbability": 0.288,
-       "estimatedEV": 0.1427,
+       "marketProbability": 0.2905,
+       "estimatedEV": 0.1297,
        "fairOdds": 154,
-       "decision": "WAGER",
+       "decision": "LEAN",
        "executable": false
       },
       {
        "selection": "VAN +1.5",
        "market": "PL",
-       "referenceOdds": -108,
-       "book": "fanduel",
+       "referenceOdds": -110,
+       "book": "draftkings",
        "probability": 0.6067,
-       "marketProbability": 0.5033,
-       "estimatedEV": 0.0689,
+       "marketProbability": 0.5,
+       "estimatedEV": 0.0564,
        "fairOdds": -154,
        "decision": "LEAN",
        "executable": false
@@ -41593,53 +41464,35 @@
       {
        "selection": "VAN ML",
        "market": "ML",
-       "referenceOdds": 235,
-       "book": "fanduel",
+       "referenceOdds": 230,
+       "book": "draftkings",
        "probability": 0.3942,
-       "marketProbability": 0.288,
-       "estimatedEV": 0.1427,
+       "marketProbability": 0.2905,
+       "estimatedEV": 0.1297,
        "fairOdds": 154,
-       "decision": "WAGER",
+       "decision": "LEAN",
        "executable": false
       },
       {
        "selection": "VAN +1.5",
        "market": "PL",
-       "referenceOdds": -108,
-       "book": "fanduel",
+       "referenceOdds": -110,
+       "book": "draftkings",
        "probability": 0.6067,
-       "marketProbability": 0.5033,
-       "estimatedEV": 0.0689,
+       "marketProbability": 0.5,
+       "estimatedEV": 0.0564,
        "fairOdds": -154,
        "decision": "LEAN",
        "executable": false
       }
-     ],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: +170 → +230",
-       "fanduel: +188 → +235"
-      ],
-      "home_pl": [
-       "draftkings: -142 → -115 (1.5)",
-       "fanduel: -140 → -108 (1.5)"
-      ],
-      "away_ml": [
-       "draftkings: -205 → -285",
-       "fanduel: -230 → -295"
-      ],
-      "away_pl": [
-       "draftkings: +120 → -105 (-1.5)",
-       "fanduel: +114 → -112 (-1.5)"
-      ]
-     }
+     ]
     },
     "chet": {
-     "decision": "WAGER",
+     "decision": "LEAN",
      "units": 0,
      "ml": "NSH ML",
      "pl": "VAN +1.5",
-     "reason": "WAGER: VAN ML +235 (fanduel) · engine 39.4% / market 28.8% · EV +14.3%; LEAN: VAN +1.5 -108 (fanduel) · engine 60.7% / market 50.3% · EV +6.9%",
+     "reason": "LEAN: VAN ML +230 (draftkings) · engine 39.4% / market 29.0% · EV +13.0%; LEAN: VAN +1.5 -110 (draftkings) · engine 60.7% / market 50.0% · EV +5.6%",
      "verdict": null
     },
     "audit": {
@@ -41647,12 +41500,13 @@
     },
     "ice": {
      "props": [
-      "LEAN: L. Ohgren (VAN) UNDER 2.5 sog -160 · proj 2.0 · engine 63.7% / market 60.5% · EV +3.6%",
-      "LEAN: R. Josi (NSH) OVER 2.5 sog -114 · proj 3.0 · engine 54.4% / market 50.3% · EV +2.1%"
+      "WAGER: B. Skjei (NSH) OVER 0.5 points +190 · proj 0.57 · engine 38.0% / market 30.5% · EV +10.2%",
+      "LEAN: B. Skjei (NSH) OVER 0.5 assists +240 · proj 0.49 · engine 31.5% / market 25.6% · EV +7.0%",
+      "LEAN: L. Ohgren (VAN) UNDER 2.5 sog -165 · proj 2.0 · engine 64.0% / market 60.8% · EV +2.8%"
      ]
     }
    },
-   "report": "NSH at VAN — S1-R pick NSH · Strong Favourite ★★ · win NSH 60.6% / VAN 39.4% · projected total 6.69.\nWAGER: VAN ML +235 (fanduel) · engine 39.4% / market 28.8% · EV +14.3%\nLEAN: VAN +1.5 -108 (fanduel) · engine 60.7% / market 50.3% · EV +6.9%"
+   "report": "NSH at VAN — S1-R pick NSH · Strong Favourite ★★ · win NSH 60.6% / VAN 39.4% · projected total 6.69.\nLEAN: VAN ML +230 (draftkings) · engine 39.4% / market 29.0% · EV +13.0%\nLEAN: VAN +1.5 -110 (draftkings) · engine 60.7% / market 50.0% · EV +5.6%"
   },
   {
    "sport": "NHL",
@@ -41665,7 +41519,7 @@
    "away": "BOS",
    "home": "TBL",
    "kickoff": "2026-12-11T00:00:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -41703,7 +41557,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4139,
       "scope": "S1-R engine output"
      }
@@ -41729,25 +41583,7 @@
      ]
     },
     "market": {
-     "markets": [],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: -166 → -155",
-       "fanduel: -134 → -152"
-      ],
-      "home_pl": [
-       "draftkings: +142 → +170 (-1.5)",
-       "fanduel: +194 → +158 (-1.5)"
-      ],
-      "away_ml": [
-       "draftkings: +140 → +130",
-       "fanduel: +112 → +126"
-      ],
-      "away_pl": [
-       "draftkings: -170 → -205 (1.5)",
-       "fanduel: -245 → -196 (1.5)"
-      ]
-     }
+     "markets": []
     },
     "chet": {
      "decision": "PASS",
@@ -41762,7 +41598,7 @@
     },
     "ice": {
      "props": [
-      "LEAN: C. Mittelstadt (BOS) UNDER 0.5 assists -230 · proj 0.17 · engine 72.0% / market 66.9% · EV +3.3%"
+      "LEAN: C. Mittelstadt (BOS) UNDER 0.5 assists -215 · proj 0.16 · engine 71.7% / market 65.4% · EV +5.0%"
      ]
     }
    },
@@ -41779,7 +41615,7 @@
    "away": "MIN",
    "home": "CBJ",
    "kickoff": "2026-12-11T00:00:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -41817,7 +41653,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.5396,
       "scope": "S1-R engine output"
      }
@@ -41843,25 +41679,7 @@
      ]
     },
     "market": {
-     "markets": [],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: +136 → +124",
-       "fanduel: +128 → +128"
-      ],
-      "home_pl": [
-       "draftkings: -198 → -205 (1.5)",
-       "fanduel: -205 → -205 (1.5)"
-      ],
-      "away_ml": [
-       "draftkings: -162 → -148",
-       "fanduel: -154 → -154"
-      ],
-      "away_pl": [
-       "draftkings: +164 → +170 (-1.5)",
-       "fanduel: +160 → +164 (-1.5)"
-      ]
-     }
+     "markets": []
     },
     "chet": {
      "decision": "PASS",
@@ -41873,6 +41691,11 @@
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "ice": {
+     "props": [
+      "LEAN: K. Kaprizov (MIN) UNDER 2.5 sog +120 · proj 2.0 · engine 47.2% / market 44.2% · EV +3.9%"
+     ]
     }
    },
    "report": "MIN at CBJ — S1-R pick MIN · Slight Edge  · win MIN 54.0% / CBJ 46.0% · projected total 6.49."
@@ -41888,7 +41711,7 @@
    "away": "EDM",
    "home": "BUF",
    "kickoff": "2026-12-11T00:00:00Z",
-   "as_of": "2026-12-10T19:02:53+00:00",
+   "as_of": "2026-12-10T20:26:00+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -41926,7 +41749,7 @@
       }
      },
      "frozen": {
-      "asOf": "2026-12-10T19:02:53+00:00",
+      "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.5339,
       "scope": "S1-R engine output"
      }
@@ -41952,25 +41775,7 @@
      ]
     },
     "market": {
-     "markets": [],
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: -105 → -102",
-       "fanduel: -105 → +100"
-      ],
-      "home_pl": [
-       "draftkings: -245 → -245 (1.5)",
-       "fanduel: -265 → -265 (1.5)"
-      ],
-      "away_ml": [
-       "draftkings: -115 → -118",
-       "fanduel: -114 → -120"
-      ],
-      "away_pl": [
-       "draftkings: +200 → +200 (-1.5)",
-       "fanduel: +210 → +210 (-1.5)"
-      ]
-     }
+     "markets": []
     },
     "chet": {
      "decision": "PASS",
@@ -41985,7 +41790,7 @@
     },
     "ice": {
      "props": [
-      "LEAN: L. Draisaitl (EDM) OVER 3.5 sog +130 · proj 3.0 · engine 44.9% / market 41.8% · EV +3.2%"
+      "LEAN: L. Draisaitl (EDM) OVER 3.5 sog +132 · proj 3.0 · engine 44.7% / market 41.0% · EV +3.6%"
      ]
     }
    },
