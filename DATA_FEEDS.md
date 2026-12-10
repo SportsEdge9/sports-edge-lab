@@ -9,6 +9,12 @@ Effective 2026-12-10. Engine results and ChatGPT write-ups reach the site as dat
 - Write-ups are separate from engine results. Join them by `matchup` (for example `"PIT @ FLA"`). A game may have no write-up yet. Show the engine result anyway.
 - Probabilities are 0–1 decimals (0.5758 means 57.6%). EV is a decimal (0.0721 means +7.2%). Odds are American.
 
+## Where it shows today
+- `sel-engine-feed.js` reads the files and fills the homepage NHL spots: NHL Top 5 (`#sel-engine-nhl-board`), the Prop Finder rows (`#sel-engine-props`) and Market Movers (`#sel-engine-movers`). It also builds the full card on `sel-sport.html?sport=nhl`.
+- The old NHL Top 5 board is hidden, not deleted. NFL sections are unchanged.
+- Restyle freely, by editing the CSS in `sel-sport.html` or adding CSS for the ids above. Keep the `<script>` tags that load `sel-engine-feed.js`.
+- New sports use the same page: `sel-sport.html?sport=nfl`, `ncaaf`, `nba`, `mlb` or `ncaab`, once their feed exists.
+
 ## 1. Engine results: `data/sel/nhl/latest.json`
 Updated every 30 minutes from 1:25 to 6:55 pm ET. The engines run at 2:00 pm and 5:30 pm ET. Daily history is in `data/sel/nhl/YYYY-MM-DD.json`. Schema `SEL_SITE_NHL_V1`:
 
