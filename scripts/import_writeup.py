@@ -25,7 +25,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "sel"
 MATCHUP = re.compile(r"^\W*([A-Z]{2,3})\s*@\s*([A-Z]{2,3})\b")
-SECTION = re.compile(r"^\W*(GAME REPORTS|MARKET MOVERS|PROP NOTES)\W*$", re.I)
+SECTION = re.compile(r"^\W*(GAME REPORTS|MARKET MOVERS|PROP NOTES)\b[^@]*$", re.I)   # extra words allowed, e.g. "PROP NOTES — HIT CITY"
 VERDICT = re.compile(r"\bverdict\W*(SUPPORT|CAUTION|AGAINST)\b", re.I)
 VERDICT_WORD = re.compile(r"\b(SUPPORT|CAUTION|AGAINST)\b")
 
@@ -79,7 +79,7 @@ def parse_copy(text: str) -> dict:
         v = VERDICT.search(txt) or VERDICT_WORD.search(txt)
         away, home = k.split(" @ ")
         out_games.append({"matchup": k, "away": away, "home": home, "verdict": v.group(1).upper() if v else None, "text": txt})
-    return {"games": out_games, "market_movers": [m for m in movers if m], "prop_notes": [p for p in props if p]}
+    return {"games": out_games, "market_movers": [m for m in movers if m and " @ " in m], "prop_notes": [p for p in props if p]}
 
 
 def main() -> int:
