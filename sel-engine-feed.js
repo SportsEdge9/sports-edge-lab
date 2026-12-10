@@ -1,158 +1,199 @@
-/* SEL engine feed: shows the engines' daily results (data/sel/<sport>/latest.json) and the
-   ChatGPT write-ups (data/sel/<sport>/writeups/latest.json) on the site.
+/* SEL engine feed: shows the engines' results (data/sel/<sport>/latest.json) and the ChatGPT
+   write-ups (data/sel/<sport>/writeups/latest.json) on the site.
    Numbers are displayed exactly as the engines produced them; nothing is recalculated.
-   Works for any sport that publishes the SEL_SITE_* feed (NHL now; NFL, NCAA, NBA, MLB later).
-   Layout/styling can be changed freely; keep the data paths and the element ids used below. */
+   One module for every sport: NHL and NFL now; NCAA football, NBA, MLB and NCAA basketball plug in
+   by publishing the same kind of feed. Restyle freely; keep the data paths and element ids used below. */
 (function () {
   'use strict';
   const SPORTS = {
-    nhl: { label: 'NHL', spread: 'Puck line', page: './sel-sport.html?sport=nhl' },
-    nfl: { label: 'NFL', spread: 'Spread', page: './sel-sport.html?sport=nfl' },
-    ncaaf: { label: 'NCAA Football', spread: 'Spread', page: './sel-sport.html?sport=ncaaf' },
-    nba: { label: 'NBA', spread: 'Spread', page: './sel-sport.html?sport=nba' },
-    mlb: { label: 'MLB', spread: 'Run line', page: './sel-sport.html?sport=mlb' },
-    ncaab: { label: 'NCAA Basketball', spread: 'Spread', page: './sel-sport.html?sport=ncaab' },
+    nhl: { label: 'NHL', spread: 'Puck line', daily: true },
+    nfl: { label: 'NFL', spread: 'Spread', daily: false },
+    ncaaf: { label: 'NCAA Football', spread: 'Spread', daily: false },
+    nba: { label: 'NBA', spread: 'Spread', daily: true },
+    mlb: { label: 'MLB', spread: 'Run line', daily: true },
+    ncaab: { label: 'NCAA Basketball', spread: 'Spread', daily: true },
   };
+  const pageOf = s => './sel-sport.html?sport=' + s;
   const MARKETS = { sog: 'Shots on goal', points: 'Points', goals: 'Goals', assists: 'Assists', saves: 'Saves',
-    ml: 'Moneyline', puckline: 'Puck line', spread: 'Spread', total: 'Total' };
-  const todayET = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    ml: 'ML', puckline: 'Puck line', spread: 'Spread', total: 'Total', anytime_td: 'Anytime TD', pass_yds: 'Pass yards',
+    pass_att: 'Pass attempts', pass_comp: 'Completions', rush_yds: 'Rush yards', rush_att: 'Rush attempts',
+    rec_yds: 'Receiving yards', receptions: 'Receptions' };
+  const DAY = 86400000;
+  const ymd = d => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
   const pct = p => (p == null ? '—' : (p * 100).toFixed(1) + '%');
   const odds = o => (o == null ? '—' : (o > 0 ? '+' + o : String(o)));
   const evs = e => (e == null ? '—' : (e >= 0 ? '+' : '') + (e * 100).toFixed(1) + '%');
-  const time = u => { try { return new Date(u).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return ''; } };
+  const sgn = x => (x == null ? '—' : (x > 0 ? '+' : '') + x);
+  const time = u => { try { return new Date(u).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return ''; } };
   const stars = n => '★'.repeat(n || 0);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const start = g => g.puck_drop_utc || g.kickoff_utc;
 
   async function getJSON(path) {
     try { const r = await fetch(path + '?v=' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; }
   }
 
+  /* Daily sports show today's card only. Weekly sports (football) show the latest run while the week's games
+     are still upcoming. Write-ups attach when they are for the same slate. */
   async function load(sport) {
+    const cfg = SPORTS[sport] || SPORTS.nhl;
     const [feed, writeups] = await Promise.all([getJSON('./data/sel/' + sport + '/latest.json'), getJSON('./data/sel/' + sport + '/writeups/latest.json')]);
-    const today = todayET();
-    const fresh = feed && feed.date === today ? feed : null;
-    const notes = writeups && fresh && writeups.date === fresh.date ? writeups : null;
+    const now = Date.now(), today = ymd(new Date());
+    let fresh = null;
+    if (feed) {
+      if (cfg.daily) fresh = feed.date === today ? feed : null;
+      else fresh = (feed.games || []).some(g => Date.parse(start(g)) > now - 4 * 3600000) && Date.parse(feed.date) > now - 7 * DAY ? feed : null;
+    }
+    let notes = null;
+    if (writeups && fresh) notes = cfg.daily ? (writeups.date === fresh.date ? writeups : null) : (Date.parse(writeups.date) >= Date.parse(fresh.date) - 6 * DAY ? writeups : null);
     const byMatch = {};
     (notes?.games || []).forEach(g => { byMatch[g.matchup] = g; });
-    return { sport, today, feed: fresh, stale: feed && !fresh ? feed : null, writeups: notes, writeupFor: m => byMatch[m] || null };
+    return { sport, cfg, feed: fresh, stale: feed && !fresh ? feed : null, writeups: notes, writeupFor: m => byMatch[m] || null };
   }
 
   function playLabel(p) {
-    const ln = p.line == null ? '' : ' ' + (p.line > 0 ? '+' : '') + p.line;
-    return p.market === 'ml' ? p.team + ' ML' : p.team + ' ' + (MARKETS[p.market] || p.market) + ln;
+    if (p.market === 'ml') return p.team + ' ML';
+    if (p.market === 'total') return (p.side === 'over' ? 'Over ' : 'Under ') + p.line;
+    return p.team + ' ' + sgn(p.line) + (p.market === 'puckline' ? ' puck line' : '');
   }
-  function propLabel(p) { return p.player + ' ' + (p.side === 'over' ? 'Over' : 'Under') + ' ' + p.line + ' ' + (MARKETS[p.market] || p.market); }
-  const tierRank = t => ({ WAGER: 0, LEAN: 1 }[t] ?? 2);
-  const sortPlays = a => a.slice().sort((x, y) => tierRank(x.tier) - tierRank(y.tier) || (y.ev || 0) - (x.ev || 0));
+  const propLabel = p => p.player + ' ' + (p.side === 'over' ? 'Over' : 'Under') + ' ' + p.line + ' ' + (MARKETS[p.market] || p.market);
+  const tierRank = t => ({ WAGER: 0, LEAN: 1, EARLY: 2 }[t] ?? 3);
+  const sortPlays = a => (a || []).slice().sort((x, y) => tierRank(x.tier) - tierRank(y.tier) || (y.ev || 0) - (x.ev || 0));
+  const gameAnchor = m => 'game-' + m.replace(' @ ', '-');
+
+  /* one-line engine summary of a game, for boards */
+  function gameLine(g) {
+    if (g.ml_win_prob) { const s = g.engine_pick === g.away ? 'away' : 'home'; return g.engine_pick + ' ML ' + pct(g.ml_win_prob[s]); }
+    if (g.engine_home_spread != null) return 'Engine ' + g.home + ' ' + sgn(g.engine_home_spread) + ' vs market ' + sgn(g.market_home_spread);
+    return 'Pick ' + (g.engine_pick || '—');
+  }
+  function gameStrength(g) {
+    if (g.ml_win_prob) return (g.stars || 0) * 10 + Math.max(g.ml_win_prob.away || 0, g.ml_win_prob.home || 0);
+    if (g.engine_home_spread != null && g.market_home_spread != null) return Math.abs(g.engine_home_spread - g.market_home_spread);
+    return 0;
+  }
 
   /* ---------- homepage ---------- */
   function homeTop5(d) {
-    const board = document.getElementById('sel-top-nhl-board');
-    if (!board || d.sport !== 'nhl') return;
-    const box = el('div', 'sel-native-board'); box.id = 'sel-engine-nhl-board';
+    const board = document.getElementById('sel-top-' + d.sport + '-board');
+    if (!board) return;
+    const box = el('div', 'sel-native-board'); box.id = 'sel-engine-' + d.sport + '-board';
     board.style.display = 'none'; board.after(box);
-    if (!d.feed) { box.append(el('p', 'sel-board-note', "Today's NHL engine card posts after 2:00 pm ET.")); return; }
+    if (!d.feed) { box.append(el('p', 'sel-board-note', d.cfg.label + ' engine card not posted yet' + (d.cfg.daily ? ' (after 2:00 pm ET).' : ' for this week.'))); return; }
     const used = new Set(), rows = [];
-    for (const p of sortPlays(d.feed.plays)) {
+    for (const p of sortPlays([...(d.feed.plays || []), ...(d.feed.early || [])])) {
       if (used.has(p.game_id)) continue; used.add(p.game_id);
-      rows.push({ match: p.matchup, proj: playLabel(p) + ' ' + odds(p.price) + ' · EV ' + evs(p.ev), tier: p.tier, game: p.matchup });
+      rows.push({ match: p.matchup, proj: playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' · EV ' + evs(p.ev) : ''), tier: p.tier });
     }
-    for (const g of d.feed.games.slice().sort((a, b) => (b.stars || 0) - (a.stars || 0) || Math.max(b.ml_win_prob.away || 0, b.ml_win_prob.home || 0) - Math.max(a.ml_win_prob.away || 0, a.ml_win_prob.home || 0))) {
+    const upcoming = d.feed.games.filter(g => !start(g) || Date.parse(start(g)) > Date.now() - 4 * 3600000);
+    for (const g of upcoming.slice().sort((a, b) => gameStrength(b) - gameStrength(a))) {
       if (rows.length >= 5) break; if (used.has(g.game_id)) continue; used.add(g.game_id);
-      const side = g.engine_pick === g.away ? 'away' : 'home';
-      rows.push({ match: g.matchup, proj: g.engine_pick + ' ML ' + pct(g.ml_win_prob[side]), tier: (g.rating || 'PICK') + ' ' + stars(g.stars), game: g.matchup });
+      rows.push({ match: g.matchup, proj: gameLine(g), tier: g.rating ? g.rating + ' ' + stars(g.stars) : 'PICK ' + (g.engine_pick || '') });
     }
     rows.slice(0, 5).forEach((r, i) => {
-      const a = el('a', 'sel-native-row'); a.href = SPORTS.nhl.page + '#game-' + r.game.replace(' @ ', '-');
-      const w = d.writeupFor(r.game);
+      const a = el('a', 'sel-native-row'); a.href = pageOf(d.sport) + '#' + gameAnchor(r.match);
+      const w = d.writeupFor(r.match);
       a.append(el('span', 'game-rank', i + 1 + '.'), el('span', 'game-logos'), el('span', 'game-match', r.match),
         el('span', 'game-projection', r.proj + (w && w.verdict ? ' · research ' + w.verdict : '')), el('span', 'game-tier', r.tier));
       box.append(a);
     });
-    const more = el('a', 'sel-board-note', 'FULL NHL ENGINE CARD · ALL ' + d.feed.games.length + ' GAMES ›');
-    more.href = SPORTS.nhl.page; more.style.cssText = 'display:block;color:#74d9dd;font-weight:800;margin:6px 8px';
+    const more = el('a', 'sel-board-note', 'FULL ' + d.cfg.label + ' ENGINE CARD · ALL ' + d.feed.games.length + ' GAMES ›');
+    more.href = pageOf(d.sport); more.style.cssText = 'display:block;color:#74d9dd;font-weight:800;margin:6px 8px';
     box.append(more);
   }
 
-  function homeProps(d) {
+  function homeProps(all) {
     const rowsBox = document.getElementById('sel-prop-finder-rows');
-    if (!rowsBox || !d.feed || !d.feed.props.length) return;
+    const items = [];
+    all.forEach(d => (d.feed?.props || []).forEach(p => items.push({ d, p })));
+    if (!rowsBox || !items.length) return;
     const box = el('div'); box.id = 'sel-engine-props';
-    const head = el('p', 'sel-board-note', d.feed.sport + ' · PROP MACHINE · ' + d.feed.date); head.style.color = '#ffd34c';
+    const head = el('p', 'sel-board-note', 'PROP MACHINE · ' + all.filter(d => d.feed?.props?.length).map(d => d.cfg.label).join(' · ')); head.style.color = '#ffd34c';
     box.append(head);
-    const notes = (d.writeups?.prop_notes || []);
-    sortPlays(d.feed.props).slice(0, 3).forEach((p, i) => {
-      const a = el('a', 'pf-row'); a.href = SPORTS[d.sport].page + '#props';
+    items.sort((x, y) => tierRank(x.p.tier) - tierRank(y.p.tier) || (y.p.ev || 0) - (x.p.ev || 0));
+    items.slice(0, 3).forEach(({ d, p }, i) => {
+      const a = el('a', 'pf-row'); a.href = pageOf(d.sport) + '#props';
+      const note = (d.writeups?.prop_notes || []).find(n => n.toLowerCase().includes(p.player.toLowerCase()));
       const name = el('span', 'pf-name');
-      const note = notes.find(n => n.toLowerCase().includes(p.player.toLowerCase()));
-      const pl = el('span', 'pf-player', p.player + ' (' + p.team + ')'), sel = el('span', 'pf-selection', propLabel(p) + ' ' + odds(p.price));
+      const pl = el('span', 'pf-player', p.player + ' (' + p.team + ') · ' + d.cfg.label), sel = el('span', 'pf-selection', propLabel(p) + ' ' + odds(p.price));
       pl.style.cssText = 'display:block;color:#f4f7fb;font-size:15px;font-weight:850'; sel.style.cssText = 'display:block;color:#ffdb69;font-size:13px;font-weight:800;margin-top:3px';
-      name.append(pl, sel,
-        el('span', 'pf-detail', 'Proj ' + p.projection + ' · Engine ' + pct(p.model_prob) + ' vs market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + (note ? ' · ' + note : '')));
+      name.append(pl, sel, el('span', 'pf-detail', 'Proj ' + p.projection + ' · Engine ' + pct(p.model_prob) + ' vs market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + (note ? ' · ' + note : '')));
       a.append(el('span', 'pf-rank', String(i + 1)), name, el('span', 'pf-tier', p.tier));
       box.append(a);
     });
     rowsBox.before(box);
   }
 
-  function homeMovers(d) {
+  function homeMovers(all) {
     const m = document.getElementById('sel-market');
-    if (!m || !d.writeups || !d.writeups.market_movers.length) return;
+    const lines = [];
+    all.forEach(d => (d.writeups?.market_movers || []).forEach(t => lines.push(d.cfg.label + ' · ' + t)));
+    if (!m || !lines.length) return;
     const box = el('div'); box.id = 'sel-engine-movers';
-    d.writeups.market_movers.forEach(t => box.append(el('p', 'sel-board-note', d.feed.sport + ' · ' + t)));
+    lines.forEach(t => box.append(el('p', 'sel-board-note', t)));
     m.after(box);
   }
 
-  async function home() {
-    const d = await load('nhl');
-    homeTop5(d); homeProps(d); homeMovers(d);
+  async function home(sports) {
+    const all = await Promise.all((sports || ['nhl', 'nfl']).map(load));
+    all.forEach(homeTop5); homeProps(all); homeMovers(all);
   }
 
   /* ---------- full sport page ---------- */
+  function playRow(p) {
+    const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
+    r.append(el('strong', '', playLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
+      el('span', '', p.matchup + ' · engine ' + pct(p.model_prob) + (p.market_prob != null ? ' / market ' + pct(p.market_prob) : '') + (p.ev != null ? ' · EV ' + evs(p.ev) : '') + (p.fair_odds != null ? ' · fair ' + odds(p.fair_odds) : '')),
+      el('em', 'sel-tier', p.tier));
+    if (p.reason) r.append(el('span', 'sel-muted', p.reason));
+    return r;
+  }
+
+  function gameCard(d, g) {
+    const c = el('section', 'sel-game'); c.id = gameAnchor(g.matchup);
+    c.append(el('h3', '', g.matchup + ' · ' + time(start(g))));
+    if (g.ml_win_prob) {   // hockey-style
+      c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · ' + (g.rating || '') + ' ' + stars(g.stars) + (g.projected_total != null ? ' · total ' + g.projected_total : '')));
+      const pl = Object.entries(g.puckline || {}).map(([s, x]) => (s === 'away' ? g.away : g.home) + ' ' + sgn(x.line) + ' ' + pct(x.cover_prob)).join(' / ');
+      c.append(el('p', '', 'Win: ' + g.away + ' ' + pct(g.ml_win_prob.away) + ' / ' + g.home + ' ' + pct(g.ml_win_prob.home) + (pl ? ' · ' + d.cfg.spread + ': ' + pl : '')));
+      if (g.probable_goalies && (g.probable_goalies.away || g.probable_goalies.home)) c.append(el('p', 'sel-muted', 'Probable goalies (unconfirmed): ' + (g.probable_goalies.away || '?') + ' vs ' + (g.probable_goalies.home || '?')));
+    } else {                // football-style
+      c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · win ' + g.home + ' ' + pct(g.home_win_prob)));
+      c.append(el('p', '', d.cfg.spread + ': engine ' + g.home + ' ' + sgn(g.engine_home_spread) + ' · market ' + g.home + ' ' + sgn(g.market_home_spread) +
+        ' · Total: engine ' + (g.engine_total ?? '—') + ' · market ' + (g.market_total ?? '—')));
+      const extra = [g.qb, (g.qb_flags || []).join(', '), g.dome ? 'dome' : g.wind_mph != null ? 'wind ' + g.wind_mph + ' mph' : ''].filter(Boolean).join(' · ');
+      if (extra) c.append(el('p', 'sel-muted', extra));
+    }
+    [...(d.feed.plays || []), ...(d.feed.early || [])].filter(p => p.game_id === g.game_id)
+      .forEach(p => c.append(el('p', 'sel-play', p.tier + ': ' + playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' · EV ' + evs(p.ev) : ''))));
+    (d.feed.totals_audit || []).filter(p => p.game_id === g.game_id)
+      .forEach(p => c.append(el('p', 'sel-muted', 'Totals audit (not a pick): ' + playLabel(p) + ' · ' + (p.reason || ''))));
+    const w = d.writeupFor(g.matchup);
+    if (w) { const r = el('div', 'sel-writeup verdict-' + (w.verdict || 'none').toLowerCase()); r.append(el('strong', '', 'Research' + (w.verdict ? ': ' + w.verdict : ''))); w.text.split('\n').filter(Boolean).forEach(l => r.append(el('p', '', l))); c.append(r); }
+    return c;
+  }
+
   async function page(root, sport) {
-    const cfg = SPORTS[sport] || SPORTS.nhl;
-    const d = await load(sport);
+    const d = await load(sport), cfg = d.cfg;
     root.innerHTML = '';
     root.append(el('h1', 'sel-sport-title', cfg.label + ' — Engine Card'));
     if (!d.feed) {
-      root.append(el('p', 'sel-note', d.stale ? 'Showing nothing yet for today. Last card: ' + d.stale.date + '. Today\'s card posts after 2:00 pm ET.' : 'No ' + cfg.label + ' engine card yet.'));
+      root.append(el('p', 'sel-note', d.stale ? 'No current card yet. Last card: ' + d.stale.date + '.' : 'No ' + cfg.label + ' engine card yet.'));
       return;
     }
     const f = d.feed;
-    root.append(el('p', 'sel-note', f.date + ' · ' + f.engines.games + ' · ' + f.engines.props + ' · updated ' + time(f.generated_utc) + (d.writeups ? ' · research write-ups included' : ' · research write-ups not posted yet')));
-
-    const plays = sortPlays(f.plays);
-    if (plays.length) {
-      root.append(el('h2', 'sel-section', 'Game plays'));
-      const t = el('div', 'sel-list');
-      plays.forEach(p => { const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
-        r.append(el('strong', '', playLabel(p) + ' ' + odds(p.price) + ' (' + (p.book || '') + ')'),
-          el('span', '', p.matchup + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)),
-          el('em', 'sel-tier', p.tier)); t.append(r); });
-      root.append(t);
-    }
-
+    root.append(el('p', 'sel-note', f.date + (f.week ? ' · week ' + f.week : '') + ' · ' + [f.engines.games, f.engines.props].filter(Boolean).join(' · ') + ' · updated ' + time(f.generated_utc) + (d.writeups ? ' · research write-ups included' : ' · research write-ups not posted yet')));
+    const plays = sortPlays([...(f.plays || []), ...(f.early || [])]);
+    if (plays.length) { root.append(el('h2', 'sel-section', 'Plays')); const t = el('div', 'sel-list'); plays.forEach(p => t.append(playRow(p))); root.append(t); }
     root.append(el('h2', 'sel-section', 'Every game'));
-    f.games.forEach(g => {
-      const c = el('section', 'sel-game'); c.id = 'game-' + g.away + '-' + g.home;
-      const w = d.writeupFor(g.matchup);
-      c.append(el('h3', '', g.matchup + ' · ' + time(g.puck_drop_utc)));
-      c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · ' + (g.rating || '') + ' ' + stars(g.stars) + (g.projected_total != null ? ' · total ' + g.projected_total : '')));
-      const pl = Object.entries(g.puckline || {}).map(([s, x]) => (s === 'away' ? g.away : g.home) + ' ' + (x.line > 0 ? '+' : '') + x.line + ' ' + pct(x.cover_prob)).join(' / ');
-      c.append(el('p', '', 'Win: ' + g.away + ' ' + pct(g.ml_win_prob.away) + ' / ' + g.home + ' ' + pct(g.ml_win_prob.home) + (pl ? ' · ' + cfg.spread + ': ' + pl : '')));
-      if (g.probable_goalies && (g.probable_goalies.away || g.probable_goalies.home)) c.append(el('p', 'sel-muted', 'Probable goalies (unconfirmed): ' + (g.probable_goalies.away || '?') + ' vs ' + (g.probable_goalies.home || '?')));
-      f.plays.filter(p => p.game_id === g.game_id).forEach(p => c.append(el('p', 'sel-play', p.tier + ': ' + playLabel(p) + ' ' + odds(p.price) + ' · EV ' + evs(p.ev))));
-      if (w) { const r = el('div', 'sel-writeup verdict-' + (w.verdict || 'none').toLowerCase()); r.append(el('strong', '', 'Research' + (w.verdict ? ': ' + w.verdict : ''))); w.text.split('\n').filter(Boolean).forEach(l => r.append(el('p', '', l))); c.append(r); }
-      root.append(c);
-    });
-
-    if (f.props.length) {
+    f.games.slice().sort((a, b) => Date.parse(start(a)) - Date.parse(start(b))).forEach(g => root.append(gameCard(d, g)));
+    if (f.props && f.props.length) {
       const h = el('h2', 'sel-section', 'Props'); h.id = 'props'; root.append(h);
       const notes = d.writeups?.prop_notes || [];
       const t = el('div', 'sel-list');
       sortPlays(f.props).forEach(p => { const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
         const note = notes.find(n => n.toLowerCase().includes(p.player.toLowerCase()));
-        r.append(el('strong', '', propLabel(p) + ' ' + odds(p.price) + ' (' + (p.book || '') + ')'),
+        r.append(el('strong', '', propLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
           el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)),
           el('em', 'sel-tier', p.tier));
         if (p.cautions && p.cautions.length) r.append(el('span', 'sel-muted', 'Cautions: ' + p.cautions.join('; ')));
@@ -160,7 +201,6 @@
         t.append(r); });
       root.append(t);
     }
-
     if (d.writeups && d.writeups.market_movers.length) {
       root.append(el('h2', 'sel-section', 'Market movers'));
       d.writeups.market_movers.forEach(m => root.append(el('p', '', m)));

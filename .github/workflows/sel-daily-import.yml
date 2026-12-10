@@ -3,7 +3,7 @@ name: SEL daily engine import
 # Replaces ChatGPT's IMPORT NHL. Only data/sel/ is written; no page, NFL or NCAA file is touched.
 on:
   schedule:
-    - cron: "25,55 18-23 * * *"   # 1:25 pm to 6:55 pm ET, every 30 min (engines run at 2:00 and 5:30 pm ET)
+    - cron: "25,55 15-23 * * *"   # 10:25 am to 6:55 pm ET, every 30 min (NHL 2:00/5:30 pm; NFL Tue 11 am, Thu 3 pm, Sat 12 pm, Sun 11:45 am, Mon 5 pm)
   workflow_dispatch:
 permissions:
   contents: write

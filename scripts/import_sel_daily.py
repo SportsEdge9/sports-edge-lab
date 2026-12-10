@@ -1,10 +1,10 @@
 """Import the daily engine results from the sel-daily pipeline into the website.
 
 Runs in GitHub Actions on a schedule. Reads the published feed (no ChatGPT, no uploads):
-  https://sel-daily.jyburns9.workers.dev/site/nhl.json
+  https://sel-daily.jyburns9.workers.dev/site/<sport>.json (nhl, nfl)
 and writes:
-  data/sel/nhl/latest.json        today's engine results (what pages should read)
-  data/sel/nhl/<YYYY-MM-DD>.json  one file per day, kept as history
+  data/sel/<sport>/latest.json        latest engine results (what pages should read)
+  data/sel/<sport>/<YYYY-MM-DD>.json  one file per run day, kept as history
 
 Only data/sel/ is written. Existing pages and feeds are never touched.
 Exit code 0 with "no change" when the feed hasn't changed.
@@ -16,8 +16,11 @@ import pathlib
 import sys
 import urllib.request
 
-FEEDS = {"nhl": "https://sel-daily.jyburns9.workers.dev/site/nhl.json"}
-EXPECTED = {"nhl": "SEL_SITE_NHL_V1"}
+FEEDS = {
+    "nhl": "https://sel-daily.jyburns9.workers.dev/site/nhl.json",
+    "nfl": "https://sel-daily.jyburns9.workers.dev/site/nfl.json",
+}
+EXPECTED = {"nhl": "SEL_SITE_NHL_V1", "nfl": "SEL_SITE_NFL_V1"}
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "sel"
 
