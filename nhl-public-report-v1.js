@@ -11,7 +11,7 @@
  const validOdds=o=>Number.isInteger(o)&&Math.abs(o)>=100;
  const ev=(p,o)=>p*(o>0?o/100:100/-o)-(1-p);
  const teams=new Set('ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NYI NYR OTT PHI PIT SEA SJS STL TBL TOR UTA VAN VGK WPG WSH'.split(' '));
- const engineKeys=['chet3','master','hybrid','nhl001','nhl002','nhl003'];
+ const engineKeys=['chet3','master','hybrid','nhl001','nhl002','nhl003','s1r'];
  const sectionKeys=['rink','lineup','market','bowman','ice','cross','chet','audit'];
  function reportOK(r,now=Date.now()){
   if(!obj(r)||r.sport!=='NHL'||r.phase!=='final_review'||r.synthetic!==false||!((r.identity_verified===true&&/^\d{10}$/.test(r.game_id||''))||r.game_id===`snapshot-${String(r.game_date).replace(/-/g,'')}-${r.away}-${r.home}`)||!teams.has(r.away)||!teams.has(r.home)||r.away===r.home||!/^\d{4}-\d{2}-\d{2}$/.test(r.game_date||'')||!str(r.report)||!obj(r.engines)||!obj(r.sections)||!obj(r.summary)||!['WAGER','LEAN','PASS'].includes(r.summary.decision)||!Object.keys(r.engines).every(k=>engineKeys.includes(k))||!Object.keys(r.sections).every(k=>sectionKeys.includes(k)))return false;

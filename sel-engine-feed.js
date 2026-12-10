@@ -124,19 +124,116 @@
     rowsBox.before(box);
   }
 
+  const implied = o => (o > 0 ? 100 / (o + 100) : -o / (-o + 100));
+  /* biggest moneyline moves since open, from the odds feed (DK/FD) */
+  function priceMoves(d) {
+    const out = [];
+    (d.feed?.games || []).forEach(g => {
+      ['away', 'home'].forEach(side => (g.market?.[side + '_ml'] || []).forEach(r => {
+        if (r.odds == null || r.open_odds == null || r.odds === r.open_odds) return;
+        out.push({ g, side, r, size: Math.abs(implied(r.odds) - implied(r.open_odds)) });
+      }));
+    });
+    const best = {};
+    out.forEach(x => { const k = x.g.matchup; if (!best[k] || x.size > best[k].size) best[k] = x; });
+    return Object.values(best).filter(x => x.size >= 0.015).sort((a, b) => b.size - a.size).slice(0, 4)
+      .map(x => d.cfg.label + ' · ' + x.g.matchup + ': ' + (x.side === 'away' ? x.g.away : x.g.home) + ' ML ' + odds(x.r.open_odds) + ' → ' + odds(x.r.odds) + ' (' + x.r.book + ')');
+  }
+
   function homeMovers(all) {
     const m = document.getElementById('sel-market');
     const lines = [];
     all.forEach(d => (d.writeups?.market_movers || []).forEach(t => lines.push(d.cfg.label + ' · ' + t)));
+    if (!lines.length) all.forEach(d => lines.push(...priceMoves(d)));
     if (!m || !lines.length) return;
-    const box = el('div'); box.id = 'sel-engine-movers';
-    lines.forEach(t => box.append(el('p', 'sel-board-note', t)));
-    m.after(box);
+    let box = document.getElementById('sel-engine-movers');
+    if (!box) { box = el('div'); box.id = 'sel-engine-movers'; m.after(box); }
+    box.replaceChildren(...lines.map(t => { const a = el('a', 'sel-board-note', t); a.style.cssText = 'display:block;padding:7px 0'; a.href = pageOf(t.startsWith('NFL') ? 'nfl' : 'nhl'); return a; }));
+    m.style.display = 'none';
+  }
+
+  /* featured NHL game: the top play's game, otherwise the engine's strongest pick */
+  const logo = t => { const i = el('img'); i.alt = t + ' logo'; i.src = 'https://assets.nhle.com/logos/nhl/svg/' + encodeURIComponent(t) + '_light.svg'; i.onerror = () => i.remove(); return i; };
+  function featureNHL(d) {
+    const e = document.getElementById('sel-feature-nhl-teams');
+    if (!e || !d.feed) return;
+    const top = sortPlays(d.feed.plays)[0];
+    const g = (top && d.feed.games.find(x => x.game_id === top.game_id)) || d.feed.games.slice().sort((a, b) => gameStrength(b) - gameStrength(a))[0];
+    if (!g) return;
+    const club = (t, side) => { const c = el('div', 'feature-club sel-eng ' + side); c.append(logo(t), el('span', '', t)); return c; };
+    e.replaceChildren(club(g.away, 'away'), el('strong', 'feature-vs', 'VS'), club(g.home, 'home'));
+    e.classList.add('has-match'); e.removeAttribute('aria-disabled'); e.href = './nhl-pregame.html?game=' + encodeURIComponent(g.game_id);
+    const side = g.engine_pick === g.away ? 'away' : 'home';
+    const pl = g.puckline || {}, ps = Object.keys(pl).sort((a, b) => (pl[b].cover_prob || 0) - (pl[a].cover_prob || 0))[0];
+    const set = (id, t) => { const n = document.getElementById(id); if (n) { n.textContent = t; n.removeAttribute('aria-disabled'); } };
+    set('sel-feature-nhl-score', 'Total ' + (g.projected_total ?? '—'));
+    set('sel-feature-nhl-ats', ps ? (ps === 'away' ? g.away : g.home) + ' ' + sgn(pl[ps].line) + ' · ' + pct(pl[ps].cover_prob) : 'Line pending');
+    set('sel-feature-nhl-ml', g.engine_pick + ' · ' + pct(g.ml_win_prob[side]));
+    const plays = d.feed.plays.filter(p => p.game_id === g.game_id);
+    const tp = sortPlays(plays)[0];
+    set('sel-feature-nhl-tier', tp ? tp.tier + ': ' + playLabel(tp) + ' ' + odds(tp.price) : (g.rating || 'PICK'));
+    const act = document.getElementById('sel-feature-nhl-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = './nhl-pregame.html?game=' + encodeURIComponent(g.game_id); act.removeAttribute('aria-disabled'); }
+  }
+
+  /* underdog of the day: best-EV plus-money moneyline play */
+  function dogOfDay(all) {
+    const sel = document.getElementById('sel-dog-selection'), detail = document.getElementById('sel-dog-detail'), lg = document.getElementById('sel-dog-logo');
+    if (!sel || !detail) return;
+    const pool = [];
+    all.forEach(d => (d.feed?.plays || []).forEach(p => { if (p.market === 'ml' && p.price > 100 && p.ev > 0) pool.push({ d, p }); }));
+    pool.sort((a, b) => tierRank(a.p.tier) - tierRank(b.p.tier) || b.p.ev - a.p.ev);
+    const x = pool[0]; if (!x) return;
+    sel.textContent = x.p.team + ' ML ' + odds(x.p.price); sel.dataset.sel = '1'; sel.removeAttribute('aria-disabled'); sel.href = pageOf(x.d.sport) + '#' + gameAnchor(x.p.matchup);
+    detail.textContent = x.p.matchup + ' · ' + x.d.cfg.label + ' · engine ' + pct(x.p.model_prob) + ' vs market ' + pct(x.p.market_prob) + ' · EV ' + evs(x.p.ev) + ' · ' + x.p.tier;
+    if (lg && x.d.sport === 'nhl') lg.replaceChildren(logo(x.p.team));
   }
 
   async function home(sports) {
     const all = await Promise.all((sports || ['nhl', 'nfl']).map(load));
-    all.forEach(homeTop5); homeProps(all); homeMovers(all);
+    all.forEach(homeTop5); homeProps(all);
+    /* The older homepage script redraws these spots as its own files load. Re-apply ours only when one of
+       them has actually been overwritten (no loop on our own changes). */
+    const nhl = all.find(d => d.sport === 'nhl');
+    const ids = ['sel-feature-nhl-teams', 'sel-dog-selection', 'sel-dog-detail', 'sel-market'];
+    const watch = ids.map(id => document.getElementById(id)).filter(Boolean);
+    const obs = new MutationObserver(() => { if (overwritten()) apply(); });
+    let mine = {};
+    function overwritten() {
+      const t = document.getElementById('sel-feature-nhl-teams'), s = document.getElementById('sel-dog-selection'), m = document.getElementById('sel-market');
+      return (mine.feature && t && !t.querySelector('.sel-eng')) || (mine.dog && s && s.textContent !== mine.dog) || (mine.movers && m && m.style.display !== 'none');
+    }
+    function apply() {
+      obs.disconnect();
+      try {
+        if (nhl) featureNHL(nhl);
+        dogOfDay(all); homeMovers(all);
+        const t = document.getElementById('sel-feature-nhl-teams'), s = document.getElementById('sel-dog-selection'), m = document.getElementById('sel-market');
+        mine = { feature: !!(t && t.querySelector('.sel-eng')), dog: s && s.dataset.sel === '1' ? s.textContent : null, movers: !!(m && m.style.display === 'none') };
+      } finally { watch.forEach(n => obs.observe(n, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] })); }
+    }
+    apply();
+  }
+
+  /* Prop Finder page: every Prop Machine play for today, all sports */
+  async function propsPage(root, sports) {
+    const all = await Promise.all((sports || ['nhl', 'nfl']).map(load));
+    root.replaceChildren();
+    all.forEach(d => {
+      if (!d.feed || !(d.feed.props || []).length) return;
+      root.append(el('h2', 'sel-section', d.cfg.label + ' · PROP MACHINE · ' + d.feed.date));
+      const notes = d.writeups?.prop_notes || [];
+      const t = el('div', 'sel-list');
+      sortPlays(d.feed.props).forEach(p => { const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
+        const note = notes.find(n => n.toLowerCase().includes(p.player.toLowerCase()));
+        r.append(el('strong', '', propLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
+          el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)),
+          el('em', 'sel-tier', p.tier));
+        if (p.cautions && p.cautions.length) r.append(el('span', 'sel-muted', 'Cautions: ' + p.cautions.join('; ')));
+        if (note) r.append(el('span', 'sel-note', 'Research: ' + note));
+        t.append(r); });
+      root.append(t);
+    });
+    if (!root.children.length) root.append(el('p', 'sel-note', "Today's Prop Machine plays post after 2:00 pm ET."));
   }
 
   /* ---------- full sport page ---------- */
@@ -208,5 +305,5 @@
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }
 
-  window.SEL_ENGINE = { load, home, page, SPORTS };
+  window.SEL_ENGINE = { load, home, page, propsPage, SPORTS };
 })();

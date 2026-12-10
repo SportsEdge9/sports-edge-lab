@@ -19,12 +19,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Import engine results
-        run: python scripts/import_sel_daily.py
+        run: |
+          python scripts/import_sel_daily.py
+          python scripts/sel_legacy_nhl.py
       - name: Save
         run: |
           git config user.name "sel-bot"
           git config user.email "sel-bot@users.noreply.github.com"
-          git add data/sel
+          git add data/sel nhl-schedule-data.js nhl-public-reports.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "SEL engine import $(TZ=America/New_York date +%F' '%H:%M) ET"
           git pull --rebase && git push

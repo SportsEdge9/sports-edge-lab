@@ -1,170 +1,106 @@
-/* Dated published schedule snapshot. No odds, model forecasts or results. */
+/* Today's NHL slate, rebuilt automatically from the engine feed (scripts/sel_legacy_nhl.py). */
 const SEL_NHL_SCHEDULE_SNAPSHOT = {
-  "source": "https://media.d3.nhle.com/image/private/t_document/prd/obisnt1wcxjdjac6naro.pdf#page=63",
-  "description": "NHL published schedule, Dec 5–6, 2026; regular-season IDs constructed from official game numbers, not independently API-verified; no live scores.",
+  "source": "https://api-web.nhle.com/v1/schedule/2026-12-10",
+  "description": "NHL slate for 2026-12-10 from the automated engine pipeline; no live scores.",
   "dates": [
-    "2026-12-05",
-    "2026-12-06"
+    "2026-12-10"
   ],
   "games": [
     {
-      "id": "2026020464",
-      "time": "2026-12-05T18:00:00.000Z",
-      "away": "DET",
-      "home": "BOS",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020465",
-      "time": "2026-12-05T18:00:00.000Z",
-      "away": "FLA",
+      "id": "2026020500",
+      "time": "2026-12-11T00:00:00.000Z",
+      "away": "ANA",
       "home": "MTL",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
     },
     {
-      "id": "2026020466",
-      "time": "2026-12-05T19:00:00.000Z",
-      "away": "CBJ",
-      "home": "NSH",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020467",
-      "time": "2026-12-05T20:00:00.000Z",
-      "away": "NJD",
-      "home": "PIT",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020468",
-      "time": "2026-12-05T20:30:00.000Z",
-      "away": "WSH",
-      "home": "CGY",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020469",
-      "time": "2026-12-06T00:00:00.000Z",
-      "away": "TBL",
+      "id": "2026020501",
+      "time": "2026-12-11T00:00:00.000Z",
+      "away": "VGK",
       "home": "OTT",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
     },
     {
-      "id": "2026020470",
-      "time": "2026-12-06T00:00:00.000Z",
-      "away": "COL",
-      "home": "NYR",
+      "id": "2026020509",
+      "time": "2026-12-11T02:30:00.000Z",
+      "away": "WSH",
+      "home": "SEA",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
     },
     {
-      "id": "2026020471",
-      "time": "2026-12-06T00:00:00.000Z",
-      "away": "TOR",
-      "home": "CAR",
+      "id": "2026020507",
+      "time": "2026-12-11T02:00:00.000Z",
+      "away": "STL",
+      "home": "UTA",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
     },
     {
-      "id": "2026020472",
-      "time": "2026-12-06T00:00:00.000Z",
-      "away": "WPG",
-      "home": "VGK",
+      "id": "2026020503",
+      "time": "2026-12-11T00:00:00.000Z",
+      "away": "PIT",
+      "home": "FLA",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
     },
     {
-      "id": "2026020473",
-      "time": "2026-12-06T01:00:00.000Z",
-      "away": "PHI",
-      "home": "MIN",
+      "id": "2026020506",
+      "time": "2026-12-11T00:00:00.000Z",
+      "away": "CHI",
+      "home": "WPG",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
     },
     {
-      "id": "2026020474",
-      "time": "2026-12-06T03:00:00.000Z",
-      "away": "UTA",
-      "home": "LAK",
+      "id": "2026020504",
+      "time": "2026-12-11T00:00:00.000Z",
+      "away": "CGY",
+      "home": "NYI",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
     },
     {
-      "id": "2026020475",
-      "time": "2026-12-06T03:00:00.000Z",
-      "away": "DAL",
+      "id": "2026020508",
+      "time": "2026-12-11T02:00:00.000Z",
+      "away": "NSH",
       "home": "VAN",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
     },
     {
-      "id": "2026020476",
-      "time": "2026-12-06T20:00:00.000Z",
-      "away": "SJS",
-      "home": "PIT",
+      "id": "2026020502",
+      "time": "2026-12-11T00:00:00.000Z",
+      "away": "BOS",
+      "home": "TBL",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
     },
     {
-      "id": "2026020477",
-      "time": "2026-12-06T22:00:00.000Z",
-      "away": "NSH",
-      "home": "STL",
+      "id": "2026020505",
+      "time": "2026-12-11T00:00:00.000Z",
+      "away": "MIN",
+      "home": "CBJ",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
     },
     {
-      "id": "2026020478",
-      "time": "2026-12-07T00:00:00.000Z",
-      "away": "OTT",
-      "home": "MTL",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020479",
-      "time": "2026-12-07T00:00:00.000Z",
+      "id": "2026020499",
+      "time": "2026-12-11T00:00:00.000Z",
       "away": "EDM",
-      "home": "CHI",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020480",
-      "time": "2026-12-07T01:00:00.000Z",
-      "away": "WPG",
-      "home": "ANA",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020481",
-      "time": "2026-12-07T01:00:00.000Z",
-      "away": "BUF",
-      "home": "SEA",
+      "home": "BUF",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
