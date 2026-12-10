@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sports Edge Lab — Engine Card</title>
+<style>
+/* Simple starter styling in the site's colors. Restyle freely; keep #sel-engine-page and the script tags. */
+body{margin:0;background:#050b11;color:#f5f8fb;font:15px/1.45 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:12px}
+a{color:#74d9dd}
+.sel-top{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-weight:800;font-size:13px}
+.sel-sport-title{color:#ffd34c;font:italic 1000 clamp(22px,6vw,34px)/1.1 system-ui;text-shadow:2px 2px #000;margin:8px 0}
+.sel-section{color:#ffd34c;border-bottom:2px solid #167d85;padding-bottom:4px;margin-top:22px}
+.sel-note{color:#bfcdd2;font-size:13px}.sel-muted{color:#8fa4ae;font-size:12px;display:block}
+.sel-list{display:grid;gap:6px}
+.sel-row{display:grid;gap:3px;padding:10px;border:1px solid #3a597a;border-radius:6px;background:#101e2b;position:relative}
+.sel-row span{color:#b6c8d8;font-size:13px}
+.sel-tier{position:absolute;top:8px;right:10px;font-style:normal;font-weight:900;font-size:11px;color:#101728;background:#ffd34c;border-radius:3px;padding:2px 6px}
+.tier-lean .sel-tier{background:#74d9dd}
+.sel-game{padding:10px 12px;margin:8px 0;border:1px solid #36515b;border-radius:6px;background:#101c24}
+.sel-game h3{margin:0 0 4px;color:#f4f7fb}.sel-game p{margin:3px 0}
+.sel-pick{color:#ffdb69;font-weight:800}.sel-play{color:#ffd34c;font-weight:700}
+.sel-writeup{margin-top:8px;padding:8px 10px;border-left:4px solid #74d9dd;background:#0b1620}
+.verdict-support{border-color:#3fbf6f}.verdict-caution{border-color:#f0b43a}.verdict-against{border-color:#e0524a}
+</style></head><body><main>
+<nav class="sel-top"><a href="./homepage-v14.html">‹ HOME</a><a href="?sport=nhl">NHL</a><a href="?sport=nfl">NFL</a><a href="?sport=ncaaf">NCAA FB</a></nav>
+<div id="sel-engine-page"><p class="sel-note">Loading engine card…</p></div>
+</main>
+<script src="sel-engine-feed.js?v=20261210"></script>
+<script>SEL_ENGINE.page(document.getElementById('sel-engine-page'),(new URLSearchParams(location.search).get('sport')||'nhl').toLowerCase());</script>
+</body></html>
