@@ -14,6 +14,7 @@
     ncaab: { label: 'NCAA Basketball', spread: 'Spread', daily: true },
   };
   const pageOf = s => './sel-sport.html?sport=' + s;
+  const nflCenter = m => './nfl-schedule.html?sport=NFL&selgame=' + encodeURIComponent(m.replace(' @ ', '-')) + '#games';
   const MARKETS = { sog: 'Shots on goal', points: 'Points', goals: 'Goals', assists: 'Assists', saves: 'Saves',
     ml: 'ML', puckline: 'Puck line', spread: 'Spread', total: 'Total', anytime_td: 'Anytime TD', pass_yds: 'Pass yards',
     pass_att: 'Pass attempts', pass_comp: 'Completions', rush_yds: 'Rush yards', rush_att: 'Rush attempts',
@@ -26,6 +27,7 @@
   const sgn = x => (x == null ? '—' : (x > 0 ? '+' : '') + x);
   const time = u => { try { return new Date(u).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return ''; } };
   const stars = n => '★'.repeat(n || 0);
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const start = g => g.puck_drop_utc || g.kickoff_utc;
 
@@ -103,15 +105,15 @@
     const used = new Set(), rows = [];
     for (const p of sortPlays([...(d.feed.plays || []), ...(d.feed.early || [])])) {
       if (used.has(p.game_id)) continue; used.add(p.game_id);
-      rows.push({ match: p.matchup, proj: playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' · EV ' + evs(p.ev) : ''), tier: p.tier });
+      rows.push({ match: p.matchup, gid: p.game_id, proj: playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' · EV ' + evs(p.ev) : ''), tier: p.tier });
     }
     const upcoming = d.feed.games.filter(g => !start(g) || Date.parse(start(g)) > Date.now() - 4 * 3600000);
     for (const g of upcoming.slice().sort((a, b) => gameStrength(b) - gameStrength(a))) {
       if (rows.length >= 5) break; if (used.has(g.game_id)) continue; used.add(g.game_id);
-      rows.push({ match: g.matchup, proj: gameLine(g), tier: g.rating ? g.rating + ' ' + stars(g.stars) : 'PICK ' + (g.engine_pick || '') });
+      rows.push({ match: g.matchup, gid: g.game_id, proj: gameLine(g), tier: g.rating ? g.rating + ' ' + stars(g.stars) : 'PICK ' + (g.engine_pick || '') });
     }
     rows.slice(0, 5).forEach((r, i) => {
-      const a = el('a', 'sel-native-row'); a.href = pageOf(d.sport) + '#' + gameAnchor(r.match);
+      const a = el('a', 'sel-native-row'); a.href = d.sport === 'nfl' ? nflCenter(r.match) : d.sport === 'nhl' && r.gid ? './nhl-pregame.html?game=' + encodeURIComponent(r.gid) : pageOf(d.sport) + '#' + gameAnchor(r.match);
       const w = d.writeupFor(r.match);
       a.append(el('span', 'game-rank', i + 1 + '.'), matchupLogos(r.match, d.sport), el('span', 'game-match', r.match),
         el('span', 'game-projection', r.proj + (w && w.verdict ? ' · research ' + w.verdict : '')), el('span', 'game-tier', r.tier));
@@ -208,7 +210,7 @@
     const g = (top && up.find(x => x.game_id === top.game_id)) || up.slice().sort((a, b) => gameStrength(b) - gameStrength(a))[0];
     const club = (t, side) => { const c = el('div', 'feature-club sel-eng ' + side); c.append(nflLogo(t), el('span', '', t)); return c; };
     e.replaceChildren(club(g.away, 'away'), el('strong', 'feature-vs', 'VS'), club(g.home, 'home'));
-    e.classList.add('has-match'); e.removeAttribute('aria-disabled'); e.href = pageOf('nfl') + '#' + gameAnchor(g.matchup);
+    e.classList.add('has-match'); e.removeAttribute('aria-disabled'); e.href = nflCenter(g.matchup);
     const set = (id, t) => { const n = document.getElementById(id); if (n) { n.textContent = t; n.removeAttribute('aria-disabled'); } };
     set('sel-feature-score', 'Total ' + (g.engine_total ?? '—'));
     set('sel-feature-ats', 'Engine ' + g.home + ' ' + sgn(g.engine_home_spread) + ' · mkt ' + sgn(g.market_home_spread));
@@ -216,7 +218,7 @@
     set('sel-feature-ml', g.engine_pick + ' · ' + pct(pw));
     const w = d.writeupFor(g.matchup);
     set('sel-feature-tier', top && top.game_id === g.game_id ? top.tier + ': ' + playLabel(top) : (w && w.verdict ? 'RESEARCH ' + w.verdict : 'ENGINE PICK'));
-    const act = document.getElementById('sel-feature-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = pageOf('nfl') + '#' + gameAnchor(g.matchup); act.removeAttribute('aria-disabled'); }
+    const act = document.getElementById('sel-feature-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = nflCenter(g.matchup); act.removeAttribute('aria-disabled'); }
   }
   /* underdog of the day: best-EV plus-money moneyline play */
   function dogOfDay(all) {
@@ -390,6 +392,51 @@
       return byTeams(teamCode(names[0]), teamCode(names[1]));
     }
     let selected = null;
+    /* projection for the schedule app's own pregame panels (score, win %, margin, total, fair ML) */
+    window.SEL_ENGINE_MODEL = g => {
+      if (!g || g.sport !== 'NFL') return null;
+      const x = byTeams(teamCode(g.away?.name), teamCode(g.home?.name)); if (!x || x.engine_home_spread == null || x.engine_total == null) return null;
+      const homePts = (x.engine_total - x.engine_home_spread) / 2, awayPts = x.engine_total - homePts;
+      return { sport: 'NFL', away: g.away.name, home: g.home.name, a: awayPts, h: homePts,
+        p: x.home_win_prob != null ? 1 - x.home_win_prob : 0.5, source: d.feed.engines.games };
+    };
+    /* THE MADDEN EFFECT panel: engine facts plus the posted write-up's labelled lines */
+    const MADDEN = [['01 · GAME FLOW', ['GAME FLOW', 'GAME SCRIPT', 'WEATHER / SPOT', 'WEATHER AND SPOT']],
+      ['02 · TACTICAL BATTLE', ['TACTICAL BATTLE', 'THE MADDEN EFFECT', 'MATCHUP', 'TEAM IDENTITY', 'INJURIES', 'INJURIES AND PERSONNEL', 'QBS']],
+      ['03 · WHY THE PICK', ['WHY THE PICK', "WHY THE ENGINE LIKES IT", "WHY THE ENGINE'S PICK MAKES SENSE"]],
+      ['04 · UPSET / RISK FACTORS', ['UPSET / RISK FACTORS', 'RISKS', 'RISK', 'WHAT COULD GO WRONG', 'THE BLIND SIDE']],
+      ['05 · BETTING IMPLICATION', ['BETTING IMPLICATION', 'MARKET', 'VERDICT']]];
+    window.SEL_ENGINE_MADDEN = g => {
+      if (!g || g.sport !== 'NFL') return null;
+      const x = byTeams(teamCode(g.away?.name), teamCode(g.home?.name)); if (!x) return null;
+      const w = d.writeupFor(x.matchup), got = {}, rest = [];
+      (w ? w.text.split('\n') : []).forEach(line => { const i = line.indexOf(':'); const k = i > 0 ? line.slice(0, i).trim().toUpperCase() : '';
+        const sec = MADDEN.find(m => m[1].includes(k)); if (sec && line.slice(i + 1).trim()) got[sec[0]] = ((got[sec[0]] || '') + ' ' + line.slice(i + 1).trim()).trim();
+        else if (line.trim() && !/^ENGINE\b/i.test(line.trim()) && !/^pick\s/i.test(line.trim())) rest.push(line.trim()); });
+      const pw = x.engine_pick === x.home ? x.home_win_prob : (x.home_win_prob != null ? 1 - x.home_win_prob : null);
+      const plays = sortPlays([...(d.feed.plays || []), ...(d.feed.early || [])].filter(p => p.game_id === x.game_id));
+      const audit = (d.feed.totals_audit || []).filter(p => p.game_id === x.game_id);
+      const engineWhy = 'NFL-G1 picks ' + x.engine_pick + ' (' + pct(pw) + ' to win). Engine line ' + x.home + ' ' + sgn(x.engine_home_spread) + ' vs market ' + sgn(x.market_home_spread) + '; engine total ' + x.engine_total + ' vs market ' + x.market_total + '.' + ((x.qb_flags || []).length ? ' QB flags: ' + x.qb_flags.join(', ') + '.' : '');
+      const engineBet = plays.length ? plays.map(p => p.tier + ': ' + playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' (EV ' + evs(p.ev) + ')' : '')).join(' · ')
+        : 'No priced play from the engine for this game.' + (audit.length ? ' Totals audit (not a pick): ' + audit.map(p => playLabel(p) + ' — ' + (p.reason || '')).join('; ') : '');
+      const body = (t, fallback) => got[t] || fallback;
+      return Object.assign([
+        ['01 · GAME FLOW', body('01 · GAME FLOW', rest.join(' ') || (x.dome ? 'Indoors.' : x.wind_mph != null ? 'Forecast wind ' + x.wind_mph + ' mph.' : 'Research not posted yet.'))],
+        ['02 · TACTICAL BATTLE', body('02 · TACTICAL BATTLE', (x.qb ? 'Projected QBs: ' + x.qb + '. ' : '') + 'Matchup research not posted yet.')],
+        ['03 · WHY THE PICK', body('03 · WHY THE PICK', engineWhy)],
+        ['04 · UPSET / RISK FACTORS', body('04 · UPSET / RISK FACTORS', 'Research not posted yet.')],
+        ['05 · BETTING IMPLICATION', (w && w.verdict ? 'Research verdict: ' + w.verdict + '. ' : '') + body('05 · BETTING IMPLICATION', '') + (got['05 · BETTING IMPLICATION'] ? ' ' : '') + engineBet],
+      ].map(([t, b]) => [t, esc(b)]), { status: w ? 'SEL ENGINE + RESEARCH' + (w.verdict ? ' · ' + w.verdict : '') : 'SEL ENGINE · RESEARCH NOT POSTED' });
+    };
+    if (typeof window.SEL_RERENDER === 'function') window.SEL_RERENDER();
+    /* ?selgame=AWAY-HOME (from the homepage) opens that game once its card is on screen */
+    let want = new URLSearchParams(location.search).get('selgame');
+    const openWanted = () => {
+      if (!want) return;
+      const [wa, wh] = want.toUpperCase().split('-');
+      const card = [...document.querySelectorAll('article.score-tile[data-game-id]')].find(c => { const x = cardGame(c); return x && x.away === wa && x.home === wh; });
+      if (card) { want = null; card.click(); }
+    };
     document.addEventListener('click', ev => { const t = ev.target.closest('[data-game-id]'); if (t && seen[t.dataset.gameId] !== undefined) selected = seen[t.dataset.gameId]; }, true);
     function panel(x) {
       ensureStyle(); const box = el('div', 'panel glow sel-eng-nfl sel-eng-scope'); box.style.cssText = 'margin:10px 0;padding:12px;border:1px solid #ffd34c;border-radius:10px;background:#0b1a22;color:#eaf4f6';
@@ -399,6 +446,7 @@
       box.append(a); return box;
     }
     function decorate() {
+      setTimeout(openWanted, 0);
       document.querySelectorAll('article.score-tile[data-game-id]').forEach(card => {
         const x = cardGame(card); seen[card.dataset.gameId] = x;
         if (!x || card.querySelector('.sel-eng-line')) return;
