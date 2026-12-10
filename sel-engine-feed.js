@@ -59,6 +59,9 @@
   const propLabel = p => p.player + ' ' + (p.side === 'over' ? 'Over' : 'Under') + ' ' + p.line + ' ' + (MARKETS[p.market] || p.market);
   const tierRank = t => ({ WAGER: 0, LEAN: 1, EARLY: 2 }[t] ?? 3);
   const sortPlays = a => (a || []).slice().sort((x, y) => tierRank(x.tier) - tierRank(y.tier) || (y.ev || 0) - (x.ev || 0));
+  /* the write-up note for one prop: same player and same line (players can have several props) */
+  const noteFor = (notes, p) => { const n = (notes || []).filter(x => x.toLowerCase().includes(String(p.player).toLowerCase()));
+    return n.find(x => new RegExp('(^|[^0-9.])' + String(p.line).replace('.', '\\.') + '([^0-9]|$)').test(x)) || (n.length === 1 ? n[0] : null); };
   const gameAnchor = m => 'game-' + m.replace(' @ ', '-');
 
   /* one-line engine summary of a game, for boards */
@@ -130,7 +133,7 @@
     items.sort((x, y) => tierRank(x.p.tier) - tierRank(y.p.tier) || (y.p.ev || 0) - (x.p.ev || 0));
     items.slice(0, 3).forEach(({ d, p }, i) => {
       const a = el('a', 'pf-row'); a.href = pageOf(d.sport) + '#props';
-      const note = (d.writeups?.prop_notes || []).find(n => n.toLowerCase().includes(p.player.toLowerCase()));
+      const note = noteFor(d.writeups?.prop_notes, p);
       const name = el('span', 'pf-name');
       const pl = el('span', 'pf-player', p.player + ' (' + p.team + ') · ' + d.cfg.label), sel = el('span', 'pf-selection', propLabel(p) + ' ' + odds(p.price));
       pl.style.cssText = 'display:block;color:#f4f7fb;font-size:15px;font-weight:850'; sel.style.cssText = 'display:block;color:#ffdb69;font-size:13px;font-weight:800;margin-top:3px';
@@ -241,7 +244,7 @@
       const notes = d.writeups?.prop_notes || [];
       const t = el('div', 'sel-list');
       sortPlays(d.feed.props).forEach(p => { const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
-        const note = notes.find(n => n.toLowerCase().includes(p.player.toLowerCase()));
+        const note = noteFor(notes, p);
         r.append(el('strong', '', propLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
           el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)),
           el('em', 'sel-tier', p.tier));
@@ -306,7 +309,7 @@
       const notes = d.writeups?.prop_notes || [];
       const t = el('div', 'sel-list');
       sortPlays(f.props).forEach(p => { const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
-        const note = notes.find(n => n.toLowerCase().includes(p.player.toLowerCase()));
+        const note = noteFor(notes, p);
         r.append(el('strong', '', propLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
           el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)),
           el('em', 'sel-tier', p.tier));
