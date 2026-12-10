@@ -1,0 +1,41 @@
+name: SEL write-up intake
+# Saves a ChatGPT WEBSITE COPY pasted into a "write-up" issue as data/sel/<sport>/writeups/.
+# Never reads or changes engine numbers.
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: sel-site-data
+  cancel-in-progress: false
+jobs:
+  intake:
+    if: (contains(github.event.issue.labels.*.name, 'writeup') || startsWith(github.event.issue.title, 'Write-up')) && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Save write-up
+        id: save
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: printf '%s' "$BODY" | python scripts/import_writeup.py | tee result.txt
+      - name: Commit
+        run: |
+          git config user.name "sel-bot"
+          git config user.email "sel-bot@users.noreply.github.com"
+          git add data/sel
+          if git diff --cached --quiet; then echo "no change"; else
+            git commit -m "SEL write-up from issue #${{ github.event.issue.number }}"
+            git pull --rebase && git push
+          fi
+      - name: Reply and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "Saved to the website: $(cat result.txt)"
+          gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }}

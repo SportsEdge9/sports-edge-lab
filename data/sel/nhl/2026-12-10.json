@@ -1,0 +1,987 @@
+{
+ "schema": "SEL_SITE_NHL_V1",
+ "sport": "NHL",
+ "date": "2026-12-10",
+ "generated_utc": "2026-12-10T19:02:53+00:00",
+ "engines": {
+  "games": "S1-R v1.2 (data through 20261209)",
+  "props": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated)"
+ },
+ "odds_source": "SportsGameOdds (DK/FD)",
+ "games": [
+  {
+   "game_id": "2026020500",
+   "away": "ANA",
+   "home": "MTL",
+   "matchup": "ANA @ MTL",
+   "puck_drop_utc": "2026-12-11T00:00:00Z",
+   "engine_pick": "MTL",
+   "rating": "Strong Favourite",
+   "stars": 2,
+   "projected_total": 6.52,
+   "ml_win_prob": {
+    "away": 0.4242,
+    "home": 0.5758
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.2288
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.7712
+    }
+   },
+   "probable_goalies": {
+    "away": "L. Dostal",
+    "home": "J. Fowler",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020501",
+   "away": "VGK",
+   "home": "OTT",
+   "matchup": "VGK @ OTT",
+   "puck_drop_utc": "2026-12-11T00:00:00Z",
+   "engine_pick": "OTT",
+   "rating": "Clear Favourite",
+   "stars": 1,
+   "projected_total": 6.44,
+   "ml_win_prob": {
+    "away": 0.4498,
+    "home": 0.5502
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.248
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.752
+    }
+   },
+   "probable_goalies": {
+    "away": "A. Hill",
+    "home": "L. Ullmark",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020509",
+   "away": "WSH",
+   "home": "SEA",
+   "matchup": "WSH @ SEA",
+   "puck_drop_utc": "2026-12-11T02:30:00Z",
+   "engine_pick": "WSH",
+   "rating": "Mismatch",
+   "stars": 3,
+   "projected_total": 6.7,
+   "ml_win_prob": {
+    "away": 0.6289,
+    "home": 0.3711
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.4169
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.5831
+    }
+   },
+   "probable_goalies": {
+    "away": "L. Thompson",
+    "home": "J. Daccord",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020507",
+   "away": "STL",
+   "home": "UTA",
+   "matchup": "STL @ UTA",
+   "puck_drop_utc": "2026-12-11T02:00:00Z",
+   "engine_pick": "UTA",
+   "rating": "Clear Favourite",
+   "stars": 1,
+   "projected_total": 6.55,
+   "ml_win_prob": {
+    "away": 0.4316,
+    "home": 0.5684
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.2351
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.7649
+    }
+   },
+   "probable_goalies": {
+    "away": "J. Hofer",
+    "home": "S. Cossa",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020503",
+   "away": "PIT",
+   "home": "FLA",
+   "matchup": "PIT @ FLA",
+   "puck_drop_utc": "2026-12-11T00:00:00Z",
+   "engine_pick": "FLA",
+   "rating": "Slight Edge",
+   "stars": 0,
+   "projected_total": 6.55,
+   "ml_win_prob": {
+    "away": 0.4614,
+    "home": 0.5386
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.2592
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.7408
+    }
+   },
+   "probable_goalies": {
+    "away": "S. Murashov",
+    "home": "J. Markstrom",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020506",
+   "away": "CHI",
+   "home": "WPG",
+   "matchup": "CHI @ WPG",
+   "puck_drop_utc": "2026-12-11T00:00:00Z",
+   "engine_pick": "WPG",
+   "rating": "Clear Favourite",
+   "stars": 1,
+   "projected_total": 6.56,
+   "ml_win_prob": {
+    "away": 0.4365,
+    "home": 0.5635
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.2392
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.7608
+    }
+   },
+   "probable_goalies": {
+    "away": "S. Knight",
+    "home": "S. Skinner",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020504",
+   "away": "CGY",
+   "home": "NYI",
+   "matchup": "CGY @ NYI",
+   "puck_drop_utc": "2026-12-11T00:00:00Z",
+   "engine_pick": "NYI",
+   "rating": "Slight Edge",
+   "stars": 0,
+   "projected_total": 6.68,
+   "ml_win_prob": {
+    "away": 0.4808,
+    "home": 0.5192
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.2774
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.7226
+    }
+   },
+   "probable_goalies": {
+    "away": "D. Wolf",
+    "home": "I. Sorokin",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020508",
+   "away": "NSH",
+   "home": "VAN",
+   "matchup": "NSH @ VAN",
+   "puck_drop_utc": "2026-12-11T02:00:00Z",
+   "engine_pick": "NSH",
+   "rating": "Strong Favourite",
+   "stars": 2,
+   "projected_total": 6.69,
+   "ml_win_prob": {
+    "away": 0.6058,
+    "home": 0.3942
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.3933
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.6067
+    }
+   },
+   "probable_goalies": {
+    "away": "J. Saros",
+    "home": "L. Meril\u00e4inen",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020502",
+   "away": "BOS",
+   "home": "TBL",
+   "matchup": "BOS @ TBL",
+   "puck_drop_utc": "2026-12-11T00:00:00Z",
+   "engine_pick": "TBL",
+   "rating": "Strong Favourite",
+   "stars": 2,
+   "projected_total": 6.58,
+   "ml_win_prob": {
+    "away": 0.4139,
+    "home": 0.5861
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.2215
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.7785
+    }
+   },
+   "probable_goalies": {
+    "away": "J. Swayman",
+    "home": "A. Vasilevskiy",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020505",
+   "away": "MIN",
+   "home": "CBJ",
+   "matchup": "MIN @ CBJ",
+   "puck_drop_utc": "2026-12-11T00:00:00Z",
+   "engine_pick": "MIN",
+   "rating": "Slight Edge",
+   "stars": 0,
+   "projected_total": 6.49,
+   "ml_win_prob": {
+    "away": 0.5396,
+    "home": 0.4604
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.3264
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.6736
+    }
+   },
+   "probable_goalies": {
+    "away": "J. Wallstedt",
+    "home": "C. Talbot",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020499",
+   "away": "EDM",
+   "home": "BUF",
+   "matchup": "EDM @ BUF",
+   "puck_drop_utc": "2026-12-11T00:00:00Z",
+   "engine_pick": "EDM",
+   "rating": "Slight Edge",
+   "stars": 0,
+   "projected_total": 6.34,
+   "ml_win_prob": {
+    "away": 0.5339,
+    "home": 0.4661
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.3187
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.6813
+    }
+   },
+   "probable_goalies": {
+    "away": "D. Levi",
+    "home": "U. Luukkonen",
+    "confirmed": false
+   }
+  }
+ ],
+ "plays": [
+  {
+   "game_id": "2026020503",
+   "matchup": "PIT @ FLA",
+   "market": "ml",
+   "team": "PIT",
+   "line": null,
+   "price": 155,
+   "book": "fanduel",
+   "model_prob": 0.4614,
+   "market_prob": 0.3794,
+   "blended_prob": 0.4204,
+   "ev": 0.0721,
+   "fair_odds": 117,
+   "tier": "LEAN",
+   "notes": []
+  },
+  {
+   "game_id": "2026020503",
+   "matchup": "PIT @ FLA",
+   "market": "puckline",
+   "team": "PIT",
+   "line": 1.5,
+   "price": -154,
+   "book": "fanduel",
+   "model_prob": 0.6735,
+   "market_prob": 0.5857,
+   "blended_prob": 0.6296,
+   "ev": 0.0385,
+   "fair_odds": -206,
+   "tier": "LEAN",
+   "notes": []
+  },
+  {
+   "game_id": "2026020506",
+   "matchup": "CHI @ WPG",
+   "market": "ml",
+   "team": "CHI",
+   "line": null,
+   "price": 190,
+   "book": "draftkings",
+   "model_prob": 0.4365,
+   "market_prob": 0.3318,
+   "blended_prob": 0.3842,
+   "ev": 0.114,
+   "fair_odds": 129,
+   "tier": "LEAN",
+   "notes": []
+  },
+  {
+   "game_id": "2026020506",
+   "matchup": "CHI @ WPG",
+   "market": "puckline",
+   "team": "CHI",
+   "line": 1.5,
+   "price": -135,
+   "book": "draftkings",
+   "model_prob": 0.6502,
+   "market_prob": 0.5552,
+   "blended_prob": 0.6027,
+   "ev": 0.0491,
+   "fair_odds": -186,
+   "tier": "LEAN",
+   "notes": []
+  },
+  {
+   "game_id": "2026020504",
+   "matchup": "CGY @ NYI",
+   "market": "ml",
+   "team": "CGY",
+   "line": null,
+   "price": 145,
+   "book": "draftkings",
+   "model_prob": 0.4808,
+   "market_prob": 0.393,
+   "blended_prob": 0.4369,
+   "ev": 0.0704,
+   "fair_odds": 108,
+   "tier": "LEAN",
+   "notes": []
+  },
+  {
+   "game_id": "2026020508",
+   "matchup": "NSH @ VAN",
+   "market": "ml",
+   "team": "VAN",
+   "line": null,
+   "price": 235,
+   "book": "fanduel",
+   "model_prob": 0.3942,
+   "market_prob": 0.288,
+   "blended_prob": 0.3411,
+   "ev": 0.1427,
+   "fair_odds": 154,
+   "tier": "WAGER",
+   "notes": []
+  },
+  {
+   "game_id": "2026020508",
+   "matchup": "NSH @ VAN",
+   "market": "puckline",
+   "team": "VAN",
+   "line": 1.5,
+   "price": -108,
+   "book": "fanduel",
+   "model_prob": 0.6067,
+   "market_prob": 0.5033,
+   "blended_prob": 0.555,
+   "ev": 0.0689,
+   "fair_odds": -154,
+   "tier": "LEAN",
+   "notes": []
+  }
+ ],
+ "props": [
+  {
+   "game_id": "2026020506",
+   "player": "D. Samberg",
+   "team": "WPG",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "price": 210,
+   "book": "draftkings",
+   "projection": 0.53,
+   "model_prob": 0.3627,
+   "market_prob": 0.2821,
+   "ev": 0.1245,
+   "fair_odds": 176,
+   "tier": "WAGER",
+   "cautions": [
+    "engine 51% vs market 28%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020503",
+   "player": "B. Marchand",
+   "team": "FLA",
+   "market": "assists",
+   "line": 0.5,
+   "side": "over",
+   "price": 240,
+   "book": "draftkings",
+   "projection": 0.48,
+   "model_prob": 0.3191,
+   "market_prob": 0.2555,
+   "ev": 0.085,
+   "fair_odds": 213,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 44% vs market 26%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020507",
+   "player": "L. Mailloux",
+   "team": "STL",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "price": 180,
+   "book": "fanduel",
+   "projection": 0.45,
+   "model_prob": 0.3755,
+   "market_prob": 0.3368,
+   "ev": 0.0514,
+   "fair_odds": 166,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:00:00Z"
+  },
+  {
+   "game_id": "2026020507",
+   "player": "L. Mailloux",
+   "team": "STL",
+   "market": "assists",
+   "line": 0.5,
+   "side": "over",
+   "price": 240,
+   "book": "fanduel",
+   "projection": 0.37,
+   "model_prob": 0.3084,
+   "market_prob": 0.2821,
+   "ev": 0.0486,
+   "fair_odds": 224,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:00:00Z"
+  },
+  {
+   "game_id": "2026020506",
+   "player": "D. Samberg",
+   "team": "WPG",
+   "market": "assists",
+   "line": 0.5,
+   "side": "over",
+   "price": 250,
+   "book": "draftkings",
+   "projection": 0.43,
+   "model_prob": 0.2988,
+   "market_prob": 0.2455,
+   "ev": 0.0458,
+   "fair_odds": 235,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 40% vs market 25%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020504",
+   "player": "S. Holmstrom",
+   "team": "NYI",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "price": 110,
+   "book": "draftkings",
+   "projection": 0.72,
+   "model_prob": 0.4974,
+   "market_prob": 0.4402,
+   "ev": 0.0445,
+   "fair_odds": 101,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 60% vs market 44%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020503",
+   "player": "B. Marchand",
+   "team": "FLA",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "price": 110,
+   "book": "draftkings",
+   "projection": 0.74,
+   "model_prob": 0.4971,
+   "market_prob": 0.4357,
+   "ev": 0.044,
+   "fair_odds": 101,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 61% vs market 44%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020507",
+   "player": "J. Barron",
+   "team": "STL",
+   "market": "assists",
+   "line": 0.5,
+   "side": "over",
+   "price": 360,
+   "book": "fanduel",
+   "projection": 0.27,
+   "model_prob": 0.2268,
+   "market_prob": 0.1994,
+   "ev": 0.0435,
+   "fair_odds": 341,
+   "tier": "LEAN",
+   "cautions": [
+    "one-sided market; fair price estimated",
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:00:00Z"
+  },
+  {
+   "game_id": "2026020500",
+   "player": "L. Hutson",
+   "team": "MTL",
+   "market": "sog",
+   "line": 1.5,
+   "side": "over",
+   "price": -130,
+   "book": "fanduel",
+   "projection": 2.0,
+   "model_prob": 0.5865,
+   "market_prob": 0.5598,
+   "ev": 0.0377,
+   "fair_odds": -142,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020500",
+   "player": "S. Solberg",
+   "team": "ANA",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "price": 165,
+   "book": "draftkings",
+   "projection": 0.51,
+   "model_prob": 0.3913,
+   "market_prob": 0.3368,
+   "ev": 0.037,
+   "fair_odds": 156,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 49% vs market 34%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020509",
+   "player": "B. McMann",
+   "team": "SEA",
+   "market": "sog",
+   "line": 2.5,
+   "side": "under",
+   "price": -122,
+   "book": "fanduel",
+   "projection": 2.0,
+   "model_prob": 0.5698,
+   "market_prob": 0.5202,
+   "ev": 0.0369,
+   "fair_odds": -132,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:30:00Z"
+  },
+  {
+   "game_id": "2026020508",
+   "player": "L. Ohgren",
+   "team": "VAN",
+   "market": "sog",
+   "line": 2.5,
+   "side": "under",
+   "price": -160,
+   "book": "fanduel",
+   "projection": 2.0,
+   "model_prob": 0.6375,
+   "market_prob": 0.6045,
+   "ev": 0.0359,
+   "fair_odds": -176,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:00:00Z"
+  },
+  {
+   "game_id": "2026020509",
+   "player": "M. Roy",
+   "team": "WSH",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "price": 185,
+   "book": "draftkings",
+   "projection": 0.46,
+   "model_prob": 0.3633,
+   "market_prob": 0.3121,
+   "ev": 0.0353,
+   "fair_odds": 175,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:30:00Z"
+  },
+  {
+   "game_id": "2026020503",
+   "player": "A. Lundell",
+   "team": "FLA",
+   "market": "sog",
+   "line": 1.5,
+   "side": "over",
+   "price": -135,
+   "book": "fanduel",
+   "projection": 2.0,
+   "model_prob": 0.5944,
+   "market_prob": 0.5874,
+   "ev": 0.0347,
+   "fair_odds": -147,
+   "tier": "LEAN",
+   "cautions": [
+    "votes split 2/3",
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020509",
+   "player": "B. Jenner",
+   "team": "WSH",
+   "market": "sog",
+   "line": 1.5,
+   "side": "over",
+   "price": -144,
+   "book": "fanduel",
+   "projection": 2.0,
+   "model_prob": 0.6102,
+   "market_prob": 0.5833,
+   "ev": 0.0339,
+   "fair_odds": -157,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:30:00Z"
+  },
+  {
+   "game_id": "2026020502",
+   "player": "C. Mittelstadt",
+   "team": "BOS",
+   "market": "assists",
+   "line": 0.5,
+   "side": "under",
+   "price": -230,
+   "book": "draftkings",
+   "projection": 0.17,
+   "model_prob": 0.7197,
+   "market_prob": 0.669,
+   "ev": 0.0326,
+   "fair_odds": -257,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020499",
+   "player": "L. Draisaitl",
+   "team": "EDM",
+   "market": "sog",
+   "line": 3.5,
+   "side": "over",
+   "price": 130,
+   "book": "fanduel",
+   "projection": 3.0,
+   "model_prob": 0.4487,
+   "market_prob": 0.4175,
+   "ev": 0.0321,
+   "fair_odds": 123,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020507",
+   "player": "A. Lee",
+   "team": "UTA",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "price": 135,
+   "book": "draftkings",
+   "projection": 0.62,
+   "model_prob": 0.4389,
+   "market_prob": 0.3875,
+   "ev": 0.0314,
+   "fair_odds": 128,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:00:00Z"
+  },
+  {
+   "game_id": "2026020509",
+   "player": "R. Leonard",
+   "team": "WSH",
+   "market": "assists",
+   "line": 0.5,
+   "side": "over",
+   "price": 158,
+   "book": "fanduel",
+   "projection": 0.52,
+   "model_prob": 0.3991,
+   "market_prob": 0.369,
+   "ev": 0.0297,
+   "fair_odds": 151,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:30:00Z"
+  },
+  {
+   "game_id": "2026020500",
+   "player": "N. Suzuki",
+   "team": "MTL",
+   "market": "sog",
+   "line": 2.5,
+   "side": "over",
+   "price": 126,
+   "book": "fanduel",
+   "projection": 2.0,
+   "model_prob": 0.4556,
+   "market_prob": 0.426,
+   "ev": 0.0296,
+   "fair_odds": 119,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020501",
+   "player": "J. Eichel",
+   "team": "VGK",
+   "market": "points",
+   "line": 1.5,
+   "side": "under",
+   "price": -245,
+   "book": "draftkings",
+   "projection": 0.79,
+   "model_prob": 0.7304,
+   "market_prob": 0.6827,
+   "ev": 0.0285,
+   "fair_odds": -271,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020509",
+   "player": "A. Protas",
+   "team": "WSH",
+   "market": "sog",
+   "line": 1.5,
+   "side": "over",
+   "price": -132,
+   "book": "fanduel",
+   "projection": 2.0,
+   "model_prob": 0.5846,
+   "market_prob": 0.5643,
+   "ev": 0.0276,
+   "fair_odds": -141,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:30:00Z"
+  },
+  {
+   "game_id": "2026020503",
+   "player": "G. Forsling",
+   "team": "FLA",
+   "market": "sog",
+   "line": 1.5,
+   "side": "over",
+   "price": 118,
+   "book": "fanduel",
+   "projection": 1.0,
+   "model_prob": 0.4709,
+   "market_prob": 0.4458,
+   "ev": 0.0266,
+   "fair_odds": 112,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020503",
+   "player": "A. Ekblad",
+   "team": "FLA",
+   "market": "points",
+   "line": 0.5,
+   "side": "over",
+   "price": 180,
+   "book": "draftkings",
+   "projection": 0.47,
+   "model_prob": 0.3665,
+   "market_prob": 0.3147,
+   "ev": 0.0261,
+   "fair_odds": 173,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020504",
+   "player": "S. Holmstrom",
+   "team": "NYI",
+   "market": "sog",
+   "line": 1.5,
+   "side": "over",
+   "price": 110,
+   "book": "draftkings",
+   "projection": 2.0,
+   "model_prob": 0.4865,
+   "market_prob": 0.4402,
+   "ev": 0.0217,
+   "fair_odds": 106,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T00:00:00Z"
+  },
+  {
+   "game_id": "2026020508",
+   "player": "R. Josi",
+   "team": "NSH",
+   "market": "sog",
+   "line": 2.5,
+   "side": "over",
+   "price": -114,
+   "book": "fanduel",
+   "projection": 3.0,
+   "model_prob": 0.5438,
+   "market_prob": 0.5028,
+   "ev": 0.0208,
+   "fair_odds": -119,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-11T02:00:00Z"
+  }
+ ]
+}

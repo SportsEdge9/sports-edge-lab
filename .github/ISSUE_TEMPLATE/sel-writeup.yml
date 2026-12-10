@@ -1,0 +1,24 @@
+name: SEL write-up
+description: Paste ChatGPT's WEBSITE COPY here to publish it to the website.
+title: "Write-up"
+labels: ["writeup"]
+body:
+  - type: dropdown
+    id: sport
+    attributes:
+      label: Sport
+      options: ["NHL", "NFL", "NCAA"]
+      default: 0
+    validations: {required: true}
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: "YYYY-MM-DD. Leave blank for today."
+      placeholder: "2026-12-10"
+  - type: textarea
+    id: copy
+    attributes:
+      label: WEBSITE COPY
+      description: Paste the whole WEBSITE COPY reply from ChatGPT.
+    validations: {required: true}
