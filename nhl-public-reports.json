@@ -40639,10 +40639,14 @@
      "ml": "MTL ML",
      "pl": "ANA +1.5",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "CAUTION",
+     "matchup": "ENGINE: Strong Favourite \\*\\* | pick MTL | total 6.52 | ML ANA 42% / MTL 58%\n\nVERDICT: CAUTION\n\nMontreal benefits from Mike Matheson's return, strengthening its defensive-zone puck movement and transition offense. Anaheim's young forwards remain dangerous in open-ice situations. Anaheim's projected starting goalie differs from the engine's original assumption, creating uncertainty."
     },
     "ice": {
      "props": [
@@ -40655,7 +40659,7 @@
      ]
     }
    },
-   "report": "ANA at MTL — S1-R pick MTL · Strong Favourite ★★ · win ANA 42.4% / MTL 57.6% · projected total 6.52."
+   "report": "ANA at MTL — S1-R pick MTL · Strong Favourite ★★ · win ANA 42.4% / MTL 57.6% · projected total 6.52.\n\nResearch (CAUTION):\nENGINE: Strong Favourite \\*\\* | pick MTL | total 6.52 | ML ANA 42% / MTL 58%\n\nVERDICT: CAUTION\n\nMontreal benefits from Mike Matheson's return, strengthening its defensive-zone puck movement and transition offense. Anaheim's young forwards remain dangerous in open-ice situations. Anaheim's projected starting goalie differs from the engine's original assumption, creating uncertainty."
   },
   {
    "sport": "NHL",
@@ -40758,13 +40762,17 @@
      "ml": "OTT ML",
      "pl": "VGK +1.5",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "AGAINST"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "AGAINST",
+     "matchup": "ENGINE: Clear Favourite \\* | pick OTT | total 6.44 | ML VGK 45% / OTT 55%\n\nVERDICT: AGAINST\n\nOttawa's home-ice deployment and goaltending provide a credible winning pathway. Vegas possesses considerable offensive depth and enters in strong form. Carter Hart is confirmed instead of the engine's projected Adin Hill, making the original goalie input stale."
     }
    },
-   "report": "VGK at OTT — S1-R pick OTT · Clear Favourite ★ · win VGK 45.0% / OTT 55.0% · projected total 6.44."
+   "report": "VGK at OTT — S1-R pick OTT · Clear Favourite ★ · win VGK 45.0% / OTT 55.0% · projected total 6.44.\n\nResearch (AGAINST):\nENGINE: Clear Favourite \\* | pick OTT | total 6.44 | ML VGK 45% / OTT 55%\n\nVERDICT: AGAINST\n\nOttawa's home-ice deployment and goaltending provide a credible winning pathway. Vegas possesses considerable offensive depth and enters in strong form. Carter Hart is confirmed instead of the engine's projected Adin Hill, making the original goalie input stale."
   },
   {
    "sport": "NHL",
@@ -40867,10 +40875,14 @@
      "ml": "WSH ML",
      "pl": "SEA +1.5",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "CAUTION",
+     "matchup": "BOWMAN'S BEST FEATURED GAME\n\nENGINE: Mismatch \\*\\*\\* | pick WSH | total 6.7 | ML WSH 63% / SEA 37%\n\nVERDICT: CAUTION\n\nWashington enters Seattle with advantages in offensive production, shot generation and special teams. The Capitals' forward depth and strong power play present significant challenges for a Kraken team struggling with defensive-zone pressure and penalty killing. Seattle's best opportunity is to exploit Washington's inconsistent defensive coverage through transition offense. Research supports Washington's winning direction, but the final verdict remains CAUTION until Seattle's starting goaltender is confirmed."
     },
     "ice": {
      "props": [
@@ -40883,7 +40895,7 @@
      ]
     }
    },
-   "report": "WSH at SEA — S1-R pick WSH · Mismatch ★★★ · win WSH 62.9% / SEA 37.1% · projected total 6.7."
+   "report": "WSH at SEA — S1-R pick WSH · Mismatch ★★★ · win WSH 62.9% / SEA 37.1% · projected total 6.7.\n\nResearch (CAUTION):\nBOWMAN'S BEST FEATURED GAME\n\nENGINE: Mismatch \\*\\*\\* | pick WSH | total 6.7 | ML WSH 63% / SEA 37%\n\nVERDICT: CAUTION\n\nWashington enters Seattle with advantages in offensive production, shot generation and special teams. The Capitals' forward depth and strong power play present significant challenges for a Kraken team struggling with defensive-zone pressure and penalty killing. Seattle's best opportunity is to exploit Washington's inconsistent defensive coverage through transition offense. Research supports Washington's winning direction, but the final verdict remains CAUTION until Seattle's starting goaltender is confirmed."
   },
   {
    "sport": "NHL",
@@ -40986,10 +40998,14 @@
      "ml": "UTA ML",
      "pl": "STL +1.5",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "AGAINST"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "AGAINST",
+     "matchup": "ENGINE: Clear Favourite \\* | pick UTA | total 6.55 | ML STL 43% / UTA 57%\n\nVERDICT: AGAINST\n\nUtah's skating speed and transition offense provide a potential advantage against St. Louis. However, Joel Hofer's strong recent performances and Utah's offensive struggles create significant concerns. Utah's projected goalie differs from the engine input, while defensive personnel changes add uncertainty."
     },
     "ice": {
      "props": [
@@ -40998,7 +41014,7 @@
      ]
     }
    },
-   "report": "STL at UTA — S1-R pick UTA · Clear Favourite ★ · win STL 43.2% / UTA 56.8% · projected total 6.55."
+   "report": "STL at UTA — S1-R pick UTA · Clear Favourite ★ · win STL 43.2% / UTA 56.8% · projected total 6.55.\n\nResearch (AGAINST):\nENGINE: Clear Favourite \\* | pick UTA | total 6.55 | ML STL 43% / UTA 57%\n\nVERDICT: AGAINST\n\nUtah's skating speed and transition offense provide a potential advantage against St. Louis. However, Joel Hofer's strong recent performances and Utah's offensive struggles create significant concerns. Utah's projected goalie differs from the engine input, while defensive personnel changes add uncertainty."
   },
   {
    "sport": "NHL",
@@ -41154,10 +41170,14 @@
      "ml": "FLA ML",
      "pl": "PIT +1.5",
      "reason": "LEAN: PIT ML +168 (fanduel) · engine 46.1% / market 36.0% · EV +10.1%; LEAN: PIT +1.5 -142 (draftkings) · engine 67.3% / market 56.7% · EV +5.7%",
-     "verdict": null
+     "verdict": "AGAINST"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "AGAINST",
+     "matchup": "ENGINE: Slight Edge | pick FLA | total 6.55 | ML PIT 46% / FLA 54%\n\nVERDICT: AGAINST\n\nFlorida's forechecking, offensive depth and returning personnel create a difficult defensive matchup for Pittsburgh. Sidney Crosby's playmaking provides Pittsburgh with an upset pathway. Arturs Silovs is confirmed instead of the engine's projected Sergei Murashov, affecting the original game and puck-line assessments."
     },
     "ice": {
      "props": [
@@ -41168,7 +41188,7 @@
      ]
     }
    },
-   "report": "PIT at FLA — S1-R pick FLA · Slight Edge  · win PIT 46.1% / FLA 53.9% · projected total 6.55.\nLEAN: PIT ML +168 (fanduel) · engine 46.1% / market 36.0% · EV +10.1%\nLEAN: PIT +1.5 -142 (draftkings) · engine 67.3% / market 56.7% · EV +5.7%"
+   "report": "PIT at FLA — S1-R pick FLA · Slight Edge  · win PIT 46.1% / FLA 53.9% · projected total 6.55.\nLEAN: PIT ML +168 (fanduel) · engine 46.1% / market 36.0% · EV +10.1%\nLEAN: PIT +1.5 -142 (draftkings) · engine 67.3% / market 56.7% · EV +5.7%\n\nResearch (AGAINST):\nENGINE: Slight Edge | pick FLA | total 6.55 | ML PIT 46% / FLA 54%\n\nVERDICT: AGAINST\n\nFlorida's forechecking, offensive depth and returning personnel create a difficult defensive matchup for Pittsburgh. Sidney Crosby's playmaking provides Pittsburgh with an upset pathway. Arturs Silovs is confirmed instead of the engine's projected Sergei Murashov, affecting the original game and puck-line assessments."
   },
   {
    "sport": "NHL",
@@ -41324,10 +41344,14 @@
      "ml": "WPG ML",
      "pl": "CHI +1.5",
      "reason": "LEAN: CHI ML +185 (draftkings) · engine 43.6% / market 33.7% · EV +10.2%; LEAN: CHI +1.5 -135 (draftkings) · engine 65.0% / market 55.2% · EV +4.7%",
-     "verdict": null
+     "verdict": "AGAINST"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "AGAINST",
+     "matchup": "ENGINE: Clear Favourite \\* | pick WPG | total 6.56 | ML CHI 44% / WPG 56%\n\nVERDICT: AGAINST\n\nChicago's offensive struggles support Winnipeg's winning direction. Winnipeg's improved goaltending stability could help it establish territorial control. However, changes to the original starting-goalie projections and Chicago's personnel concerns undermine the engine's value plays."
     },
     "ice": {
      "props": [
@@ -41337,7 +41361,7 @@
      ]
     }
    },
-   "report": "CHI at WPG — S1-R pick WPG · Clear Favourite ★ · win CHI 43.6% / WPG 56.4% · projected total 6.56.\nLEAN: CHI ML +185 (draftkings) · engine 43.6% / market 33.7% · EV +10.2%\nLEAN: CHI +1.5 -135 (draftkings) · engine 65.0% / market 55.2% · EV +4.7%"
+   "report": "CHI at WPG — S1-R pick WPG · Clear Favourite ★ · win CHI 43.6% / WPG 56.4% · projected total 6.56.\nLEAN: CHI ML +185 (draftkings) · engine 43.6% / market 33.7% · EV +10.2%\nLEAN: CHI +1.5 -135 (draftkings) · engine 65.0% / market 55.2% · EV +4.7%\n\nResearch (AGAINST):\nENGINE: Clear Favourite \\* | pick WPG | total 6.56 | ML CHI 44% / WPG 56%\n\nVERDICT: AGAINST\n\nChicago's offensive struggles support Winnipeg's winning direction. Winnipeg's improved goaltending stability could help it establish territorial control. However, changes to the original starting-goalie projections and Chicago's personnel concerns undermine the engine's value plays."
   },
   {
    "sport": "NHL",
@@ -41469,10 +41493,14 @@
      "ml": "NYI ML",
      "pl": "CGY +1.5",
      "reason": "LEAN: CGY ML +150 (draftkings) · engine 48.1% / market 38.3% · EV +8.0%",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "CAUTION",
+     "matchup": "ENGINE: Slight Edge | pick NYI | total 6.68 | ML CGY 48% / NYI 52%\n\nVERDICT: CAUTION\n\nIlya Sorokin provides the Islanders with a potential goaltending advantage. Calgary could exploit New York's depleted defensive personnel and create additional scoring opportunities. Both engine goalies are confirmed, but the Islanders' injuries make this a competitive matchup."
     },
     "ice": {
      "props": [
@@ -41481,7 +41509,7 @@
      ]
     }
    },
-   "report": "CGY at NYI — S1-R pick NYI · Slight Edge  · win CGY 48.1% / NYI 51.9% · projected total 6.68.\nLEAN: CGY ML +150 (draftkings) · engine 48.1% / market 38.3% · EV +8.0%"
+   "report": "CGY at NYI — S1-R pick NYI · Slight Edge  · win CGY 48.1% / NYI 51.9% · projected total 6.68.\nLEAN: CGY ML +150 (draftkings) · engine 48.1% / market 38.3% · EV +8.0%\n\nResearch (CAUTION):\nENGINE: Slight Edge | pick NYI | total 6.68 | ML CGY 48% / NYI 52%\n\nVERDICT: CAUTION\n\nIlya Sorokin provides the Islanders with a potential goaltending advantage. Calgary could exploit New York's depleted defensive personnel and create additional scoring opportunities. Both engine goalies are confirmed, but the Islanders' injuries make this a competitive matchup."
   },
   {
    "sport": "NHL",
@@ -41637,10 +41665,14 @@
      "ml": "NSH ML",
      "pl": "VAN +1.5",
      "reason": "LEAN: VAN ML +230 (draftkings) · engine 39.4% / market 29.0% · EV +13.0%; LEAN: VAN +1.5 -110 (draftkings) · engine 60.7% / market 50.0% · EV +5.6%",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "CAUTION",
+     "matchup": "ENGINE: Strong Favourite \\*\\* | pick NSH | total 6.69 | ML NSH 61% / VAN 39%\n\nVERDICT: CAUTION\n\nNashville's established offensive personnel present challenges for Vancouver's struggling defensive structure and goaltending. Nashville's own inconsistent recent form creates uncertainty regarding its ability to win comfortably. Starting-goalie confirmation remains important."
     },
     "ice": {
      "props": [
@@ -41650,7 +41682,7 @@
      ]
     }
    },
-   "report": "NSH at VAN — S1-R pick NSH · Strong Favourite ★★ · win NSH 60.6% / VAN 39.4% · projected total 6.69.\nLEAN: VAN ML +230 (draftkings) · engine 39.4% / market 29.0% · EV +13.0%\nLEAN: VAN +1.5 -110 (draftkings) · engine 60.7% / market 50.0% · EV +5.6%"
+   "report": "NSH at VAN — S1-R pick NSH · Strong Favourite ★★ · win NSH 60.6% / VAN 39.4% · projected total 6.69.\nLEAN: VAN ML +230 (draftkings) · engine 39.4% / market 29.0% · EV +13.0%\nLEAN: VAN +1.5 -110 (draftkings) · engine 60.7% / market 50.0% · EV +5.6%\n\nResearch (CAUTION):\nENGINE: Strong Favourite \\*\\* | pick NSH | total 6.69 | ML NSH 61% / VAN 39%\n\nVERDICT: CAUTION\n\nNashville's established offensive personnel present challenges for Vancouver's struggling defensive structure and goaltending. Nashville's own inconsistent recent form creates uncertainty regarding its ability to win comfortably. Starting-goalie confirmation remains important."
   },
   {
    "sport": "NHL",
@@ -41753,10 +41785,14 @@
      "ml": "TBL ML",
      "pl": "BOS +1.5",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "AGAINST"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "AGAINST",
+     "matchup": "ENGINE: Strong Favourite \\*\\* | pick TBL | total 6.58 | ML BOS 41% / TBL 59%\n\nVERDICT: AGAINST\n\nBoston's missing offensive personnel reduce its scoring potential, supporting Tampa Bay's winning direction. However, Tampa Bay is dealing with significant offensive injuries of its own. Michael DiPietro's confirmed start instead of Jeremy Swayman makes the original engine goalie input stale."
     },
     "ice": {
      "props": [
@@ -41764,7 +41800,7 @@
      ]
     }
    },
-   "report": "BOS at TBL — S1-R pick TBL · Strong Favourite ★★ · win BOS 41.4% / TBL 58.6% · projected total 6.58."
+   "report": "BOS at TBL — S1-R pick TBL · Strong Favourite ★★ · win BOS 41.4% / TBL 58.6% · projected total 6.58.\n\nResearch (AGAINST):\nENGINE: Strong Favourite \\*\\* | pick TBL | total 6.58 | ML BOS 41% / TBL 59%\n\nVERDICT: AGAINST\n\nBoston's missing offensive personnel reduce its scoring potential, supporting Tampa Bay's winning direction. However, Tampa Bay is dealing with significant offensive injuries of its own. Michael DiPietro's confirmed start instead of Jeremy Swayman makes the original engine goalie input stale."
   },
   {
    "sport": "NHL",
@@ -41867,10 +41903,14 @@
      "ml": "MIN ML",
      "pl": "CBJ +1.5",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "AGAINST"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "AGAINST",
+     "matchup": "ENGINE: Slight Edge | pick MIN | total 6.49 | ML MIN 54% / CBJ 46%\n\nVERDICT: AGAINST\n\nMinnesota's offensive talent and defensive structure provide a credible road-winning pathway. Columbus enters in strong form, with Jet Greaves delivering encouraging recent performances. Both confirmed starting goalies differ from the engine's original projections."
     },
     "ice": {
      "props": [
@@ -41878,7 +41918,7 @@
      ]
     }
    },
-   "report": "MIN at CBJ — S1-R pick MIN · Slight Edge  · win MIN 54.0% / CBJ 46.0% · projected total 6.49."
+   "report": "MIN at CBJ — S1-R pick MIN · Slight Edge  · win MIN 54.0% / CBJ 46.0% · projected total 6.49.\n\nResearch (AGAINST):\nENGINE: Slight Edge | pick MIN | total 6.49 | ML MIN 54% / CBJ 46%\n\nVERDICT: AGAINST\n\nMinnesota's offensive talent and defensive structure provide a credible road-winning pathway. Columbus enters in strong form, with Jet Greaves delivering encouraging recent performances. Both confirmed starting goalies differ from the engine's original projections."
   },
   {
    "sport": "NHL",
@@ -41981,10 +42021,14 @@
      "ml": "EDM ML",
      "pl": "BUF +1.5",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "AGAINST"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
+    },
+    "bowman": {
+     "verdict": "AGAINST",
+     "matchup": "ENGINE: Slight Edge | pick EDM | total 6.34 | ML EDM 53% / BUF 47%\n\nVERDICT: AGAINST\n\nEdmonton's elite offensive personnel can exploit Buffalo's defensive absences through controlled entries and sustained possession. Buffalo retains dangerous offensive weapons capable of challenging Edmonton's defensive coverage. Both confirmed starting goalies differ from the engine's original assumptions."
     },
     "ice": {
      "props": [
@@ -41992,7 +42036,7 @@
      ]
     }
    },
-   "report": "EDM at BUF — S1-R pick EDM · Slight Edge  · win EDM 53.4% / BUF 46.6% · projected total 6.34."
+   "report": "EDM at BUF — S1-R pick EDM · Slight Edge  · win EDM 53.4% / BUF 46.6% · projected total 6.34.\n\nResearch (AGAINST):\nENGINE: Slight Edge | pick EDM | total 6.34 | ML EDM 53% / BUF 47%\n\nVERDICT: AGAINST\n\nEdmonton's elite offensive personnel can exploit Buffalo's defensive absences through controlled entries and sustained possession. Buffalo retains dangerous offensive weapons capable of challenging Edmonton's defensive coverage. Both confirmed starting goalies differ from the engine's original assumptions."
   }
  ]
 }
