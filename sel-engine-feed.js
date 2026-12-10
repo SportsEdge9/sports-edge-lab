@@ -195,6 +195,29 @@
     const act = document.getElementById('sel-feature-nhl-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = './nhl-pregame.html?game=' + encodeURIComponent(g.game_id); act.removeAttribute('aria-disabled'); }
   }
 
+
+  /* featured NFL game (homepage football feature): the top play's game, otherwise the biggest engine-vs-market gap */
+  const NFL_LOGO = { WAS: 'wsh', LA: 'lar' };
+  const nflLogo = t => { const i = el('img'); i.alt = t + ' logo'; i.src = 'https://a.espncdn.com/i/teamlogos/nfl/500/' + (NFL_LOGO[t] || t.toLowerCase()) + '.png'; i.onerror = () => i.remove(); return i; };
+  function featureNFL(d) {
+    const e = document.getElementById('sel-feature-teams');
+    if (!e || !d || !d.feed) return;
+    const now = Date.now(), up = d.feed.games.filter(g => Date.parse(g.kickoff_utc) > now - 4 * 3600000);
+    if (!up.length) return;
+    const top = sortPlays([...(d.feed.plays || []), ...(d.feed.early || [])]).find(p => up.some(g => g.game_id === p.game_id));
+    const g = (top && up.find(x => x.game_id === top.game_id)) || up.slice().sort((a, b) => gameStrength(b) - gameStrength(a))[0];
+    const club = (t, side) => { const c = el('div', 'feature-club sel-eng ' + side); c.append(nflLogo(t), el('span', '', t)); return c; };
+    e.replaceChildren(club(g.away, 'away'), el('strong', 'feature-vs', 'VS'), club(g.home, 'home'));
+    e.classList.add('has-match'); e.removeAttribute('aria-disabled'); e.href = pageOf('nfl') + '#' + gameAnchor(g.matchup);
+    const set = (id, t) => { const n = document.getElementById(id); if (n) { n.textContent = t; n.removeAttribute('aria-disabled'); } };
+    set('sel-feature-score', 'Total ' + (g.engine_total ?? '—'));
+    set('sel-feature-ats', 'Engine ' + g.home + ' ' + sgn(g.engine_home_spread) + ' · mkt ' + sgn(g.market_home_spread));
+    const pw = g.engine_pick === g.home ? g.home_win_prob : (g.home_win_prob != null ? 1 - g.home_win_prob : null);
+    set('sel-feature-ml', g.engine_pick + ' · ' + pct(pw));
+    const w = d.writeupFor(g.matchup);
+    set('sel-feature-tier', top && top.game_id === g.game_id ? top.tier + ': ' + playLabel(top) : (w && w.verdict ? 'RESEARCH ' + w.verdict : 'ENGINE PICK'));
+    const act = document.getElementById('sel-feature-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = pageOf('nfl') + '#' + gameAnchor(g.matchup); act.removeAttribute('aria-disabled'); }
+  }
   /* underdog of the day: best-EV plus-money moneyline play */
   function dogOfDay(all) {
     const sel = document.getElementById('sel-dog-selection'), detail = document.getElementById('sel-dog-detail'), lg = document.getElementById('sel-dog-logo');
@@ -214,21 +237,24 @@
     /* The older homepage script redraws these spots as its own files load. Re-apply ours only when one of
        them has actually been overwritten (no loop on our own changes). */
     const nhl = all.find(d => d.sport === 'nhl');
-    const ids = ['sel-feature-nhl-teams', 'sel-dog-selection', 'sel-dog-detail', 'sel-market'];
+    const ids = ['sel-feature-nhl-teams', 'sel-feature-teams', 'sel-dog-selection', 'sel-dog-detail', 'sel-market'];
     const watch = ids.map(id => document.getElementById(id)).filter(Boolean);
     const obs = new MutationObserver(() => { if (overwritten()) apply(); });
     let mine = {};
     function overwritten() {
       const t = document.getElementById('sel-feature-nhl-teams'), s = document.getElementById('sel-dog-selection'), m = document.getElementById('sel-market');
-      return (mine.feature && t && !t.querySelector('.sel-eng')) || (mine.dog && s && s.textContent !== mine.dog) || (mine.movers && m && m.style.display !== 'none');
+      const ft = document.getElementById('sel-feature-teams');
+      return (mine.nflFeature && ft && !ft.querySelector('.sel-eng')) || (mine.feature && t && !t.querySelector('.sel-eng')) || (mine.dog && s && s.textContent !== mine.dog) || (mine.movers && m && m.style.display !== 'none');
     }
     function apply() {
       obs.disconnect();
       try {
         if (nhl) featureNHL(nhl);
+        const nfl = all.find(d => d.sport === 'nfl'); if (nfl) featureNFL(nfl);
         dogOfDay(all); homeMovers(all);
         const t = document.getElementById('sel-feature-nhl-teams'), s = document.getElementById('sel-dog-selection'), m = document.getElementById('sel-market');
-        mine = { feature: !!(t && t.querySelector('.sel-eng')), dog: s && s.dataset.sel === '1' ? s.textContent : null, movers: !!(m && m.style.display === 'none') };
+        const ft = document.getElementById('sel-feature-teams');
+        mine = { nflFeature: !!(ft && ft.querySelector('.sel-eng')), feature: !!(t && t.querySelector('.sel-eng')), dog: s && s.dataset.sel === '1' ? s.textContent : null, movers: !!(m && m.style.display === 'none') };
       } finally { watch.forEach(n => obs.observe(n, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] })); }
     }
     apply();
