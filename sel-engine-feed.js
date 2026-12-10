@@ -322,5 +322,88 @@
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }
 
-  window.SEL_ENGINE = { load, home, page, propsPage, SPORTS };
+
+
+  /* minimal styling for engine blocks placed inside other pages */
+  function ensureStyle() {
+    if (document.getElementById('sel-eng-style')) return;
+    const st = document.createElement('style'); st.id = 'sel-eng-style';
+    st.textContent = '.sel-eng-scope .sel-section{color:#ffd34c;border-bottom:2px solid #167d85;padding-bottom:4px;margin:14px 0 8px}' +
+      '.sel-eng-scope .sel-note,.sel-eng-scope .sel-muted{color:#9fb6bf;font-size:12px}.sel-eng-scope .sel-list{display:grid;gap:6px}' +
+      '.sel-eng-scope .sel-row{display:grid;gap:3px;padding:10px 70px 10px 10px;border:1px solid #3a597a;border-radius:6px;background:#101e2b;position:relative;color:#f5f8fb}' +
+      '.sel-eng-scope .sel-row span{color:#b6c8d8;font-size:13px}.sel-eng-scope .sel-tier{position:absolute;top:8px;right:10px;font-style:normal;font-weight:900;font-size:11px;color:#101728;background:#ffd34c;border-radius:3px;padding:2px 6px}' +
+      '.sel-eng-scope .sel-game{padding:8px 0}.sel-eng-scope .sel-game h3{margin:0 0 4px;color:#f4f7fb;font-size:16px}.sel-eng-scope .sel-game p{margin:3px 0;font-size:13px}' +
+      '.sel-eng-scope .sel-pick,.sel-eng-scope .sel-play{color:#ffdb69;font-weight:800}.sel-eng-scope .sel-writeup{margin-top:8px;padding:8px 10px;border-left:4px solid #74d9dd;background:#0b1620}' +
+      '.sel-eng-scope .verdict-support{border-color:#3fbf6f}.sel-eng-scope .verdict-caution{border-color:#f0b43a}.sel-eng-scope .verdict-against{border-color:#e0524a}';
+    document.head.append(st);
+  }
+
+  /* ---------- NFL schedule app (nfl-schedule.html): add the engine to game cards, game center and pregame ---------- */
+  const NFL_TEAMS = { 'Arizona Cardinals': 'ARI', 'Atlanta Falcons': 'ATL', 'Baltimore Ravens': 'BAL', 'Buffalo Bills': 'BUF', 'Carolina Panthers': 'CAR',
+    'Chicago Bears': 'CHI', 'Cincinnati Bengals': 'CIN', 'Cleveland Browns': 'CLE', 'Dallas Cowboys': 'DAL', 'Denver Broncos': 'DEN', 'Detroit Lions': 'DET',
+    'Green Bay Packers': 'GB', 'Houston Texans': 'HOU', 'Indianapolis Colts': 'IND', 'Jacksonville Jaguars': 'JAX', 'Kansas City Chiefs': 'KC',
+    'Las Vegas Raiders': 'LV', 'Los Angeles Chargers': 'LAC', 'Los Angeles Rams': 'LA', 'Miami Dolphins': 'MIA', 'Minnesota Vikings': 'MIN',
+    'New England Patriots': 'NE', 'New Orleans Saints': 'NO', 'New York Giants': 'NYG', 'New York Jets': 'NYJ', 'Philadelphia Eagles': 'PHI',
+    'Pittsburgh Steelers': 'PIT', 'San Francisco 49ers': 'SF', 'Seattle Seahawks': 'SEA', 'Tampa Bay Buccaneers': 'TB', 'Tennessee Titans': 'TEN',
+    'Washington Commanders': 'WAS' };
+  const teamCode = name => { name = String(name || '').trim(); if (NFL_TEAMS[name]) return NFL_TEAMS[name]; const k = Object.keys(NFL_TEAMS).find(n => n.endsWith(' ' + name) || name.endsWith(' ' + n.split(' ').pop())); return k ? NFL_TEAMS[k] : null; };
+
+  async function nflSchedule() {
+    const d = await load('nfl');
+    if (!d.feed) return;
+    const byTeams = (a, h) => d.feed.games.find(x => x.away === a && x.home === h) || null;
+    const playsFor = x => [...(d.feed.plays || []), ...(d.feed.early || [])].filter(p => p.game_id === x.game_id);
+    const short = x => 'Engine: ' + x.engine_pick + ' · ' + x.home + ' ' + sgn(x.engine_home_spread) + ' (mkt ' + sgn(x.market_home_spread) + ') · win ' + x.home + ' ' + pct(x.home_win_prob);
+    const seen = {};   // ESPN game id -> engine game, learned from the cards
+    function cardGame(card) {
+      const names = [...card.querySelectorAll('.small-name')].map(n => n.textContent);
+      if (names.length < 2) return null;
+      return byTeams(teamCode(names[0]), teamCode(names[1]));
+    }
+    let selected = null;
+    document.addEventListener('click', ev => { const t = ev.target.closest('[data-game-id]'); if (t && seen[t.dataset.gameId] !== undefined) selected = seen[t.dataset.gameId]; }, true);
+    function panel(x) {
+      ensureStyle(); const box = el('div', 'panel glow sel-eng-nfl sel-eng-scope'); box.style.cssText = 'margin:10px 0;padding:12px;border:1px solid #ffd34c;border-radius:10px;background:#0b1a22;color:#eaf4f6';
+      box.append(el('div', 'panel-head', 'SEL ENGINE · ' + d.feed.engines.games));
+      box.append(gameCard(d, x));
+      const a = el('a', '', 'FULL NFL ENGINE CARD ›'); a.href = pageOf('nfl') + '#' + gameAnchor(x.matchup); a.style.cssText = 'display:block;margin-top:6px;color:#74d9dd;font-weight:800';
+      box.append(a); return box;
+    }
+    function decorate() {
+      document.querySelectorAll('article.score-tile[data-game-id]').forEach(card => {
+        const x = cardGame(card); seen[card.dataset.gameId] = x;
+        if (!x || card.querySelector('.sel-eng-line')) return;
+        const line = el('div', 'sel-eng-line', short(x)); line.style.cssText = 'margin:6px 10px 0;font-size:12px;font-weight:800;color:#ffd34c';
+        const pl = sortPlays(playsFor(x)); if (pl.length) line.textContent += ' · ' + pl[0].tier + ' ' + playLabel(pl[0]);
+        const w = d.writeupFor(x.matchup); if (w && w.verdict) line.textContent += ' · research ' + w.verdict;
+        const foot = card.querySelector('.tile-footer'); foot ? foot.before(line) : card.append(line);
+      });
+      for (const id of ['gameDetail', 'pregameContent']) {
+        const host = document.getElementById(id); if (!host) continue;
+        const old = host.querySelector(':scope > .sel-eng-nfl');
+        if (!selected) { if (old) old.remove(); continue; }
+        if (old && old.dataset.game === selected.game_id) continue;
+        if (old) old.remove();
+        const p = panel(selected); p.dataset.game = selected.game_id;
+        id === 'gameDetail' ? host.append(p) : host.prepend(p);
+      }
+    }
+    let queued = false;
+    const obs = new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; obs.disconnect(); try { decorate(); } finally { obs.observe(document.body, { childList: true, subtree: true }); } }); });
+    document.addEventListener('click', () => setTimeout(() => { obs.disconnect(); try { decorate(); } finally { obs.observe(document.body, { childList: true, subtree: true }); } }, 50));
+    decorate(); obs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  /* ---------- SNIPER page: the pipeline's EARLY picks (engine vs the Tuesday line) ---------- */
+  async function sniper(root) {
+    const d = await load('nfl'); ensureStyle(); root.classList.add('sel-eng-scope');
+    root.replaceChildren(el('h2', 'sel-section', 'SNIPER · ENGINE EARLY PICKS'));
+    if (!d.feed) { root.append(el('p', 'sel-note', 'No current NFL engine card.')); return; }
+    const e = d.feed.early || [];
+    root.append(el('p', 'sel-note', 'Week ' + d.feed.week + ' · ' + d.feed.engines.games + ' · EARLY = engine 4+ points off the Tuesday number, frozen Tuesday and scored on closing-line value.'));
+    if (!e.length) { root.append(el('p', 'sel-note', 'No EARLY picks frozen for this week yet. They post after the Tuesday 11:00 am ET run.')); return; }
+    const t = el('div', 'sel-list'); sortPlays(e).forEach(p => t.append(playRow(p))); root.append(t);
+  }
+
+  window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, sniper, SPORTS };
 })();
