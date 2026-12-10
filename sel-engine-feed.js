@@ -74,6 +74,23 @@
   }
 
   /* ---------- homepage ---------- */
+  function matchupLogos(match, sport) {
+    const box = el('span', 'game-logos');
+    const aliases = { WAS:'WSH', JAC:'JAX', LA:'LAR', OAK:'LV', SD:'LAC' };
+    const nhlAliases = { UTAH:'UTA', MON:'MTL', NJ:'NJD', SJ:'SJS', TB:'TBL', LA:'LAK', WSH:'WSH' };
+    const teams = String(match || '').trim().split(/\s+(?:@|vs\.?|at)\s+/i);
+    if (teams.length !== 2) return box;
+    for (const team of teams) {
+      const code = team.trim().toUpperCase();
+      if (!/^[A-Z]{2,4}$/.test(code)) continue;
+      const img = el('img'); img.alt = code + ' logo'; img.loading = 'lazy';
+      const key = sport === 'nhl' ? (nhlAliases[code] || code) : (aliases[code] || code);
+      img.onerror = () => img.replaceWith(el('b', '', code));
+      img.src = sport === 'nhl' ? 'https://assets.nhle.com/logos/nhl/svg/' + key + '_light.svg' : 'https://a.espncdn.com/i/teamlogos/nfl/500/' + key.toLowerCase() + '.png';
+      box.append(img);
+    }
+    return box;
+  }
   function homeTop5(d) {
     const board = document.getElementById('sel-top-' + d.sport + '-board');
     if (!board) return;
@@ -93,7 +110,7 @@
     rows.slice(0, 5).forEach((r, i) => {
       const a = el('a', 'sel-native-row'); a.href = pageOf(d.sport) + '#' + gameAnchor(r.match);
       const w = d.writeupFor(r.match);
-      a.append(el('span', 'game-rank', i + 1 + '.'), el('span', 'game-logos'), el('span', 'game-match', r.match),
+      a.append(el('span', 'game-rank', i + 1 + '.'), matchupLogos(r.match, d.sport), el('span', 'game-match', r.match),
         el('span', 'game-projection', r.proj + (w && w.verdict ? ' · research ' + w.verdict : '')), el('span', 'game-tier', r.tier));
       box.append(a);
     });
