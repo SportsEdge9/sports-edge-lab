@@ -10,8 +10,8 @@ Effective 2026-12-10. Engine results and ChatGPT write-ups reach the site as dat
 - Probabilities are 0–1 decimals (0.5758 means 57.6%). EV is a decimal (0.0721 means +7.2%). Odds are American.
 
 ## Where it shows today
-- `sel-engine-feed.js` reads the files and fills the homepage NHL spots: NHL Top 5 (`#sel-engine-nhl-board`), the Prop Finder rows (`#sel-engine-props`) and Market Movers (`#sel-engine-movers`). It also builds the full card on `sel-sport.html?sport=nhl`.
-- The old NHL Top 5 board is hidden, not deleted. NFL sections are unchanged.
+- `sel-engine-feed.js` reads the files and fills the homepage spots: NHL Top 5 (`#sel-engine-nhl-board`), NFL Top 5 (`#sel-engine-nfl-board`), the Prop Finder rows (`#sel-engine-props`) and Market Movers (`#sel-engine-movers`). It also builds the full cards on `sel-sport.html?sport=nhl` and `?sport=nfl`.
+- The old NHL and NFL Top 5 boards are hidden, not deleted. Other NFL sections (SNIPER, BIG VERN, Featured Game) are unchanged.
 - Restyle freely, by editing the CSS in `sel-sport.html` or adding CSS for the ids above. Keep the `<script>` tags that load `sel-engine-feed.js`.
 - New sports use the same page: `sel-sport.html?sport=nfl`, `ncaaf`, `nba`, `mlb` or `ncaab`, once their feed exists.
 
@@ -25,6 +25,10 @@ Updated every 30 minutes from 1:25 to 6:55 pm ET. The engines run at 2:00 pm and
 | `games[]` | **every game on the slate**: `matchup`, `away`, `home`, `puck_drop_utc`, `engine_pick` (team), `rating` (Slight Edge / Clear Favourite / Strong Favourite / Mismatch), `stars` (0–3), `projected_total`, `ml_win_prob.away/.home`, `puckline.away/.home` (`line`, `cover_prob`), `probable_goalies` (`confirmed` is always false) |
 | `plays[]` | moneyline and puck line **plays**: `matchup`, `market` (`ml`/`puckline`), `team`, `line`, `price`, `book`, `model_prob`, `market_prob`, `blended_prob`, `ev`, `fair_odds`, `tier` (WAGER/LEAN) |
 | `props[]` | Prop Machine **plays**: `player`, `team`, `market` (sog/points/goals/assists/saves), `line`, `side`, `price`, `book`, `projection`, `model_prob`, `market_prob`, `ev`, `fair_odds`, `tier`, `cautions[]`, `puck_drop_utc` |
+
+## 1b. NFL engine results: `data/sel/nfl/latest.json`
+Schema `SEL_SITE_NFL_V1`. It is updated on each NFL run (Tue, Thu, Sat, Sun, Mon) and shown while that week's games are upcoming.
+`games[]` has: `matchup`, `kickoff_utc`, `engine_pick`, `home_win_prob`, `engine_home_spread` and `market_home_spread` (both from the home team's side, e.g. +3.7 = home team getting 3.7), `engine_total`, `market_total`, `qb`, `qb_flags[]`, `wind_mph`, `dome`. Also `plays[]` (WAGER/LEAN), `early[]` (the week's frozen EARLY/SNIPER picks), `totals_audit[]` (not picks) and `props[]` (same fields as NHL, with `kickoff_utc`).
 
 ## 2. ChatGPT write-ups: `data/sel/nhl/writeups/latest.json`
 Created when the owner pastes ChatGPT's WEBSITE COPY into a **"SEL write-up"** GitHub issue. The issue closes automatically when it's saved. Daily history is in `writeups/YYYY-MM-DD.json`. Schema `SEL_SITE_WRITEUP_V1`:

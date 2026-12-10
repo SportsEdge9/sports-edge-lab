@@ -23,12 +23,14 @@ jobs:
         id: save
         env:
           BODY: ${{ github.event.issue.body }}
-        run: printf '%s' "$BODY" | python scripts/import_writeup.py | tee result.txt
+        run: |
+          printf '%s' "$BODY" | python scripts/import_writeup.py | tee result.txt
+          python scripts/sel_legacy_nhl.py
       - name: Commit
         run: |
           git config user.name "sel-bot"
           git config user.email "sel-bot@users.noreply.github.com"
-          git add data/sel
+          git add data/sel nhl-schedule-data.js nhl-public-reports.json
           if git diff --cached --quiet; then echo "no change"; else
             git commit -m "SEL write-up from issue #${{ github.event.issue.number }}"
             git pull --rebase && git push
