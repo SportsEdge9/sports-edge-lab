@@ -40586,9 +40586,13 @@
        "cover_prob": 0.3608
       }
      },
+     "fairMoneyline": "MTL -136",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4242,
+      "winner": "MTL",
+      "projectedTotal": 6.52,
+      "fairMoneyline": "MTL -136",
       "scope": "S1-R engine output"
      }
     }
@@ -40614,6 +40618,9 @@
     },
     "market": {
      "markets": [],
+     "moneyline": "ANA ML +142 (fanduel) / MTL ML -172 (fanduel)",
+     "puckLine": "ANA +1.5 -168 (fanduel) / MTL -1.5 +136 (fanduel)",
+     "total": "Over 6.5 -140 (fanduel) / Under 6.5 +112 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -162 → -170",
@@ -40638,6 +40645,7 @@
      "units": 0,
      "ml": "MTL ML",
      "pl": "ANA +1.5",
+     "bestEdge": "No priced edge · engine pick MTL",
      "reason": "No priced edge today: engine pick shown for direction only.",
      "verdict": "CAUTION"
     },
@@ -40645,17 +40653,112 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "CAUTION",
+     "gameWithinGame": {
+      "advantage": "Montreal benefits from Mike Matheson's return, strengthening its defensive-zone puck movement and transition offense. Anaheim's young forwards remain dangerous in open-ice situations. Anaheim's projected starting goalie differs from the engine's original assumption, creating uncertainty."
+     },
      "verdict": "CAUTION",
-     "matchup": "ENGINE: Strong Favourite \\*\\* | pick MTL | total 6.52 | ML ANA 42% / MTL 58%\n\nVERDICT: CAUTION\n\nMontreal benefits from Mike Matheson's return, strengthening its defensive-zone puck movement and transition offense. Anaheim's young forwards remain dangerous in open-ice situations. Anaheim's projected starting goalie differs from the engine's original assumption, creating uncertainty."
+     "matchup": "Montreal benefits from Mike Matheson's return, strengthening its defensive-zone puck movement and transition offense. Anaheim's young forwards remain dangerous in open-ice situations. Anaheim's projected starting goalie differs from the engine's original assumption, creating uncertainty."
     },
     "ice": {
-     "props": [
-      "LEAN: L. Hutson (MTL) OVER 1.5 sog -130 · proj 2.0 · engine 59.3% / market 56.4% · EV +4.8%",
-      "LEAN: J. Evans (MTL) OVER 0.5 points +185 · proj 0.54 · engine 36.5% / market 31.0% · EV +3.9%",
-      "LEAN: C. Caufield (MTL) UNDER 1.5 points -240 · proj 0.76 · engine 73.3% / market 67.7% · EV +3.9%",
-      "LEAN: J. Evans (MTL) OVER 0.5 assists +340 · proj 0.35 · engine 23.6% / market 18.7% · EV +3.7%",
-      "LEAN: S. Solberg (ANA) OVER 0.5 points +175 · proj 0.5 · engine 37.4% / market 32.3% · EV +2.9%",
-      "LEAN: N. Suzuki (MTL) OVER 2.5 sog +120 · proj 2.0 · engine 46.7% / market 44.0% · EV +2.6%"
+     "topProps": [
+      "LEAN: L. Hutson (MTL) OVER 1.5 Shots on goal -130 · EV +4.8%",
+      "LEAN: J. Evans (MTL) OVER 0.5 Points +185 · EV +3.9%",
+      "LEAN: C. Caufield (MTL) UNDER 1.5 Points -240 · EV +3.9%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "L. Hutson",
+       "playerId": "8483457",
+       "team": "MTL",
+       "market": "Shots on goal",
+       "selection": "OVER 1.5",
+       "price": "-130 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "59.3%",
+       "marketProbability": "56.4%",
+       "ev": "+4.8%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": "SUPPORT | #17 | L. Hutson (MTL) Shots on Goal OVER 1.5 -130 fanduel | proj 2 | engine 59% / mkt 56% | EV +4.8% | Recent shot production and offensive blue-line deployment support the threshold."
+      },
+      {
+       "playerName": "J. Evans",
+       "playerId": "8478133",
+       "team": "MTL",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+185 (draftkings)",
+       "projection": 0.54,
+       "engineProbability": "36.5%",
+       "marketProbability": "31.0%",
+       "ev": "+3.9%",
+       "tier": "LEAN",
+       "cautions": "engine 47% vs market 31%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "C. Caufield",
+       "playerId": "8481540",
+       "team": "MTL",
+       "market": "Points",
+       "selection": "UNDER 1.5",
+       "price": "-240 (draftkings)",
+       "projection": 0.76,
+       "engineProbability": "73.3%",
+       "marketProbability": "67.7%",
+       "ev": "+3.9%",
+       "tier": "LEAN",
+       "cautions": "engine 84% vs market 68%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Evans",
+       "playerId": "8478133",
+       "team": "MTL",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+340 (draftkings)",
+       "projection": 0.35,
+       "engineProbability": "23.6%",
+       "marketProbability": "18.7%",
+       "ev": "+3.7%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "S. Solberg",
+       "playerId": "8484859",
+       "team": "ANA",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+175 (draftkings)",
+       "projection": 0.5,
+       "engineProbability": "37.4%",
+       "marketProbability": "32.3%",
+       "ev": "+2.9%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "N. Suzuki",
+       "playerId": "8480018",
+       "team": "MTL",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+120 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "46.7%",
+       "marketProbability": "44.0%",
+       "ev": "+2.6%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
      ]
     }
    },
@@ -40709,9 +40812,13 @@
        "cover_prob": 0.3352
       }
      },
+     "fairMoneyline": "OTT -122",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4498,
+      "winner": "OTT",
+      "projectedTotal": 6.44,
+      "fairMoneyline": "OTT -122",
       "scope": "S1-R engine output"
      }
     }
@@ -40737,6 +40844,9 @@
     },
     "market": {
      "markets": [],
+     "moneyline": "VGK ML +112 (fanduel) / OTT ML -134 (fanduel)",
+     "puckLine": "VGK +1.5 -245 (fanduel) / OTT -1.5 +194 (fanduel)",
+     "total": "Over 5.5 -115 (fanduel) / Under 5.5 -105 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -120 → -130",
@@ -40761,6 +40871,7 @@
      "units": 0,
      "ml": "OTT ML",
      "pl": "VGK +1.5",
+     "bestEdge": "No priced edge · engine pick OTT",
      "reason": "No priced edge today: engine pick shown for direction only.",
      "verdict": "AGAINST"
     },
@@ -40768,8 +40879,12 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "AGAINST",
+     "gameWithinGame": {
+      "advantage": "Ottawa's home-ice deployment and goaltending provide a credible winning pathway. Vegas possesses considerable offensive depth and enters in strong form. Carter Hart is confirmed instead of the engine's projected Adin Hill, making the original goalie input stale."
+     },
      "verdict": "AGAINST",
-     "matchup": "ENGINE: Clear Favourite \\* | pick OTT | total 6.44 | ML VGK 45% / OTT 55%\n\nVERDICT: AGAINST\n\nOttawa's home-ice deployment and goaltending provide a credible winning pathway. Vegas possesses considerable offensive depth and enters in strong form. Carter Hart is confirmed instead of the engine's projected Adin Hill, making the original goalie input stale."
+     "matchup": "Ottawa's home-ice deployment and goaltending provide a credible winning pathway. Vegas possesses considerable offensive depth and enters in strong form. Carter Hart is confirmed instead of the engine's projected Adin Hill, making the original goalie input stale."
     }
    },
    "report": "VGK at OTT — S1-R pick OTT · Clear Favourite ★ · win VGK 45.0% / OTT 55.0% · projected total 6.44.\n\nResearch (AGAINST):\nENGINE: Clear Favourite \\* | pick OTT | total 6.44 | ML VGK 45% / OTT 55%\n\nVERDICT: AGAINST\n\nOttawa's home-ice deployment and goaltending provide a credible winning pathway. Vegas possesses considerable offensive depth and enters in strong form. Carter Hart is confirmed instead of the engine's projected Adin Hill, making the original goalie input stale."
@@ -40822,9 +40937,13 @@
        "cover_prob": 0.5831
       }
      },
+     "fairMoneyline": "WSH -169",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.6289,
+      "winner": "WSH",
+      "projectedTotal": 6.7,
+      "fairMoneyline": "WSH -169",
       "scope": "S1-R engine output"
      }
     }
@@ -40850,6 +40969,9 @@
     },
     "market": {
      "markets": [],
+     "moneyline": "WSH ML -194 (fanduel) / SEA ML +160 (fanduel)",
+     "puckLine": "WSH -1.5 +128 (fanduel) / SEA +1.5 -158 (fanduel)",
+     "total": "Over 6.5 -128 (fanduel) / Under 6.5 +104 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: +140 → +160",
@@ -40874,6 +40996,7 @@
      "units": 0,
      "ml": "WSH ML",
      "pl": "SEA +1.5",
+     "bestEdge": "No priced edge · engine pick WSH",
      "reason": "No priced edge today: engine pick shown for direction only.",
      "verdict": "CAUTION"
     },
@@ -40881,17 +41004,112 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "CAUTION",
+     "gameWithinGame": {
+      "advantage": "BOWMAN'S BEST FEATURED GAME Washington enters Seattle with advantages in offensive production, shot generation and special teams. The Capitals' forward depth and strong power play present significant challenges for a Kraken team struggling with defensive-zone pressure and penalty killing. Seattle's best opportunity is to exploit Washington's inconsistent defensive coverage through transition offense. Research supports Washington's winning direction, but the final verdict remains CAUTION until Seattle's starting goaltender is confirmed."
+     },
      "verdict": "CAUTION",
-     "matchup": "BOWMAN'S BEST FEATURED GAME\n\nENGINE: Mismatch \\*\\*\\* | pick WSH | total 6.7 | ML WSH 63% / SEA 37%\n\nVERDICT: CAUTION\n\nWashington enters Seattle with advantages in offensive production, shot generation and special teams. The Capitals' forward depth and strong power play present significant challenges for a Kraken team struggling with defensive-zone pressure and penalty killing. Seattle's best opportunity is to exploit Washington's inconsistent defensive coverage through transition offense. Research supports Washington's winning direction, but the final verdict remains CAUTION until Seattle's starting goaltender is confirmed."
+     "matchup": "BOWMAN'S BEST FEATURED GAME Washington enters Seattle with advantages in offensive production, shot generation and special teams. The Capitals' forward depth and strong power play present significant challenges for a Kraken team struggling with defensive-zone pressure and penalty killing. Seattle's best opportunity is to exploit Washington's inconsistent defensive coverage through transition offense. Research supports Washington's winning direction, but the final verdict remains CAUTION until Seattle's starting goaltender is confirmed."
     },
     "ice": {
-     "props": [
-      "WAGER: B. Montour (SEA) UNDER 2.5 sog -145 · proj 1.0 · engine 62.7% / market 58.0% · EV +6.0%",
-      "LEAN: B. Jenner (WSH) OVER 1.5 sog -140 · proj 2.0 · engine 61.7% / market 59.2% · EV +5.7%",
-      "LEAN: A. Protas (WSH) OVER 1.5 sog -130 · proj 2.0 · engine 59.5% / market 57.8% · EV +5.2%",
-      "LEAN: J. Daccord (SEA) OVER 24.5 saves -112 · proj 27.3 · engine 54.7% / market 49.3% · EV +3.5%",
-      "LEAN: B. McMann (SEA) UNDER 2.5 sog -128 · proj 2.0 · engine 57.9% / market 53.4% · EV +3.2%",
-      "LEAN: M. Roy (WSH) OVER 0.5 points +185 · proj 0.48 · engine 36.1% / market 31.2% · EV +2.9%"
+     "topProps": [
+      "WAGER: B. Montour (SEA) UNDER 2.5 Shots on goal -145 · EV +6.0%",
+      "LEAN: B. Jenner (WSH) OVER 1.5 Shots on goal -140 · EV +5.7%",
+      "LEAN: A. Protas (WSH) OVER 1.5 Shots on goal -130 · EV +5.2%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "B. Montour",
+       "playerId": "8477986",
+       "team": "SEA",
+       "market": "Shots on goal",
+       "selection": "UNDER 2.5",
+       "price": "-145 (draftkings)",
+       "projection": 1.0,
+       "engineProbability": "62.7%",
+       "marketProbability": "58.0%",
+       "ev": "+6.0%",
+       "tier": "WAGER",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "B. Jenner",
+       "playerId": "8476432",
+       "team": "WSH",
+       "market": "Shots on goal",
+       "selection": "OVER 1.5",
+       "price": "-140 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "61.7%",
+       "marketProbability": "59.2%",
+       "ev": "+5.7%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": "SUPPORT | #13 | B. Jenner (WSH) Shots on Goal OVER 1.5 -140 fanduel | proj 2 | engine 62% / mkt 59% | EV +5.7% | Recent shot production and Seattle's weak shot suppression support the threshold."
+      },
+      {
+       "playerName": "A. Protas",
+       "playerId": "8481656",
+       "team": "WSH",
+       "market": "Shots on goal",
+       "selection": "OVER 1.5",
+       "price": "-130 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "59.5%",
+       "marketProbability": "57.8%",
+       "ev": "+5.2%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Daccord",
+       "playerId": "8478916",
+       "team": "SEA",
+       "market": "Saves",
+       "selection": "OVER 24.5",
+       "price": "-112 (fanduel)",
+       "projection": 27.3,
+       "engineProbability": "54.7%",
+       "marketProbability": "49.3%",
+       "ev": "+3.5%",
+       "tier": "LEAN",
+       "cautions": "engine 65% vs market 49%: check news/role; goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "B. McMann",
+       "playerId": "8482259",
+       "team": "SEA",
+       "market": "Shots on goal",
+       "selection": "UNDER 2.5",
+       "price": "-128 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "57.9%",
+       "marketProbability": "53.4%",
+       "ev": "+3.2%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "M. Roy",
+       "playerId": "8478911",
+       "team": "WSH",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+185 (draftkings)",
+       "projection": 0.48,
+       "engineProbability": "36.1%",
+       "marketProbability": "31.2%",
+       "ev": "+2.9%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
      ]
     }
    },
@@ -40945,9 +41163,13 @@
        "cover_prob": 0.3543
       }
      },
+     "fairMoneyline": "UTA -132",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4316,
+      "winner": "UTA",
+      "projectedTotal": 6.55,
+      "fairMoneyline": "UTA -132",
       "scope": "S1-R engine output"
      }
     }
@@ -40973,6 +41195,9 @@
     },
     "market": {
      "markets": [],
+     "moneyline": "STL ML +122 (fanduel) / UTA ML -146 (fanduel)",
+     "puckLine": "STL +1.5 -215 (fanduel) / UTA -1.5 +172 (fanduel)",
+     "total": "Over 6.5 -102 (fanduel) / Under 6.5 -120 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -148 → -142",
@@ -40997,6 +41222,7 @@
      "units": 0,
      "ml": "UTA ML",
      "pl": "STL +1.5",
+     "bestEdge": "No priced edge · engine pick UTA",
      "reason": "No priced edge today: engine pick shown for direction only.",
      "verdict": "AGAINST"
     },
@@ -41004,13 +41230,51 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "AGAINST",
+     "gameWithinGame": {
+      "advantage": "Utah's skating speed and transition offense provide a potential advantage against St. Louis. However, Joel Hofer's strong recent performances and Utah's offensive struggles create significant concerns. Utah's projected goalie differs from the engine input, while defensive personnel changes add uncertainty."
+     },
      "verdict": "AGAINST",
-     "matchup": "ENGINE: Clear Favourite \\* | pick UTA | total 6.55 | ML STL 43% / UTA 57%\n\nVERDICT: AGAINST\n\nUtah's skating speed and transition offense provide a potential advantage against St. Louis. However, Joel Hofer's strong recent performances and Utah's offensive struggles create significant concerns. Utah's projected goalie differs from the engine input, while defensive personnel changes add uncertainty."
+     "matchup": "Utah's skating speed and transition offense provide a potential advantage against St. Louis. However, Joel Hofer's strong recent performances and Utah's offensive struggles create significant concerns. Utah's projected goalie differs from the engine input, while defensive personnel changes add uncertainty."
     },
     "ice": {
-     "props": [
-      "LEAN: J. Barron (STL) OVER 0.5 assists +390 · proj 0.27 · engine 21.5% / market 18.7% · EV +5.5%",
-      "LEAN: A. Lee (UTA) OVER 0.5 points +135 · proj 0.63 · engine 43.6% / market 38.8% · EV +2.5%"
+     "topProps": [
+      "LEAN: J. Barron (STL) OVER 0.5 Assists +390 · EV +5.5%",
+      "LEAN: A. Lee (UTA) OVER 0.5 Points +135 · EV +2.5%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "J. Barron",
+       "playerId": "8482111",
+       "team": "STL",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+390 (fanduel)",
+       "projection": 0.27,
+       "engineProbability": "21.5%",
+       "marketProbability": "18.7%",
+       "ev": "+5.5%",
+       "tier": "LEAN",
+       "cautions": "one-sided market; fair price estimated; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "A. Lee",
+       "playerId": "8475314",
+       "team": "UTA",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+135 (draftkings)",
+       "projection": 0.63,
+       "engineProbability": "43.6%",
+       "marketProbability": "38.8%",
+       "ev": "+2.5%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
      ]
     }
    },
@@ -41064,9 +41328,13 @@
        "cover_prob": 0.3265
       }
      },
+     "fairMoneyline": "FLA -117",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4614,
+      "winner": "FLA",
+      "projectedTotal": 6.55,
+      "fairMoneyline": "FLA -117",
       "scope": "S1-R engine output"
      }
     },
@@ -41145,6 +41413,9 @@
        "executable": false
       }
      ],
+     "moneyline": "PIT ML +168 (fanduel) / FLA ML -205 (fanduel)",
+     "puckLine": "PIT +1.5 -150 (fanduel) / FLA -1.5 +122 (fanduel)",
+     "total": "Over 6.5 -108 (fanduel) / Under 6.5 -112 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -185 → -198",
@@ -41169,6 +41440,7 @@
      "units": 0,
      "ml": "FLA ML",
      "pl": "PIT +1.5",
+     "bestEdge": "LEAN: PIT ML +168",
      "reason": "LEAN: PIT ML +168 (fanduel) · engine 46.1% / market 36.0% · EV +10.1%; LEAN: PIT +1.5 -142 (draftkings) · engine 67.3% / market 56.7% · EV +5.7%",
      "verdict": "AGAINST"
     },
@@ -41176,15 +41448,82 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "AGAINST",
+     "gameWithinGame": {
+      "advantage": "Florida's forechecking, offensive depth and returning personnel create a difficult defensive matchup for Pittsburgh. Sidney Crosby's playmaking provides Pittsburgh with an upset pathway. Arturs Silovs is confirmed instead of the engine's projected Sergei Murashov, affecting the original game and puck-line assessments."
+     },
      "verdict": "AGAINST",
-     "matchup": "ENGINE: Slight Edge | pick FLA | total 6.55 | ML PIT 46% / FLA 54%\n\nVERDICT: AGAINST\n\nFlorida's forechecking, offensive depth and returning personnel create a difficult defensive matchup for Pittsburgh. Sidney Crosby's playmaking provides Pittsburgh with an upset pathway. Arturs Silovs is confirmed instead of the engine's projected Sergei Murashov, affecting the original game and puck-line assessments."
+     "matchup": "Florida's forechecking, offensive depth and returning personnel create a difficult defensive matchup for Pittsburgh. Sidney Crosby's playmaking provides Pittsburgh with an upset pathway. Arturs Silovs is confirmed instead of the engine's projected Sergei Murashov, affecting the original game and puck-line assessments."
     },
     "ice": {
-     "props": [
-      "LEAN: S. Bennett (FLA) OVER 0.5 points -113 · proj 0.8 · engine 55.6% / market 51.6% · EV +4.8%",
-      "LEAN: B. Marchand (FLA) OVER 0.5 assists +215 · proj 0.5 · engine 33.2% / market 27.6% · EV +4.6%",
-      "LEAN: M. Tkachuk (FLA) OVER 0.5 assists -138 · proj 0.84 · engine 59.5% / market 58.7% · EV +2.6%",
-      "LEAN: B. Rust (PIT) UNDER 1.5 sog +136 · proj 1.0 · engine 43.4% / market 39.6% · EV +2.5%"
+     "topProps": [
+      "LEAN: S. Bennett (FLA) OVER 0.5 Points -113 · EV +4.8%",
+      "LEAN: B. Marchand (FLA) OVER 0.5 Assists +215 · EV +4.6%",
+      "LEAN: M. Tkachuk (FLA) OVER 0.5 Assists -138 · EV +2.6%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "S. Bennett",
+       "playerId": "8477935",
+       "team": "FLA",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "-113 (fanduel)",
+       "projection": 0.8,
+       "engineProbability": "55.6%",
+       "marketProbability": "51.6%",
+       "ev": "+4.8%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "B. Marchand",
+       "playerId": "8473419",
+       "team": "FLA",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+215 (draftkings)",
+       "projection": 0.5,
+       "engineProbability": "33.2%",
+       "marketProbability": "27.6%",
+       "ev": "+4.6%",
+       "tier": "LEAN",
+       "cautions": "engine 44% vs market 28%: check news/role; opposing goalie not confirmed",
+       "research": "SUPPORT | #19 | B. Marchand (FLA) Assists OVER 0.5 +215 draftkings | proj 0.5 | engine 33% / mkt 28% | EV +4.6% | Florida's offensive depth and finishing talent provide a credible assist pathway."
+      },
+      {
+       "playerName": "M. Tkachuk",
+       "playerId": "8479314",
+       "team": "FLA",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "-138 (fanduel)",
+       "projection": 0.84,
+       "engineProbability": "59.5%",
+       "marketProbability": "58.7%",
+       "ev": "+2.6%",
+       "tier": "LEAN",
+       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "B. Rust",
+       "playerId": "8475810",
+       "team": "PIT",
+       "market": "Shots on goal",
+       "selection": "UNDER 1.5",
+       "price": "+136 (fanduel)",
+       "projection": 1.0,
+       "engineProbability": "43.4%",
+       "marketProbability": "39.6%",
+       "ev": "+2.5%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed; line moved against this side",
+       "research": "SUPPORT | #35 | B. Rust (PIT) Shots on Goal UNDER 1.5 +136 fanduel | proj 1 | engine 43% / mkt 40% | EV +2.5% | Recent low shot volume supports the under, although offensive deployment remains a risk."
+      }
      ]
     }
    },
@@ -41238,9 +41577,13 @@
        "cover_prob": 0.3498
       }
      },
+     "fairMoneyline": "WPG -129",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4365,
+      "winner": "WPG",
+      "projectedTotal": 6.56,
+      "fairMoneyline": "WPG -129",
       "scope": "S1-R engine output"
      }
     },
@@ -41319,6 +41662,9 @@
        "executable": false
       }
      ],
+     "moneyline": "CHI ML +184 (fanduel) / WPG ML -225 (fanduel)",
+     "puckLine": "CHI +1.5 -140 (fanduel) / WPG -1.5 +112 (fanduel)",
+     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -245 → -225",
@@ -41343,6 +41689,7 @@
      "units": 0,
      "ml": "WPG ML",
      "pl": "CHI +1.5",
+     "bestEdge": "LEAN: CHI ML +185",
      "reason": "LEAN: CHI ML +185 (draftkings) · engine 43.6% / market 33.7% · EV +10.2%; LEAN: CHI +1.5 -135 (draftkings) · engine 65.0% / market 55.2% · EV +4.7%",
      "verdict": "AGAINST"
     },
@@ -41350,14 +41697,67 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "AGAINST",
+     "gameWithinGame": {
+      "advantage": "Chicago's offensive struggles support Winnipeg's winning direction. Winnipeg's improved goaltending stability could help it establish territorial control. However, changes to the original starting-goalie projections and Chicago's personnel concerns undermine the engine's value plays."
+     },
      "verdict": "AGAINST",
-     "matchup": "ENGINE: Clear Favourite \\* | pick WPG | total 6.56 | ML CHI 44% / WPG 56%\n\nVERDICT: AGAINST\n\nChicago's offensive struggles support Winnipeg's winning direction. Winnipeg's improved goaltending stability could help it establish territorial control. However, changes to the original starting-goalie projections and Chicago's personnel concerns undermine the engine's value plays."
+     "matchup": "Chicago's offensive struggles support Winnipeg's winning direction. Winnipeg's improved goaltending stability could help it establish territorial control. However, changes to the original starting-goalie projections and Chicago's personnel concerns undermine the engine's value plays."
     },
     "ice": {
-     "props": [
-      "WAGER: D. Samberg (WPG) OVER 0.5 points +205 · proj 0.58 · engine 37.1% / market 28.6% · EV +13.3%",
-      "LEAN: D. Samberg (WPG) OVER 0.5 assists +250 · proj 0.47 · engine 30.4% / market 24.6% · EV +6.3%",
-      "LEAN: A. Lowry (WPG) OVER 0.5 points +165 · proj 0.56 · engine 38.8% / market 33.4% · EV +2.8%"
+     "topProps": [
+      "WAGER: D. Samberg (WPG) OVER 0.5 Points +205 · EV +13.3%",
+      "LEAN: D. Samberg (WPG) OVER 0.5 Assists +250 · EV +6.3%",
+      "LEAN: A. Lowry (WPG) OVER 0.5 Points +165 · EV +2.8%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "D. Samberg",
+       "playerId": "8480049",
+       "team": "WPG",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+205 (draftkings)",
+       "projection": 0.58,
+       "engineProbability": "37.1%",
+       "marketProbability": "28.6%",
+       "ev": "+13.3%",
+       "tier": "WAGER",
+       "cautions": "engine 53% vs market 29%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "D. Samberg",
+       "playerId": "8480049",
+       "team": "WPG",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+250 (draftkings)",
+       "projection": 0.47,
+       "engineProbability": "30.4%",
+       "marketProbability": "24.6%",
+       "ev": "+6.3%",
+       "tier": "LEAN",
+       "cautions": "engine 41% vs market 25%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "A. Lowry",
+       "playerId": "8476392",
+       "team": "WPG",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+165 (draftkings)",
+       "projection": 0.56,
+       "engineProbability": "38.8%",
+       "marketProbability": "33.4%",
+       "ev": "+2.8%",
+       "tier": "LEAN",
+       "cautions": "engine 49% vs market 33%: check news/role; opposing goalie not confirmed",
+       "research": null
+      }
      ]
     }
    },
@@ -41411,9 +41811,13 @@
        "cover_prob": 0.3109
       }
      },
+     "fairMoneyline": "NYI -108",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4808,
+      "winner": "NYI",
+      "projectedTotal": 6.68,
+      "fairMoneyline": "NYI -108",
       "scope": "S1-R engine output"
      }
     },
@@ -41468,6 +41872,9 @@
        "executable": false
       }
      ],
+     "moneyline": "CGY ML +150 (fanduel) / NYI ML -182 (fanduel)",
+     "puckLine": "CGY +1.5 -176 (fanduel) / NYI -1.5 +142 (fanduel)",
+     "total": "Over 5.5 -134 (fanduel) / Under 5.5 +110 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -180 → -180",
@@ -41492,6 +41899,7 @@
      "units": 0,
      "ml": "NYI ML",
      "pl": "CGY +1.5",
+     "bestEdge": "LEAN: CGY ML +150",
      "reason": "LEAN: CGY ML +150 (draftkings) · engine 48.1% / market 38.3% · EV +8.0%",
      "verdict": "CAUTION"
     },
@@ -41499,13 +41907,51 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "CAUTION",
+     "gameWithinGame": {
+      "advantage": "Ilya Sorokin provides the Islanders with a potential goaltending advantage. Calgary could exploit New York's depleted defensive personnel and create additional scoring opportunities. Both engine goalies are confirmed, but the Islanders' injuries make this a competitive matchup."
+     },
      "verdict": "CAUTION",
-     "matchup": "ENGINE: Slight Edge | pick NYI | total 6.68 | ML CGY 48% / NYI 52%\n\nVERDICT: CAUTION\n\nIlya Sorokin provides the Islanders with a potential goaltending advantage. Calgary could exploit New York's depleted defensive personnel and create additional scoring opportunities. Both engine goalies are confirmed, but the Islanders' injuries make this a competitive matchup."
+     "matchup": "Ilya Sorokin provides the Islanders with a potential goaltending advantage. Calgary could exploit New York's depleted defensive personnel and create additional scoring opportunities. Both engine goalies are confirmed, but the Islanders' injuries make this a competitive matchup."
     },
     "ice": {
-     "props": [
-      "LEAN: M. Frost (CGY) UNDER 0.5 points -125 · proj 0.39 · engine 57.0% / market 52.2% · EV +2.6%",
-      "LEAN: S. Holmstrom (NYI) OVER 1.5 sog +110 · proj 2.0 · engine 48.6% / market 44.0% · EV +2.0%"
+     "topProps": [
+      "LEAN: M. Frost (CGY) UNDER 0.5 Points -125 · EV +2.6%",
+      "LEAN: S. Holmstrom (NYI) OVER 1.5 Shots on goal +110 · EV +2.0%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "M. Frost",
+       "playerId": "8480028",
+       "team": "CGY",
+       "market": "Points",
+       "selection": "UNDER 0.5",
+       "price": "-125 (draftkings)",
+       "projection": 0.39,
+       "engineProbability": "57.0%",
+       "marketProbability": "52.2%",
+       "ev": "+2.6%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "S. Holmstrom",
+       "playerId": "8481601",
+       "team": "NYI",
+       "market": "Shots on goal",
+       "selection": "OVER 1.5",
+       "price": "+110 (draftkings)",
+       "projection": 2.0,
+       "engineProbability": "48.6%",
+       "marketProbability": "44.0%",
+       "ev": "+2.0%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
      ]
     }
    },
@@ -41559,9 +42005,13 @@
        "cover_prob": 0.6067
       }
      },
+     "fairMoneyline": "NSH -154",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.6058,
+      "winner": "NSH",
+      "projectedTotal": 6.69,
+      "fairMoneyline": "NSH -154",
       "scope": "S1-R engine output"
      }
     },
@@ -41640,6 +42090,9 @@
        "executable": false
       }
      ],
+     "moneyline": "NSH ML -285 (fanduel) / VAN ML +230 (fanduel)",
+     "puckLine": "NSH -1.5 -110 (fanduel) / VAN +1.5 -110 (fanduel)",
+     "total": "Over 6.5 -106 (fanduel) / Under 6.5 -114 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: +170 → +230",
@@ -41664,6 +42117,7 @@
      "units": 0,
      "ml": "NSH ML",
      "pl": "VAN +1.5",
+     "bestEdge": "LEAN: VAN ML +230",
      "reason": "LEAN: VAN ML +230 (draftkings) · engine 39.4% / market 29.0% · EV +13.0%; LEAN: VAN +1.5 -110 (draftkings) · engine 60.7% / market 50.0% · EV +5.6%",
      "verdict": "CAUTION"
     },
@@ -41671,14 +42125,67 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "CAUTION",
+     "gameWithinGame": {
+      "advantage": "Nashville's established offensive personnel present challenges for Vancouver's struggling defensive structure and goaltending. Nashville's own inconsistent recent form creates uncertainty regarding its ability to win comfortably. Starting-goalie confirmation remains important."
+     },
      "verdict": "CAUTION",
-     "matchup": "ENGINE: Strong Favourite \\*\\* | pick NSH | total 6.69 | ML NSH 61% / VAN 39%\n\nVERDICT: CAUTION\n\nNashville's established offensive personnel present challenges for Vancouver's struggling defensive structure and goaltending. Nashville's own inconsistent recent form creates uncertainty regarding its ability to win comfortably. Starting-goalie confirmation remains important."
+     "matchup": "Nashville's established offensive personnel present challenges for Vancouver's struggling defensive structure and goaltending. Nashville's own inconsistent recent form creates uncertainty regarding its ability to win comfortably. Starting-goalie confirmation remains important."
     },
     "ice": {
-     "props": [
-      "WAGER: B. Skjei (NSH) OVER 0.5 points +190 · proj 0.57 · engine 38.0% / market 30.5% · EV +10.2%",
-      "LEAN: B. Skjei (NSH) OVER 0.5 assists +240 · proj 0.49 · engine 31.5% / market 25.6% · EV +7.0%",
-      "LEAN: L. Ohgren (VAN) UNDER 2.5 sog -165 · proj 2.0 · engine 64.0% / market 60.8% · EV +2.8%"
+     "topProps": [
+      "WAGER: B. Skjei (NSH) OVER 0.5 Points +190 · EV +10.2%",
+      "LEAN: B. Skjei (NSH) OVER 0.5 Assists +240 · EV +7.0%",
+      "LEAN: L. Ohgren (VAN) UNDER 2.5 Shots on goal -165 · EV +2.8%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "B. Skjei",
+       "playerId": "8476869",
+       "team": "NSH",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+190 (draftkings)",
+       "projection": 0.57,
+       "engineProbability": "38.0%",
+       "marketProbability": "30.5%",
+       "ev": "+10.2%",
+       "tier": "WAGER",
+       "cautions": "engine 52% vs market 30%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "B. Skjei",
+       "playerId": "8476869",
+       "team": "NSH",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+240 (draftkings)",
+       "projection": 0.49,
+       "engineProbability": "31.5%",
+       "marketProbability": "25.6%",
+       "ev": "+7.0%",
+       "tier": "LEAN",
+       "cautions": "engine 42% vs market 26%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "L. Ohgren",
+       "playerId": "8483499",
+       "team": "VAN",
+       "market": "Shots on goal",
+       "selection": "UNDER 2.5",
+       "price": "-165 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "64.0%",
+       "marketProbability": "60.8%",
+       "ev": "+2.8%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
      ]
     }
    },
@@ -41732,9 +42239,13 @@
        "cover_prob": 0.3718
       }
      },
+     "fairMoneyline": "TBL -142",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.4139,
+      "winner": "TBL",
+      "projectedTotal": 6.58,
+      "fairMoneyline": "TBL -142",
       "scope": "S1-R engine output"
      }
     }
@@ -41760,6 +42271,9 @@
     },
     "market": {
      "markets": [],
+     "moneyline": "BOS ML +138 (fanduel) / TBL ML -166 (fanduel)",
+     "puckLine": "BOS +1.5 -178 (fanduel) / TBL -1.5 +144 (fanduel)",
+     "total": "Over 5.5 -124 (fanduel) / Under 5.5 +102 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -166 → -166",
@@ -41784,6 +42298,7 @@
      "units": 0,
      "ml": "TBL ML",
      "pl": "BOS +1.5",
+     "bestEdge": "No priced edge · engine pick TBL",
      "reason": "No priced edge today: engine pick shown for direction only.",
      "verdict": "AGAINST"
     },
@@ -41791,12 +42306,35 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "AGAINST",
+     "gameWithinGame": {
+      "advantage": "Boston's missing offensive personnel reduce its scoring potential, supporting Tampa Bay's winning direction. However, Tampa Bay is dealing with significant offensive injuries of its own. Michael DiPietro's confirmed start instead of Jeremy Swayman makes the original engine goalie input stale."
+     },
      "verdict": "AGAINST",
-     "matchup": "ENGINE: Strong Favourite \\*\\* | pick TBL | total 6.58 | ML BOS 41% / TBL 59%\n\nVERDICT: AGAINST\n\nBoston's missing offensive personnel reduce its scoring potential, supporting Tampa Bay's winning direction. However, Tampa Bay is dealing with significant offensive injuries of its own. Michael DiPietro's confirmed start instead of Jeremy Swayman makes the original engine goalie input stale."
+     "matchup": "Boston's missing offensive personnel reduce its scoring potential, supporting Tampa Bay's winning direction. However, Tampa Bay is dealing with significant offensive injuries of its own. Michael DiPietro's confirmed start instead of Jeremy Swayman makes the original engine goalie input stale."
     },
     "ice": {
-     "props": [
-      "LEAN: C. Mittelstadt (BOS) UNDER 0.5 assists -215 · proj 0.16 · engine 71.7% / market 65.4% · EV +5.0%"
+     "topProps": [
+      "LEAN: C. Mittelstadt (BOS) UNDER 0.5 Assists -215 · EV +5.0%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "C. Mittelstadt",
+       "playerId": "8479999",
+       "team": "BOS",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-215 (draftkings)",
+       "projection": 0.16,
+       "engineProbability": "71.7%",
+       "marketProbability": "65.4%",
+       "ev": "+5.0%",
+       "tier": "LEAN",
+       "cautions": "engine 83% vs market 65%: check news/role; opposing goalie not confirmed",
+       "research": null
+      }
      ]
     }
    },
@@ -41850,9 +42388,13 @@
        "cover_prob": 0.6736
       }
      },
+     "fairMoneyline": "MIN -117",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.5396,
+      "winner": "MIN",
+      "projectedTotal": 6.49,
+      "fairMoneyline": "MIN -117",
       "scope": "S1-R engine output"
      }
     }
@@ -41878,6 +42420,9 @@
     },
     "market": {
      "markets": [],
+     "moneyline": "MIN ML -140 (fanduel) / CBJ ML +116 (fanduel)",
+     "puckLine": "MIN -1.5 +180 (fanduel) / CBJ +1.5 -225 (fanduel)",
+     "total": "Over 5.5 -120 (fanduel) / Under 5.5 -102 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: +136 → +120",
@@ -41902,6 +42447,7 @@
      "units": 0,
      "ml": "MIN ML",
      "pl": "CBJ +1.5",
+     "bestEdge": "No priced edge · engine pick MIN",
      "reason": "No priced edge today: engine pick shown for direction only.",
      "verdict": "AGAINST"
     },
@@ -41909,12 +42455,35 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "AGAINST",
+     "gameWithinGame": {
+      "advantage": "Minnesota's offensive talent and defensive structure provide a credible road-winning pathway. Columbus enters in strong form, with Jet Greaves delivering encouraging recent performances. Both confirmed starting goalies differ from the engine's original projections."
+     },
      "verdict": "AGAINST",
-     "matchup": "ENGINE: Slight Edge | pick MIN | total 6.49 | ML MIN 54% / CBJ 46%\n\nVERDICT: AGAINST\n\nMinnesota's offensive talent and defensive structure provide a credible road-winning pathway. Columbus enters in strong form, with Jet Greaves delivering encouraging recent performances. Both confirmed starting goalies differ from the engine's original projections."
+     "matchup": "Minnesota's offensive talent and defensive structure provide a credible road-winning pathway. Columbus enters in strong form, with Jet Greaves delivering encouraging recent performances. Both confirmed starting goalies differ from the engine's original projections."
     },
     "ice": {
-     "props": [
-      "LEAN: K. Kaprizov (MIN) UNDER 2.5 sog +120 · proj 2.0 · engine 47.2% / market 44.2% · EV +3.9%"
+     "topProps": [
+      "LEAN: K. Kaprizov (MIN) UNDER 2.5 Shots on goal +120 · EV +3.9%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "K. Kaprizov",
+       "playerId": "8478864",
+       "team": "MIN",
+       "market": "Shots on goal",
+       "selection": "UNDER 2.5",
+       "price": "+120 (draftkings)",
+       "projection": 2.0,
+       "engineProbability": "47.2%",
+       "marketProbability": "44.2%",
+       "ev": "+3.9%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": "SUPPORT | #22 | K. Kaprizov (MIN) Shots on Goal UNDER 2.5 +120 draftkings | proj 2 | engine 47% / mkt 44% | EV +3.9% | Recent low shot volume supports the under."
+      }
      ]
     }
    },
@@ -41968,9 +42537,13 @@
        "cover_prob": 0.6813
       }
      },
+     "fairMoneyline": "EDM -115",
      "frozen": {
       "asOf": "2026-12-10T20:26:00+00:00",
       "awayWinProbability": 0.5339,
+      "winner": "EDM",
+      "projectedTotal": 6.34,
+      "fairMoneyline": "EDM -115",
       "scope": "S1-R engine output"
      }
     }
@@ -41996,6 +42569,9 @@
     },
     "market": {
      "markets": [],
+     "moneyline": "EDM ML -126 (fanduel) / BUF ML +105 (fanduel)",
+     "puckLine": "EDM -1.5 +194 (fanduel) / BUF +1.5 -245 (fanduel)",
+     "total": "Over 6.5 -110 (fanduel) / Under 6.5 -110 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -105 → +110",
@@ -42020,6 +42596,7 @@
      "units": 0,
      "ml": "EDM ML",
      "pl": "BUF +1.5",
+     "bestEdge": "No priced edge · engine pick EDM",
      "reason": "No priced edge today: engine pick shown for direction only.",
      "verdict": "AGAINST"
     },
@@ -42027,12 +42604,35 @@
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261209))"
     },
     "bowman": {
+     "recommendation": "AGAINST",
+     "gameWithinGame": {
+      "advantage": "Edmonton's elite offensive personnel can exploit Buffalo's defensive absences through controlled entries and sustained possession. Buffalo retains dangerous offensive weapons capable of challenging Edmonton's defensive coverage. Both confirmed starting goalies differ from the engine's original assumptions."
+     },
      "verdict": "AGAINST",
-     "matchup": "ENGINE: Slight Edge | pick EDM | total 6.34 | ML EDM 53% / BUF 47%\n\nVERDICT: AGAINST\n\nEdmonton's elite offensive personnel can exploit Buffalo's defensive absences through controlled entries and sustained possession. Buffalo retains dangerous offensive weapons capable of challenging Edmonton's defensive coverage. Both confirmed starting goalies differ from the engine's original assumptions."
+     "matchup": "Edmonton's elite offensive personnel can exploit Buffalo's defensive absences through controlled entries and sustained possession. Buffalo retains dangerous offensive weapons capable of challenging Edmonton's defensive coverage. Both confirmed starting goalies differ from the engine's original assumptions."
     },
     "ice": {
-     "props": [
-      "LEAN: L. Draisaitl (EDM) OVER 3.5 sog +132 · proj 3.0 · engine 44.7% / market 41.0% · EV +3.6%"
+     "topProps": [
+      "LEAN: L. Draisaitl (EDM) OVER 3.5 Shots on goal +132 · EV +3.6%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "L. Draisaitl",
+       "playerId": "8477934",
+       "team": "EDM",
+       "market": "Shots on goal",
+       "selection": "OVER 3.5",
+       "price": "+132 (fanduel)",
+       "projection": 3.0,
+       "engineProbability": "44.7%",
+       "marketProbability": "41.0%",
+       "ev": "+3.6%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": "SUPPORT | #24 | L. Draisaitl (EDM) Shots on Goal OVER 3.5 +132 fanduel | proj 3 | engine 45% / mkt 41% | EV +3.6% | Top-line deployment alongside McDavid and power-play opportunities support shot generation."
+      }
      ]
     }
    },

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -19,6 +20,7 @@ REPORTS = ROOT / "nhl-public-reports.json"
 SCHEDULE = ROOT / "nhl-schedule-data.js"
 TEAMS = set("ANA BOS BUF CAR CBJ CGY CHI COL DAL DET EDM FLA LAK MIN MTL NJD NSH NYI NYR OTT PHI PIT SEA SJS STL TBL TOR "
             "UTA VAN VGK WPG WSH".split())
+MARKETS = {"sog": "Shots on goal", "points": "Points", "goals": "Goals", "assists": "Assists", "saves": "Saves"}
 SECTION_KEYS = {"rink", "lineup", "market", "bowman", "ice", "cross", "chet", "audit"}
 
 
@@ -30,13 +32,68 @@ def odds(o):
     return "—" if o is None else (f"+{o}" if o > 0 else str(o))
 
 
+def fair_american(p):
+    """Price that matches a probability (display conversion of the engine's own probability)."""
+    if not p or p <= 0 or p >= 1:
+        return None
+    return round(-100 * p / (1 - p)) if p >= 0.5 else round(100 * (1 - p) / p)
+
+
+def book_line(rows, label, signed=True):
+    """Current price from FanDuel (else DraftKings) for one side of a market."""
+    rows = rows or []
+    r = next((x for x in rows if x.get("book") == "fanduel"), None) or (rows[0] if rows else None)
+    if not r or r.get("odds") is None:
+        return None
+    ln = r.get("line")
+    ln_txt = "" if ln is None else " " + (("+" if ln > 0 else "") + str(ln) if signed else str(abs(ln)))
+    return f"{label}{ln_txt} {odds(r['odds'])} ({r.get('book')})"
+
+
+BOWMAN_LABELS = {  # write-up line label -> field the pregame Bowman's Best page reads
+    "FIVE-ON-FIVE": "fiveOnFive", "5V5": "fiveOnFive", "SPECIAL TEAMS": "specialTeams", "GOALTENDING": "goaltendingAnalysis",
+    "GOALIES": "goaltendingAnalysis", "PERSONNEL": "personnel", "LINEUP NEWS": "personnel", "INJURIES": "personnel",
+    "FORWARD LINES": "forwardLines", "RECENT FORM": "form", "FORM": "form", "REST AND TRAVEL": "rest", "REST": "rest",
+    "SITUATION": "rest", "GAME WITHIN THE GAME": "gameWithinGame", "TACTICAL BATTLE": "gameWithinGame", "EDGE": "gameWithinGame",
+    "PLAYERS TO WATCH": "playersToWatch", "RISKS": "risks", "RISK": "risks", "WHAT COULD GO WRONG": "risks",
+    "UPSET / RISK FACTORS": "risks", "VERDICT": "recommendation",
+}
+
+
+def bowman_from(note):
+    out, rest = {}, []
+    for line in note["text"].replace("\\*", "*").split("\n"):
+        k, sep, v = line.partition(":")
+        if sep and k.strip().upper() in ("ENGINE", "ENGINE PICK"):
+            continue
+        key = BOWMAN_LABELS.get(k.strip().upper()) if sep else None
+        if key and v.strip():
+            v = v.strip()
+            if key == "gameWithinGame":
+                out[key] = {"advantage": (out.get(key, {}).get("advantage", "") + " " + v).strip()}
+            else:
+                out[key] = (out.get(key, "") + " " + v).strip()
+        elif line.strip():
+            rest.append(line.strip())
+    summary = " ".join(rest)
+    if summary:
+        out.setdefault("gameWithinGame", {"advantage": summary})
+    v = note.get("verdict") or ""
+    r = out.get("recommendation") or ""
+    rec = r if r.upper().startswith(v.upper()) else (v + (" — " + r if r else "")).strip(" —")
+    out["recommendation"] = rec or summary or None
+    out["verdict"] = note.get("verdict")
+    out["matchup"] = summary or None
+    return {k: v for k, v in out.items() if v}
+
+
 def play_label(p):
     if p["market"] == "ml":
         return f"{p['team']} ML"
     return f"{p['team']} {'+' if (p.get('line') or 0) > 0 else ''}{p.get('line')}"
 
 
-def report_for(feed, g, note, props):
+def report_for(feed, g, note, props, prop_notes=()):
     away, home = g["away"], g["home"]
     pick = g.get("engine_pick")
     ml = g.get("ml_win_prob") or {}
@@ -62,6 +119,15 @@ def report_for(feed, g, note, props):
         "estimatedEV": p.get("ev"), "fairOdds": p.get("fair_odds"), "decision": p["tier"], "executable": False,
     } for p in plays]}
     lines = g.get("market") or {}
+    ml_txt = " / ".join(x for x in (book_line(lines.get("away_ml"), away + " ML"), book_line(lines.get("home_ml"), home + " ML")) if x)
+    pl_txt = " / ".join(x for x in (book_line(lines.get("away_pl"), away), book_line(lines.get("home_pl"), home)) if x)
+    tot_txt = " / ".join(x for x in (book_line(lines.get("total_over"), "Over", False), book_line(lines.get("total_under"), "Under", False)) if x)
+    if ml_txt:
+        market["moneyline"] = ml_txt
+    if pl_txt:
+        market["puckLine"] = pl_txt
+    if tot_txt:
+        market["total"] = tot_txt
     if lines:
         market["openVsCurrent"] = {k: [f"{r['book']}: {odds(r.get('open_odds'))} → {odds(r.get('odds'))}"
                                        + (f" ({r['line']})" if r.get("line") is not None else "") for r in v]
@@ -72,19 +138,40 @@ def report_for(feed, g, note, props):
                                {"team": home, "playerName": goalies.get("home"), "status": "unconfirmed"}]},
         "market": market,
         "chet": {"decision": decision, "units": 0, "ml": f"{pick} ML" if pick else None, "pl": pl_text,
+                 "bestEdge": (f"{top['tier']}: {play_label(top)} {odds(top.get('price'))}" if (top := max(plays, key=lambda p: (p['tier'] == 'WAGER', p.get('ev') or 0), default=None))
+                              else f"No priced edge · engine pick {pick}"),
                  "reason": reason, "verdict": note.get("verdict") if note else None},
         "audit": {"status": "Engine output from the automated pipeline (" + feed["engines"]["games"] + ")"},
     }
     if note:
-        sections["bowman"] = {"verdict": note.get("verdict"), "matchup": note["text"]}
+        sections["bowman"] = bowman_from(note)
     if game_props:
-        sections["ice"] = {"props": [f"{p['tier']}: {p['player']} ({p['team']}) {p['side'].upper()} {p['line']} {p['market']}"
-                                     f" {odds(p.get('price'))} · proj {p.get('projection')} · engine {pct(p.get('model_prob'))}"
-                                     f" / market {pct(p.get('market_prob'))} · EV {p['ev'] * 100:+.1f}%" for p in game_props]}
+        def note_for(p):
+            ns = [n for n in prop_notes if p["player"].lower() in n.lower()]
+            return next((n for n in ns if re.search(r"(^|[^0-9.])" + re.escape(str(p["line"])) + r"([^0-9]|$)", n)),
+                        ns[0] if len(ns) == 1 else None)
+        label = lambda p: f"{p['player']} ({p['team']}) {p['side'].upper()} {p['line']} {MARKETS.get(p['market'], p['market'])} {odds(p.get('price'))}"
+        ranked = sorted(game_props, key=lambda p: (p["tier"] != "WAGER", -(p.get("ev") or 0)))
+        sections["ice"] = {
+            "topProps": [f"{p['tier']}: {label(p)} · EV {p['ev'] * 100:+.1f}%" for p in ranked[:3]],
+            "methodology": f"{feed['engines']['props']}: player projections from recent and season form, matched to "
+                           "DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+            "market": "Prices as collected at the engine run; check the current price before acting. "
+                      "Opposing goalies are unconfirmed until announced.",
+            "players": [{"playerName": p["player"], "playerId": str(p.get("player_id") or ""), "team": p["team"],
+                         "market": MARKETS.get(p["market"], p["market"]), "selection": f"{p['side'].upper()} {p['line']}",
+                         "price": f"{odds(p.get('price'))} ({p.get('book')})", "projection": p.get("projection"),
+                         "engineProbability": pct(p.get("model_prob")), "marketProbability": pct(p.get("market_prob")),
+                         "ev": f"{p['ev'] * 100:+.1f}%", "tier": p["tier"], "cautions": "; ".join(p.get("cautions") or []) or None,
+                         "research": note_for(p)} for p in ranked],
+        }
     assert set(sections) <= SECTION_KEYS
     engines = {"s1r": {"status": "automated pipeline", "engine": feed["engines"]["games"], "rating": g.get("rating"),
                        "stars": g.get("stars"), "projectedTotal": g.get("projected_total"), "puckline": pl,
-                       "frozen": {"asOf": feed["generated_utc"], "awayWinProbability": ml.get("away"),
+                       "fairMoneyline": f"{pick} {odds(fair_american(ml.get(pick_side)))}" if pick else None,
+                       "frozen": {"asOf": feed["generated_utc"], "awayWinProbability": ml.get("away"), "winner": pick,
+                                  "projectedTotal": g.get("projected_total"),
+                                  "fairMoneyline": f"{pick} {odds(fair_american(ml.get(pick_side)))}" if pick else None,
                                   "scope": "S1-R engine output"}}}
     if plays:
         engines["nhl002"] = {"pairedMarkets": market["markets"]}
@@ -106,11 +193,12 @@ def main() -> int:
         print("no NHL feed")
         return 0
     feed = json.loads(FEED.read_text())
-    notes = {}
+    notes, prop_notes = {}, []
     if NOTES.exists():
         w = json.loads(NOTES.read_text())
         if w.get("date") == feed["date"]:
             notes = {x["matchup"]: x for x in w.get("games", [])}
+            prop_notes = w.get("prop_notes", [])
     games = [g for g in feed["games"] if g["away"] in TEAMS and g["home"] in TEAMS and g.get("puck_drop_utc")]
 
     # 1. schedule snapshot read by nhl-schedule.html and nhl-pregame.html
@@ -125,7 +213,7 @@ def main() -> int:
 
     # 2. game reports read by the pregame centers, schedule and homepage
     data = json.loads(REPORTS.read_text()) if REPORTS.exists() else {"schema": "SEL_NHL_REPORT_V1", "reports": []}
-    new = [report_for(feed, g, notes.get(f"{g['away']} @ {g['home']}"), feed.get("props", [])) for g in games]
+    new = [report_for(feed, g, notes.get(f"{g['away']} @ {g['home']}"), feed.get("props", []), prop_notes) for g in games]
     replace = {(r["game_date"], r["away"], r["home"]) for r in new} | {r["game_id"] for r in new}
     kept = [r for r in data["reports"] if (r.get("game_date"), r.get("away"), r.get("home")) not in replace
             and r.get("game_id") not in replace]
