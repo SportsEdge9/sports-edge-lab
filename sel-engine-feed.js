@@ -305,7 +305,8 @@
       c.append(el('p', '', 'Win: ' + g.away + ' ' + pct(g.ml_win_prob.away) + ' / ' + g.home + ' ' + pct(g.ml_win_prob.home) + (pl ? ' · ' + d.cfg.spread + ': ' + pl : '')));
       if (g.probable_goalies && (g.probable_goalies.away || g.probable_goalies.home)) c.append(el('p', 'sel-muted', 'Probable goalies (unconfirmed): ' + (g.probable_goalies.away || '?') + ' vs ' + (g.probable_goalies.home || '?')));
     } else {                // football-style
-      c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · win ' + g.home + ' ' + pct(g.home_win_prob)));
+      c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · win ' + g.home + ' ' + pct(g.home_win_prob) + (g.rating ? ' · ' + g.rating + ' ' + stars(g.stars) : '')));
+      if (g.bowl) c.append(el('p', 'sel-muted', g.bowl));
       c.append(el('p', '', d.cfg.spread + ': engine ' + g.home + ' ' + sgn(g.engine_home_spread) + ' · market ' + g.home + ' ' + sgn(g.market_home_spread) +
         ' · Total: engine ' + (g.engine_total ?? '—') + ' · market ' + (g.market_total ?? '—')));
       const extra = [g.qb, (g.qb_flags || []).join(', '), g.dome ? 'dome' : g.wind_mph != null ? 'wind ' + g.wind_mph + ' mph' : ''].filter(Boolean).join(' · ');

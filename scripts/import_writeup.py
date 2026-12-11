@@ -25,6 +25,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "sel"
 MATCHUP = re.compile(r"^\W*([A-Z]{2,3})\s*@\s*([A-Z]{2,3})\b")
+# college codes are longer and can hold & or - (ESPN: NAVY, TA&M, M-OH); used for NCAA write-ups only
+MATCHUP_NCAA = re.compile(r"^\W*([A-Z][A-Z&\-]{1,5})\s*@\s*([A-Z][A-Z&\-]{1,5})(?![A-Za-z&\-])")
+DIRS = {"ncaa": "ncaaf"}   # NCAA write-ups sit next to the NCAA football engine feed (data/sel/ncaaf/)
 SECTION = re.compile(r"^\W*(GAME REPORTS|MARKET MOVERS|PROP NOTES)\b[^@]*$", re.I)   # extra words allowed, e.g. "PROP NOTES — HIT CITY"
 VERDICT = re.compile(r"\bverdict\W*(SUPPORT|CAUTION|AGAINST)\b", re.I)
 VERDICT_WORD = re.compile(r"\b(SUPPORT|CAUTION|AGAINST)\b")
@@ -45,7 +48,7 @@ def form_fields(body: str) -> dict:
     return {k: ("" if v == "_No response_" else v) for k, v in fields.items()}
 
 
-def parse_copy(text: str) -> dict:
+def parse_copy(text: str, matchup=MATCHUP) -> dict:
     """Split WEBSITE COPY into game reports (keyed by 'AWAY @ HOME'), market movers and prop notes."""
     games, movers, props = {}, [], []
     section, current = "GAME REPORTS", None
@@ -62,7 +65,7 @@ def parse_copy(text: str) -> dict:
             section, current = s.group(1).upper(), None
             continue
         if section == "GAME REPORTS":
-            m = MATCHUP.match(line)
+            m = matchup.match(line)
             if m:
                 current = f"{m.group(1)} @ {m.group(2)}"
                 games.setdefault(current, [])
@@ -95,7 +98,7 @@ def main() -> int:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         date = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date().isoformat()
     text = f.get("website copy") or body
-    parsed = parse_copy(text)
+    parsed = parse_copy(text, MATCHUP_NCAA if sport == "ncaa" else MATCHUP)
     doc = {
         "schema": "SEL_SITE_WRITEUP_V1",
         "sport": sport.upper(),
@@ -105,7 +108,7 @@ def main() -> int:
         **parsed,
         "raw_text": text.strip(),
     }
-    d = OUT / sport / "writeups"
+    d = OUT / DIRS.get(sport, sport) / "writeups"
     d.mkdir(parents=True, exist_ok=True)
     out = json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
     (d / f"{date}.json").write_text(out)
