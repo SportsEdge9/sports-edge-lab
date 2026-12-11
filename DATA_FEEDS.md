@@ -71,3 +71,6 @@ Logos come from the shared logo resolver (team-logos.json overrides apply). Rest
 
 ## D4 PHENOM (live)
 `d4-phenom.html` reads the private D4 Worker's public outputs directly: `https://phenom-private-test.jyburns9.workers.dev/d4/today.json` (live 4th-quarter calls) and `/d4/results.json` (graded). THE RUN DOWN adds D4's graded Q4 ML record from the same `results.json`. The Worker address is one constant at the top of each page's script.
+
+## Hosting
+The site is served by Cloudflare Pages at https://sports-edge-lab.pages.dev, behind Cloudflare Access (email one-time PIN, Family policy, one-month session). Cloudflare rebuilds on every push to `main`, including the bot's engine imports. All in-site links are relative, so nothing in the pages depends on the address.
