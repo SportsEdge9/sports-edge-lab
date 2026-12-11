@@ -62,3 +62,9 @@ Other pages can use `SEL_ENGINE.logoUrl(sport, code)` or `SEL_ENGINE.teamLogo(sp
 - Research: ChatGPT's **THE SKINNY**, posted with WEBSITE COPY (Sport: NCAA). Inside each `AWAY @ HOME` block, these headings become report sections, saved as `games[].sections.<id> = {title, text, sources[]}`: THE BOSS'S TAKE (`boss_take`), THE DOSSIER (`dossier`), THE GAME WITHIN THE GAME (`game_within_game`), THE INSIDE SCOOP (`inside_scoop`), FOLLOW THE MONEY (`follow_money`), THE MATRIX (`matrix`), SECOND DEEP DIVE (`second_deep_dive`), THE FINAL VERDICT (`final_verdict`). `Sources:` lines attach to their section, and an `Updated:` line under the heading becomes `report_updated`. Write-ups without these headings still save as plain `text`.
 - Artwork: `assets/syndicate/` (header, logo, button). Restyle freely; keep the element ids `#preSyndicate` and `#synRoot`.
 
+## THE RUN DOWN (graded results)
+`rundown.html` (linked from the homepage under the Top 5 boards) reads `data/sel/rundown/latest.json`, schema `SEL_SITE_RUNDOWN_V1`, imported with the other feeds. It's built by sel-daily's graders from their own records, so nothing is re-graded on the site.
+- `sports.<ncaaf|nfl|nhl>.summary[]`: `group`, `bets`, `wins`, `losses`, `pushes`, `units`, `roi`, `hit_rate` (0-1).
+- `sports.<sport>.results[]` (newest first): `date`, `matchup`, `away`, `home`, team ids (NCAA), `pick`, `market`, `tier`, `result` (WIN/LOSS/PUSH), `units`, plus `flags` and `cohort` for NCAA ("all" = MATRIX's every-game record, shown as TRACK).
+Logos come from the shared logo resolver (team-logos.json overrides apply). Restyle freely; keep `#rdRoot`.
+

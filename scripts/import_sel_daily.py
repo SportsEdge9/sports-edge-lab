@@ -20,8 +20,9 @@ FEEDS = {
     "nhl": "https://sel-daily.jyburns9.workers.dev/site/nhl.json",
     "nfl": "https://sel-daily.jyburns9.workers.dev/site/nfl.json",
     "ncaaf": "https://sel-daily.jyburns9.workers.dev/site/ncaaf.json",
+    "rundown": "https://sel-daily.jyburns9.workers.dev/site/rundown.json",
 }
-EXPECTED = {"nhl": "SEL_SITE_NHL_V1", "nfl": "SEL_SITE_NFL_V1", "ncaaf": "SEL_SITE_NCAAF_V1"}
+EXPECTED = {"nhl": "SEL_SITE_NHL_V1", "nfl": "SEL_SITE_NFL_V1", "ncaaf": "SEL_SITE_NCAAF_V1", "rundown": "SEL_SITE_RUNDOWN_V1"}
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "sel"
 
@@ -35,6 +36,10 @@ def fetch(url: str) -> dict:
 def check(sport: str, feed: dict) -> None:
     if feed.get("schema") != EXPECTED[sport]:
         raise ValueError(f"{sport}: unexpected schema {feed.get('schema')!r}")
+    if sport == "rundown":   # graded results (THE RUN DOWN): one file, no slate date
+        if not isinstance(feed.get("sports"), dict):
+            raise ValueError("rundown: 'sports' is not an object")
+        return
     if not isinstance(feed.get("date"), str) or len(feed["date"]) != 10:
         raise ValueError(f"{sport}: missing date")
     for key in ("games", "plays", "props"):
@@ -71,6 +76,19 @@ def main(argv=None) -> int:
             check(sport, feed)
         except Exception as e:  # a missing feed must not break the site
             print(f"{sport}: skipped ({e})")
+            continue
+        if sport == "rundown":
+            d = OUT / "rundown"
+            d.mkdir(parents=True, exist_ok=True)
+            text = json.dumps(feed, indent=1) + "\n"
+            latest = d / "latest.json"
+            body = lambda s: {k: v for k, v in json.loads(s).items() if k != "generated_utc"}  # noqa: E731
+            did = not latest.exists() or body(latest.read_text()) != body(text)
+            if did:
+                latest.write_text(text)
+            changed |= did
+            print(f"rundown: " + ", ".join(f"{k}={len(v.get('results', []))}" for k, v in feed["sports"].items())
+                  + f" -> {'updated' if did else 'no change'}")
             continue
         did = save(sport, feed)
         changed |= did

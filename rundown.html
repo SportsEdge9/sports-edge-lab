@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Run Down — Sports Edge Lab</title>
+<style>
+/* THE RUN DOWN: graded results for every engine. Data: data/sel/rundown/latest.json (imported from sel-daily's
+   graders). Results are shown exactly as graded; nothing is recalculated here. Restyle freely; keep #rdRoot. */
+:root{--gold:#e4ba52;--gold2:#ffd96b;--teal:#3fd6c6;--ink:#f3f6f8;--mut:#9fb3bb;--bg:#04080b;--panel:#0b1418;--win:#45e07a;--loss:#ff6b5e;--push:#a9b6bb}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(circle at 50% -10%,#123038 0,#04080b 55%);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+main{max-width:920px;margin:0 auto;padding:10px 10px 40px}
+a{color:var(--teal)}
+.rd-nav{display:flex;gap:8px;margin:2px 0 10px}
+.rd-nav a{flex:1;text-align:center;padding:10px 8px;border:2px solid var(--gold);border-radius:10px;background:#0d1114;color:var(--gold2);font-weight:900;text-decoration:none;font-size:14px}
+.rd-head{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--gold);border-radius:14px;background:linear-gradient(135deg,#0f1d22,#05090c)}
+.rd-head img{width:56px;height:56px;border-radius:10px}
+.rd-head h1{margin:0;font:italic 1000 clamp(28px,8vw,46px)/1 Inter,system-ui;color:var(--gold2);text-shadow:3px 3px #000;letter-spacing:.5px}
+.rd-head p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.rd-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.rd-tabs button{padding:10px 4px;border:2px solid #2d5961;border-radius:10px;background:#0b1418;color:#dfe8ea;font:900 13px/1.1 Inter,system-ui;cursor:pointer}
+.rd-tabs button[aria-pressed="true"]{border-color:var(--gold);color:#101010;background:linear-gradient(#ffe8a0,#e6b14f)}
+.rd-tabs button:focus-visible,.rd-more:focus-visible,.rd-filter button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.rd-sec{margin:16px 0 8px;color:var(--gold2);font:italic 900 clamp(16px,4.6vw,20px)/1.2 Inter,system-ui;border-bottom:2px solid #167d85;padding-bottom:4px}
+.rd-sec small{color:var(--mut);font:600 12px Inter,system-ui;font-style:normal;margin-left:6px}
+.rd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.rd-card{padding:10px 12px;border:2px solid var(--gold);border-radius:10px;background:linear-gradient(#0e1316,#07090b)}
+.rd-card h3{margin:0 0 4px;font:900 13px/1.2 Inter,system-ui;color:var(--gold2);text-transform:uppercase;letter-spacing:.3px}
+.rd-card .rec{font:italic 1000 26px/1.1 Inter,system-ui}
+.rd-card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:13px}
+.rd-card dt{color:var(--mut)}.rd-card dd{margin:0;font-weight:800;text-align:right}
+.pos{color:var(--win)}.neg{color:var(--loss)}
+.rd-filter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.rd-filter button{padding:6px 10px;border:1px solid #2d5961;border-radius:999px;background:#0b1418;color:#dfe8ea;font:800 12px Inter,system-ui;cursor:pointer}
+.rd-filter button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2)}
+.rd-list{display:grid;gap:6px}
+.rd-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid #2b4148;border-radius:10px;background:var(--panel)}
+.rd-logos{display:flex;align-items:center;gap:2px;min-width:58px}
+.rd-logos img{width:28px;height:28px;object-fit:contain}
+.rd-logos b{font-size:10px;color:var(--mut);width:28px;text-align:center;overflow:hidden}
+.rd-main{min-width:0}
+.rd-main strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.rd-main span{display:block;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.rd-res{text-align:right;white-space:nowrap}
+.rd-badge{display:inline-block;padding:2px 8px;border-radius:5px;font:900 12px Inter,system-ui;color:#08110b}
+.b-WIN{background:var(--win)}.b-LOSS{background:var(--loss);color:#1a0705}.b-PUSH{background:var(--push)}
+.rd-res small{display:block;font-weight:800;font-size:12px;margin-top:2px}
+.rd-tier{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;font:900 10px Inter,system-ui;background:#1f3a40;color:#bfeee8;vertical-align:1px}
+.rd-more{display:block;margin:10px auto;padding:9px 16px;border:2px solid var(--gold);border-radius:10px;background:#0d1114;color:var(--gold2);font-weight:900;cursor:pointer}
+.rd-empty{padding:14px;border:1px dashed #3b5359;border-radius:10px;color:var(--mut);text-align:center}
+.rd-foot{font-size:12px;color:var(--mut);margin-top:14px}
+</style></head><body><main>
+<nav class="rd-nav" aria-label="Site navigation"><a href="./homepage-v14.html">HOME</a><a href="./nfl-schedule.html#games">GAME CENTER</a></nav>
+<header class="rd-head"><img src="./sel-icon-192.png" width="56" height="56" alt="Sports Edge Lab"><div><h1>THE RUN DOWN</h1><p>Graded results for every Sports Edge Lab engine</p></div></header>
+<div class="rd-tabs" role="group" aria-label="Sport">
+  <button type="button" data-sport="all" aria-pressed="true">ALL</button>
+  <button type="button" data-sport="ncaaf" aria-pressed="false">NCAA FB</button>
+  <button type="button" data-sport="nfl" aria-pressed="false">NFL</button>
+  <button type="button" data-sport="nhl" aria-pressed="false">NHL</button>
+</div>
+<div id="rdRoot" aria-live="polite"><p class="rd-empty">Loading results…</p></div>
+<p class="rd-foot">Units are 1-unit stakes at the logged price. ROI = units ÷ decided bets; hit rate excludes pushes. NCAA "TRACK" rows are MATRIX's every-game record (ATS at ESPN's line and straight-up winner), not bets. Totals are audit-only and not graded here.</p>
+</main>
+<script src="./sel-engine-feed.js?v=20261211r"></script>
+<script>
+(function () {
+  'use strict';
+  const ORDER = ['ncaaf', 'nfl', 'nhl'];
+  const root = document.getElementById('rdRoot');
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const units = u => (u == null ? '—' : (u > 0 ? '+' : '') + Number(u).toFixed(2) + 'u');
+  const pct = x => (x == null ? '—' : (x * 100).toFixed(1) + '%');
+  const roi = x => (x == null ? '—' : (x > 0 ? '+' : '') + (x * 100).toFixed(1) + '%');
+  const cls = x => (x > 0 ? 'pos' : x < 0 ? 'neg' : '');
+  const day = d => { try { return new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (e) { return d; } };
+  let doc = null, sport = new URLSearchParams(location.search).get('sport') || 'all', filter = 'all', shown = 40;
+  if (!['all', ...ORDER].includes(sport)) sport = 'all';
+
+  async function getJSON(path) { try { const r = await fetch(path + '?v=' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+
+  function card(s) {
+    return '<div class="rd-card"><h3>' + esc(s.group) + '</h3><div class="rec">' + s.wins + '-' + s.losses + (s.pushes ? '-' + s.pushes : '') + '</div>' +
+      '<dl><dt>Units</dt><dd class="' + cls(s.units) + '">' + units(s.units) + '</dd><dt>ROI</dt><dd class="' + cls(s.roi) + '">' + roi(s.roi) + '</dd>' +
+      '<dt>Hit rate</dt><dd>' + pct(s.hit_rate) + '</dd><dt>Bets</dt><dd>' + s.bets + '</dd></dl></div>';
+  }
+  function logos(r) {
+    const box = document.createElement('div'); box.className = 'rd-logos';
+    if (r.away && r.home && window.SEL_ENGINE) {
+      const lg = (c, id) => SEL_ENGINE.teamLogo(r.sport, c, id);
+      box.append(lg(r.away, r.away_team_id), lg(r.home, r.home_team_id));
+    } else { const b = document.createElement('b'); b.textContent = r.sport.toUpperCase(); box.append(b); }
+    return box;
+  }
+  function row(r) {
+    const d = document.createElement('div'); d.className = 'rd-row';
+    const lbl = { ncaaf: 'NCAA FB', nfl: 'NFL', nhl: 'NHL' }[r.sport] || r.sport;
+    const main = document.createElement('div'); main.className = 'rd-main';
+    main.innerHTML = '<strong>' + esc(r.pick) + '<span class="rd-tier" style="display:inline-block">' + esc(r.tier || '') + '</span></strong>' +
+      '<span>' + esc(day(r.date) + ' · ' + lbl + (r.matchup ? ' · ' + r.matchup : '') + ((r.flags || []).length ? ' · ' + r.flags.join(', ') : '')) + '</span>';
+    const res = document.createElement('div'); res.className = 'rd-res';
+    res.innerHTML = '<span class="rd-badge b-' + esc(r.result) + '">' + esc(r.result) + '</span><small class="' + cls(r.units) + '">' + units(r.units) + '</small>';
+    d.append(logos(r), main, res); return d;
+  }
+
+  function render() {
+    document.querySelectorAll('.rd-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sport === sport)));
+    root.innerHTML = '';
+    if (!doc) { root.innerHTML = '<p class="rd-empty">Results are not available right now. Please try again shortly.</p>'; return; }
+    const sports = sport === 'all' ? ORDER : [sport];
+    // records
+    const h = document.createElement('h2'); h.className = 'rd-sec'; h.innerHTML = 'RECORDS<small>' + (sport === 'all' ? 'headline record per sport' : esc(doc.sports[sport]?.engine || '')) + '</small>';
+    root.append(h);
+    const cards = document.createElement('div'); cards.className = 'rd-cards';
+    let anyCard = false;
+    for (const s of sports) {
+      const x = doc.sports[s]; if (!x) continue;
+      const list = sport === 'all' ? (x.summary || []).slice(0, 1).map(c => Object.assign({}, c, { group: x.label + ' · ' + c.group })) : (x.summary || []);
+      list.forEach(c => { cards.insertAdjacentHTML('beforeend', card(c)); anyCard = true; });
+    }
+    root.append(anyCard ? cards : Object.assign(document.createElement('p'), { className: 'rd-empty', textContent: 'No graded results yet. Records appear the morning after the first games finish.' }));
+    // results list
+    const h2 = document.createElement('h2'); h2.className = 'rd-sec'; h2.innerHTML = 'RESULTS<small>most recent first</small>'; root.append(h2);
+    const f = document.createElement('div'); f.className = 'rd-filter'; f.setAttribute('role', 'group'); f.setAttribute('aria-label', 'Filter results');
+    [['all', 'All'], ['WIN', 'Wins'], ['LOSS', 'Losses'], ['PUSH', 'Pushes']].forEach(([k, t]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(filter === k));
+      b.onclick = () => { filter = k; shown = 40; render(); }; f.append(b);
+    });
+    root.append(f);
+    let rows = [];
+    sports.forEach(s => (doc.sports[s]?.results || []).forEach(r => rows.push(r)));
+    rows.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    if (filter !== 'all') rows = rows.filter(r => r.result === filter);
+    const list = document.createElement('div'); list.className = 'rd-list';
+    rows.slice(0, shown).forEach(r => list.append(row(r)));
+    root.append(rows.length ? list : Object.assign(document.createElement('p'), { className: 'rd-empty', textContent: 'No graded results' + (filter === 'all' ? '' : ' in this filter') + ' yet.' }));
+    if (rows.length > shown) { const m = document.createElement('button'); m.type = 'button'; m.className = 'rd-more'; m.textContent = 'SHOW MORE (' + (rows.length - shown) + ')'; m.onclick = () => { shown += 40; render(); }; root.append(m); }
+    const foot = document.createElement('p'); foot.className = 'rd-foot'; foot.textContent = 'Updated ' + new Date(doc.generated_utc).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET.';
+    root.append(foot);
+  }
+
+  document.querySelectorAll('.rd-tabs button').forEach(b => b.onclick = () => {
+    sport = b.dataset.sport; filter = 'all'; shown = 40;
+    const u = new URL(location.href); if (sport === 'all') u.searchParams.delete('sport'); else u.searchParams.set('sport', sport); history.replaceState(null, '', u);
+    render();
+  });
+  (async () => {
+    doc = await getJSON('./data/sel/rundown/latest.json');
+    if (window.SEL_ENGINE) { try { await SEL_ENGINE.load('ncaaf'); } catch (e) { /* logo overrides optional */ } }
+    render();
+  })();
+})();
+</script></body></html>
