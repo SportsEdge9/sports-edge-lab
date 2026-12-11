@@ -132,7 +132,9 @@
     const box = el('div'); box.id = 'sel-engine-props';
     const head = el('p', 'sel-board-note', 'PROP MACHINE · ' + all.filter(d => d.feed?.props?.length).map(d => d.cfg.label).join(' · ')); head.style.color = '#ffd34c';
     box.append(head);
-    items.sort((x, y) => tierRank(x.p.tier) - tierRank(y.p.tier) || (y.p.ev || 0) - (x.p.ev || 0));
+    /* homepage top 3: plus-EV props only, highest engine probability first (EV breaks ties) */
+    for (let i = items.length - 1; i >= 0; i--) if (!(items[i].p.ev > 0)) items.splice(i, 1);
+    items.sort((x, y) => (y.p.model_prob || 0) - (x.p.model_prob || 0) || (y.p.ev || 0) - (x.p.ev || 0));
     items.slice(0, 3).forEach(({ d, p }, i) => {
       const a = el('a', 'pf-row'); a.href = pageOf(d.sport) + '#props';
       const note = noteFor(d.writeups?.prop_notes, p);
