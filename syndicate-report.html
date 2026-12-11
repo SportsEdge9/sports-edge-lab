@@ -61,15 +61,15 @@ a{color:var(--teal)}
 <script>
 (function () {
   'use strict';
-  const SECTIONS = [
-    ['boss_take', "THE BOSS'S TAKE", 'Overall assessment & decisive factors', 'boss'],
-    ['dossier', 'THE DOSSIER', 'Team identities, recent form & coaching', 'file'],
-    ['game_within_game', 'THE GAME WITHIN THE GAME', 'Key tactical & personnel matchups', 'x'],
-    ['inside_scoop', 'THE INSIDE SCOOP', 'Injuries, availability, opt-outs & weather', 'plus'],
-    ['follow_money', 'FOLLOW THE MONEY', 'Line movement & market context', 'coins'],
-    ['matrix', 'THE MATRIX', 'Engine projections, probabilities & edge', 'bars'],
-    ['second_deep_dive', 'SECOND DEEP DIVE', 'Counter-case, game flow & overlooked risks', 'search'],
-    ['final_verdict', 'THE FINAL VERDICT', 'Research verdict & what could change it', 'gavel'],
+  const SECTIONS = [   // official structure (ChatGPT NCAA DEEP DIVE writes these 8 sections for every game)
+    ['boss_take', "THE BOSS'S TAKE", 'Executive matchup assessment', 'boss'],
+    ['dossier', 'THE DOSSIER', "Tactical scouting & BOWMAN'S BEST", 'file'],
+    ['game_within_game', 'THE GAME WITHIN THE GAME', 'THE MADDEN EFFECT', 'x'],
+    ['inside_scoop', 'THE INSIDE SCOOP', 'Personnel & situational intelligence', 'plus'],
+    ['follow_money', 'FOLLOW THE MONEY', 'Market research', 'coins'],
+    ['matrix', 'THE MATRIX', 'Official engine evaluation', 'bars'],
+    ['second_deep_dive', 'SECOND DEEP DIVE', 'Independent challenge and verification', 'search'],
+    ['final_verdict', 'THE FINAL VERDICT', 'THE SKINNY & THE BLIND SIDE (CHET)', 'gavel'],
   ];
   const ICON = {
     boss: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
