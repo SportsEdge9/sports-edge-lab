@@ -55,3 +55,10 @@ Every engine block on the site gets its logos from one function in `sel-engine-f
 2. Otherwise the league's public logo: NHL.com for NHL, ESPN for NFL, and ESPN by team id for NCAA football. The NCAA feed carries `home_team_id`/`away_team_id`.
 3. If an image fails to load, the team code shows instead.
 Other pages can use `SEL_ENGINE.logoUrl(sport, code)` or `SEL_ENGINE.teamLogo(sport, code)` to show the same logos.
+
+## THE SYNDICATE REPORT (NCAA football)
+`syndicate-report.html?game=<ESPN game id>&date=<YYYY-MM-DD>` is opened by THE SYNDICATE REPORT button on the NCAA Game Center (it replaces VIEW FULL ANALYSIS for college games only).
+- Engine data: `data/sel/ncaaf/latest.json` (or the dated file), read-only, shown exactly as published.
+- Research: ChatGPT's **THE SKINNY**, posted with WEBSITE COPY (Sport: NCAA). Inside each `AWAY @ HOME` block, these headings become report sections, saved as `games[].sections.<id> = {title, text, sources[]}`: THE BOSS'S TAKE (`boss_take`), THE DOSSIER (`dossier`), THE GAME WITHIN THE GAME (`game_within_game`), THE INSIDE SCOOP (`inside_scoop`), FOLLOW THE MONEY (`follow_money`), THE MATRIX (`matrix`), SECOND DEEP DIVE (`second_deep_dive`), THE FINAL VERDICT (`final_verdict`). `Sources:` lines attach to their section, and an `Updated:` line under the heading becomes `report_updated`. Write-ups without these headings still save as plain `text`.
+- Artwork: `assets/syndicate/` (header, logo, button). Restyle freely; keep the element ids `#preSyndicate` and `#synRoot`.
+
