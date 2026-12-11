@@ -123,7 +123,25 @@ def main() -> int:
         latest.write_text(out)
     print(f"{sport.upper()} {date}: games={len(doc['games'])} movers={len(doc['market_movers'])} "
           f"props={len(doc['prop_notes'])}")
+    # which write-up headings match a game in the engine feed (the site joins them by AWAY @ HOME)
+    try:
+        feed = json.loads((OUT / DIRS.get(sport, sport) / "latest.json").read_text())
+        known = {g["matchup"] for g in feed.get("games", [])}
+        miss = [g["matchup"] for g in doc["games"] if g["matchup"] not in known]
+        if known:
+            print(f"Matched {len(doc['games']) - len(miss)}/{len(doc['games'])} games to the engine card"
+                  + (f". NOT matched: {', '.join(miss)}. Run FIX COPY in the write-up Project and edit this issue with the fixed copy." if miss else "."))
+    except (OSError, ValueError, KeyError):
+        pass
+    print(NEXT.get(sport, ""))
     return 0
+
+
+NEXT = {
+    "nhl": "Next: RECHECK <#> before puck drop in SEL NHL Research, or REPORT tomorrow.",
+    "nfl": "Next: NFL DEEP DIVE again before kickoff if news breaks, or NFL REPORT after the games.",
+    "ncaa": "Next: NCAA RECHECK <#> before kickoff in NCAA FOOTBALL RESEARCH, or NCAA REPORT tomorrow, then NCAA CARD.",
+}
 
 
 if __name__ == "__main__":

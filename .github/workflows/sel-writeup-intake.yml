@@ -39,5 +39,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "Saved to the website: $(cat result.txt)"
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "Saved to the website. $(cat result.txt)"
           gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }}
