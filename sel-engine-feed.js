@@ -222,6 +222,29 @@
     set('sel-feature-tier', top && top.game_id === g.game_id ? top.tier + ': ' + playLabel(top) : (w && w.verdict ? 'RESEARCH ' + w.verdict : 'ENGINE PICK'));
     const act = document.getElementById('sel-feature-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = nflCenter(g.matchup); act.removeAttribute('aria-disabled'); }
   }
+  /* featured NCAA football game (homepage CFB feature): the top play's game, else most stars, else biggest gap */
+  const cfbLogo = (id, t) => { const i = el('img'); i.alt = t + ' logo'; if (id) i.src = 'https://a.espncdn.com/i/teamlogos/ncaa/500/' + id + '.png'; i.onerror = () => i.remove(); return i; };
+  const cfbCenter = g => './nfl-schedule.html?sport=CFB&selgame=' + encodeURIComponent(g.game_id) + '#games';
+  function featureCFB(d) {
+    const e = document.getElementById('sel-feature-cfb-teams');
+    if (!e || !d || !d.feed) return;
+    const now = Date.now(), up = d.feed.games.filter(g => Date.parse(g.kickoff_utc) > now - 4 * 3600000);
+    if (!up.length) return;
+    const top = sortPlays(d.feed.plays || []).find(p => up.some(g => g.game_id === p.game_id));
+    const g = (top && up.find(x => x.game_id === top.game_id)) ||
+      up.slice().sort((a, b) => (b.stars || 0) - (a.stars || 0) || gameStrength(b) - gameStrength(a))[0];
+    const club = (t, id, side) => { const c = el('div', 'feature-club sel-eng ' + side); c.append(cfbLogo(id, t), el('span', '', t)); return c; };
+    e.replaceChildren(club(g.away, g.away_team_id, 'away'), el('strong', 'feature-vs', 'VS'), club(g.home, g.home_team_id, 'home'));
+    e.classList.add('has-match'); e.removeAttribute('aria-disabled'); e.href = cfbCenter(g);
+    const set = (id, t) => { const n = document.getElementById(id); if (n) { n.textContent = t; n.removeAttribute('aria-disabled'); } };
+    set('sel-feature-cfb-score', 'Total ' + (g.engine_total ?? '—'));
+    set('sel-feature-cfb-ats', 'MATRIX ' + g.home + ' ' + sgn(g.engine_home_spread) + ' · mkt ' + sgn(g.market_home_spread));
+    const pw = g.engine_pick === g.home ? g.home_win_prob : (g.home_win_prob != null ? 1 - g.home_win_prob : null);
+    set('sel-feature-cfb-ml', g.engine_pick + ' · ' + pct(pw) + (g.stars ? ' · ' + stars(g.stars) : ''));
+    const w = d.writeupFor(g.matchup);
+    set('sel-feature-cfb-tier', top && top.game_id === g.game_id ? top.tier + ': ' + playLabel(top) : (w && w.verdict ? 'RESEARCH ' + w.verdict : (g.rating || 'MATRIX PICK')));
+    const act = document.getElementById('sel-feature-cfb-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = cfbCenter(g); act.removeAttribute('aria-disabled'); }
+  }
   /* underdog of the day: best-EV plus-money moneyline play */
   function dogOfDay(all) {
     const sel = document.getElementById('sel-dog-selection'), detail = document.getElementById('sel-dog-detail'), lg = document.getElementById('sel-dog-logo');
@@ -236,29 +259,30 @@
   }
 
   async function home(sports) {
-    const all = await Promise.all((sports || ['nhl', 'nfl']).map(load));
+    const all = await Promise.all((sports || ['nhl', 'nfl', 'ncaaf']).map(load));
     all.forEach(homeTop5); homeProps(all);
     /* The older homepage script redraws these spots as its own files load. Re-apply ours only when one of
        them has actually been overwritten (no loop on our own changes). */
     const nhl = all.find(d => d.sport === 'nhl');
-    const ids = ['sel-feature-nhl-teams', 'sel-feature-teams', 'sel-dog-selection', 'sel-dog-detail', 'sel-market'];
+    const ids = ['sel-feature-nhl-teams', 'sel-feature-teams', 'sel-feature-cfb-teams', 'sel-dog-selection', 'sel-dog-detail', 'sel-market'];
     const watch = ids.map(id => document.getElementById(id)).filter(Boolean);
     const obs = new MutationObserver(() => { if (overwritten()) apply(); });
     let mine = {};
     function overwritten() {
       const t = document.getElementById('sel-feature-nhl-teams'), s = document.getElementById('sel-dog-selection'), m = document.getElementById('sel-market');
-      const ft = document.getElementById('sel-feature-teams');
-      return (mine.nflFeature && ft && !ft.querySelector('.sel-eng')) || (mine.feature && t && !t.querySelector('.sel-eng')) || (mine.dog && s && s.textContent !== mine.dog) || (mine.movers && m && m.style.display !== 'none');
+      const ft = document.getElementById('sel-feature-teams'), fc = document.getElementById('sel-feature-cfb-teams');
+      return (mine.cfbFeature && fc && !fc.querySelector('.sel-eng')) || (mine.nflFeature && ft && !ft.querySelector('.sel-eng')) || (mine.feature && t && !t.querySelector('.sel-eng')) || (mine.dog && s && s.textContent !== mine.dog) || (mine.movers && m && m.style.display !== 'none');
     }
     function apply() {
       obs.disconnect();
       try {
         if (nhl) featureNHL(nhl);
         const nfl = all.find(d => d.sport === 'nfl'); if (nfl) featureNFL(nfl);
+        const cfb = all.find(d => d.sport === 'ncaaf'); if (cfb) featureCFB(cfb);
         dogOfDay(all); homeMovers(all);
         const t = document.getElementById('sel-feature-nhl-teams'), s = document.getElementById('sel-dog-selection'), m = document.getElementById('sel-market');
-        const ft = document.getElementById('sel-feature-teams');
-        mine = { nflFeature: !!(ft && ft.querySelector('.sel-eng')), feature: !!(t && t.querySelector('.sel-eng')), dog: s && s.dataset.sel === '1' ? s.textContent : null, movers: !!(m && m.style.display === 'none') };
+        const ft = document.getElementById('sel-feature-teams'), fc = document.getElementById('sel-feature-cfb-teams');
+        mine = { cfbFeature: !!(fc && fc.querySelector('.sel-eng')), nflFeature: !!(ft && ft.querySelector('.sel-eng')), feature: !!(t && t.querySelector('.sel-eng')), dog: s && s.dataset.sel === '1' ? s.textContent : null, movers: !!(m && m.style.display === 'none') };
       } finally { watch.forEach(n => obs.observe(n, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] })); }
     }
     apply();
@@ -382,7 +406,51 @@
     'Washington Commanders': 'WAS' };
   const teamCode = name => { name = String(name || '').trim(); if (NFL_TEAMS[name]) return NFL_TEAMS[name]; const k = Object.keys(NFL_TEAMS).find(n => n.endsWith(' ' + name) || name.endsWith(' ' + n.split(' ').pop())); return k ? NFL_TEAMS[k] : null; };
 
+  /* college schedule (nfl-schedule.html?sport=CFB): the schedule's game ids are ESPN's, the same ids MATRIX uses */
+  async function cfbSchedule() {
+    const d = await load('ncaaf');
+    if (!d.feed) return;
+    const byId = id => d.feed.games.find(x => String(x.game_id) === String(id)) || null;
+    const short = x => 'MATRIX: ' + x.engine_pick + ' · ' + x.home + ' ' + sgn(x.engine_home_spread) + ' (mkt ' + sgn(x.market_home_spread) + ')' +
+      (x.stars ? ' · ' + stars(x.stars) : '') + ((x.strength || []).length ? ' · STRENGTH' : '');
+    let selected = null, want = new URLSearchParams(location.search).get('selgame');
+    document.addEventListener('click', ev => { const t = ev.target.closest('[data-game-id]'); if (t) selected = byId(t.dataset.gameId); }, true);
+    function panel(x) {
+      ensureStyle(); const box = el('div', 'panel glow sel-eng-cfb sel-eng-scope'); box.style.cssText = 'margin:10px 0;padding:12px;border:1px solid #ffd34c;border-radius:10px;background:#0b1a22;color:#eaf4f6';
+      box.append(el('div', 'panel-head', 'SEL ENGINE · ' + d.feed.engines.games));
+      box.append(gameCard(d, x));
+      if ((x.strength || []).length) box.append(el('p', 'sel-play', 'STRENGTH: ' + x.strength.join(', ')));
+      const a = el('a', '', 'FULL NCAA ENGINE CARD ›'); a.href = pageOf('ncaaf') + '#' + gameAnchor(x.matchup); a.style.cssText = 'display:block;margin-top:6px;color:#74d9dd;font-weight:800';
+      box.append(a); return box;
+    }
+    function decorate() {
+      if (want) { const c = document.querySelector('article.score-tile[data-game-id="' + CSS.escape(want) + '"]'); if (c) { want = null; setTimeout(() => c.click(), 0); } }
+      document.querySelectorAll('article.score-tile[data-game-id]').forEach(card => {
+        const x = byId(card.dataset.gameId);
+        if (!x || card.querySelector('.sel-eng-line')) return;
+        const line = el('div', 'sel-eng-line', short(x)); line.style.cssText = 'margin:6px 10px 0;font-size:12px;font-weight:800;color:#ffd34c';
+        const pl = sortPlays((d.feed.plays || []).filter(p => p.game_id === x.game_id)); if (pl.length) line.textContent += ' · ' + pl[0].tier + ' ' + playLabel(pl[0]);
+        const w = d.writeupFor(x.matchup); if (w && w.verdict) line.textContent += ' · research ' + w.verdict;
+        const foot = card.querySelector('.tile-footer'); foot ? foot.before(line) : card.append(line);
+      });
+      for (const id of ['gameDetail', 'pregameContent']) {
+        const host = document.getElementById(id); if (!host) continue;
+        const old = host.querySelector(':scope > .sel-eng-cfb');
+        if (!selected) { if (old) old.remove(); continue; }
+        if (old && old.dataset.game === String(selected.game_id)) continue;
+        if (old) old.remove();
+        const p = panel(selected); p.dataset.game = String(selected.game_id);
+        id === 'gameDetail' ? host.append(p) : host.prepend(p);
+      }
+    }
+    let queued = false;
+    const obs = new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; obs.disconnect(); try { decorate(); } finally { obs.observe(document.body, { childList: true, subtree: true }); } }); });
+    document.addEventListener('click', () => setTimeout(() => { obs.disconnect(); try { decorate(); } finally { obs.observe(document.body, { childList: true, subtree: true }); } }, 50));
+    decorate(); obs.observe(document.body, { childList: true, subtree: true });
+  }
+
   async function nflSchedule() {
+    cfbSchedule();   // college cards are matched by ESPN game id; runs alongside the NFL decorations
     const d = await load('nfl');
     if (!d.feed) return;
     const byTeams = (a, h) => d.feed.games.find(x => x.away === a && x.home === h) || null;
@@ -485,5 +553,5 @@
     const t = el('div', 'sel-list'); sortPlays(e).forEach(p => t.append(playRow(p))); root.append(t);
   }
 
-  window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, sniper, SPORTS };
+  window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, cfbSchedule, sniper, SPORTS };
 })();
