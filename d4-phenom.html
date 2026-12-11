@@ -68,7 +68,7 @@ details.d4-research summary{cursor:pointer;color:var(--gold2);font-weight:900;ma
   <button type="button" data-sport="nfl" aria-pressed="false">NFL</button>
 </div>
 <div id="d4Root" aria-live="polite"><p class="rd-empty">Loading D4…</p></div>
-<p class="rd-foot">Q4 ML = the favorite outscores its opponent in the 4th quarter (regulation points only; a tied quarter is a push). WIN % shows the model's chance of winning, tying and losing the quarter. Q4 line grid = chance the favorite covers a hypothetical 4th-quarter line. Calls are made automatically at the end of the 3rd quarter from ESPN's free scoreboard and graded after the game. Paper test only, not betting advice.</p>
+<p class="rd-foot">Q4 ML = the favorite outscores its opponent in the 4th quarter (regulation points only; a tied quarter is a push). WIN % shows the model's chance of winning, tying and losing the quarter. Q4 line grid = chance the favorite covers a hypothetical 4th-quarter line. The call uses the baseline model; the tracked models use the favorite's quarters 1–3 play-by-play and are shown beside it until 100 graded games show whether they beat the baseline. Calls are made automatically at the end of the 3rd quarter from ESPN's free scoreboard and graded after the game. Paper test only, not betting advice.</p>
 </main>
 <script src="./sel-engine-feed.js?v=20261211gc"></script>
 <script>
@@ -99,6 +99,9 @@ details.d4-research summary{cursor:pointer;color:var(--gold2);font-weight:900;ma
       bar.setAttribute('aria-label', `Win ${pct(k.win)}, tie ${pct(k.tie)}, lose ${pct(k.loss)}`);
       box.append(bar, el('div', 'd4-meta', `Win ${pct(k.win)} · Tie ${pct(k.tie)} · Lose ${pct(k.loss)}` + (k.note ? ' · ' + k.note : '')));
     }
+    const NAMES = { frequency: 'Baseline', direct_off_pressure: 'Offense + pressure', hurdle_off_pressure: 'Offense + pressure (hurdle)' };
+    const cands = Object.entries((c.models || {}).ml || {}).filter(([m]) => m !== (c.headline_model || 'frequency'));
+    if (cands.length) box.append(el('div', 'd4-meta', 'Tracked models (not the call): ' + cands.map(([m, v]) => `${NAMES[m] || m} ${pct(v.win)}`).join(' · ')));
     const ats = Object.values((c.models || {}).ats || {})[0];
     if (ats && ats.lines) {
       const g = el('div', 'd4-lines');
