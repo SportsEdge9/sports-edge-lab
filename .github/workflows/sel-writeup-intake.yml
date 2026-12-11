@@ -24,6 +24,7 @@ jobs:
         env:
           BODY: ${{ github.event.issue.body }}
         run: |
+          python scripts/import_sel_daily.py   # latest engine cards first, so the write-up matches today's games even if a scheduled import was skipped
           printf '%s' "$BODY" | python scripts/import_writeup.py | tee result.txt
           python scripts/sel_legacy_nhl.py
       - name: Commit
