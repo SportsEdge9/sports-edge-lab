@@ -42539,7 +42539,7 @@
    "away": "CGY",
    "home": "PHI",
    "kickoff": "2026-12-12T00:00:00Z",
-   "as_of": "2026-12-11T19:08:38+00:00",
+   "as_of": "2026-12-11T20:25:07+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -42578,7 +42578,7 @@
      },
      "fairMoneyline": "PHI -142",
      "frozen": {
-      "asOf": "2026-12-11T19:08:38+00:00",
+      "asOf": "2026-12-11T20:25:07+00:00",
       "awayWinProbability": 0.4132,
       "winner": "PHI",
       "projectedTotal": 6.56,
@@ -42637,13 +42637,29 @@
      "pl": "CGY +1.5",
      "bestEdge": "No priced edge · engine pick PHI",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261210))"
+    },
+    "bowman": {
+     "fiveOnFive": "Philadelphia's scheduling advantage favors sustained offensive-zone pressure against a potentially fatigued Calgary defense.",
+     "specialTeams": "Current power-play and penalty-kill matchup statistics remain unverified.",
+     "goaltendingAnalysis": "Devin Cooley and Joseph Woll remain unconfirmed projected starters.",
+     "personnel": "Final scratches, defensive pairings and power-play assignments remain unverified.",
+     "form": "Philadelphia's reported consecutive one-goal losses raise concerns about finishing and protecting leads.",
+     "rest": "Calgary enters on a reported back-to-back, favoring Philadelphia.",
+     "playersToWatch": "Devin Cooley and Joseph Woll, particularly their rebound control and performance under sustained pressure.",
+     "risks": "Unconfirmed goaltending, Philadelphia's finishing struggles and a market price exceeding the engine's valuation.",
+     "recommendation": "CAUTION - Philadelphia has a favorable scheduling advantage, but unresolved goaltending and finishing concerns limit confidence.",
+     "gameWithinGame": {
+      "advantage": "Philadelphia holds the second-strongest engine prediction on the slate. Calgary's scheduling disadvantage creates an opportunity for the Flyers to establish territorial control. However, Philadelphia's recent struggles in competitive games and unresolved starting-goalie information warrant caution. The original PASS classification remains unchanged."
+     },
+     "verdict": "CAUTION",
+     "matchup": "Philadelphia holds the second-strongest engine prediction on the slate. Calgary's scheduling disadvantage creates an opportunity for the Flyers to establish territorial control. However, Philadelphia's recent struggles in competitive games and unresolved starting-goalie information warrant caution. The original PASS classification remains unchanged."
     }
    },
-   "report": "CGY at PHI — S1-R pick PHI · Strong Favourite ★★ · win CGY 41.3% / PHI 58.7% · projected total 6.56."
+   "report": "CGY at PHI — S1-R pick PHI · Strong Favourite ★★ · win CGY 41.3% / PHI 58.7% · projected total 6.56.\n\nResearch (CAUTION):\nENGINE: Philadelphia | 59% | Strong Favourite ★★ | Projected total 6.56\nFIVE-ON-FIVE: Philadelphia's scheduling advantage favors sustained offensive-zone pressure against a potentially fatigued Calgary defense.\nSPECIAL TEAMS: Current power-play and penalty-kill matchup statistics remain unverified.\nGOALTENDING: Devin Cooley and Joseph Woll remain unconfirmed projected starters.\nPERSONNEL: Final scratches, defensive pairings and power-play assignments remain unverified.\nRECENT FORM: Philadelphia's reported consecutive one-goal losses raise concerns about finishing and protecting leads.\nREST AND TRAVEL: Calgary enters on a reported back-to-back, favoring Philadelphia.\nPLAYERS TO WATCH: Devin Cooley and Joseph Woll, particularly their rebound control and performance under sustained pressure.\nRISKS: Unconfirmed goaltending, Philadelphia's finishing struggles and a market price exceeding the engine's valuation.\nVERDICT: CAUTION - Philadelphia has a favorable scheduling advantage, but unresolved goaltending and finishing concerns limit confidence.\n\nPhiladelphia holds the second-strongest engine prediction on the slate. Calgary's scheduling disadvantage creates an opportunity for the Flyers to establish territorial control. However, Philadelphia's recent struggles in competitive games and unresolved starting-goalie information warrant caution. The original PASS classification remains unchanged."
   },
   {
    "sport": "NHL",
@@ -42656,7 +42672,7 @@
    "away": "NYI",
    "home": "CAR",
    "kickoff": "2026-12-12T00:00:00Z",
-   "as_of": "2026-12-11T19:08:38+00:00",
+   "as_of": "2026-12-11T20:25:07+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -42695,7 +42711,7 @@
      },
      "fairMoneyline": "CAR -274",
      "frozen": {
-      "asOf": "2026-12-11T19:08:38+00:00",
+      "asOf": "2026-12-11T20:25:07+00:00",
       "awayWinProbability": 0.2674,
       "winner": "CAR",
       "projectedTotal": 6.54,
@@ -42754,16 +42770,32 @@
      "pl": "CAR -1.5",
      "bestEdge": "No priced edge · engine pick CAR",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261210))"
     },
+    "bowman": {
+     "fiveOnFive": "Carolina's aggressive forecheck, puck recovery and sustained offensive-zone possession favor the Hurricanes against New York's depleted defense.",
+     "specialTeams": "Carolina holds the reported power-play advantage, while Matthew Schaefer remains an important offensive contributor for New York.",
+     "goaltendingAnalysis": "Semyon Varlamov and Brandon Bussi are reported confirmed by secondary sources, but confirmation remains inconsistent across providers. Bussi potentially replaces engine starter Pyotr Kochetkov.",
+     "personnel": "Nikolaj Ehlers is reported unavailable for Carolina. Ryan Pulock, Alexander Romanov, Anthony Duclair and Kyle Palmieri are reported injured for New York.",
+     "form": "Carolina enters with favorable momentum, while the Islanders have struggled recently.",
+     "rest": "Carolina benefits from additional rest and home ice against an Islanders team playing consecutive nights.",
+     "playersToWatch": "Sebastian Aho, Logan Stankoven, Jordan Staal, Matthew Schaefer, Mathew Barzal and Semyon Varlamov.",
+     "risks": "Potentially stale engine goaltending inputs, Varlamov's favorable matchup history, finishing variance and an expensive moneyline.",
+     "recommendation": "CAUTION - The tactical matchup strongly supports Carolina, but the expected starting-goalie change introduces uncertainty into the original engine inputs.",
+     "gameWithinGame": {
+      "advantage": "Carolina is the featured matchup and strongest directional prediction on tonight's slate. The Hurricanes' forecheck, offensive depth and scheduling advantage should challenge an Islanders defense missing important contributors. Brandon Bussi's expected appearance instead of Pyotr Kochetkov creates an unresolved engine-input discrepancy. Carolina's prediction remains unchanged, with the original PASS classification retained."
+     },
+     "verdict": "CAUTION",
+     "matchup": "Carolina is the featured matchup and strongest directional prediction on tonight's slate. The Hurricanes' forecheck, offensive depth and scheduling advantage should challenge an Islanders defense missing important contributors. Brandon Bussi's expected appearance instead of Pyotr Kochetkov creates an unresolved engine-input discrepancy. Carolina's prediction remains unchanged, with the original PASS classification retained."
+    },
     "ice": {
      "topProps": [
-      "LEAN: J. Martinook (CAR) OVER 0.5 Points +190 · EV +5.7%",
-      "LEAN: M. Schaefer (NYI) UNDER 0.5 Points -110 · EV +4.5%",
-      "LEAN: M. Schaefer (NYI) UNDER 0.5 Assists -165 · EV +3.7%"
+      "LEAN: J. Martinook (CAR) OVER 0.5 Points +180 · EV +4.5%",
+      "LEAN: M. Schaefer (NYI) UNDER 0.5 Points -110 · EV +4.1%",
+      "LEAN: M. Jankowski (CAR) OVER 0.5 Points +170 · EV +3.2%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -42774,14 +42806,14 @@
        "team": "CAR",
        "market": "Points",
        "selection": "OVER 0.5",
-       "price": "+190 (draftkings)",
+       "price": "+180 (draftkings)",
        "projection": 0.6,
-       "engineProbability": "36.4%",
-       "marketProbability": "30.5%",
-       "ev": "+5.7%",
+       "engineProbability": "37.3%",
+       "marketProbability": "31.5%",
+       "ev": "+4.5%",
        "tier": "LEAN",
-       "cautions": "engine 48% vs market 30%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "cautions": "engine 48% vs market 31%: check news/role; opposing goalie not confirmed",
+       "research": "[PROP] J. Martinook (CAR) Points OVER 0.5 +190 draftkings | proj 0.6 | engine 36% / mkt 30% | EV +5.7% - SUPPORT: Carolina's sustained offensive pressure and Martinook's projected deployment alongside Staal and Jarvis support secondary scoring opportunities."
       },
       {
        "playerName": "M. Schaefer",
@@ -42791,11 +42823,26 @@
        "selection": "UNDER 0.5",
        "price": "-110 (draftkings)",
        "projection": 0.37,
-       "engineProbability": "54.7%",
+       "engineProbability": "54.5%",
        "marketProbability": "48.4%",
-       "ev": "+4.5%",
+       "ev": "+4.1%",
        "tier": "LEAN",
-       "cautions": "engine 67% vs market 48%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 66% vs market 48%: check news/role; opposing goalie not confirmed",
+       "research": "[PROP] M. Schaefer (NYI) Points UNDER 0.5 -110 draftkings | proj 0.37 | engine 55% / mkt 48% | EV +4.5% - CAUTION: Carolina's territorial advantage supports the under, but Schaefer's top-pairing responsibilities and power-play involvement introduce risk."
+      },
+      {
+       "playerName": "M. Jankowski",
+       "playerId": "8476873",
+       "team": "CAR",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+170 (draftkings)",
+       "projection": 0.59,
+       "engineProbability": "38.2%",
+       "marketProbability": "33.1%",
+       "ev": "+3.2%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
        "research": null
       },
       {
@@ -42804,34 +42851,34 @@
        "team": "NYI",
        "market": "Assists",
        "selection": "UNDER 0.5",
-       "price": "-165 (draftkings)",
+       "price": "-175 (draftkings)",
        "projection": 0.26,
-       "engineProbability": "64.6%",
-       "marketProbability": "58.7%",
-       "ev": "+3.7%",
+       "engineProbability": "65.5%",
+       "marketProbability": "60.5%",
+       "ev": "+3.0%",
        "tier": "LEAN",
-       "cautions": "engine 75% vs market 59%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "cautions": "opposing goalie not confirmed",
+       "research": "[PROP] M. Schaefer (NYI) Points UNDER 0.5 -110 draftkings | proj 0.37 | engine 55% / mkt 48% | EV +4.5% - CAUTION: Carolina's territorial advantage supports the under, but Schaefer's top-pairing responsibilities and power-play involvement introduce risk."
       },
       {
-       "playerName": "S. Varlamov",
-       "playerId": "8473575",
-       "team": "NYI",
-       "market": "Saves",
-       "selection": "OVER 28.5",
-       "price": "-110 (draftkings)",
-       "projection": 32.2,
-       "engineProbability": "53.6%",
-       "marketProbability": "48.4%",
-       "ev": "+2.4%",
+       "playerName": "W. Carrier",
+       "playerId": "8477478",
+       "team": "CAR",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+140 (draftkings)",
+       "projection": 0.65,
+       "engineProbability": "42.7%",
+       "marketProbability": "37.6%",
+       "ev": "+2.6%",
        "tier": "LEAN",
-       "cautions": "engine 63% vs market 48%: check news/role; goalie not confirmed; line moved against this side",
+       "cautions": "opposing goalie not confirmed",
        "research": null
       }
      ]
     }
    },
-   "report": "NYI at CAR — S1-R pick CAR · Mismatch ★★★ · win NYI 26.7% / CAR 73.3% · projected total 6.54."
+   "report": "NYI at CAR — S1-R pick CAR · Mismatch ★★★ · win NYI 26.7% / CAR 73.3% · projected total 6.54.\n\nResearch (CAUTION):\nENGINE: Carolina | 73% | Mismatch ★★★ | Projected total 6.54\nFIVE-ON-FIVE: Carolina's aggressive forecheck, puck recovery and sustained offensive-zone possession favor the Hurricanes against New York's depleted defense.\nSPECIAL TEAMS: Carolina holds the reported power-play advantage, while Matthew Schaefer remains an important offensive contributor for New York.\nGOALTENDING: Semyon Varlamov and Brandon Bussi are reported confirmed by secondary sources, but confirmation remains inconsistent across providers. Bussi potentially replaces engine starter Pyotr Kochetkov.\nPERSONNEL: Nikolaj Ehlers is reported unavailable for Carolina. Ryan Pulock, Alexander Romanov, Anthony Duclair and Kyle Palmieri are reported injured for New York.\nRECENT FORM: Carolina enters with favorable momentum, while the Islanders have struggled recently.\nREST AND TRAVEL: Carolina benefits from additional rest and home ice against an Islanders team playing consecutive nights.\nPLAYERS TO WATCH: Sebastian Aho, Logan Stankoven, Jordan Staal, Matthew Schaefer, Mathew Barzal and Semyon Varlamov.\nRISKS: Potentially stale engine goaltending inputs, Varlamov's favorable matchup history, finishing variance and an expensive moneyline.\nVERDICT: CAUTION - The tactical matchup strongly supports Carolina, but the expected starting-goalie change introduces uncertainty into the original engine inputs.\n\nCarolina is the featured matchup and strongest directional prediction on tonight's slate. The Hurricanes' forecheck, offensive depth and scheduling advantage should challenge an Islanders defense missing important contributors. Brandon Bussi's expected appearance instead of Pyotr Kochetkov creates an unresolved engine-input discrepancy. Carolina's prediction remains unchanged, with the original PASS classification retained."
   },
   {
    "sport": "NHL",
@@ -42844,7 +42891,7 @@
    "away": "LAK",
    "home": "SJS",
    "kickoff": "2026-12-12T03:00:00Z",
-   "as_of": "2026-12-11T19:08:38+00:00",
+   "as_of": "2026-12-11T20:25:07+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -42883,7 +42930,7 @@
      },
      "fairMoneyline": "LAK -120",
      "frozen": {
-      "asOf": "2026-12-11T19:08:38+00:00",
+      "asOf": "2026-12-11T20:25:07+00:00",
       "awayWinProbability": 0.5453,
       "winner": "LAK",
       "projectedTotal": 6.45,
@@ -42913,25 +42960,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "LAK ML -134 (fanduel) / SJS ML +112 (fanduel)",
-     "puckLine": "LAK -1.5 +186 (fanduel) / SJS +1.5 -235 (fanduel)",
+     "moneyline": "LAK ML -137 (fanduel) / SJS ML +114 (fanduel)",
+     "puckLine": "LAK -1.5 +180 (fanduel) / SJS +1.5 -225 (fanduel)",
      "total": "Over 6.5 -106 (fanduel) / Under 6.5 -114 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: +105 → +114",
-       "fanduel: +115 → +112"
+       "fanduel: +115 → +114"
       ],
       "home_pl": [
        "draftkings: -225 → -225 (1.5)",
-       "fanduel: -215 → -235 (1.5)"
+       "fanduel: -215 → -225 (1.5)"
       ],
       "away_ml": [
        "draftkings: -125 → -135",
-       "fanduel: -138 → -134"
+       "fanduel: -138 → -137"
       ],
       "away_pl": [
        "draftkings: +185 → +185 (-1.5)",
-       "fanduel: +172 → +186 (-1.5)"
+       "fanduel: +172 → +180 (-1.5)"
       ]
      }
     },
@@ -42942,16 +42989,31 @@
      "pl": "SJS +1.5",
      "bestEdge": "No priced edge · engine pick LAK",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261210))"
     },
+    "bowman": {
+     "fiveOnFive": "Los Angeles' structured defensive approach and offensive-zone pressure provide a potential advantage against San Jose's transition-oriented attack.",
+     "specialTeams": "Final power-play assignments and current penalty-kill matchup statistics remain unverified.",
+     "goaltendingAnalysis": "Darcy Kuemper is unconfirmed for Los Angeles. Alex Nedeljkovic is a possible replacement for original San Jose engine starter Yaroslav Askarov.",
+     "personnel": "Final scratches, forward combinations and defensive pairings remain unverified.",
+     "form": "Previously compiled research identifies favorable recent first-period performances by Los Angeles against San Jose, although broader results are mixed.",
+     "rest": "No independently verified material scheduling advantage established.",
+     "playersToWatch": "Alexander Wennberg, Tyler Toffoli, Luca Cagnoni, Macklin Celebrini and Darcy Kuemper.",
+     "risks": "San Jose's offensive skill, narrow engine separation, inconsistent first-period performance and unresolved starting-goalie information.",
+     "recommendation": "CAUTION - Los Angeles has a modest tactical advantage, but the potential San Jose goalie change and limited engine separation remain concerns.",
+     "gameWithinGame": {
+      "advantage": "Los Angeles retains a narrow full-game advantage according to the engine. Its structured play provides a reasonable matchup against San Jose, although the Sharks possess dangerous offensive talent capable of exploiting transition opportunities. The Kings' first-period performance remains a separate observational research angle. The original full-game PASS classification remains unchanged."
+     },
+     "verdict": "CAUTION",
+     "matchup": "Los Angeles retains a narrow full-game advantage according to the engine. Its structured play provides a reasonable matchup against San Jose, although the Sharks possess dangerous offensive talent capable of exploiting transition opportunities. The Kings' first-period performance remains a separate observational research angle. The original full-game PASS classification remains unchanged."
+    },
     "ice": {
      "topProps": [
-      "LEAN: A. Wennberg (SJS) OVER 1.5 Shots on goal +110 · EV +2.8%",
-      "LEAN: L. Cagnoni (SJS) UNDER 0.5 Points -165 · EV +2.5%",
-      "LEAN: T. Toffoli (SJS) UNDER 1.5 Shots on goal +135 · EV +2.4%"
+      "LEAN: A. Wennberg (SJS) OVER 1.5 Shots on goal +115 · EV +3.5%",
+      "LEAN: T. Toffoli (SJS) UNDER 1.5 Shots on goal +135 · EV +2.8%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -42962,29 +43024,14 @@
        "team": "SJS",
        "market": "Shots on goal",
        "selection": "OVER 1.5",
-       "price": "+110 (draftkings)",
+       "price": "+115 (draftkings)",
        "projection": 2.0,
-       "engineProbability": "48.9%",
-       "marketProbability": "43.6%",
-       "ev": "+2.8%",
+       "engineProbability": "48.2%",
+       "marketProbability": "42.6%",
+       "ev": "+3.5%",
        "tier": "LEAN",
-       "cautions": "engine 59% vs market 44%: check news/role; opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "L. Cagnoni",
-       "playerId": "8484152",
-       "team": "SJS",
-       "market": "Points",
-       "selection": "UNDER 0.5",
-       "price": "-165 (draftkings)",
-       "projection": 0.3,
-       "engineProbability": "63.8%",
-       "marketProbability": "58.7%",
-       "ev": "+2.5%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
+       "cautions": "engine 58% vs market 43%: check news/role; opposing goalie not confirmed",
+       "research": "[PROP] A. Wennberg (SJS) Shots on Goal OVER 1.5 +110 draftkings | proj 2 | engine 49% / mkt 44% | EV +2.8% - CAUTION: Middle-six deployment and power-play opportunities support the shooting threshold, but inconsistent shot production and unresolved line assignments limit confidence."
       },
       {
        "playerName": "T. Toffoli",
@@ -42994,17 +43041,17 @@
        "selection": "UNDER 1.5",
        "price": "+135 (draftkings)",
        "projection": 1.0,
-       "engineProbability": "43.6%",
+       "engineProbability": "43.7%",
        "marketProbability": "39.2%",
-       "ev": "+2.4%",
+       "ev": "+2.8%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed; line moved against this side",
-       "research": null
+       "research": "[PROP] T. Toffoli (SJS) Shots on Goal UNDER 1.5 +135 draftkings | proj 1 | engine 44% / mkt 39% | EV +2.4% - AGAINST: Toffoli's shooting ability, offensive deployment and potential power-play opportunities create substantial risk against the low threshold."
       }
      ]
     }
    },
-   "report": "LAK at SJS — S1-R pick LAK · Clear Favourite ★ · win LAK 54.5% / SJS 45.5% · projected total 6.45."
+   "report": "LAK at SJS — S1-R pick LAK · Clear Favourite ★ · win LAK 54.5% / SJS 45.5% · projected total 6.45.\n\nResearch (CAUTION):\nENGINE: Los Angeles | 55% | Clear Favourite ★ | Projected total 6.45\nFIVE-ON-FIVE: Los Angeles' structured defensive approach and offensive-zone pressure provide a potential advantage against San Jose's transition-oriented attack.\nSPECIAL TEAMS: Final power-play assignments and current penalty-kill matchup statistics remain unverified.\nGOALTENDING: Darcy Kuemper is unconfirmed for Los Angeles. Alex Nedeljkovic is a possible replacement for original San Jose engine starter Yaroslav Askarov.\nPERSONNEL: Final scratches, forward combinations and defensive pairings remain unverified.\nRECENT FORM: Previously compiled research identifies favorable recent first-period performances by Los Angeles against San Jose, although broader results are mixed.\nREST AND TRAVEL: No independently verified material scheduling advantage established.\nPLAYERS TO WATCH: Alexander Wennberg, Tyler Toffoli, Luca Cagnoni, Macklin Celebrini and Darcy Kuemper.\nRISKS: San Jose's offensive skill, narrow engine separation, inconsistent first-period performance and unresolved starting-goalie information.\nVERDICT: CAUTION - Los Angeles has a modest tactical advantage, but the potential San Jose goalie change and limited engine separation remain concerns.\n\nLos Angeles retains a narrow full-game advantage according to the engine. Its structured play provides a reasonable matchup against San Jose, although the Sharks possess dangerous offensive talent capable of exploiting transition opportunities. The Kings' first-period performance remains a separate observational research angle. The original full-game PASS classification remains unchanged."
   },
   {
    "sport": "NHL",
@@ -43017,7 +43064,7 @@
    "away": "NYR",
    "home": "DET",
    "kickoff": "2026-12-12T00:00:00Z",
-   "as_of": "2026-12-11T19:08:38+00:00",
+   "as_of": "2026-12-11T20:25:07+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -43056,7 +43103,7 @@
      },
      "fairMoneyline": "DET -108",
      "frozen": {
-      "asOf": "2026-12-11T19:08:38+00:00",
+      "asOf": "2026-12-11T20:25:07+00:00",
       "awayWinProbability": 0.4818,
       "winner": "DET",
       "projectedTotal": 6.52,
@@ -43091,7 +43138,7 @@
      "total": "Over 5.5 -140 (fanduel) / Under 5.5 +114 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -118 → -122",
+       "draftkings: -118 → -130",
        "fanduel: -114 → -128"
       ],
       "home_pl": [
@@ -43099,7 +43146,7 @@
        "fanduel: +210 → +198 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: -102 → +102",
+       "draftkings: -102 → +110",
        "fanduel: -105 → +106"
       ],
       "away_pl": [
@@ -43115,13 +43162,29 @@
      "pl": "NYR +1.5",
      "bestEdge": "No priced edge · engine pick DET",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261210))"
+    },
+    "bowman": {
+     "fiveOnFive": "Detroit's home-ice advantage offers potential personnel-matching benefits, but no substantial territorial advantage has been independently established.",
+     "specialTeams": "Current power-play and penalty-kill matchup statistics remain unverified.",
+     "goaltendingAnalysis": "Daniil Tarasov was previously reported confirmed for Detroit. Joonas Korpisalo remains unconfirmed for New York.",
+     "personnel": "Final scratches, forward combinations and power-play assignments remain unverified.",
+     "form": "Available research does not establish a decisive recent-form advantage.",
+     "rest": "No independently verified material scheduling advantage beyond Detroit's home ice.",
+     "playersToWatch": "Daniil Tarasov, Joonas Korpisalo and Lucas Raymond.",
+     "risks": "Narrow engine separation, goaltending variance, special teams and overtime exposure.",
+     "recommendation": "CAUTION - Detroit retains its narrow engine advantage, but the available hockey research does not establish meaningful separation.",
+     "gameWithinGame": {
+      "advantage": "Detroit holds the smallest directional advantage on tonight's slate. Home ice and Tarasov's previously reported confirmation provide some support for the engine's selection. Neither team establishes a sufficiently convincing tactical advantage to strengthen the original assessment. The original PASS classification remains unchanged."
+     },
+     "verdict": "CAUTION",
+     "matchup": "Detroit holds the smallest directional advantage on tonight's slate. Home ice and Tarasov's previously reported confirmation provide some support for the engine's selection. Neither team establishes a sufficiently convincing tactical advantage to strengthen the original assessment. The original PASS classification remains unchanged."
     }
    },
-   "report": "NYR at DET — S1-R pick DET · Slight Edge  · win NYR 48.2% / DET 51.8% · projected total 6.52."
+   "report": "NYR at DET — S1-R pick DET · Slight Edge  · win NYR 48.2% / DET 51.8% · projected total 6.52.\n\nResearch (CAUTION):\nENGINE: Detroit | 52% | Slight Edge | Projected total 6.52\nFIVE-ON-FIVE: Detroit's home-ice advantage offers potential personnel-matching benefits, but no substantial territorial advantage has been independently established.\nSPECIAL TEAMS: Current power-play and penalty-kill matchup statistics remain unverified.\nGOALTENDING: Daniil Tarasov was previously reported confirmed for Detroit. Joonas Korpisalo remains unconfirmed for New York.\nPERSONNEL: Final scratches, forward combinations and power-play assignments remain unverified.\nRECENT FORM: Available research does not establish a decisive recent-form advantage.\nREST AND TRAVEL: No independently verified material scheduling advantage beyond Detroit's home ice.\nPLAYERS TO WATCH: Daniil Tarasov, Joonas Korpisalo and Lucas Raymond.\nRISKS: Narrow engine separation, goaltending variance, special teams and overtime exposure.\nVERDICT: CAUTION - Detroit retains its narrow engine advantage, but the available hockey research does not establish meaningful separation.\n\nDetroit holds the smallest directional advantage on tonight's slate. Home ice and Tarasov's previously reported confirmation provide some support for the engine's selection. Neither team establishes a sufficiently convincing tactical advantage to strengthen the original assessment. The original PASS classification remains unchanged."
   }
  ]
 }
