@@ -1845,10 +1845,10 @@ function renderPregame(){
   // The Edge calculator only has manually entered lines/odds in this version.
   // Do not assert that a book price is live or verified.
   const e=m&&state.marketOddsEdited?edgeCalc():null;
-  const edgeValue=e?`${e.edge>=0?'+':''}${fmt(e.edge)} pp`:'—';
-  const edgeLabel=e?'MANUAL ODDS':'ODDS NEEDED';
+  const edgeValue=e?`${e.edge>=0?'+':''}${fmt(e.edge)} pp`:(m&&m.edgeText?HTML_ESC(m.edgeText):'—');
+  const edgeLabel=e?'MANUAL ODDS':(m&&m.edgeLabel?HTML_ESC(m.edgeLabel):'ODDS NEEDED');
   // Confidence requires held-out calibration. This app doesn't have that yet.
-  const confidence='—';
+  const confidence=m&&m.confidence?HTML_ESC(m.confidence):'—';const confidenceLabel=m&&m.confidenceLabel?HTML_ESC(m.confidenceLabel):'Validation pending';
   // Score-only historical data supports points/game, not possession pace, EPA or player stats.
   // Only imported score history can populate this basic scoring profile. Advanced stats are never fabricated.
   const stats=isNBA?[
@@ -1945,7 +1945,7 @@ function renderPregame(){
         </div>
       </div>
       <div class="reference-feature-actions">
-        <div class="reference-highlight reference-highlight-confidence"><span>▥ <b>MODEL CONFIDENCE</b></span><strong>${confidence}</strong><small>Validation pending</small></div>
+        <div class="reference-highlight reference-highlight-confidence"><span>▥ <b>MODEL CONFIDENCE</b></span><strong>${confidence}</strong><small>${confidenceLabel}</small></div>
         <div class="reference-highlight reference-highlight-edge"><span>▥ <b>MODEL EDGE</b></span><strong>${edgeValue}</strong><small>${edgeLabel}</small></div>
         ${g.sport==='CFB'?`<a id="preSyndicate" class="reference-full-button syndicate-button" href="./syndicate-report.html?game=${encodeURIComponent(g.id)}&date=${(()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date(g.date))}catch(_){return ''}})()}" aria-label="Open The Syndicate Report for ${HTML_ESC(g.away?.name||'')} at ${HTML_ESC(g.home?.name||'')}"><picture><source media="(min-width:700px)" srcset="./assets/syndicate/syndicate-button.webp"><img src="./assets/syndicate/syndicate-button-compact.webp" width="706" height="240" alt="The Syndicate Report"></picture><span aria-hidden="true">❯</span></a>`:`<button id="preViewAnalysis" class="reference-full-button" type="button">VIEW FULL ANALYSIS <span>❯</span></button>`}
       </div>
@@ -2392,4 +2392,4 @@ init();
  new MutationObserver(()=>{if(f.getAttribute('srcdoc'))setTimeout(resize,100)}).observe(f,{attributes:true,attributeFilter:['srcdoc']});
  let attempts=0;const ticker=setInterval(()=>{attempts++;if(resize()||attempts>40)clearInterval(ticker)},250);
 })();</script>
-<script src="sel-engine-feed.js?v=20261210h"></script><script>SEL_ENGINE.nflSchedule();</script></body></html>
+<script src="sel-engine-feed.js?v=20261211gc"></script><script>SEL_ENGINE.nflSchedule();</script></body></html>

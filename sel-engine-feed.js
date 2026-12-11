@@ -433,45 +433,41 @@
   const teamCode = name => { name = String(name || '').trim(); if (NFL_TEAMS[name]) return NFL_TEAMS[name]; const k = Object.keys(NFL_TEAMS).find(n => n.endsWith(' ' + name) || name.endsWith(' ' + n.split(' ').pop())); return k ? NFL_TEAMS[k] : null; };
 
   /* college schedule (nfl-schedule.html?sport=CFB): the schedule's game ids are ESPN's, the same ids MATRIX uses */
+  /* college schedule (nfl-schedule.html?sport=CFB): THE MATRIX fills the Game Center's own fields (win probability,
+     projected score, model confidence, model edge) plus a one-line note on each game card. Matched by ESPN game id. */
+  const MODELS = {};   // sport -> projection hook for the Game Center's own fields
+  function setModel(sport, fn) { MODELS[sport] = fn; window.SEL_ENGINE_MODEL = g => (g && MODELS[g.sport] ? MODELS[g.sport](g) : null); }
   async function cfbSchedule() {
     const d = await load('ncaaf');
-    if (!d.feed) return;
-    const byId = id => d.feed.games.find(x => String(x.game_id) === String(id)) || null;
-    const short = x => 'MATRIX: ' + x.engine_pick + ' · ' + x.home + ' ' + sgn(x.engine_home_spread) + ' (mkt ' + sgn(x.market_home_spread) + ')' +
-      (x.stars ? ' · ' + stars(x.stars) : '') + ((x.strength || []).length ? ' · STRENGTH' : '');
-    let selected = null, want = new URLSearchParams(location.search).get('selgame');
-    document.addEventListener('click', ev => { const t = ev.target.closest('[data-game-id]'); if (t) selected = byId(t.dataset.gameId); }, true);
-    function panel(x) {
-      ensureStyle(); const box = el('div', 'panel glow sel-eng-cfb sel-eng-scope'); box.style.cssText = 'margin:10px 0;padding:12px;border:1px solid #ffd34c;border-radius:10px;background:#0b1a22;color:#eaf4f6';
-      box.append(el('div', 'panel-head', 'SEL ENGINE · ' + d.feed.engines.games));
-      box.append(gameCard(d, x));
-      if ((x.strength || []).length) box.append(el('p', 'sel-play', 'STRENGTH: ' + x.strength.join(', ')));
-      const a = el('a', '', 'FULL NCAA ENGINE CARD ›'); a.href = pageOf('ncaaf') + '#' + gameAnchor(x.matchup); a.style.cssText = 'display:block;margin-top:6px;color:#74d9dd;font-weight:800';
-      box.append(a); return box;
-    }
+    const f = d.feed || d.stale;
+    if (!f) return;
+    const byId = id => f.games.find(x => String(x.game_id) === String(id)) || null;
+    setModel('CFB', g => {
+      const x = byId(g.id); if (!x || x.engine_home_spread == null || x.engine_total == null) return null;
+      const homePts = (x.engine_total - x.engine_home_spread) / 2, awayPts = x.engine_total - homePts;
+      const plays = sortPlays((f.plays || []).filter(p => p.game_id === x.game_id));
+      return { sport: 'CFB', away: g.away.name, home: g.home.name, a: awayPts, h: homePts,
+        p: x.home_win_prob != null ? 1 - x.home_win_prob : 0.5, source: f.engines.games,
+        confidence: (x.stars ? stars(x.stars) : x.rating || '—'),
+        confidenceLabel: plays.length ? plays[0].tier + ' · ' + playLabel(plays[0]) : (x.strength || []).length ? 'STRENGTH: ' + x.strength.join(', ') : (x.rating || 'MATRIX'),
+        edgeText: x.edge != null ? x.edge + ' PTS' : '—',
+        edgeLabel: x.market_home_spread != null ? 'MATRIX ' + x.home + ' ' + sgn(x.engine_home_spread) + ' vs ' + sgn(x.market_home_spread) : 'LINE PENDING' };
+    });
+    if (typeof window.SEL_RERENDER === 'function') window.SEL_RERENDER();
+    const short = x => 'MATRIX: ' + x.engine_pick + ' · ' + x.home + ' ' + sgn(x.engine_home_spread) + ' (mkt ' + sgn(x.market_home_spread) + ')' + (x.stars ? ' · ' + stars(x.stars) : '');
+    let want = new URLSearchParams(location.search).get('selgame');
     function decorate() {
       if (want) { const c = document.querySelector('article.score-tile[data-game-id="' + CSS.escape(want) + '"]'); if (c) { want = null; setTimeout(() => c.click(), 0); } }
+      document.querySelectorAll('.sel-eng-cfb').forEach(n => n.remove());   // older long panels, if a cached page added them
       document.querySelectorAll('article.score-tile[data-game-id]').forEach(card => {
         const x = byId(card.dataset.gameId);
         if (!x || card.querySelector('.sel-eng-line')) return;
         const line = el('div', 'sel-eng-line', short(x)); line.style.cssText = 'margin:6px 10px 0;font-size:12px;font-weight:800;color:#ffd34c';
-        const pl = sortPlays((d.feed.plays || []).filter(p => p.game_id === x.game_id)); if (pl.length) line.textContent += ' · ' + pl[0].tier + ' ' + playLabel(pl[0]);
-        const w = d.writeupFor(x.matchup); if (w && w.verdict) line.textContent += ' · research ' + w.verdict;
         const foot = card.querySelector('.tile-footer'); foot ? foot.before(line) : card.append(line);
       });
-      for (const id of ['gameDetail', 'pregameContent']) {
-        const host = document.getElementById(id); if (!host) continue;
-        const old = host.querySelector(':scope > .sel-eng-cfb');
-        if (!selected) { if (old) old.remove(); continue; }
-        if (old && old.dataset.game === String(selected.game_id)) continue;
-        if (old) old.remove();
-        const p = panel(selected); p.dataset.game = String(selected.game_id);
-        id === 'gameDetail' ? host.append(p) : host.prepend(p);
-      }
     }
     let queued = false;
     const obs = new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; obs.disconnect(); try { decorate(); } finally { obs.observe(document.body, { childList: true, subtree: true }); } }); });
-    document.addEventListener('click', () => setTimeout(() => { obs.disconnect(); try { decorate(); } finally { obs.observe(document.body, { childList: true, subtree: true }); } }, 50));
     decorate(); obs.observe(document.body, { childList: true, subtree: true });
   }
 
@@ -490,13 +486,17 @@
     }
     let selected = null;
     /* projection for the schedule app's own pregame panels (score, win %, margin, total, fair ML) */
-    window.SEL_ENGINE_MODEL = g => {
+    setModel('NFL', g => {
       if (!g || g.sport !== 'NFL') return null;
       const x = byTeams(teamCode(g.away?.name), teamCode(g.home?.name)); if (!x || x.engine_home_spread == null || x.engine_total == null) return null;
       const homePts = (x.engine_total - x.engine_home_spread) / 2, awayPts = x.engine_total - homePts;
+      const pl = sortPlays([...(d.feed.plays || []), ...(d.feed.early || [])].filter(p => p.game_id === x.game_id));
+      const gap = x.market_home_spread != null ? Math.round(Math.abs(x.engine_home_spread - x.market_home_spread) * 10) / 10 : null;
       return { sport: 'NFL', away: g.away.name, home: g.home.name, a: awayPts, h: homePts,
-        p: x.home_win_prob != null ? 1 - x.home_win_prob : 0.5, source: d.feed.engines.games };
-    };
+        p: x.home_win_prob != null ? 1 - x.home_win_prob : 0.5, source: d.feed.engines.games,
+        confidence: pl.length ? pl[0].tier : 'NO PLAY', confidenceLabel: pl.length ? playLabel(pl[0]) + (pl[0].ev != null ? ' · EV ' + evs(pl[0].ev) : '') : 'NFL-G1',
+        edgeText: gap != null ? gap + ' PTS' : '—', edgeLabel: gap != null ? 'ENGINE ' + x.home + ' ' + sgn(x.engine_home_spread) + ' vs ' + sgn(x.market_home_spread) : 'LINE PENDING' };
+    });
     /* THE MADDEN EFFECT panel: engine facts plus the posted write-up's labelled lines */
     const MADDEN = [['01 · GAME FLOW', ['GAME FLOW', 'GAME SCRIPT', 'WEATHER / SPOT', 'WEATHER AND SPOT']],
       ['02 · TACTICAL BATTLE', ['TACTICAL BATTLE', 'THE MADDEN EFFECT', 'MATCHUP', 'TEAM IDENTITY', 'INJURIES', 'INJURIES AND PERSONNEL', 'QBS']],
@@ -552,15 +552,7 @@
         const w = d.writeupFor(x.matchup); if (w && w.verdict) line.textContent += ' · research ' + w.verdict;
         const foot = card.querySelector('.tile-footer'); foot ? foot.before(line) : card.append(line);
       });
-      for (const id of ['gameDetail', 'pregameContent']) {
-        const host = document.getElementById(id); if (!host) continue;
-        const old = host.querySelector(':scope > .sel-eng-nfl');
-        if (!selected) { if (old) old.remove(); continue; }
-        if (old && old.dataset.game === selected.game_id) continue;
-        if (old) old.remove();
-        const p = panel(selected); p.dataset.game = selected.game_id;
-        id === 'gameDetail' ? host.append(p) : host.prepend(p);
-      }
+      document.querySelectorAll('.sel-eng-nfl').forEach(n => n.remove());   // engine numbers live in the Game Center's own fields now
     }
     let queued = false;
     const obs = new MutationObserver(() => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; obs.disconnect(); try { decorate(); } finally { obs.observe(document.body, { childList: true, subtree: true }); } }); });
