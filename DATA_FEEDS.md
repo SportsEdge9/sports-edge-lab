@@ -48,3 +48,10 @@ Created when the owner pastes ChatGPT's WEBSITE COPY into a **"SEL write-up"** G
 
 ## Retired
 ChatGPT's IMPORT NHL / IMPORT PROPS are no longer needed for the new engines (S1-R and Prop Machine v1.2.1). The older files (`nhl-public-reports.json`, `prop-machine-public.json`) are left as they are for the existing pages until the layout is moved to `data/sel/`.
+
+## Team logos (ChatGPT may edit)
+Every engine block on the site gets its logos from one function in `sel-engine-feed.js`, which uses:
+1. `team-logos.json` (site root) first. It holds per-sport overrides keyed by the team code exactly as the feed writes it, for example `{"ncaaf": {"NAVY": "./assets/logos/ncaaf/navy.png"}}`. **ChatGPT may edit this file and add image files under `assets/logos/<sport>/`.**
+2. Otherwise the league's public logo: NHL.com for NHL, ESPN for NFL, and ESPN by team id for NCAA football. The NCAA feed carries `home_team_id`/`away_team_id`.
+3. If an image fails to load, the team code shows instead.
+Other pages can use `SEL_ENGINE.logoUrl(sport, code)` or `SEL_ENGINE.teamLogo(sport, code)` to show the same logos.

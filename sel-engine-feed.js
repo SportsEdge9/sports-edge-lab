@@ -39,7 +39,9 @@
      are still upcoming. Write-ups attach when they are for the same slate. */
   async function load(sport) {
     const cfg = SPORTS[sport] || SPORTS.nhl;
-    const [feed, writeups] = await Promise.all([getJSON('./data/sel/' + sport + '/latest.json'), getJSON('./data/sel/' + sport + '/writeups/latest.json')]);
+    const [feed, writeups] = await Promise.all([getJSON('./data/sel/' + sport + '/latest.json'), getJSON('./data/sel/' + sport + '/writeups/latest.json'), logosReady]);
+    (feed?.games || []).forEach(g => { const m = LOGO_IDS[sport] = LOGO_IDS[sport] || {};
+      if (g.home_team_id) m[g.home] = g.home_team_id; if (g.away_team_id) m[g.away] = g.away_team_id; });
     const now = Date.now(), today = ymd(new Date());
     let fresh = null;
     if (feed) {
@@ -78,21 +80,43 @@
     return 0;
   }
 
+  /* ---------- team logos ----------
+     One place for every logo on the site. team-logos.json (site root) overrides any team:
+       { "ncaaf": { "NAVY": "./assets/logos/ncaaf/navy.png" }, "nhl": {...}, "nfl": {...} }
+     Anything not listed falls back to the league's public logo (NHL.com / ESPN). If an image fails,
+     the team code shows instead. ChatGPT may edit team-logos.json and add files under assets/logos/. */
+  const LOGO_IDS = {};   // sport -> team code -> ESPN team id (filled from the feeds, needed for college logos)
+  let LOGOS = null;
+  const logosReady = getJSON('./team-logos.json').then(j => { LOGOS = j || {}; });
+  const NFL_ALIAS = { WAS: 'wsh', LA: 'lar', JAC: 'jax', OAK: 'lv', SD: 'lac' };
+  const NHL_ALIAS = { UTAH: 'UTA', MON: 'MTL', NJ: 'NJD', SJ: 'SJS', TB: 'TBL', LA: 'LAK' };
+  function logoUrl(sport, code, id) {
+    code = String(code || '').toUpperCase();
+    const o = LOGOS && LOGOS[sport] && LOGOS[sport][code];
+    if (o) return o;
+    if (sport === 'nhl') return 'https://assets.nhle.com/logos/nhl/svg/' + (NHL_ALIAS[code] || code) + '_light.svg';
+    if (sport === 'nfl') return 'https://a.espncdn.com/i/teamlogos/nfl/500/' + (NFL_ALIAS[code] || code.toLowerCase()) + '.png';
+    const tid = id || (LOGO_IDS[sport] || {})[code];
+    if (tid && (sport === 'ncaaf' || sport === 'ncaab')) return 'https://a.espncdn.com/i/teamlogos/ncaa/500/' + tid + '.png';
+    if (sport === 'nba' || sport === 'mlb') return 'https://a.espncdn.com/i/teamlogos/' + sport + '/500/' + code.toLowerCase() + '.png';
+    return null;
+  }
+  function teamLogo(sport, code, id) {
+    const url = logoUrl(sport, code, id);
+    if (!url) return el('b', 'sel-logo-code', code);
+    const img = el('img', 'sel-team-logo'); img.alt = code + ' logo'; img.loading = 'lazy';
+    img.onerror = () => img.replaceWith(el('b', 'sel-logo-code', code)); img.src = url; return img;
+  }
+
   /* ---------- homepage ---------- */
   function matchupLogos(match, sport) {
     const box = el('span', 'game-logos');
-    const aliases = { WAS:'WSH', JAC:'JAX', LA:'LAR', OAK:'LV', SD:'LAC' };
-    const nhlAliases = { UTAH:'UTA', MON:'MTL', NJ:'NJD', SJ:'SJS', TB:'TBL', LA:'LAK', WSH:'WSH' };
     const teams = String(match || '').trim().split(/\s+(?:@|vs\.?|at)\s+/i);
     if (teams.length !== 2) return box;
     for (const team of teams) {
       const code = team.trim().toUpperCase();
-      if (!/^[A-Z]{2,4}$/.test(code)) continue;
-      const img = el('img'); img.alt = code + ' logo'; img.loading = 'lazy';
-      const key = sport === 'nhl' ? (nhlAliases[code] || code) : (aliases[code] || code);
-      img.onerror = () => img.replaceWith(el('b', '', code));
-      img.src = sport === 'nhl' ? 'https://assets.nhle.com/logos/nhl/svg/' + key + '_light.svg' : 'https://a.espncdn.com/i/teamlogos/nfl/500/' + key.toLowerCase() + '.png';
-      box.append(img);
+      if (!/^[A-Z][A-Z&\-]{1,5}$/.test(code)) continue;
+      box.append(teamLogo(sport, code));
     }
     return box;
   }
@@ -202,7 +226,7 @@
 
   /* featured NFL game (homepage football feature): the top play's game, otherwise the biggest engine-vs-market gap */
   const NFL_LOGO = { WAS: 'wsh', LA: 'lar' };
-  const nflLogo = t => { const i = el('img'); i.alt = t + ' logo'; i.src = 'https://a.espncdn.com/i/teamlogos/nfl/500/' + (NFL_LOGO[t] || t.toLowerCase()) + '.png'; i.onerror = () => i.remove(); return i; };
+  const nflLogo = t => teamLogo('nfl', t);
   function featureNFL(d) {
     const e = document.getElementById('sel-feature-teams');
     if (!e || !d || !d.feed) return;
@@ -223,7 +247,7 @@
     const act = document.getElementById('sel-feature-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = nflCenter(g.matchup); act.removeAttribute('aria-disabled'); }
   }
   /* featured NCAA football game (homepage CFB feature): the top play's game, else most stars, else biggest gap */
-  const cfbLogo = (id, t) => { const i = el('img'); i.alt = t + ' logo'; if (id) i.src = 'https://a.espncdn.com/i/teamlogos/ncaa/500/' + id + '.png'; i.onerror = () => i.remove(); return i; };
+  const cfbLogo = (id, t) => teamLogo('ncaaf', t, id);
   const cfbCenter = g => './nfl-schedule.html?sport=CFB&selgame=' + encodeURIComponent(g.game_id) + '#games';
   function featureCFB(d) {
     const e = document.getElementById('sel-feature-cfb-teams');
@@ -322,7 +346,9 @@
 
   function gameCard(d, g) {
     const c = el('section', 'sel-game'); c.id = gameAnchor(g.matchup);
-    c.append(el('h3', '', g.matchup + ' · ' + time(start(g))));
+    const lg = (c, id) => { const n = teamLogo(d.sport, c, id); if (n.tagName === 'IMG') n.style.cssText = 'width:24px;height:24px;object-fit:contain;vertical-align:middle;margin-right:4px'; return n; };
+    const h = el('h3', ''); h.append(lg(g.away, g.away_team_id), lg(g.home, g.home_team_id), ' ' + g.matchup + ' · ' + time(start(g)));
+    c.append(h);
     if (g.ml_win_prob) {   // hockey-style
       c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · ' + (g.rating || '') + ' ' + stars(g.stars) + (g.projected_total != null ? ' · total ' + g.projected_total : '')));
       const pl = Object.entries(g.puckline || {}).map(([s, x]) => (s === 'away' ? g.away : g.home) + ' ' + sgn(x.line) + ' ' + pct(x.cover_prob)).join(' / ');
@@ -390,7 +416,7 @@
       '.sel-eng-scope .sel-note,.sel-eng-scope .sel-muted{color:#9fb6bf;font-size:12px}.sel-eng-scope .sel-list{display:grid;gap:6px}' +
       '.sel-eng-scope .sel-row{display:grid;gap:3px;padding:10px 70px 10px 10px;border:1px solid #3a597a;border-radius:6px;background:#101e2b;position:relative;color:#f5f8fb}' +
       '.sel-eng-scope .sel-row span{color:#b6c8d8;font-size:13px}.sel-eng-scope .sel-tier{position:absolute;top:8px;right:10px;font-style:normal;font-weight:900;font-size:11px;color:#101728;background:#ffd34c;border-radius:3px;padding:2px 6px}' +
-      '.sel-eng-scope .sel-game{padding:8px 0}.sel-eng-scope .sel-game h3{margin:0 0 4px;color:#f4f7fb;font-size:16px}.sel-eng-scope .sel-game p{margin:3px 0;font-size:13px}' +
+      '.sel-eng-scope .sel-team-logo{width:22px;height:22px;object-fit:contain;vertical-align:middle}.sel-eng-scope .sel-logo-code{font-size:11px;color:#9fb6bf}.sel-eng-scope .sel-game{padding:8px 0}.sel-eng-scope .sel-game h3{margin:0 0 4px;color:#f4f7fb;font-size:16px}.sel-eng-scope .sel-game p{margin:3px 0;font-size:13px}' +
       '.sel-eng-scope .sel-pick,.sel-eng-scope .sel-play{color:#ffdb69;font-weight:800}.sel-eng-scope .sel-writeup{margin-top:8px;padding:8px 10px;border-left:4px solid #74d9dd;background:#0b1620}' +
       '.sel-eng-scope .verdict-support{border-color:#3fbf6f}.sel-eng-scope .verdict-caution{border-color:#f0b43a}.sel-eng-scope .verdict-against{border-color:#e0524a}';
     document.head.append(st);
@@ -553,5 +579,5 @@
     const t = el('div', 'sel-list'); sortPlays(e).forEach(p => t.append(playRow(p))); root.append(t);
   }
 
-  window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, cfbSchedule, sniper, SPORTS };
+  window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, cfbSchedule, sniper, SPORTS, logoUrl, teamLogo };
 })();

@@ -1,0 +1,9 @@
+{
+ "_how": "Optional overrides. Key = team code exactly as the engine feed writes it (NHL 'MTL', NFL 'KC', NCAA football ESPN codes like 'NAVY'). Value = image path or URL. Teams not listed use the league's public logo.",
+ "nhl": {},
+ "nfl": {},
+ "ncaaf": {},
+ "nba": {},
+ "mlb": {},
+ "ncaab": {}
+}
