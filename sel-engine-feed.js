@@ -201,7 +201,7 @@
   }
 
   /* featured NHL game: the top play's game, otherwise the engine's strongest pick */
-  const logo = t => { const i = el('img'); i.alt = t + ' logo'; i.src = 'https://assets.nhle.com/logos/nhl/svg/' + encodeURIComponent(t) + '_light.svg'; i.onerror = () => i.remove(); return i; };
+  const logo = t => teamLogo('nhl', t);
   function featureNHL(d) {
     const e = document.getElementById('sel-feature-nhl-teams');
     if (!e || !d.feed) return;
@@ -279,7 +279,7 @@
     const x = pool[0]; if (!x) return;
     sel.textContent = x.p.team + ' ML ' + odds(x.p.price); sel.dataset.sel = '1'; sel.removeAttribute('aria-disabled'); sel.href = pageOf(x.d.sport) + '#' + gameAnchor(x.p.matchup);
     detail.textContent = x.p.matchup + ' · ' + x.d.cfg.label + ' · engine ' + pct(x.p.model_prob) + ' vs market ' + pct(x.p.market_prob) + ' · EV ' + evs(x.p.ev) + ' · ' + x.p.tier;
-    if (lg && x.d.sport === 'nhl') lg.replaceChildren(logo(x.p.team));
+    if (lg) lg.replaceChildren(teamLogo(x.d.sport, x.p.team));
   }
 
   async function home(sports) {
