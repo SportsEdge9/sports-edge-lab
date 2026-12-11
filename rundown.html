@@ -142,6 +142,22 @@ a{color:var(--teal)}
   });
   (async () => {
     doc = await getJSON('./data/sel/rundown/latest.json');
+    // D4 PHENOM graded 4th quarters come live from the D4 Worker (paper calls, no price, so no units)
+    try {
+      const r = await fetch('https://phenom-private-test.jyburns9.workers.dev/d4/results.json', { cache: 'no-store' });
+      const d4 = r.ok ? await r.json() : null;
+      if (d4 && (d4.graded || []).length) {
+        doc = doc || { generated_utc: d4.generated_utc, sports: {} };
+        for (const sp of ['ncaaf', 'nfl']) {
+          const g = d4.graded.filter(c => c.sport === sp); if (!g.length) continue;
+          const x = doc.sports[sp] = doc.sports[sp] || { label: sp === 'nfl' ? 'NFL' : 'NCAA FB', summary: [], results: [] };
+          const w = g.filter(c => c.result.q4_ml === 'WIN').length, l = g.filter(c => c.result.q4_ml === 'LOSS').length;
+          x.summary = (x.summary || []).concat([{ group: 'D4 PHENOM · Q4 ML', wins: w, losses: l, pushes: g.length - w - l, units: null, roi: null, hit_rate: w + l ? w / (w + l) : null, bets: g.length }]);
+          x.results = (x.results || []).concat(g.map(c => ({ sport: sp, date: c.date, pick: c.favorite + ' wins Q4 (' + c.result.q4_favorite + '-' + c.result.q4_opponent + ')', tier: 'D4 PHENOM',
+            matchup: c.matchup, away: c.away, home: c.home, away_team_id: c.away_team_id, home_team_id: c.home_team_id, result: c.result.q4_ml, units: null })));
+        }
+      }
+    } catch (e) { /* D4 optional */ }
     if (window.SEL_ENGINE) { try { await SEL_ENGINE.load('ncaaf'); } catch (e) { /* logo overrides optional */ } }
     render();
   })();

@@ -68,3 +68,6 @@ Other pages can use `SEL_ENGINE.logoUrl(sport, code)` or `SEL_ENGINE.teamLogo(sp
 - `sports.<sport>.results[]` (newest first): `date`, `matchup`, `away`, `home`, team ids (NCAA), `pick`, `market`, `tier`, `result` (WIN/LOSS/PUSH), `units`, plus `flags` and `cohort` for NCAA ("all" = MATRIX's every-game record, shown as TRACK).
 Logos come from the shared logo resolver (team-logos.json overrides apply). Restyle freely; keep `#rdRoot`.
 
+
+## D4 PHENOM (live)
+`d4-phenom.html` reads the private D4 Worker's public outputs directly: `https://phenom-private-test.jyburns9.workers.dev/d4/today.json` (live 4th-quarter calls) and `/d4/results.json` (graded). THE RUN DOWN adds D4's graded Q4 ML record from the same `results.json`. The Worker address is one constant at the top of each page's script.

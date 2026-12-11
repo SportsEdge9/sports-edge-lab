@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D4 PHENOM — Sports Edge Lab</title>
+<style>
+/* D4 PHENOM LIVE: 4th-quarter calls for pregame favorites trailing 1-21 with the ball at the end of Q3.
+   Data comes straight from the private D4 Worker's public outputs (/d4/today.json, /d4/results.json).
+   Calls are shown exactly as stored; nothing is recalculated here. Paper test only. */
+:root{--gold:#e4ba52;--gold2:#ffd96b;--teal:#3fd6c6;--ink:#f3f6f8;--mut:#9fb3bb;--bg:#04080b;--panel:#0b1418;--win:#45e07a;--loss:#ff6b5e;--push:#a9b6bb}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(circle at 50% -10%,#123038 0,#04080b 55%);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+main{max-width:920px;margin:0 auto;padding:10px 10px 40px}
+a{color:var(--teal)}
+.rd-nav{display:flex;gap:8px;margin:2px 0 10px}
+.rd-nav a{flex:1;text-align:center;padding:10px 8px;border:2px solid var(--gold);border-radius:10px;background:#0d1114;color:var(--gold2);font-weight:900;text-decoration:none;font-size:14px}
+.rd-head{display:flex;align-items:center;gap:12px;padding:12px 14px;border:2px solid var(--gold);border-radius:14px;background:linear-gradient(135deg,#0f1d22,#05090c)}
+.rd-head img{width:56px;height:56px;border-radius:10px}
+.rd-head h1{margin:0;font:italic 1000 clamp(28px,8vw,46px)/1 Inter,system-ui;color:var(--gold2);text-shadow:3px 3px #000;letter-spacing:.5px}
+.rd-head p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.rd-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.rd-tabs button{padding:10px 4px;border:2px solid #2d5961;border-radius:10px;background:#0b1418;color:#dfe8ea;font:900 13px/1.1 Inter,system-ui;cursor:pointer}
+.rd-tabs button[aria-pressed="true"]{border-color:var(--gold);color:#101010;background:linear-gradient(#ffe8a0,#e6b14f)}
+.rd-tabs button:focus-visible,.rd-more:focus-visible,.rd-filter button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.rd-sec{margin:16px 0 8px;color:var(--gold2);font:italic 900 clamp(16px,4.6vw,20px)/1.2 Inter,system-ui;border-bottom:2px solid #167d85;padding-bottom:4px}
+.rd-sec small{color:var(--mut);font:600 12px Inter,system-ui;font-style:normal;margin-left:6px}
+.rd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.rd-card{padding:10px 12px;border:2px solid var(--gold);border-radius:10px;background:linear-gradient(#0e1316,#07090b)}
+.rd-card h3{margin:0 0 4px;font:900 13px/1.2 Inter,system-ui;color:var(--gold2);text-transform:uppercase;letter-spacing:.3px}
+.rd-card .rec{font:italic 1000 26px/1.1 Inter,system-ui}
+.rd-card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:13px}
+.rd-card dt{color:var(--mut)}.rd-card dd{margin:0;font-weight:800;text-align:right}
+.pos{color:var(--win)}.neg{color:var(--loss)}
+.rd-filter{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.rd-filter button{padding:6px 10px;border:1px solid #2d5961;border-radius:999px;background:#0b1418;color:#dfe8ea;font:800 12px Inter,system-ui;cursor:pointer}
+.rd-filter button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold2)}
+.rd-list{display:grid;gap:6px}
+.rd-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid #2b4148;border-radius:10px;background:var(--panel)}
+.rd-logos{display:flex;align-items:center;gap:2px;min-width:58px}
+.rd-logos img{width:28px;height:28px;object-fit:contain}
+.rd-logos b{font-size:10px;color:var(--mut);width:28px;text-align:center;overflow:hidden}
+.rd-main{min-width:0}
+.rd-main strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.rd-main span{display:block;font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.rd-res{text-align:right;white-space:nowrap}
+.rd-badge{display:inline-block;padding:2px 8px;border-radius:5px;font:900 12px Inter,system-ui;color:#08110b}
+.b-WIN{background:var(--win)}.b-LOSS{background:var(--loss);color:#1a0705}.b-PUSH{background:var(--push)}
+.rd-res small{display:block;font-weight:800;font-size:12px;margin-top:2px}
+.rd-tier{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;font:900 10px Inter,system-ui;background:#1f3a40;color:#bfeee8;vertical-align:1px}
+.rd-more{display:block;margin:10px auto;padding:9px 16px;border:2px solid var(--gold);border-radius:10px;background:#0d1114;color:var(--gold2);font-weight:900;cursor:pointer}
+.rd-empty{padding:14px;border:1px dashed #3b5359;border-radius:10px;color:var(--mut);text-align:center}
+.rd-foot{font-size:12px;color:var(--mut);margin-top:14px}
+
+.d4-live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--loss);margin-right:6px;box-shadow:0 0 8px var(--loss)}
+.d4-call{padding:10px 12px;border:2px solid var(--gold);border-radius:12px;background:linear-gradient(#0e1316,#07090b);display:grid;gap:6px}
+.d4-top{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.d4-pct{font:italic 1000 28px/1 Inter,system-ui;color:var(--gold2);text-align:right}
+.d4-pct small{display:block;font:800 11px Inter,system-ui;color:var(--mut);font-style:normal}
+.d4-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#1b2a2f}
+.d4-bar i{display:block}.d4-bar .w{background:var(--win)}.d4-bar .t{background:var(--push)}.d4-bar .l{background:var(--loss)}
+.d4-meta{font-size:12px;color:var(--mut)}
+.d4-lines{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;font-size:11px;text-align:center}
+.d4-lines div{padding:4px 2px;border:1px solid #2b4148;border-radius:6px;background:var(--panel)}
+.d4-lines b{display:block;font-size:13px}
+details.d4-research summary{cursor:pointer;color:var(--gold2);font-weight:900;margin:14px 0 6px}
+</style></head><body><main>
+<nav class="rd-nav" aria-label="Site navigation"><a href="./homepage-v14.html">HOME</a><a href="./live-game-center.html">LIVE GAME CENTER</a><a href="./rundown.html">THE RUN DOWN</a></nav>
+<header class="rd-head"><img src="./sel-icon-192.png" width="56" height="56" alt="Sports Edge Lab"><div><h1>D4 PHENOM</h1><p>4th-quarter calls: pregame favorite trailing 1–21, with the ball to start Q4</p></div></header>
+<div class="rd-tabs" role="group" aria-label="Sport" style="grid-template-columns:repeat(2,1fr)">
+  <button type="button" data-sport="ncaaf" aria-pressed="true">NCAA FB</button>
+  <button type="button" data-sport="nfl" aria-pressed="false">NFL</button>
+</div>
+<div id="d4Root" aria-live="polite"><p class="rd-empty">Loading D4…</p></div>
+<p class="rd-foot">Q4 ML = the favorite outscores its opponent in the 4th quarter (regulation points only; a tied quarter is a push). WIN % shows the model's chance of winning, tying and losing the quarter. Q4 line grid = chance the favorite covers a hypothetical 4th-quarter line. Calls are made automatically at the end of the 3rd quarter from ESPN's free scoreboard and graded after the game. Paper test only, not betting advice.</p>
+</main>
+<script src="./sel-engine-feed.js?v=20261211gc"></script>
+<script>
+(() => {
+  // Address of the D4 Worker. If the Worker is renamed, change this one line.
+  const D4 = 'https://phenom-private-test.jyburns9.workers.dev';
+  const root = document.getElementById('d4Root');
+  const qs = new URLSearchParams(location.search);
+  let sport = (qs.get('sport') || 'ncaaf').toLowerCase() === 'nfl' ? 'nfl' : 'ncaaf';
+  let today = null, results = null;
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+  const pct = x => x == null || !isFinite(x) ? '—' : Math.round(x * 100) + '%';
+  const logos = c => { const b = el('div', 'rd-logos');
+    const lg = (code, id) => { const n = SEL_ENGINE.teamLogo(c.sport, code, id); if (n.tagName === 'IMG') { n.width = 28; n.height = 28; } return n; };
+    b.append(lg(c.away, c.away_team_id), lg(c.home, c.home_team_id)); return b; };
+
+  function card(c) {
+    const box = el('article', 'd4-call'), top = el('div', 'd4-top'), main = el('div', 'rd-main');
+    main.append(el('strong', '', `${c.favorite} Q4 ML vs ${c.opponent}`),
+      el('span', '', `${c.matchup} · End Q3: ${c.favorite} ${c.q3_score.favorite}, ${c.opponent} ${c.q3_score.opponent} · Pregame ${c.favorite} -${Math.abs(c.pregame_spread)}`));
+    const k = c.call || {}, right = el('div');
+    if (c.result) { right.className = 'rd-res'; right.append(el('span', 'rd-badge b-' + c.result.q4_ml, c.result.q4_ml), el('small', '', `Q4 ${c.result.q4_favorite}-${c.result.q4_opponent}`)); }
+    else { right.className = 'd4-pct'; right.textContent = pct(k.win); right.append(el('small', '', 'WIN Q4')); }
+    top.append(logos(c), main, right); box.append(top);
+    if (k.win != null) {
+      const bar = el('div', 'd4-bar');
+      [['w', k.win], ['t', k.tie], ['l', k.loss]].forEach(([cls, v]) => { const i = el('i', cls); i.style.width = (v || 0) * 100 + '%'; bar.append(i); });
+      bar.setAttribute('aria-label', `Win ${pct(k.win)}, tie ${pct(k.tie)}, lose ${pct(k.loss)}`);
+      box.append(bar, el('div', 'd4-meta', `Win ${pct(k.win)} · Tie ${pct(k.tie)} · Lose ${pct(k.loss)}` + (k.note ? ' · ' + k.note : '')));
+    }
+    const ats = Object.values((c.models || {}).ats || {})[0];
+    if (ats && ats.lines) {
+      const g = el('div', 'd4-lines');
+      Object.entries(ats.lines).forEach(([L, v]) => { const d = el('div'); d.append(el('b', '', pct(v.cover)), document.createTextNode(`${c.favorite} ${Number(L) > 0 ? '+' + L : L}`)); g.append(d); });
+      box.append(el('div', 'd4-meta', 'Chance to cover a 4th-quarter line' + (ats.margin_mean != null ? ` · expected Q4 margin ${ats.margin_mean > 0 ? '+' : ''}${ats.margin_mean.toFixed(1)}` : '')), g);
+    }
+    if (c.situation && c.situation.down) box.append(el('div', 'd4-meta', `Start of Q4: ${c.possession} ball, ${c.situation.down} & ${c.situation.distance}` + (c.situation.yards_to_goal != null ? `, ${c.situation.yards_to_goal} yards to goal` : '')));
+    return box;
+  }
+
+  function record(list) {
+    const r = { WIN: 0, LOSS: 0, PUSH: 0 }; list.forEach(c => r[c.result.q4_ml]++);
+    const dec = r.WIN + r.LOSS, wrap = el('div', 'rd-cards'), cd = el('div', 'rd-card');
+    cd.append(el('h3', '', 'D4 Q4 ML record'), el('div', 'rec ' + (r.WIN >= r.LOSS ? 'pos' : 'neg'), `${r.WIN}-${r.LOSS}-${r.PUSH}`));
+    const dl = el('dl'); [['Hit rate', dec ? pct(r.WIN / dec) : '—'], ['Graded games', list.length]].forEach(([a, b]) => dl.append(el('dt', '', a), el('dd', '', b)));
+    cd.append(dl); wrap.append(cd); return wrap;
+  }
+
+  function render() {
+    document.querySelectorAll('.rd-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sport === sport)));
+    root.replaceChildren();
+    if (!today && !results) { root.append(el('p', 'rd-empty', 'D4 is not reachable right now. Check back shortly.')); return; }
+    const live = (today?.calls || []).filter(c => c.sport === sport && !c.result);
+    const sec = (t, s) => { const h = el('h2', 'rd-sec', t); if (s) h.append(el('small', '', s)); return h; };
+    const h = sec('', live.length ? `${live.length} active` : ''); h.prepend(el('span', 'd4-live'), document.createTextNode('LIVE CALLS')); root.append(h);
+    if (live.length) { const l = el('div', 'rd-list'); live.forEach(c => l.append(card(c))); root.append(l); }
+    else root.append(el('p', 'rd-empty', 'No D4 spots right now. A call appears here at the end of the 3rd quarter when a pregame favorite trails by 1–21 and gets the ball to start the 4th.'));
+    const graded = (results?.graded || []).filter(c => c.sport === sport).sort((a, b) => (b.captured_utc || '').localeCompare(a.captured_utc || ''));
+    root.append(sec('RESULTS', 'graded 4th quarters'));
+    if (graded.length) { root.append(record(graded)); const l = el('div', 'rd-list'); l.style.marginTop = '8px'; graded.slice(0, 40).forEach(c => l.append(card(c))); root.append(l); }
+    else root.append(el('p', 'rd-empty', 'No graded D4 games yet.'));
+    const rs = [...(today?.research || []), ...(results?.research_graded || [])].filter(c => c.sport === sport);
+    const seen = new Set(), uniq = rs.filter(c => !seen.has(c.game_id) && seen.add(c.game_id));
+    if (uniq.length) {
+      const d = el('details', 'd4-research'); d.append(el('summary', '', `Research log (${uniq.length}) — trailing teams outside the D4 spot, no model call`));
+      const l = el('div', 'rd-list'); uniq.slice(0, 40).forEach(c => { const r = el('div', 'rd-row'), m = el('div', 'rd-main');
+        m.append(el('strong', '', `${c.matchup}`), el('span', '', `End Q3 ${c.favorite} ${c.q3_score.favorite}-${c.q3_score.opponent} · ${c.cohort.replaceAll('_', ' ')}`));
+        const res = el('div', 'rd-res'); if (c.result) res.append(el('span', 'rd-badge b-' + c.result.q4_ml, c.result.q4_ml), el('small', '', `Q4 ${c.result.q4_favorite}-${c.result.q4_opponent}`));
+        r.append(logos(c), m, res); l.append(r); });
+      d.append(l); root.append(d);
+    }
+  }
+
+  async function get(p) { try { const r = await fetch(D4 + p, { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch { return null; } }
+  async function refresh() { [today, results] = await Promise.all([get('/d4/today.json'), get('/d4/results.json')]); render(); }
+  document.querySelectorAll('.rd-tabs button').forEach(b => b.addEventListener('click', () => {
+    sport = b.dataset.sport; const u = new URL(location.href); u.searchParams.set('sport', sport); history.replaceState(null, '', u); render(); }));
+  refresh(); setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+})();
+</script>
+</body></html>
