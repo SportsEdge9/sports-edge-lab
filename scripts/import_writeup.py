@@ -33,6 +33,53 @@ VERDICT = re.compile(r"\bverdict\W*(SUPPORT|CAUTION|AGAINST)\b", re.I)
 VERDICT_WORD = re.compile(r"\b(SUPPORT|CAUTION|AGAINST)\b")
 
 
+# NCAA football SYNDICATE REPORT (ChatGPT: "THE SKINNY"): section headings inside each game's write-up.
+# Stored as games[].sections[<id>] = {"title", "text", "sources"} alongside the plain text (backward compatible).
+REPORT_SECTIONS = [
+    ("boss_take", "THE BOSS'S TAKE", r"(?:THE\s+)?BOSS(?:'|\u2019)?S\s+TAKE"),
+    ("dossier", "THE DOSSIER", r"(?:THE\s+)?DOSSIER"),
+    ("game_within_game", "THE GAME WITHIN THE GAME", r"(?:THE\s+)?GAME\s+WITHIN\s+THE\s+GAME"),
+    ("inside_scoop", "THE INSIDE SCOOP", r"(?:THE\s+)?INSIDE\s+SCOOP"),
+    ("follow_money", "FOLLOW THE MONEY", r"FOLLOW\s+THE\s+MONEY"),
+    ("matrix", "THE MATRIX", r"(?:THE\s+)?MATRIX"),
+    ("second_deep_dive", "SECOND DEEP DIVE", r"(?:THE\s+)?SECOND\s+DEEP\s+DIVE"),
+    ("final_verdict", "THE FINAL VERDICT", r"(?:THE\s+)?FINAL\s+VERDICT"),
+]
+REPORT_HEAD = re.compile(r"^[#>\s\d.)\-•*_]*(" + "|".join(f"(?P<{i}>{rx})" for i, _, rx in REPORT_SECTIONS) + r")\b[\s*_]*(?:[:\-—|]\s*(?P<rest>.*))?$", re.I)
+SOURCES = re.compile(r"^(?:sources?|cites?|references?)\s*[:\-—]\s*(.*)$", re.I)
+UPDATED = re.compile(r"^(?:updated|as of|report updated)\s*[:\-—]\s*(.+)$", re.I)
+
+
+def split_sections(text: str) -> dict:
+    """-> {"sections": {...}, "report_updated": str|None}; empty sections dict when no headings are present."""
+    sections, cur, updated = {}, None, None
+    for line in text.split("\n"):
+        s = line.strip()
+        m = REPORT_HEAD.match(s)
+        if m:   # a heading is the section name alone, or followed by ":" / "-" / "|" and text
+            cur = next(i for i, _, _ in REPORT_SECTIONS if m.group(i))
+            title = next(tt for i, tt, _ in REPORT_SECTIONS if i == cur)
+            sections.setdefault(cur, {"title": title, "text": [], "sources": []})
+            if (m.group("rest") or "").strip():
+                sections[cur]["text"].append(m.group("rest").strip().lstrip("*_ ").strip())
+            continue
+        if cur is None:
+            u = UPDATED.match(s)
+            if u:
+                updated = u.group(1).strip()
+            continue
+        src = SOURCES.match(s)
+        if src:
+            sections[cur]["sources"] += [x.strip() for x in re.split(r"\s*[;|]\s*|\s+,\s+", src.group(1)) if x.strip()]
+        else:
+            sections[cur]["text"].append(line.rstrip())
+    out = {}
+    for k, v in sections.items():
+        body = "\n".join(v["text"]).strip()
+        out[k] = {"title": v["title"], "text": body, "sources": v["sources"]}
+    return {"sections": out, "report_updated": updated}
+
+
 def form_fields(body: str) -> dict:
     fields, key, buf = {}, None, []
     for line in body.replace("\r\n", "\n").split("\n"):
@@ -99,6 +146,16 @@ def main() -> int:
         date = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date().isoformat()
     text = f.get("website copy") or body
     parsed = parse_copy(text, MATCHUP_NCAA if sport == "ncaa" else MATCHUP)
+    if sport == "ncaa":   # SYNDICATE REPORT sections; the final verdict section decides the research verdict
+        for g in parsed["games"]:
+            rep = split_sections(g["text"])
+            if rep["sections"]:
+                g["sections"] = rep["sections"]
+                g["report_updated"] = rep["report_updated"]
+                fv = rep["sections"].get("final_verdict", {}).get("text", "")
+                v = VERDICT.search(fv) or VERDICT_WORD.search(fv)
+                if v:
+                    g["verdict"] = v.group(1).upper()
     doc = {
         "schema": "SEL_SITE_WRITEUP_V1",
         "sport": sport.upper(),

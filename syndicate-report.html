@@ -1,0 +1,209 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Syndicate Report — Sports Edge Lab</title>
+<meta name="robots" content="noindex">
+<style>
+/* THE SYNDICATE REPORT (NCAA football). Data: data/sel/ncaaf/ (THE MATRIX engine feed) + data/sel/ncaaf/writeups/
+   (ChatGPT "THE SKINNY", published via WEBSITE COPY). Engine numbers are shown exactly as published. */
+:root{--gold:#e4ba52;--gold2:#ffd96b;--teal:#3fd6c6;--ink:#f3f6f8;--mut:#9fb3bb;--bg:#04080b;--panel:#0b1418}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+main{max-width:860px;margin:0 auto;padding:10px 10px 40px}
+a{color:var(--teal)}
+.syn-nav{display:flex;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.syn-nav a{flex:1;text-align:center;padding:10px 8px;border:2px solid var(--gold);border-radius:10px;background:#0d1114;color:var(--gold2);font-weight:900;text-decoration:none;letter-spacing:.3px;font-size:14px}
+.syn-nav a:focus-visible,.syn-sec>summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.syn-hero{position:relative;border:2px solid var(--gold);border-radius:14px;overflow:hidden;background:#000}
+.syn-hero img{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;object-position:50% 30%}
+.syn-tag{margin:-1px 0 0;padding:6px 10px;text-align:center;background:linear-gradient(#141414,#050505);border:2px solid var(--gold);border-top:0;border-radius:0 0 12px 12px;color:var(--gold2);font:italic 900 clamp(13px,3.6vw,18px)/1.2 Inter,system-ui;letter-spacing:.6px}
+.syn-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:6px;margin:12px 0 8px}
+.syn-team{display:flex;align-items:center;gap:8px;padding:10px;border:2px solid var(--gold);border-radius:10px;background:linear-gradient(135deg,#132027,#070b0e);min-width:0}
+.syn-team.home{flex-direction:row-reverse;text-align:right}
+.syn-team img{width:52px;height:52px;object-fit:contain;flex:0 0 auto}
+.syn-team b.sel-logo-code{flex:0 0 auto;width:52px;text-align:center;color:var(--mut)}
+.syn-team div{min-width:0}
+.syn-team strong{display:block;font:italic 900 clamp(14px,4vw,20px)/1.1 Inter,system-ui;color:#fff;overflow-wrap:anywhere}
+.syn-team small{color:var(--gold2);font-weight:800}
+.syn-vs{align-self:center;color:var(--gold2);font:italic 1000 clamp(20px,6vw,30px)/1 Inter,system-ui;text-shadow:2px 2px #000}
+.syn-info{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 10px;border:1px solid #3b4a4f;border-radius:10px;background:var(--panel);font-size:13px;color:#dfe8ea}
+.syn-info span b{color:var(--gold2)}
+.syn-list{display:grid;gap:8px;margin:12px 0}
+.syn-sec{border:2px solid var(--gold);border-radius:10px;background:linear-gradient(#0e1316,#07090b)}
+.syn-sec>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px 1fr 22px;align-items:center;gap:10px;padding:10px 12px;min-height:52px}
+.syn-sec>summary::-webkit-details-marker{display:none}
+.syn-ico{width:30px;height:30px;color:var(--teal)}
+.syn-sec h2{margin:0;font:italic 900 clamp(15px,4.4vw,19px)/1.15 Inter,system-ui;color:var(--gold2);letter-spacing:.3px}
+.syn-sec h2 small{display:block;font:600 12px/1.3 Inter,system-ui;color:var(--mut);font-style:normal;letter-spacing:0;margin-top:2px}
+.syn-chev{width:22px;height:22px;color:var(--gold2);transition:transform .2s}
+.syn-sec[open] .syn-chev{transform:rotate(180deg)}
+.syn-body{padding:2px 14px 14px;border-top:1px solid #3d3420}
+.syn-body p{margin:8px 0;overflow-wrap:anywhere}
+.syn-src{margin-top:8px;font-size:12px;color:var(--mut)}
+.syn-src li{overflow-wrap:anywhere}
+.syn-na{color:var(--mut);font-style:italic}
+.syn-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0;font-size:14px}
+.syn-kv dt{color:var(--mut)}.syn-kv dd{margin:0;font-weight:700}
+.syn-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}
+.syn-card{padding:10px 12px;border:2px solid var(--gold);border-radius:10px;background:#0b0f12;text-align:center}
+.syn-card small{display:block;color:var(--gold2);font:italic 900 12px/1.2 Inter,system-ui;letter-spacing:.5px}
+.syn-card strong{display:block;font:italic 1000 clamp(18px,5vw,24px)/1.2 Inter,system-ui;margin-top:4px}
+.syn-card span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.v-support{color:#45e07a}.v-caution{color:#f4c04a}.v-against{color:#ff6b5e}
+.syn-msg{padding:16px;border:2px solid var(--gold);border-radius:10px;background:var(--panel);margin:12px 0}
+.syn-foot{font-size:12px;color:var(--mut);margin-top:14px}
+</style></head><body><main>
+<nav class="syn-nav" aria-label="Report navigation"><a id="synBack" href="./nfl-schedule.html?sport=CFB#games">‹ GAME CENTER</a><a href="./homepage-v14.html">HOME</a></nav>
+<header class="syn-hero"><img src="./assets/syndicate/syndicate-header.webp" width="1200" height="800" alt="The Syndicate Report — Sports Edge Lab"></header>
+<p class="syn-tag">NCAA FOOTBALL MATCHUP BREAKDOWN</p>
+<div id="synRoot" aria-live="polite"><p class="syn-msg">Loading report…</p></div>
+<p class="syn-foot">Engine numbers come from THE MATRIX exactly as published; the research verdict is separate and never changes the engine pick. Totals are audit-only.</p>
+</main>
+<script src="./sel-engine-feed.js?v=20261211s"></script>
+<script>
+(function () {
+  'use strict';
+  const SECTIONS = [
+    ['boss_take', "THE BOSS'S TAKE", 'Overall assessment & decisive factors', 'boss'],
+    ['dossier', 'THE DOSSIER', 'Team identities, recent form & coaching', 'file'],
+    ['game_within_game', 'THE GAME WITHIN THE GAME', 'Key tactical & personnel matchups', 'x'],
+    ['inside_scoop', 'THE INSIDE SCOOP', 'Injuries, availability, opt-outs & weather', 'plus'],
+    ['follow_money', 'FOLLOW THE MONEY', 'Line movement & market context', 'coins'],
+    ['matrix', 'THE MATRIX', 'Engine projections, probabilities & edge', 'bars'],
+    ['second_deep_dive', 'SECOND DEEP DIVE', 'Counter-case, game flow & overlooked risks', 'search'],
+    ['final_verdict', 'THE FINAL VERDICT', 'Research verdict & what could change it', 'gavel'],
+  ];
+  const ICON = {
+    boss: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+    file: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/>',
+    x: '<path d="M5 5l5 5M10 5l-5 5M15 15l4 4M19 15l-4 4"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="17" r="2"/><path d="M8.5 15.5l6.5-6.5"/>',
+    plus: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>',
+    coins: '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/>',
+    bars: '<path d="M4 20V14M10 20V9M16 20V12M22 20V4"/>',
+    search: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
+    gavel: '<path d="M14 4l6 6-3 3-6-6zM11 7l-7 7 3 3 7-7M3 21h10"/>',
+  };
+  const svg = (k, cls) => '<svg class="' + cls + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[k] || '<path d="M6 9l6 6 6-6"/>') + '</svg>';
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const sgn = x => (x == null ? '—' : (x > 0 ? '+' : '') + x);
+  const odds = o => (o == null ? '—' : (o > 0 ? '+' + o : String(o)));
+  const pct = p => (p == null ? '—' : (p * 100).toFixed(1) + '%');
+  const stars = n => (n ? '★'.repeat(n) : 'No stars');
+  const et = u => { try { return new Date(u).toLocaleString('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET'; } catch (e) { return '—'; } };
+  const ymdET = u => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(u));
+  const root = document.getElementById('synRoot');
+  const params = new URLSearchParams(location.search);
+  const gameId = (params.get('game') || '').trim();
+  const dateHint = /^\d{4}-\d{2}-\d{2}$/.test(params.get('date') || '') ? params.get('date') : null;
+
+  async function getJSON(path) {
+    try { const r = await fetch(path + '?v=' + Date.now(), { cache: 'no-store' }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+  }
+  function para(text) {
+    return String(text || '').split(/\n+/).map(s => s.trim()).filter(Boolean).map(s => '<p>' + esc(s.replace(/^[-•]\s*/, '• ')) + '</p>').join('');
+  }
+  function message(html) { root.innerHTML = '<div class="syn-msg">' + html + '</div>'; }
+
+  async function main() {
+    if (!/^\d{5,12}$/.test(gameId)) {
+      message('<strong>No matchup selected.</strong><p>Open THE SYNDICATE REPORT from a game in the NCAA Game Center.</p><p><a href="./nfl-schedule.html?sport=CFB#games">Go to the NCAA Game Center</a></p>');
+      return;
+    }
+    // engine feed: latest, then the dated file if the link carried a date
+    let feed = await getJSON('./data/sel/ncaaf/latest.json');
+    let g = feed && (feed.games || []).find(x => String(x.game_id) === gameId);
+    if (!g && dateHint) { const f2 = await getJSON('./data/sel/ncaaf/' + dateHint + '.json'); const g2 = f2 && (f2.games || []).find(x => String(x.game_id) === gameId); if (g2) { feed = f2; g = g2; } }
+    if (!g) {
+      message('<strong>No SEL report for this game.</strong><p>THE MATRIX only covers FBS games on the current NCAA card (game ' + esc(gameId) + ' is not on it).</p><p><a href="./nfl-schedule.html?sport=CFB#games">Back to the NCAA Game Center</a></p>');
+      return;
+    }
+    document.getElementById('synBack').href = './nfl-schedule.html?sport=CFB&game=' + encodeURIComponent(gameId) + '&date=' + ymdET(g.kickoff_utc) + '#games';
+    document.title = g.matchup + ' — The Syndicate Report';
+    // research: latest write-up, or the dated one, matched by matchup and only if written for this slate
+    let w = null;
+    for (const path of ['./data/sel/ncaaf/writeups/latest.json', './data/sel/ncaaf/writeups/' + ymdET(g.kickoff_utc) + '.json', './data/sel/ncaaf/writeups/' + feed.date + '.json']) {
+      const doc = await getJSON(path); if (!doc) continue;
+      const x = (doc.games || []).find(y => y.matchup === g.matchup);
+      if (x && Date.parse(doc.date) >= Date.parse(feed.date) - 7 * 86400000 && Date.parse(doc.date) <= Date.parse(g.kickoff_utc) + 86400000) { w = Object.assign({ _date: doc.date, _saved: doc.saved_utc }, x); break; }
+    }
+    if (window.SEL_ENGINE) { try { await SEL_ENGINE.load('ncaaf'); } catch (e) { /* logos fall back to ESPN */ } }   // waits for team-logos.json overrides
+    render(feed, g, w);
+  }
+
+  function teamBox(side, g) {
+    const code = g[side], id = g[side + '_team_id'], name = g[side + '_name'] || code, rank = g[side + '_rank'], rec = g[side + '_record'];
+    const box = document.createElement('div'); box.className = 'syn-team ' + side;
+    const logo = window.SEL_ENGINE ? SEL_ENGINE.teamLogo('ncaaf', code, id) : document.createElement('b');
+    const info = document.createElement('div');
+    info.innerHTML = '<strong>' + (rank ? '#' + esc(rank) + ' ' : '') + esc(name) + '</strong><small>' + esc(rec ? '(' + rec + ')' : code) + '</small>';
+    box.append(logo, info); return box;
+  }
+
+  function matrixFacts(g, feed) {
+    const plays = (feed.plays || []).filter(p => p.game_id === g.game_id);
+    const pw = g.engine_pick === g.home ? g.home_win_prob : (g.home_win_prob != null ? 1 - g.home_win_prob : null);
+    const rows = [
+      ['Engine pick', g.pick_text || g.engine_pick],
+      ['Projected score', g.projected_score || '—'],
+      ['Engine line', g.home + ' ' + sgn(g.engine_home_spread)],
+      ['Market line', g.market_home_spread == null ? 'Not available' : g.home + ' ' + sgn(g.market_home_spread)],
+      ['Edge vs market', g.edge == null ? 'Not available' : g.edge + ' pts'],
+      ['Win probability', g.engine_pick + ' ' + pct(pw)],
+      ['Rating / stars', (g.rating || '—') + ' · ' + stars(g.stars)],
+      ['Strength zones', (g.strength || []).length ? g.strength.join(', ') : 'None'],
+      ['Flags', (g.flags || []).length ? g.flags.join(', ') : 'None'],
+      ['E1 vs line', g.e1_vs_line || 'Not available'],
+      ['Engine total', (g.engine_total ?? '—') + ' (audit only, not a pick)'],
+      ['Engine plays', plays.length ? plays.map(p => p.tier + ': ' + p.team + (p.market === 'ml' ? ' ML ' : ' ' + sgn(p.line) + ' ') + odds(p.price) + ' (' + (p.book || '—') + ')').join(' · ') : 'No WAGER/LEAN play on this game'],
+    ];
+    return '<dl class="syn-kv">' + rows.map(([k, v]) => '<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>').join('') + '</dl>';
+  }
+
+  function render(feed, g, w) {
+    root.innerHTML = '';
+    const teams = document.createElement('div'); teams.className = 'syn-teams';
+    const vs = document.createElement('div'); vs.className = 'syn-vs'; vs.textContent = 'VS';
+    teams.append(teamBox('away', g), vs, teamBox('home', g));
+    root.append(teams);
+    const info = document.createElement('div'); info.className = 'syn-info';
+    const mlTxt = (g.market_away_ml != null || g.market_home_ml != null) ? g.away + ' ' + odds(g.market_away_ml) + ' / ' + g.home + ' ' + odds(g.market_home_ml) : 'Not available';
+    info.innerHTML = ['<span><b>Kickoff</b> ' + esc(et(g.kickoff_utc)) + '</span>', g.bowl ? '<span><b>Game</b> ' + esc(g.bowl) + '</span>' : '',
+      '<span><b>Venue</b> ' + esc(g.venue || 'Not available') + '</span>',
+      '<span><b>Spread</b> ' + esc(g.market_home_spread == null ? 'Not available' : g.home + ' ' + sgn(g.market_home_spread)) + '</span>',
+      '<span><b>ML</b> ' + esc(mlTxt) + '</span>', '<span><b>Engine total</b> ' + esc(g.engine_total ?? '—') + ' (audit only)</span>'].join('');
+    root.append(info);
+
+    const list = document.createElement('div'); list.className = 'syn-list';
+    const sec = (w && w.sections) || {};
+    for (const [id, title, sub, icon] of SECTIONS) {
+      const s = sec[id];
+      const d = document.createElement('details'); d.className = 'syn-sec'; d.id = 'sec-' + id;
+      let body = s && s.text ? para(s.text) : '';
+      if (id === 'matrix') body = matrixFacts(g, feed) + (s && s.text ? '<p><strong>Research notes</strong></p>' + body : '');
+      if (id === 'final_verdict' && w && w.verdict) body = '<p><strong>Research verdict: <span class="v-' + w.verdict.toLowerCase() + '">' + esc(w.verdict) + '</span></strong></p>' + body;
+      if (!body) body = '<p class="syn-na">Research not yet available.</p>';
+      if (s && s.sources && s.sources.length) body += '<div class="syn-src"><strong>Sources</strong><ul>' + s.sources.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>';
+      d.innerHTML = '<summary>' + svg(icon, 'syn-ico') + '<h2>' + esc(title) + '<small>' + esc(sub) + '</small></h2>' + svg('', 'syn-chev') + '</summary><div class="syn-body">' + body + '</div>';
+      list.append(d);
+    }
+    root.append(list);
+    if (w && !w.sections && w.text) {   // an older-format write-up without sections: show it whole, never invent sections
+      const d = document.createElement('details'); d.className = 'syn-sec';
+      d.innerHTML = '<summary>' + svg('file', 'syn-ico') + '<h2>RESEARCH WRITE-UP<small>Posted without report sections</small></h2>' + svg('', 'syn-chev') + '</summary><div class="syn-body">' + para(w.text) + '</div>';
+      list.append(d);
+    }
+
+    // official engine pick and research verdict, kept separate
+    const plays = (feed.plays || []).filter(p => p.game_id === g.game_id);
+    const top = plays[0];
+    const cards = document.createElement('div'); cards.className = 'syn-cards';
+    const pickTxt = top ? top.team + (top.market === 'ml' ? ' ML ' + odds(top.price) : ' ' + sgn(top.line)) : (g.pick_text || g.engine_pick);
+    cards.innerHTML =
+      '<div class="syn-card"><small>OFFICIAL ENGINE PICK · THE MATRIX</small><strong>' + esc(pickTxt) + '</strong><span>' + esc((top ? top.tier + ' · ' : 'No WAGER/LEAN · ') + (g.rating || '') + ' · ' + stars(g.stars)) + '</span></div>' +
+      '<div class="syn-card"><small>RESEARCH VERDICT · THE SKINNY</small><strong class="' + (w && w.verdict ? 'v-' + w.verdict.toLowerCase() : 'syn-na') + '">' + esc(w && w.verdict ? w.verdict : 'Not yet available') + '</strong><span>' + esc(w ? 'Research ' + (w.report_updated ? 'updated ' + w.report_updated : 'posted ' + w._date) : 'Research is posted from ChatGPT') + '</span></div>';
+    root.append(cards);
+    const foot = document.createElement('p'); foot.className = 'syn-foot';
+    foot.textContent = 'Engine card ' + feed.date + ' · ' + ((feed.engines && feed.engines.games) || 'THE MATRIX') + ' · game ' + g.game_id + '.';
+    root.append(foot);
+  }
+  main();
+})();
+</script></body></html>

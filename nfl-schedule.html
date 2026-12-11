@@ -1193,6 +1193,12 @@ html{scroll-behavior:auto!important} /* allow game card taps after route return 
 .sel-route-players .sel-stat-values span{font-size:9px;color:#7ed8cc;font-weight:700}
 .sel-route-players .sel-stat-values strong{color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
 .sel-route-players summary:focus-visible{outline:2px solid #efd38a;outline-offset:-2px}
+</style><style id="syndicate-button-style">
+/* THE SYNDICATE REPORT button: NCAA Game Center only (replaces VIEW FULL ANALYSIS in the same slot) */
+#preSyndicate.reference-full-button{position:relative;padding:0!important;background:#07090b!important;border:2px solid #e4ba52!important;overflow:hidden;text-decoration:none;min-height:52px;display:block}
+#preSyndicate img{display:block;width:100%;height:100%;min-height:52px;object-fit:cover;object-position:left center}
+#preSyndicate span{position:absolute;right:6px;top:50%;transform:translateY(-50%);color:#ffd96b;font-size:22px;text-shadow:0 0 4px #000}
+#preSyndicate:focus-visible{outline:3px solid #3fd6c6;outline-offset:2px}
 </style></head><body>
 <header class="header"><div class="app" style="padding-bottom:0"><div class="brand-row"><button class="hamburger" id="menuButton" aria-label="Main menu">☰</button><div class="brand-logo"><svg class="pulse" viewBox="0 0 85 24" aria-hidden="true"><path d="M1 12H29L34 5L38 19L44 1L50 23L56 12H84" fill="none" stroke="#24efba" stroke-width="2" stroke-linejoin="round"/></svg><span class="brand-word" aria-label="Sports Edge Lab">SPORTS EDGE <span>LAB</span><span class="brand-flask">⚗</span></span><svg class="pulse" viewBox="0 0 85 24" aria-hidden="true"><path d="M1 12H29L34 5L38 19L44 1L50 23L56 12H84" fill="none" stroke="#24efba" stroke-width="2" stroke-linejoin="round"/></svg></div><button id="refreshButton" class="header-action" aria-label="Refresh live scores">↻</button></div><div class="subtitle">PREDICTIONS &nbsp; | &nbsp; ANALYSIS &nbsp; | &nbsp; ODDS &nbsp; | &nbsp; LIVE SCORES &nbsp; | &nbsp; <b>PLAYER STATS</b></div></div></header>
 <main class="app">
@@ -1941,7 +1947,7 @@ function renderPregame(){
       <div class="reference-feature-actions">
         <div class="reference-highlight reference-highlight-confidence"><span>▥ <b>MODEL CONFIDENCE</b></span><strong>${confidence}</strong><small>Validation pending</small></div>
         <div class="reference-highlight reference-highlight-edge"><span>▥ <b>MODEL EDGE</b></span><strong>${edgeValue}</strong><small>${edgeLabel}</small></div>
-        <button id="preViewAnalysis" class="reference-full-button" type="button">VIEW FULL ANALYSIS <span>❯</span></button>
+        ${g.sport==='CFB'?`<a id="preSyndicate" class="reference-full-button syndicate-button" href="./syndicate-report.html?game=${encodeURIComponent(g.id)}&date=${(()=>{try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date(g.date))}catch(_){return ''}})()}" aria-label="Open The Syndicate Report for ${HTML_ESC(g.away?.name||'')} at ${HTML_ESC(g.home?.name||'')}"><img src="./assets/syndicate/syndicate-button-compact.webp" width="706" height="240" alt="The Syndicate Report"><span aria-hidden="true">❯</span></a>`:`<button id="preViewAnalysis" class="reference-full-button" type="button">VIEW FULL ANALYSIS <span>❯</span></button>`}
       </div>
     </section>
     ${isNFL?selRecoveredMaddenPregame(g):''}
@@ -1956,7 +1962,7 @@ function renderPregame(){
     ${sportsbookEditorHTML(g)}
     <div class="pre-action-grid reference-action-grid"><button id="preEditModel" class="pre-nav-btn">▥ &nbsp;EDIT MODEL / MATCHUP</button><button id="preSeeLines" class="pre-nav-btn">◈ &nbsp;ALTERNATE LINES / EDGE</button><button id="preSeeStats" class="pre-nav-btn">♙ &nbsp;${isMLB?'PITCHERS / PLAYER STATS':isNHL?'GOALIES / PLAYER STATS':isCBB?'TEAM / PLAYER STATS':'PLAYER STATS'}</button><button id="preSeeAsk" class="pre-nav-btn">▢ &nbsp;ASK SPORTS EDGE</button><button id="preSeeGames" class="pre-nav-btn">≡ &nbsp;BACK TO GAMES</button></div>`;
   wireSportsbookEditor(g);updateV14Mode();v14WireWeather(g);
-  $('#preViewAnalysis').onclick=()=>$('#pregameFullBreakdown').scrollIntoView({behavior:'smooth',block:'start'});
+  {const pva=$('#preViewAnalysis');if(pva)pva.onclick=()=>$('#pregameFullBreakdown').scrollIntoView({behavior:'smooth',block:'start'});}
   $('#preEditModel').onclick=()=>navigate('model');
   $('#preSeeLines').onclick=()=>navigate('edge');
   $('#preSeeStats').onclick=()=>navigate('stats');
