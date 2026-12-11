@@ -187,6 +187,7 @@ function renderV14Feature(g,r,key){
 
 function renderEnginePicks(g,r){
 document.getElementById('sel-engine-picks')?.remove();
+if(r?.publicFinal?.source==='sel-daily')return; // daily S1-R numbers already fill the Game Center's own fields; Bowman's Best opens from the board
 const p=el('section',null,'panel');p.id='sel-engine-picks';p.style.cssText='margin:12px 0;max-width:100%;box-sizing:border-box';
 const s=r?.publicFinal?.summary??{},c=latestSection(r,'chet')?.value??{},m=latestEngine(r,'master')?.output?.frozen?.record??r?.frozen?.master;
 p.append(el('h2','CHET FINAL · ENGINE PICKS'),el('p',g.away+' '+(c.awayScore??'—')+' – '+(c.homeScore??'—')+' '+g.home,'tag'));
