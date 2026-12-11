@@ -134,16 +134,16 @@
     const upcoming = d.feed.games.filter(g => !start(g) || Date.parse(start(g)) > Date.now() - 4 * 3600000);
     for (const g of upcoming.slice().sort((a, b) => gameStrength(b) - gameStrength(a))) {
       if (rows.length >= 5) break; if (used.has(g.game_id)) continue; used.add(g.game_id);
-      rows.push({ match: g.matchup, gid: g.game_id, proj: gameLine(g), tier: g.rating ? g.rating + ' ' + stars(g.stars) : 'PICK ' + (g.engine_pick || '') });
+      rows.push({ match: g.matchup, gid: g.game_id, proj: gameLine(g), tier: d.sport === 'ncaaf' ? (g.stars ? stars(g.stars) + ' ' : '') + 'PICK ' + (g.engine_pick || '') : g.rating ? g.rating + ' ' + stars(g.stars) : 'PICK ' + (g.engine_pick || '') });
     }
     rows.slice(0, 5).forEach((r, i) => {
-      const a = el('a', 'sel-native-row'); a.href = d.sport === 'nfl' ? nflCenter(r.match) : d.sport === 'nhl' && r.gid ? './nhl-pregame.html?game=' + encodeURIComponent(r.gid) : pageOf(d.sport) + '#' + gameAnchor(r.match);
+      const a = el('a', 'sel-native-row'); a.href = d.sport === 'nfl' ? nflCenter(r.match) : d.sport === 'ncaaf' && r.gid ? './nfl-schedule.html?sport=CFB&selgame=' + encodeURIComponent(r.gid) + '#games' : d.sport === 'nhl' && r.gid ? './nhl-pregame.html?game=' + encodeURIComponent(r.gid) : pageOf(d.sport) + '#' + gameAnchor(r.match);
       const w = d.writeupFor(r.match);
       a.append(el('span', 'game-rank', i + 1 + '.'), matchupLogos(r.match, d.sport), el('span', 'game-match', r.match),
         el('span', 'game-projection', r.proj + (w && w.verdict ? ' · research ' + w.verdict : '')), el('span', 'game-tier', r.tier));
       box.append(a);
     });
-    const more = el('a', 'sel-board-note', 'FULL ' + d.cfg.label + ' ENGINE CARD · ALL ' + d.feed.games.length + ' GAMES ›');
+    const more = el('a', 'sel-board-note', 'FULL ' + d.cfg.label.toUpperCase() + ' ENGINE CARD · ALL ' + d.feed.games.length + ' GAMES ›');
     more.href = pageOf(d.sport); more.style.cssText = 'display:block;color:#74d9dd;font-weight:800;margin:6px 8px';
     box.append(more);
   }
