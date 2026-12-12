@@ -42539,7 +42539,7 @@
    "away": "CGY",
    "home": "PHI",
    "kickoff": "2026-12-12T00:00:00Z",
-   "as_of": "2026-12-11T20:25:07+00:00",
+   "as_of": "2026-12-11T23:33:09+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -42551,9 +42551,9 @@
     "win_probability": 0.5868,
     "pl_probability": 0.6278,
     "probability_status": "engine",
-    "decision": "PASS",
+    "decision": "LEAN",
     "units": 0,
-    "reason": "No priced edge today: engine pick shown for direction only."
+    "reason": "LEAN: CGY ML +180 (draftkings) · engine 41.3% / market 34.7% · EV +6.5%"
    },
    "homepage": {
     "featured": false,
@@ -42578,13 +42578,29 @@
      },
      "fairMoneyline": "PHI -142",
      "frozen": {
-      "asOf": "2026-12-11T20:25:07+00:00",
+      "asOf": "2026-12-11T23:33:09+00:00",
       "awayWinProbability": 0.4132,
       "winner": "PHI",
       "projectedTotal": 6.56,
       "fairMoneyline": "PHI -142",
       "scope": "S1-R engine output"
      }
+    },
+    "nhl002": {
+     "pairedMarkets": [
+      {
+       "selection": "CGY ML",
+       "market": "ML",
+       "referenceOdds": 180,
+       "book": "draftkings",
+       "probability": 0.4132,
+       "marketProbability": 0.3472,
+       "estimatedEV": 0.0645,
+       "fairOdds": 142,
+       "decision": "LEAN",
+       "executable": false
+      }
+     ]
     }
    },
    "sections": {
@@ -42607,36 +42623,49 @@
      ]
     },
     "market": {
-     "markets": [],
-     "moneyline": "CGY ML +164 (fanduel) / PHI ML -200 (fanduel)",
-     "puckLine": "CGY +1.5 -150 (fanduel) / PHI -1.5 +122 (fanduel)",
-     "total": "Over 5.5 -142 (fanduel) / Under 5.5 +116 (fanduel)",
+     "markets": [
+      {
+       "selection": "CGY ML",
+       "market": "ML",
+       "referenceOdds": 180,
+       "book": "draftkings",
+       "probability": 0.4132,
+       "marketProbability": 0.3472,
+       "estimatedEV": 0.0645,
+       "fairOdds": 142,
+       "decision": "LEAN",
+       "executable": false
+      }
+     ],
+     "moneyline": "CGY ML +172 (fanduel) / PHI ML -210 (fanduel)",
+     "puckLine": "CGY +1.5 -140 (fanduel) / PHI -1.5 +114 (fanduel)",
+     "total": "Over 6.5 +110 (fanduel) / Under 6.5 -134 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -185 → -205",
-       "fanduel: -196 → -200"
+       "draftkings: -185 → -218",
+       "fanduel: -196 → -210"
       ],
       "home_pl": [
-       "draftkings: +130 → +124 (-1.5)",
-       "fanduel: +132 → +122 (-1.5)"
+       "draftkings: +130 → +120 (-1.5)",
+       "fanduel: +132 → +114 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +154 → +170",
-       "fanduel: +162 → +164"
+       "draftkings: +154 → +180",
+       "fanduel: +162 → +172"
       ],
       "away_pl": [
-       "draftkings: -155 → -148 (1.5)",
-       "fanduel: -162 → -150 (1.5)"
+       "draftkings: -155 → -142 (1.5)",
+       "fanduel: -162 → -140 (1.5)"
       ]
      }
     },
     "chet": {
-     "decision": "PASS",
+     "decision": "LEAN",
      "units": 0,
      "ml": "PHI ML",
      "pl": "CGY +1.5",
-     "bestEdge": "No priced edge · engine pick PHI",
-     "reason": "No priced edge today: engine pick shown for direction only.",
+     "bestEdge": "LEAN: CGY ML +180",
+     "reason": "LEAN: CGY ML +180 (draftkings) · engine 41.3% / market 34.7% · EV +6.5%",
      "verdict": "CAUTION"
     },
     "audit": {
@@ -42657,9 +42686,33 @@
      },
      "verdict": "CAUTION",
      "matchup": "Philadelphia holds the second-strongest engine prediction on the slate. Calgary's scheduling disadvantage creates an opportunity for the Flyers to establish territorial control. However, Philadelphia's recent struggles in competitive games and unresolved starting-goalie information warrant caution. The original PASS classification remains unchanged."
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: S. Couturier (PHI) OVER 0.5 Assists +310 · EV +3.3%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "S. Couturier",
+       "playerId": "8476461",
+       "team": "PHI",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+310 (draftkings)",
+       "projection": 0.4,
+       "engineProbability": "25.2%",
+       "marketProbability": "20.3%",
+       "ev": "+3.3%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
     }
    },
-   "report": "CGY at PHI — S1-R pick PHI · Strong Favourite ★★ · win CGY 41.3% / PHI 58.7% · projected total 6.56.\n\nResearch (CAUTION):\nENGINE: Philadelphia | 59% | Strong Favourite ★★ | Projected total 6.56\nFIVE-ON-FIVE: Philadelphia's scheduling advantage favors sustained offensive-zone pressure against a potentially fatigued Calgary defense.\nSPECIAL TEAMS: Current power-play and penalty-kill matchup statistics remain unverified.\nGOALTENDING: Devin Cooley and Joseph Woll remain unconfirmed projected starters.\nPERSONNEL: Final scratches, defensive pairings and power-play assignments remain unverified.\nRECENT FORM: Philadelphia's reported consecutive one-goal losses raise concerns about finishing and protecting leads.\nREST AND TRAVEL: Calgary enters on a reported back-to-back, favoring Philadelphia.\nPLAYERS TO WATCH: Devin Cooley and Joseph Woll, particularly their rebound control and performance under sustained pressure.\nRISKS: Unconfirmed goaltending, Philadelphia's finishing struggles and a market price exceeding the engine's valuation.\nVERDICT: CAUTION - Philadelphia has a favorable scheduling advantage, but unresolved goaltending and finishing concerns limit confidence.\n\nPhiladelphia holds the second-strongest engine prediction on the slate. Calgary's scheduling disadvantage creates an opportunity for the Flyers to establish territorial control. However, Philadelphia's recent struggles in competitive games and unresolved starting-goalie information warrant caution. The original PASS classification remains unchanged."
+   "report": "CGY at PHI — S1-R pick PHI · Strong Favourite ★★ · win CGY 41.3% / PHI 58.7% · projected total 6.56.\nLEAN: CGY ML +180 (draftkings) · engine 41.3% / market 34.7% · EV +6.5%\n\nResearch (CAUTION):\nENGINE: Philadelphia | 59% | Strong Favourite ★★ | Projected total 6.56\nFIVE-ON-FIVE: Philadelphia's scheduling advantage favors sustained offensive-zone pressure against a potentially fatigued Calgary defense.\nSPECIAL TEAMS: Current power-play and penalty-kill matchup statistics remain unverified.\nGOALTENDING: Devin Cooley and Joseph Woll remain unconfirmed projected starters.\nPERSONNEL: Final scratches, defensive pairings and power-play assignments remain unverified.\nRECENT FORM: Philadelphia's reported consecutive one-goal losses raise concerns about finishing and protecting leads.\nREST AND TRAVEL: Calgary enters on a reported back-to-back, favoring Philadelphia.\nPLAYERS TO WATCH: Devin Cooley and Joseph Woll, particularly their rebound control and performance under sustained pressure.\nRISKS: Unconfirmed goaltending, Philadelphia's finishing struggles and a market price exceeding the engine's valuation.\nVERDICT: CAUTION - Philadelphia has a favorable scheduling advantage, but unresolved goaltending and finishing concerns limit confidence.\n\nPhiladelphia holds the second-strongest engine prediction on the slate. Calgary's scheduling disadvantage creates an opportunity for the Flyers to establish territorial control. However, Philadelphia's recent struggles in competitive games and unresolved starting-goalie information warrant caution. The original PASS classification remains unchanged."
   },
   {
    "sport": "NHL",
@@ -42672,7 +42725,7 @@
    "away": "NYI",
    "home": "CAR",
    "kickoff": "2026-12-12T00:00:00Z",
-   "as_of": "2026-12-11T20:25:07+00:00",
+   "as_of": "2026-12-11T23:33:09+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -42684,9 +42737,9 @@
     "win_probability": 0.7326,
     "pl_probability": 0.5296,
     "probability_status": "engine",
-    "decision": "PASS",
+    "decision": "LEAN",
     "units": 0,
-    "reason": "No priced edge today: engine pick shown for direction only."
+    "reason": "LEAN: NYI +1.5 +140 (draftkings) · engine 47.0% / market 40.9% · EV +5.5%"
    },
    "homepage": {
     "featured": false,
@@ -42711,13 +42764,29 @@
      },
      "fairMoneyline": "CAR -274",
      "frozen": {
-      "asOf": "2026-12-11T20:25:07+00:00",
+      "asOf": "2026-12-11T23:33:09+00:00",
       "awayWinProbability": 0.2674,
       "winner": "CAR",
       "projectedTotal": 6.54,
       "fairMoneyline": "CAR -274",
       "scope": "S1-R engine output"
      }
+    },
+    "nhl002": {
+     "pairedMarkets": [
+      {
+       "selection": "NYI +1.5",
+       "market": "PL",
+       "referenceOdds": 140,
+       "book": "draftkings",
+       "probability": 0.4704,
+       "marketProbability": 0.4088,
+       "estimatedEV": 0.0551,
+       "fairOdds": 113,
+       "decision": "LEAN",
+       "executable": false
+      }
+     ]
     }
    },
    "sections": {
@@ -42740,36 +42809,49 @@
      ]
     },
     "market": {
-     "markets": [],
-     "moneyline": "NYI ML +315 (fanduel) / CAR ML -410 (fanduel)",
-     "puckLine": "NYI +1.5 +126 (fanduel) / CAR -1.5 -154 (fanduel)",
+     "markets": [
+      {
+       "selection": "NYI +1.5",
+       "market": "PL",
+       "referenceOdds": 140,
+       "book": "draftkings",
+       "probability": 0.4704,
+       "marketProbability": 0.4088,
+       "estimatedEV": 0.0551,
+       "fairOdds": 113,
+       "decision": "LEAN",
+       "executable": false
+      }
+     ],
+     "moneyline": "NYI ML +320 (fanduel) / CAR ML -420 (fanduel)",
+     "puckLine": "NYI +1.5 +128 (fanduel) / CAR -1.5 -158 (fanduel)",
      "total": "Over 6.5 -104 (fanduel) / Under 6.5 -118 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -395 → -395",
-       "fanduel: -410 → -410"
+       "fanduel: -410 → -420"
       ],
       "home_pl": [
-       "draftkings: -162 → -155 (-1.5)",
-       "fanduel: -152 → -154 (-1.5)"
+       "draftkings: -162 → -166 (-1.5)",
+       "fanduel: -152 → -158 (-1.5)"
       ],
       "away_ml": [
        "draftkings: +310 → +310",
-       "fanduel: +315 → +315"
+       "fanduel: +315 → +320"
       ],
       "away_pl": [
-       "draftkings: +136 → +130 (1.5)",
-       "fanduel: +124 → +126 (1.5)"
+       "draftkings: +136 → +140 (1.5)",
+       "fanduel: +124 → +128 (1.5)"
       ]
      }
     },
     "chet": {
-     "decision": "PASS",
+     "decision": "LEAN",
      "units": 0,
      "ml": "CAR ML",
      "pl": "CAR -1.5",
-     "bestEdge": "No priced edge · engine pick CAR",
-     "reason": "No priced edge today: engine pick shown for direction only.",
+     "bestEdge": "LEAN: NYI +1.5 +140",
+     "reason": "LEAN: NYI +1.5 +140 (draftkings) · engine 47.0% / market 40.9% · EV +5.5%",
      "verdict": "CAUTION"
     },
     "audit": {
@@ -42793,27 +42875,27 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: J. Martinook (CAR) OVER 0.5 Points +180 · EV +4.5%",
-      "LEAN: M. Schaefer (NYI) UNDER 0.5 Points -110 · EV +4.1%",
-      "LEAN: M. Jankowski (CAR) OVER 0.5 Points +170 · EV +3.2%"
+      "LEAN: S. Jarvis (CAR) OVER 0.5 Assists +120 · EV +6.7%",
+      "LEAN: M. Schaefer (NYI) UNDER 0.5 Points -115 · EV +3.9%",
+      "LEAN: M. Schaefer (NYI) UNDER 0.5 Assists -175 · EV +3.4%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
      "players": [
       {
-       "playerName": "J. Martinook",
-       "playerId": "8476921",
+       "playerName": "S. Jarvis",
+       "playerId": "8482093",
        "team": "CAR",
-       "market": "Points",
+       "market": "Assists",
        "selection": "OVER 0.5",
-       "price": "+180 (draftkings)",
-       "projection": 0.6,
-       "engineProbability": "37.3%",
-       "marketProbability": "31.5%",
-       "ev": "+4.5%",
+       "price": "+120 (fanduel)",
+       "projection": 0.67,
+       "engineProbability": "48.5%",
+       "marketProbability": "47.2%",
+       "ev": "+6.7%",
        "tier": "LEAN",
-       "cautions": "engine 48% vs market 31%: check news/role; opposing goalie not confirmed",
-       "research": "[PROP] J. Martinook (CAR) Points OVER 0.5 +190 draftkings | proj 0.6 | engine 36% / mkt 30% | EV +5.7% - SUPPORT: Carolina's sustained offensive pressure and Martinook's projected deployment alongside Staal and Jarvis support secondary scoring opportunities."
+       "cautions": "opposing goalie not confirmed",
+       "research": null
       },
       {
        "playerName": "M. Schaefer",
@@ -42821,29 +42903,14 @@
        "team": "NYI",
        "market": "Points",
        "selection": "UNDER 0.5",
-       "price": "-110 (draftkings)",
-       "projection": 0.37,
-       "engineProbability": "54.5%",
-       "marketProbability": "48.4%",
-       "ev": "+4.1%",
+       "price": "-115 (draftkings)",
+       "projection": 0.38,
+       "engineProbability": "55.6%",
+       "marketProbability": "49.5%",
+       "ev": "+3.9%",
        "tier": "LEAN",
-       "cautions": "engine 66% vs market 48%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 67% vs market 49%: check news/role; opposing goalie not confirmed",
        "research": "[PROP] M. Schaefer (NYI) Points UNDER 0.5 -110 draftkings | proj 0.37 | engine 55% / mkt 48% | EV +4.5% - CAUTION: Carolina's territorial advantage supports the under, but Schaefer's top-pairing responsibilities and power-play involvement introduce risk."
-      },
-      {
-       "playerName": "M. Jankowski",
-       "playerId": "8476873",
-       "team": "CAR",
-       "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "+170 (draftkings)",
-       "projection": 0.59,
-       "engineProbability": "38.2%",
-       "marketProbability": "33.1%",
-       "ev": "+3.2%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
       },
       {
        "playerName": "M. Schaefer",
@@ -42853,32 +42920,32 @@
        "selection": "UNDER 0.5",
        "price": "-175 (draftkings)",
        "projection": 0.26,
-       "engineProbability": "65.5%",
+       "engineProbability": "65.8%",
        "marketProbability": "60.5%",
-       "ev": "+3.0%",
+       "ev": "+3.4%",
        "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
+       "cautions": "engine 76% vs market 60%: check news/role; opposing goalie not confirmed",
        "research": "[PROP] M. Schaefer (NYI) Points UNDER 0.5 -110 draftkings | proj 0.37 | engine 55% / mkt 48% | EV +4.5% - CAUTION: Carolina's territorial advantage supports the under, but Schaefer's top-pairing responsibilities and power-play involvement introduce risk."
       },
       {
-       "playerName": "W. Carrier",
-       "playerId": "8477478",
-       "team": "CAR",
-       "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "+140 (draftkings)",
-       "projection": 0.65,
-       "engineProbability": "42.7%",
-       "marketProbability": "37.6%",
-       "ev": "+2.6%",
+       "playerName": "S. Varlamov",
+       "playerId": "8473575",
+       "team": "NYI",
+       "market": "Saves",
+       "selection": "OVER 28.5",
+       "price": "-110 (draftkings)",
+       "projection": 32.2,
+       "engineProbability": "53.9%",
+       "marketProbability": "48.8%",
+       "ev": "+2.9%",
        "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
+       "cautions": "goalie not confirmed; line moved against this side",
+       "research": "[PROP] S. Varlamov (NYI) Saves OVER 28.5 -110 draftkings | proj 32.2 | engine 54% / mkt 48% | EV +2.4% - SUPPORT: Carolina's sustained shooting pressure and New York's defensive personnel concerns support elevated save opportunities, subject to final starting-goalie confirmation."
       }
      ]
     }
    },
-   "report": "NYI at CAR — S1-R pick CAR · Mismatch ★★★ · win NYI 26.7% / CAR 73.3% · projected total 6.54.\n\nResearch (CAUTION):\nENGINE: Carolina | 73% | Mismatch ★★★ | Projected total 6.54\nFIVE-ON-FIVE: Carolina's aggressive forecheck, puck recovery and sustained offensive-zone possession favor the Hurricanes against New York's depleted defense.\nSPECIAL TEAMS: Carolina holds the reported power-play advantage, while Matthew Schaefer remains an important offensive contributor for New York.\nGOALTENDING: Semyon Varlamov and Brandon Bussi are reported confirmed by secondary sources, but confirmation remains inconsistent across providers. Bussi potentially replaces engine starter Pyotr Kochetkov.\nPERSONNEL: Nikolaj Ehlers is reported unavailable for Carolina. Ryan Pulock, Alexander Romanov, Anthony Duclair and Kyle Palmieri are reported injured for New York.\nRECENT FORM: Carolina enters with favorable momentum, while the Islanders have struggled recently.\nREST AND TRAVEL: Carolina benefits from additional rest and home ice against an Islanders team playing consecutive nights.\nPLAYERS TO WATCH: Sebastian Aho, Logan Stankoven, Jordan Staal, Matthew Schaefer, Mathew Barzal and Semyon Varlamov.\nRISKS: Potentially stale engine goaltending inputs, Varlamov's favorable matchup history, finishing variance and an expensive moneyline.\nVERDICT: CAUTION - The tactical matchup strongly supports Carolina, but the expected starting-goalie change introduces uncertainty into the original engine inputs.\n\nCarolina is the featured matchup and strongest directional prediction on tonight's slate. The Hurricanes' forecheck, offensive depth and scheduling advantage should challenge an Islanders defense missing important contributors. Brandon Bussi's expected appearance instead of Pyotr Kochetkov creates an unresolved engine-input discrepancy. Carolina's prediction remains unchanged, with the original PASS classification retained."
+   "report": "NYI at CAR — S1-R pick CAR · Mismatch ★★★ · win NYI 26.7% / CAR 73.3% · projected total 6.54.\nLEAN: NYI +1.5 +140 (draftkings) · engine 47.0% / market 40.9% · EV +5.5%\n\nResearch (CAUTION):\nENGINE: Carolina | 73% | Mismatch ★★★ | Projected total 6.54\nFIVE-ON-FIVE: Carolina's aggressive forecheck, puck recovery and sustained offensive-zone possession favor the Hurricanes against New York's depleted defense.\nSPECIAL TEAMS: Carolina holds the reported power-play advantage, while Matthew Schaefer remains an important offensive contributor for New York.\nGOALTENDING: Semyon Varlamov and Brandon Bussi are reported confirmed by secondary sources, but confirmation remains inconsistent across providers. Bussi potentially replaces engine starter Pyotr Kochetkov.\nPERSONNEL: Nikolaj Ehlers is reported unavailable for Carolina. Ryan Pulock, Alexander Romanov, Anthony Duclair and Kyle Palmieri are reported injured for New York.\nRECENT FORM: Carolina enters with favorable momentum, while the Islanders have struggled recently.\nREST AND TRAVEL: Carolina benefits from additional rest and home ice against an Islanders team playing consecutive nights.\nPLAYERS TO WATCH: Sebastian Aho, Logan Stankoven, Jordan Staal, Matthew Schaefer, Mathew Barzal and Semyon Varlamov.\nRISKS: Potentially stale engine goaltending inputs, Varlamov's favorable matchup history, finishing variance and an expensive moneyline.\nVERDICT: CAUTION - The tactical matchup strongly supports Carolina, but the expected starting-goalie change introduces uncertainty into the original engine inputs.\n\nCarolina is the featured matchup and strongest directional prediction on tonight's slate. The Hurricanes' forecheck, offensive depth and scheduling advantage should challenge an Islanders defense missing important contributors. Brandon Bussi's expected appearance instead of Pyotr Kochetkov creates an unresolved engine-input discrepancy. Carolina's prediction remains unchanged, with the original PASS classification retained."
   },
   {
    "sport": "NHL",
@@ -42891,7 +42958,7 @@
    "away": "LAK",
    "home": "SJS",
    "kickoff": "2026-12-12T03:00:00Z",
-   "as_of": "2026-12-11T20:25:07+00:00",
+   "as_of": "2026-12-11T23:33:09+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -42930,7 +42997,7 @@
      },
      "fairMoneyline": "LAK -120",
      "frozen": {
-      "asOf": "2026-12-11T20:25:07+00:00",
+      "asOf": "2026-12-11T23:33:09+00:00",
       "awayWinProbability": 0.5453,
       "winner": "LAK",
       "projectedTotal": 6.45,
@@ -42960,25 +43027,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "LAK ML -137 (fanduel) / SJS ML +114 (fanduel)",
-     "puckLine": "LAK -1.5 +180 (fanduel) / SJS +1.5 -225 (fanduel)",
-     "total": "Over 6.5 -106 (fanduel) / Under 6.5 -114 (fanduel)",
+     "moneyline": "LAK ML -134 (fanduel) / SJS ML +112 (fanduel)",
+     "puckLine": "LAK -1.5 +184 (fanduel) / SJS +1.5 -230 (fanduel)",
+     "total": "Over 6.5 -110 (fanduel) / Under 6.5 -110 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: +105 → +114",
-       "fanduel: +115 → +114"
+       "fanduel: +115 → +112"
       ],
       "home_pl": [
        "draftkings: -225 → -225 (1.5)",
-       "fanduel: -215 → -225 (1.5)"
+       "fanduel: -215 → -230 (1.5)"
       ],
       "away_ml": [
        "draftkings: -125 → -135",
-       "fanduel: -138 → -137"
+       "fanduel: -138 → -134"
       ],
       "away_pl": [
        "draftkings: +185 → +185 (-1.5)",
-       "fanduel: +172 → +180 (-1.5)"
+       "fanduel: +172 → +184 (-1.5)"
       ]
      }
     },
@@ -43012,8 +43079,9 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: A. Wennberg (SJS) OVER 1.5 Shots on goal +115 · EV +3.5%",
-      "LEAN: T. Toffoli (SJS) UNDER 1.5 Shots on goal +135 · EV +2.8%"
+      "LEAN: A. Wennberg (SJS) OVER 1.5 Shots on goal +115 · EV +2.8%",
+      "LEAN: L. Cagnoni (SJS) UNDER 0.5 Points -170 · EV +2.6%",
+      "LEAN: T. Toffoli (SJS) UNDER 1.5 Shots on goal +130 · EV +2.2%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -43026,12 +43094,27 @@
        "selection": "OVER 1.5",
        "price": "+115 (draftkings)",
        "projection": 2.0,
-       "engineProbability": "48.2%",
+       "engineProbability": "47.8%",
        "marketProbability": "42.6%",
-       "ev": "+3.5%",
+       "ev": "+2.8%",
        "tier": "LEAN",
-       "cautions": "engine 58% vs market 43%: check news/role; opposing goalie not confirmed",
+       "cautions": "opposing goalie not confirmed",
        "research": "[PROP] A. Wennberg (SJS) Shots on Goal OVER 1.5 +110 draftkings | proj 2 | engine 49% / mkt 44% | EV +2.8% - CAUTION: Middle-six deployment and power-play opportunities support the shooting threshold, but inconsistent shot production and unresolved line assignments limit confidence."
+      },
+      {
+       "playerName": "L. Cagnoni",
+       "playerId": "8484152",
+       "team": "SJS",
+       "market": "Points",
+       "selection": "UNDER 0.5",
+       "price": "-170 (draftkings)",
+       "projection": 0.3,
+       "engineProbability": "64.6%",
+       "marketProbability": "59.6%",
+       "ev": "+2.6%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": "[PROP] L. Cagnoni (SJS) Points UNDER 0.5 -165 draftkings | proj 0.3 | engine 64% / mkt 59% | EV +2.5% - CAUTION: Lower defensive-pairing deployment supports the under, although power-play involvement increases offensive opportunities."
       },
       {
        "playerName": "T. Toffoli",
@@ -43039,11 +43122,11 @@
        "team": "SJS",
        "market": "Shots on goal",
        "selection": "UNDER 1.5",
-       "price": "+135 (draftkings)",
+       "price": "+130 (fanduel)",
        "projection": 1.0,
-       "engineProbability": "43.7%",
-       "marketProbability": "39.2%",
-       "ev": "+2.8%",
+       "engineProbability": "44.4%",
+       "marketProbability": "39.6%",
+       "ev": "+2.2%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed; line moved against this side",
        "research": "[PROP] T. Toffoli (SJS) Shots on Goal UNDER 1.5 +135 draftkings | proj 1 | engine 44% / mkt 39% | EV +2.4% - AGAINST: Toffoli's shooting ability, offensive deployment and potential power-play opportunities create substantial risk against the low threshold."
@@ -43064,7 +43147,7 @@
    "away": "NYR",
    "home": "DET",
    "kickoff": "2026-12-12T00:00:00Z",
-   "as_of": "2026-12-11T20:25:07+00:00",
+   "as_of": "2026-12-11T23:33:09+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -43103,7 +43186,7 @@
      },
      "fairMoneyline": "DET -108",
      "frozen": {
-      "asOf": "2026-12-11T20:25:07+00:00",
+      "asOf": "2026-12-11T23:33:09+00:00",
       "awayWinProbability": 0.4818,
       "winner": "DET",
       "projectedTotal": 6.52,
@@ -43133,25 +43216,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "NYR ML +106 (fanduel) / DET ML -128 (fanduel)",
-     "puckLine": "NYR +1.5 -250 (fanduel) / DET -1.5 +198 (fanduel)",
-     "total": "Over 5.5 -140 (fanduel) / Under 5.5 +114 (fanduel)",
+     "moneyline": "NYR ML +108 (fanduel) / DET ML -130 (fanduel)",
+     "puckLine": "NYR +1.5 -265 (fanduel) / DET -1.5 +210 (fanduel)",
+     "total": "Over 5.5 -142 (fanduel) / Under 5.5 +116 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -118 → -130",
-       "fanduel: -114 → -128"
+       "fanduel: -114 → -130"
       ],
       "home_pl": [
-       "draftkings: +195 → +205 (-1.5)",
-       "fanduel: +210 → +198 (-1.5)"
+       "draftkings: +195 → +195 (-1.5)",
+       "fanduel: +210 → +210 (-1.5)"
       ],
       "away_ml": [
        "draftkings: -102 → +110",
-       "fanduel: -105 → +106"
+       "fanduel: -105 → +108"
       ],
       "away_pl": [
-       "draftkings: -238 → -250 (1.5)",
-       "fanduel: -265 → -250 (1.5)"
+       "draftkings: -238 → -238 (1.5)",
+       "fanduel: -265 → -265 (1.5)"
       ]
      }
     },
