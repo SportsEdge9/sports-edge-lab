@@ -31,17 +31,18 @@
             "settlement": null,
             "rank": 3,
             "action": "BET NOW",
-            "expected_market_movement": "Potential favorite inflation",
+            "expected_market_movement": null,
             "key_number_impact": "Below 3",
-            "action_reason": "Both books below 3.",
+            "action_reason": "Both recovered quotes below 3.",
             "monday_action": "BET NOW",
             "current_projected_edge": 2.5,
             "current_pinnacle_projected_edge": 2.5,
             "model_spread": -5,
             "current_fanduel_line": -2.5,
-            "current_fanduel_price": -110,
+            "current_fanduel_price": -114,
             "current_pinnacle_line": -2.5,
-            "current_pinnacle_price": null
+            "current_pinnacle_price": -111,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "9f861898-abac-4f74-9efa-73085df1a853",
@@ -76,7 +77,8 @@
             "current_fanduel_line": 4.5,
             "current_fanduel_price": -105,
             "current_pinnacle_line": 5,
-            "current_pinnacle_price": null
+            "current_pinnacle_price": null,
+            "market_status": "Kickoff passed; excluded from Friday review"
           },
           {
             "game_id": "32c0ef08-436e-4ae6-b6af-0f3986b15a23",
@@ -99,17 +101,18 @@
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import",
             "settlement": null,
             "action": "PASS",
-            "action_reason": "FanDuel lost protection through 3.",
+            "action_reason": "Regained 3; no projected edge.",
             "monday_action": "PASS",
-            "current_projected_edge": -0.5,
+            "current_projected_edge": 0,
             "expected_market_movement": null,
-            "key_number_impact": "Lost +3 at FanDuel",
-            "current_pinnacle_projected_edge": 0.5,
+            "key_number_impact": "Regained +3",
+            "current_pinnacle_projected_edge": null,
             "model_spread": 3,
-            "current_fanduel_line": 2.5,
-            "current_fanduel_price": -105,
-            "current_pinnacle_line": 3.5,
-            "current_pinnacle_price": null
+            "current_fanduel_line": 3,
+            "current_fanduel_price": -110,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "8d6ca9ea-ba8c-4469-81d2-edf3a5a87c66",
@@ -132,17 +135,18 @@
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import",
             "settlement": null,
             "action": "PASS",
-            "action_reason": "No remaining projected edge.",
+            "action_reason": "Lost protection at 3.",
             "monday_action": "PASS",
-            "current_projected_edge": 0,
+            "current_projected_edge": -0.5,
             "expected_market_movement": null,
-            "key_number_impact": "At +3",
-            "current_pinnacle_projected_edge": 0,
+            "key_number_impact": "Lost +3",
+            "current_pinnacle_projected_edge": null,
             "model_spread": 3,
-            "current_fanduel_line": 3,
-            "current_fanduel_price": -105,
-            "current_pinnacle_line": 3,
-            "current_pinnacle_price": null
+            "current_fanduel_line": 2.5,
+            "current_fanduel_price": null,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "266b6a4a-cbd1-4766-a7ba-28b2105969f2",
@@ -166,17 +170,18 @@
             "settlement": null,
             "rank": 1,
             "action": "WAIT",
-            "expected_market_movement": "Uncertain; Pinnacle moved toward Tampa Bay",
+            "expected_market_movement": null,
             "key_number_impact": "Watch +3",
-            "action_reason": "Watch +3; Pinnacle movement suggests risk of losing +2.5.",
+            "action_reason": "Desired +3 not recovered.",
             "monday_action": "WAIT",
             "current_projected_edge": 4.5,
-            "current_pinnacle_projected_edge": 4,
+            "current_pinnacle_projected_edge": null,
             "model_spread": -2,
             "current_fanduel_line": 2.5,
             "current_fanduel_price": -115,
-            "current_pinnacle_line": 2,
-            "current_pinnacle_price": null
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "b42d16ce-4662-4713-8a3d-d7b151330635",
@@ -198,18 +203,19 @@
             "confidence": "Watchlist",
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import",
             "settlement": null,
-            "action": "PASS",
-            "action_reason": "Improved to 3; limited edge.",
+            "action": "WAIT",
+            "action_reason": "Friday quote unavailable.",
             "monday_action": "PASS",
-            "current_projected_edge": 1,
+            "current_projected_edge": null,
             "expected_market_movement": null,
-            "key_number_impact": "At -3",
-            "current_pinnacle_projected_edge": 0.5,
+            "key_number_impact": null,
+            "current_pinnacle_projected_edge": null,
             "model_spread": -4,
-            "current_fanduel_line": -3,
-            "current_fanduel_price": -105,
-            "current_pinnacle_line": -3.5,
-            "current_pinnacle_price": null
+            "current_fanduel_line": null,
+            "current_fanduel_price": null,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday quote unavailable; previous observations retained"
           },
           {
             "game_id": "8acaabf0-c291-4a7f-98c9-8399bae156ed",
@@ -232,17 +238,18 @@
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import",
             "settlement": null,
             "action": "WAIT",
-            "action_reason": "Watch +7; FanDuel offers two points more than Pinnacle.",
+            "action_reason": "Watch +7.",
             "monday_action": "PASS",
             "current_projected_edge": 1.5,
-            "expected_market_movement": "Watch for +7",
+            "expected_market_movement": null,
             "key_number_impact": "Watch +7",
-            "current_pinnacle_projected_edge": -0.5,
+            "current_pinnacle_projected_edge": null,
             "model_spread": 5,
             "current_fanduel_line": 6.5,
             "current_fanduel_price": -120,
-            "current_pinnacle_line": 4.5,
-            "current_pinnacle_price": null
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "0597567b-2364-453f-aa64-51f21ae1e5ee",
@@ -264,18 +271,19 @@
             "confidence": "Watchlist",
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import",
             "settlement": null,
-            "action": "WAIT",
-            "action_reason": "New opportunity above key 7; upgraded from PASS.",
+            "action": "PASS",
+            "action_reason": "Lost +7.5 protection.",
             "monday_action": "PASS",
-            "current_projected_edge": 2.5,
-            "expected_market_movement": "Uncertain; FanDuel above 7",
-            "key_number_impact": "Gained +7.5 through 7",
-            "current_pinnacle_projected_edge": 1.5,
+            "current_projected_edge": 1.5,
+            "expected_market_movement": null,
+            "key_number_impact": "Lost +7.5 through 7",
+            "current_pinnacle_projected_edge": null,
             "model_spread": 5,
-            "current_fanduel_line": 7.5,
-            "current_fanduel_price": -115,
-            "current_pinnacle_line": 6.5,
-            "current_pinnacle_price": null
+            "current_fanduel_line": 6.5,
+            "current_fanduel_price": -108,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "709d738e-dd5b-40c4-b068-25a763c0da2e",
@@ -297,18 +305,19 @@
             "confidence": "Watchlist",
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import",
             "settlement": null,
-            "action": "PASS",
-            "action_reason": "Limited edge at 7.",
+            "action": "WAIT",
+            "action_reason": "Improved above 7.",
             "monday_action": "PASS",
-            "current_projected_edge": 1,
+            "current_projected_edge": 1.5,
             "expected_market_movement": null,
-            "key_number_impact": "At +7",
-            "current_pinnacle_projected_edge": 1,
+            "key_number_impact": "Gained +7.5",
+            "current_pinnacle_projected_edge": null,
             "model_spread": 6,
-            "current_fanduel_line": 7,
-            "current_fanduel_price": -110,
-            "current_pinnacle_line": 7,
-            "current_pinnacle_price": null
+            "current_fanduel_line": 7.5,
+            "current_fanduel_price": -120,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "2026-W14-ATL-CLE",
@@ -333,18 +342,19 @@
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import; local matchup identifier",
             "settlement": null,
             "rank": 2,
-            "action": "BET NOW",
-            "expected_market_movement": "Potential favorite inflation",
-            "key_number_impact": null,
-            "action_reason": "FanDuel price improved to +100; Pinnacle -4 price unknown; personnel uncertainty remains.",
+            "action": "WAIT",
+            "expected_market_movement": null,
+            "key_number_impact": "Approaching 3",
+            "action_reason": "Personnel check needed; sustained movement against Cleveland.",
             "monday_action": "BET NOW",
-            "current_projected_edge": 4.5,
-            "current_pinnacle_projected_edge": 5,
+            "current_projected_edge": 5.5,
+            "current_pinnacle_projected_edge": null,
             "model_spread": -9,
-            "current_fanduel_line": -4.5,
+            "current_fanduel_line": -3.5,
             "current_fanduel_price": 100,
-            "current_pinnacle_line": -4,
-            "current_pinnacle_price": null
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "2026-W14-DEN-NYJ",
@@ -369,17 +379,18 @@
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import; local matchup identifier",
             "settlement": null,
             "action": "PASS",
-            "action_reason": "Below 3 at FanDuel but limited edge.",
+            "action_reason": "Limited edge.",
             "monday_action": "PASS",
             "current_projected_edge": 0.5,
             "expected_market_movement": null,
-            "key_number_impact": "FanDuel below 3",
-            "current_pinnacle_projected_edge": -0.5,
+            "key_number_impact": null,
+            "current_pinnacle_projected_edge": null,
             "model_spread": -3,
             "current_fanduel_line": -2.5,
-            "current_fanduel_price": -115,
-            "current_pinnacle_line": -3.5,
-            "current_pinnacle_price": null
+            "current_fanduel_price": -120,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "2026-W14-KC-CIN",
@@ -404,18 +415,19 @@
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import; local matchup identifier",
             "settlement": null,
             "rank": 4,
-            "action": "BET NOW",
-            "expected_market_movement": "Uncertain; books disagree",
-            "key_number_impact": "Below 3",
-            "action_reason": "Pinnacle -1 offers 1.5 more points; price unknown.",
+            "action": "WAIT",
+            "expected_market_movement": null,
+            "key_number_impact": null,
+            "action_reason": "Current Pinnacle price needs confirmation.",
             "monday_action": "BET NOW",
             "current_projected_edge": 1.5,
-            "current_pinnacle_projected_edge": 3,
+            "current_pinnacle_projected_edge": null,
             "model_spread": -4,
             "current_fanduel_line": -2.5,
             "current_fanduel_price": -115,
-            "current_pinnacle_line": -1,
-            "current_pinnacle_price": null
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "2026-W14-CHI-MIA",
@@ -440,17 +452,18 @@
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import; local matchup identifier",
             "settlement": null,
             "action": "PASS",
-            "action_reason": "Combined projection does not support Miami.",
+            "action_reason": "Negative combined edge.",
             "monday_action": "PASS",
-            "current_projected_edge": -0.5,
+            "current_projected_edge": -2.5,
             "expected_market_movement": null,
             "key_number_impact": null,
-            "current_pinnacle_projected_edge": -0.5,
+            "current_pinnacle_projected_edge": null,
             "model_spread": 18,
-            "current_fanduel_line": 17.5,
-            "current_fanduel_price": -120,
-            "current_pinnacle_line": 17.5,
-            "current_pinnacle_price": null
+            "current_fanduel_line": 15.5,
+            "current_fanduel_price": -110,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday published quote; not independently confirmed live"
           },
           {
             "game_id": "2026-W14-TEN-DET",
@@ -474,18 +487,19 @@
             "independent_evaluations": "DET 34–23; SCOUT 35–24; expanded Madden 34–25",
             "evaluation_type": "Manual research; previously reported odds, not independently verified for import; local matchup identifier",
             "settlement": null,
-            "action": "PASS",
-            "action_reason": "Limited FanDuel edge; Pinnacle worse.",
+            "action": "WAIT",
+            "action_reason": "Friday quote unavailable.",
             "monday_action": "PASS",
-            "current_projected_edge": 0.5,
+            "current_projected_edge": null,
             "expected_market_movement": null,
             "key_number_impact": null,
-            "current_pinnacle_projected_edge": -1.5,
+            "current_pinnacle_projected_edge": null,
             "model_spread": -9,
-            "current_fanduel_line": -8.5,
-            "current_fanduel_price": 100,
-            "current_pinnacle_line": -10.5,
-            "current_pinnacle_price": null
+            "current_fanduel_line": null,
+            "current_fanduel_price": null,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Friday quote unavailable; previous observations retained"
           }
         ]
       },
@@ -1510,25 +1524,275 @@
               "evidence_ref": "Combined"
             }
           ]
+        },
+        {
+          "game_id": "325deaaa-0f8c-4357-a2bf-7680d08a249d",
+          "team": "BUF",
+          "book": "FanDuel",
+          "line": -2.5,
+          "price": -114,
+          "review_date": "2026-12-11",
+          "action": "BET NOW",
+          "action_reason": "Both recovered quotes below 3.",
+          "key_number_impact": "Below 3",
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: 2.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "325deaaa-0f8c-4357-a2bf-7680d08a249d",
+          "team": "BUF",
+          "book": "Pinnacle",
+          "line": -2.5,
+          "price": -111,
+          "review_date": "2026-12-11",
+          "action": "BET NOW",
+          "action_reason": "Both recovered quotes below 3.",
+          "key_number_impact": "Below 3",
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: 2.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "32c0ef08-436e-4ae6-b6af-0f3986b15a23",
+          "team": "WAS",
+          "book": "FanDuel",
+          "line": 3,
+          "price": -110,
+          "review_date": "2026-12-11",
+          "action": "PASS",
+          "action_reason": "Regained 3; no projected edge.",
+          "key_number_impact": "Regained +3",
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: 0 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "8d6ca9ea-ba8c-4469-81d2-edf3a5a87c66",
+          "team": "IND",
+          "book": "FanDuel",
+          "line": 2.5,
+          "price": null,
+          "review_date": "2026-12-11",
+          "action": "PASS",
+          "action_reason": "Lost protection at 3.",
+          "key_number_impact": "Lost +3",
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: -0.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "266b6a4a-cbd1-4766-a7ba-28b2105969f2",
+          "team": "TB",
+          "book": "FanDuel",
+          "line": 2.5,
+          "price": -115,
+          "review_date": "2026-12-11",
+          "action": "WAIT",
+          "action_reason": "Desired +3 not recovered.",
+          "key_number_impact": "Watch +3",
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: 4.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "8acaabf0-c291-4a7f-98c9-8399bae156ed",
+          "team": "LAR",
+          "book": "FanDuel",
+          "line": 6.5,
+          "price": -120,
+          "review_date": "2026-12-11",
+          "action": "WAIT",
+          "action_reason": "Watch +7.",
+          "key_number_impact": "Watch +7",
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: 1.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "0597567b-2364-453f-aa64-51f21ae1e5ee",
+          "team": "PIT",
+          "book": "FanDuel",
+          "line": 6.5,
+          "price": -108,
+          "review_date": "2026-12-11",
+          "action": "PASS",
+          "action_reason": "Lost +7.5 protection.",
+          "key_number_impact": "Lost +7.5 through 7",
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: 1.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "709d738e-dd5b-40c4-b068-25a763c0da2e",
+          "team": "NYG",
+          "book": "FanDuel",
+          "line": 7.5,
+          "price": -120,
+          "review_date": "2026-12-11",
+          "action": "WAIT",
+          "action_reason": "Improved above 7.",
+          "key_number_impact": "Gained +7.5",
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: 1.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "2026-W14-ATL-CLE",
+          "team": "CLE",
+          "book": "FanDuel",
+          "line": -3.5,
+          "price": 100,
+          "review_date": "2026-12-11",
+          "action": "WAIT",
+          "action_reason": "Personnel check needed; sustained movement against Cleveland.",
+          "key_number_impact": "Approaching 3",
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: 5.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "2026-W14-DEN-NYJ",
+          "team": "DEN",
+          "book": "FanDuel",
+          "line": -2.5,
+          "price": -120,
+          "review_date": "2026-12-11",
+          "action": "PASS",
+          "action_reason": "Limited edge.",
+          "key_number_impact": null,
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: 0.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "2026-W14-KC-CIN",
+          "team": "KC",
+          "book": "FanDuel",
+          "line": -2.5,
+          "price": -115,
+          "review_date": "2026-12-11",
+          "action": "WAIT",
+          "action_reason": "Current Pinnacle price needs confirmation.",
+          "key_number_impact": null,
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: 1.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
+        },
+        {
+          "game_id": "2026-W14-CHI-MIA",
+          "team": "MIA",
+          "book": "FanDuel",
+          "line": 15.5,
+          "price": -110,
+          "review_date": "2026-12-11",
+          "action": "PASS",
+          "action_reason": "Negative combined edge.",
+          "key_number_impact": null,
+          "context": [
+            {
+              "text": "Friday report: published quote, not independently confirmed live",
+              "evidence_ref": "Friday market review"
+            },
+            {
+              "text": "Projected edge: -2.5 points",
+              "evidence_ref": "Stored projection"
+            }
+          ]
         }
       ],
       "sniper_market_notes": {
-        "review_date": "2026-12-09",
+        "review_date": "2026-12-11",
         "research_only": true,
         "missing_matchups": [
           "NO @ CAR"
         ],
-        "unmatched_market": {
-          "matchup": "NO @ CAR",
-          "fanduel_line": -5.5,
-          "fanduel_price": -110,
-          "pinnacle_line": -5.5,
-          "pinnacle_price": null,
-          "side": "CAR",
-          "action": "WAIT",
-          "reason": "No original projection"
-        },
-        "note": "User supplied Wednesday odds. Pinnacle ATS prices unavailable for original sides; Jacksonville -6.5 (-103) is opposing side to PIT. No Sunday opener invented."
+        "missing_fanduel": [
+          "DET",
+          "LV",
+          "CAR"
+        ],
+        "excluded": [
+          "MIN @ NE"
+        ],
+        "note": "Friday report partially complete; published quotes not independently confirmed live. Pinnacle unavailable except BUF. Prior observations retained; no new forecasts."
       },
       "sniper_market_notes_history": [
         {
@@ -1538,6 +1802,24 @@
             "NO @ CAR"
           ],
           "note": "No original SNIPER entry for NO @ CAR. Opposing-side prices not inferred. Stored Monday records take precedence over conflicting chat recap."
+        },
+        {
+          "review_date": "2026-12-09",
+          "research_only": true,
+          "missing_matchups": [
+            "NO @ CAR"
+          ],
+          "unmatched_market": {
+            "matchup": "NO @ CAR",
+            "fanduel_line": -5.5,
+            "fanduel_price": -110,
+            "pinnacle_line": -5.5,
+            "pinnacle_price": null,
+            "side": "CAR",
+            "action": "WAIT",
+            "reason": "No original projection"
+          },
+          "note": "User supplied Wednesday odds. Pinnacle ATS prices unavailable for original sides; Jacksonville -6.5 (-103) is opposing side to PIT. No Sunday opener invented."
         }
       ]
     }
