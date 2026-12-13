@@ -1,12 +1,68 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-12T16:37:24+00:00",
+ "generated_utc": "2026-12-13T09:30:05+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
    "engine": "THE MATRIX",
-   "summary": [],
-   "results": []
+   "summary": [
+    {
+     "group": "MATRIX every game - ATS",
+     "bets": 1,
+     "wins": 0,
+     "losses": 1,
+     "pushes": 0,
+     "units": -1.0,
+     "roi": -1.0,
+     "hit_rate": 0.0
+    },
+    {
+     "group": "MATRIX every game - ML",
+     "bets": 1,
+     "wins": 0,
+     "losses": 1,
+     "pushes": 0,
+     "units": -1.0,
+     "roi": -1.0,
+     "hit_rate": 0.0
+    }
+   ],
+   "results": [
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-12",
+     "matchup": "NAVY @ ARMY",
+     "away": "NAVY",
+     "home": "ARMY",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "Navy -3 -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [],
+     "game": "Navy @ Army",
+     "away_team_id": 2426.0,
+     "home_team_id": 349.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-12",
+     "matchup": "NAVY @ ARMY",
+     "away": "NAVY",
+     "home": "ARMY",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "Navy ML -155",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [],
+     "game": "Navy @ Army",
+     "away_team_id": 2426.0,
+     "home_team_id": 349.0
+    }
+   ]
   },
   "nfl": {
    "label": "NFL",

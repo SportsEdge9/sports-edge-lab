@@ -45701,6 +45701,720 @@
     }
    },
    "report": "NSH at SEA — S1-R pick NSH · Strong Favourite ★★ · win NSH 60.7% / SEA 39.3% · projected total 6.65."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020530",
+   "game_date": "2026-12-13",
+   "away": "TBL",
+   "home": "STL",
+   "kickoff": "2026-12-14T01:00:00Z",
+   "as_of": "2026-12-13T09:45:09+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "TBL",
+    "pl": "STL +1.5",
+    "win_probability": 0.5639,
+    "pl_probability": 0.6513,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261211)",
+     "rating": "Clear Favourite",
+     "stars": 1,
+     "projectedTotal": 6.47,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.3487
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.6513
+      }
+     },
+     "fairMoneyline": "TBL -129",
+     "frozen": {
+      "asOf": "2026-12-13T09:45:09+00:00",
+      "awayWinProbability": 0.5639,
+      "winner": "TBL",
+      "projectedTotal": 6.47,
+      "fairMoneyline": "TBL -129",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick TBL · Clear Favourite ★ · win TBL 56.4% / STL 43.6% · projected total 6.47",
+     "puckDrop": "2026-12-14T01:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "TBL",
+       "playerName": "D. Hildeby",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "STL",
+       "playerName": "J. Binnington",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "TBL ML -122 (fanduel) / STL ML +102 (fanduel)",
+     "puckLine": "TBL -1.5 +205 (fanduel) / STL +1.5 -260 (fanduel)",
+     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: +114 → +110",
+       "fanduel: +100 → +102"
+      ],
+      "home_pl": [
+       "draftkings: -218 → -230 (1.5)",
+       "fanduel: -250 → -260 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -135 → -130",
+       "fanduel: -120 → -122"
+      ],
+      "away_pl": [
+       "draftkings: +180 → +190 (-1.5)",
+       "fanduel: +198 → +205 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "TBL ML",
+     "pl": "STL +1.5",
+     "bestEdge": "No priced edge · engine pick TBL",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": "SUPPORT"
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261211))"
+    },
+    "bowman": {
+     "gameWithinGame": {
+      "advantage": "8 PM| Pending| Pending| Pending| Pending Official December 13 engine outputs were not established during this research session. No independent projections have been substituted. --- GAME REPORT — BOSTON @ CAROLINA 1:00 PM ET THE SCOUT Metric| Boston| Carolina Record| 18–12–1| 24–4–3 Goals/game| 3.53| 4.06 Goals allowed/game| 2.93| 2.10 Power play| 23.0%| 26.4% Penalty kill| 79.8%| 83.5% Carolina's reported five-on-five expected-goal share of 61.1% and approximately 22.69 shots allowed per game reinforce its territorial advantage. Boston played New Jersey yesterday and travels for an early afternoon start. Carolina benefits from home ice and additional recovery time. THE GAME WITHIN THE GAME Boston's reported absences include David Pastrnak, Elias Lindholm and Nikita Zadorov. Nikolaj Ehlers completed practice following an eight-game injury absence. His potential return strengthens Carolina's offensive depth but creates uncertainty surrounding Seth Jarvis's power-play assignment. Projected Boston starter: Michael DiPietro, with Jeremy Swayman appearing as an alternative. Projected Carolina starter: Pyotr Kochetkov, reported confirmed by a secondary source but not uniformly confirmed across providers. DiPietro's previously reported .925 save percentage presents a potential obstacle to a comfortable Carolina victory. MARKET INTELLIGENCE Carolina ML: -325 to -395. Boston ML: +260. Carolina -1.5: -130 to -142. Total: 6.5. These are reported market snapshots, not verified same-book movement. BOWMAN'S BEST Carolina — moneyline direction. The Hurricanes possess the strongest combination of possession, offensive production, defensive suppression and scheduling advantages on the slate. THE BOSS'S TAKE The matchup supports Carolina, but the moneyline requires an exceptionally high winning probability. Boston's potential goaltending resistance prevents automatic puck-line support. SYNDICATE FINAL Carolina winning direction: SUPPORT. Carolina moneyline price: CAUTION. Carolina puck line: CAUTION. Total: AUDIT ONLY. Final action: No qualified wager established. --- GAME REPORT — COLUMBUS @ NY RANGERS 6:00 PM ET THE SCOUT Metric| Columbus| NY Rangers Record| 14–15–1| 16–14–2 Last 10| 6–3–1| 3–6–1 Goals/game| 2.53| 2.86 Goals allowed/game| 3.02| 3.14 Power play| 18.3%| 24.2% Last 10 goals/game| 2.90| 2.50 Last 10 goals allowed/game| 2.60| 4.20 Columbus has demonstrated stronger recent defensive performance. The Blue Jackets lost 5–2 to Montreal yesterday, while New York defeated Detroit 5–4 in overtime Friday. THE GAME WITHIN THE GAME New York's reported unavailable personnel include Igor Shesterkin, Pavel Dorofeyev, Oliver Bjorkstrand and Eeli Tolvanen. Mika Zibanejad's return strengthens the Rangers, but the depleted lineup could concentrate offensive responsibilities around its remaining top players. Projected Columbus combinations: Knies — Del Bel Belluz — Johnson Sillinger — Fantilli — Garland Monahan — Coyle — Nichushkin Pyyhtia — Lundestrom — Williams Projected Rangers combinations: Kartye — Zibanejad — Lafreniere Cuylle — Miller — Tarasenko Sasson — McLeod — Chmelar Blidh — Laba — Raddysh Projected goalies: Jet Greaves or Cam Talbot for Columbus; Joonas Korpisalo or Dylan Garand for New York. Final starters remain unconfirmed. MARKET INTELLIGENCE DraftKings Columbus ML: +120. DraftKings Rangers ML: -142. Columbus +1.5: -215. Rangers -1.5: +172. BOWMAN'S BEST Columbus — underdog research lean. New York's recent defensive struggles create a legitimate upset possibility, although Columbus's back-to-back schedule reduces confidence. THE BOSS'S TAKE The Rangers are difficult to support at a meaningful favorite price given their recent defensive results. Columbus deserves consideration but faces a material scheduling disadvantage. SYNDICATE FINAL Columbus ML: CAUTION. Columbus +1.5: CAUTION. Rangers ML at -142: AGAINST. Total: AUDIT ONLY. Final action: PASS. --- GAME REPORT — ANAHEIM @ TORONTO 7:00 PM ET THE SCOUT Metric| Anaheim| Toronto Goals/game| 3.69| 3.10 Goals allowed/game| 3.79| 3.38 Scheduling| Road back-to-back| Home back-to-back Anaheim played Buffalo yesterday, while Toronto hosted Vegas. Both teams face fatigue, but Toronto avoids additional travel. THE GAME WITHIN THE GAME Troy Terry remains reportedly unavailable. Toronto's defensive injuries include Chris Tanev and Oliver Ekman-Larsson. Projected Anaheim top six: Wahlberg — Carlsson — Gauthier Killorn — Granlund — Sennecke Projected Toronto top six: Cowan — Matthews — Roslovic Paul — Tavares — Nylander Projected Anaheim PP1: Carlsson, Gauthier, Sennecke, Granlund and LaCombe. The latest Anaheim goalie projection changed from Lukas Dostal to Ville Husso. Anthony Stolarz remains projected for Toronto. Neither starter is confirmed. MARKET INTELLIGENCE Market| DraftKings| FanDuel Anaheim ML| +110| +108 Toronto ML| -130| -130 Anaheim +1.5| -218| -220 Toronto -1.5| +180| +176 Toronto's reported FanDuel moneyline moved from -137 to -130. Approximate no-vig market probabilities: Toronto 54%, Anaheim 46%. BOWMAN'S BEST Toronto — slight winning-direction lean. Home ice and the travel advantage provide modest support, but Anaheim's offensive capabilities and Toronto's defensive injuries prevent stronger conviction. THE BOSS'S TAKE The individual player research is more compelling than either team's moneyline. Solberg's increasing responsibilities, Gauthier's shot volume and Killorn's lower shooting threshold deserve attention. SYNDICATE FINAL Toronto ML: CAUTION. Anaheim ML: CAUTION. Anaheim +1.5 at heavy juice: AGAINST. Total: AUDIT ONLY. Final action: PASS. --- GAME REPORT — TAMPA BAY @ ST. LOUIS 8:00 PM ET THE SCOUT Metric| Tampa Bay| St. Louis Record| 17–10–4| 17–13–3 Last 10| 3–5–2| 5–4–1 Goals/game| 3.06| 3.27 Goals allowed/game| 2.90| 3.18 Last 10 goals/game| 1.60| 3.20 Last 10 goals allowed/game| 2.60| 3.20 Shots/game| 28.0| 26.1 Shots allowed/game| 24.3| 29.8 Tampa Bay has reportedly lost four consecutive games and scored two or fewer goals in nine straight appearances. St. Louis has won three consecutive home games but suffered an 8–4 defeat against Dallas yesterday. THE GAME WITHIN THE GAME Tampa Bay's offensive injuries remain the central storyline. Nikita Kucherov, Brandon Hagel and Anthony Cirelli were listed among injured or unavailable personnel during the preceding research. Robert Thomas remains an unresolved variable for St. Louis. Reports conflict between day-to-day and unavailable status following a lower-body injury. His reported six goals and 29 assists illustrate his importance to the Blues' offensive structure. Earlier goalie projections were Dennis Hildeby and Jordan Binnington. Later projections shifted toward Andrei Vasilevskiy and Joel Hofer. Neither change constitutes a confirmed starting-goalie announcement. MARKET INTELLIGENCE Tampa Bay ML, FanDuel: -118. Tampa Bay ML, consensus: -130. St. Louis ML, DraftKings: +110. Tampa Bay -1.5: +180. Total: 6.5. St. Louis previously appeared at +105. The total reportedly increased from 5.5 to 6.5 through an aggregator. BOWMAN'S BEST St. Louis — underdog research lean. Tampa Bay's prolonged offensive struggles create a possible opportunity for the home underdog. Thomas's availability and the goaltending matchup remain important conditions. THE BOSS'S TAKE Tampa Bay's reputation may be stronger than its current offensive form. However, St. Louis's defensive volatility prevents a confident endorsement. SYNDICATE FINAL St. Louis ML: CAUTION. Tampa Bay ML at -130: AGAINST. St. Louis +1.5: CAUTION — price unresolved. Total: AUDIT ONLY. Final action: PASS. --- MONEYLINE POWER RANKINGS Independent research directions: 1. Carolina — SUPPORT 2. Columbus — CAUTION 3. Toronto — CAUTION 4. St. Louis — CAUTION No official engine win probabilities have been substituted. ---"
+     },
+     "recommendation": "SUPPORT",
+     "verdict": "SUPPORT",
+     "matchup": "8 PM| Pending| Pending| Pending| Pending Official December 13 engine outputs were not established during this research session. No independent projections have been substituted. --- GAME REPORT — BOSTON @ CAROLINA 1:00 PM ET THE SCOUT Metric| Boston| Carolina Record| 18–12–1| 24–4–3 Goals/game| 3.53| 4.06 Goals allowed/game| 2.93| 2.10 Power play| 23.0%| 26.4% Penalty kill| 79.8%| 83.5% Carolina's reported five-on-five expected-goal share of 61.1% and approximately 22.69 shots allowed per game reinforce its territorial advantage. Boston played New Jersey yesterday and travels for an early afternoon start. Carolina benefits from home ice and additional recovery time. THE GAME WITHIN THE GAME Boston's reported absences include David Pastrnak, Elias Lindholm and Nikita Zadorov. Nikolaj Ehlers completed practice following an eight-game injury absence. His potential return strengthens Carolina's offensive depth but creates uncertainty surrounding Seth Jarvis's power-play assignment. Projected Boston starter: Michael DiPietro, with Jeremy Swayman appearing as an alternative. Projected Carolina starter: Pyotr Kochetkov, reported confirmed by a secondary source but not uniformly confirmed across providers. DiPietro's previously reported .925 save percentage presents a potential obstacle to a comfortable Carolina victory. MARKET INTELLIGENCE Carolina ML: -325 to -395. Boston ML: +260. Carolina -1.5: -130 to -142. Total: 6.5. These are reported market snapshots, not verified same-book movement. BOWMAN'S BEST Carolina — moneyline direction. The Hurricanes possess the strongest combination of possession, offensive production, defensive suppression and scheduling advantages on the slate. THE BOSS'S TAKE The matchup supports Carolina, but the moneyline requires an exceptionally high winning probability. Boston's potential goaltending resistance prevents automatic puck-line support. SYNDICATE FINAL Carolina winning direction: SUPPORT. Carolina moneyline price: CAUTION. Carolina puck line: CAUTION. Total: AUDIT ONLY. Final action: No qualified wager established. --- GAME REPORT — COLUMBUS @ NY RANGERS 6:00 PM ET THE SCOUT Metric| Columbus| NY Rangers Record| 14–15–1| 16–14–2 Last 10| 6–3–1| 3–6–1 Goals/game| 2.53| 2.86 Goals allowed/game| 3.02| 3.14 Power play| 18.3%| 24.2% Last 10 goals/game| 2.90| 2.50 Last 10 goals allowed/game| 2.60| 4.20 Columbus has demonstrated stronger recent defensive performance. The Blue Jackets lost 5–2 to Montreal yesterday, while New York defeated Detroit 5–4 in overtime Friday. THE GAME WITHIN THE GAME New York's reported unavailable personnel include Igor Shesterkin, Pavel Dorofeyev, Oliver Bjorkstrand and Eeli Tolvanen. Mika Zibanejad's return strengthens the Rangers, but the depleted lineup could concentrate offensive responsibilities around its remaining top players. Projected Columbus combinations: Knies — Del Bel Belluz — Johnson Sillinger — Fantilli — Garland Monahan — Coyle — Nichushkin Pyyhtia — Lundestrom — Williams Projected Rangers combinations: Kartye — Zibanejad — Lafreniere Cuylle — Miller — Tarasenko Sasson — McLeod — Chmelar Blidh — Laba — Raddysh Projected goalies: Jet Greaves or Cam Talbot for Columbus; Joonas Korpisalo or Dylan Garand for New York. Final starters remain unconfirmed. MARKET INTELLIGENCE DraftKings Columbus ML: +120. DraftKings Rangers ML: -142. Columbus +1.5: -215. Rangers -1.5: +172. BOWMAN'S BEST Columbus — underdog research lean. New York's recent defensive struggles create a legitimate upset possibility, although Columbus's back-to-back schedule reduces confidence. THE BOSS'S TAKE The Rangers are difficult to support at a meaningful favorite price given their recent defensive results. Columbus deserves consideration but faces a material scheduling disadvantage. SYNDICATE FINAL Columbus ML: CAUTION. Columbus +1.5: CAUTION. Rangers ML at -142: AGAINST. Total: AUDIT ONLY. Final action: PASS. --- GAME REPORT — ANAHEIM @ TORONTO 7:00 PM ET THE SCOUT Metric| Anaheim| Toronto Goals/game| 3.69| 3.10 Goals allowed/game| 3.79| 3.38 Scheduling| Road back-to-back| Home back-to-back Anaheim played Buffalo yesterday, while Toronto hosted Vegas. Both teams face fatigue, but Toronto avoids additional travel. THE GAME WITHIN THE GAME Troy Terry remains reportedly unavailable. Toronto's defensive injuries include Chris Tanev and Oliver Ekman-Larsson. Projected Anaheim top six: Wahlberg — Carlsson — Gauthier Killorn — Granlund — Sennecke Projected Toronto top six: Cowan — Matthews — Roslovic Paul — Tavares — Nylander Projected Anaheim PP1: Carlsson, Gauthier, Sennecke, Granlund and LaCombe. The latest Anaheim goalie projection changed from Lukas Dostal to Ville Husso. Anthony Stolarz remains projected for Toronto. Neither starter is confirmed. MARKET INTELLIGENCE Market| DraftKings| FanDuel Anaheim ML| +110| +108 Toronto ML| -130| -130 Anaheim +1.5| -218| -220 Toronto -1.5| +180| +176 Toronto's reported FanDuel moneyline moved from -137 to -130. Approximate no-vig market probabilities: Toronto 54%, Anaheim 46%. BOWMAN'S BEST Toronto — slight winning-direction lean. Home ice and the travel advantage provide modest support, but Anaheim's offensive capabilities and Toronto's defensive injuries prevent stronger conviction. THE BOSS'S TAKE The individual player research is more compelling than either team's moneyline. Solberg's increasing responsibilities, Gauthier's shot volume and Killorn's lower shooting threshold deserve attention. SYNDICATE FINAL Toronto ML: CAUTION. Anaheim ML: CAUTION. Anaheim +1.5 at heavy juice: AGAINST. Total: AUDIT ONLY. Final action: PASS. --- GAME REPORT — TAMPA BAY @ ST. LOUIS 8:00 PM ET THE SCOUT Metric| Tampa Bay| St. Louis Record| 17–10–4| 17–13–3 Last 10| 3–5–2| 5–4–1 Goals/game| 3.06| 3.27 Goals allowed/game| 2.90| 3.18 Last 10 goals/game| 1.60| 3.20 Last 10 goals allowed/game| 2.60| 3.20 Shots/game| 28.0| 26.1 Shots allowed/game| 24.3| 29.8 Tampa Bay has reportedly lost four consecutive games and scored two or fewer goals in nine straight appearances. St. Louis has won three consecutive home games but suffered an 8–4 defeat against Dallas yesterday. THE GAME WITHIN THE GAME Tampa Bay's offensive injuries remain the central storyline. Nikita Kucherov, Brandon Hagel and Anthony Cirelli were listed among injured or unavailable personnel during the preceding research. Robert Thomas remains an unresolved variable for St. Louis. Reports conflict between day-to-day and unavailable status following a lower-body injury. His reported six goals and 29 assists illustrate his importance to the Blues' offensive structure. Earlier goalie projections were Dennis Hildeby and Jordan Binnington. Later projections shifted toward Andrei Vasilevskiy and Joel Hofer. Neither change constitutes a confirmed starting-goalie announcement. MARKET INTELLIGENCE Tampa Bay ML, FanDuel: -118. Tampa Bay ML, consensus: -130. St. Louis ML, DraftKings: +110. Tampa Bay -1.5: +180. Total: 6.5. St. Louis previously appeared at +105. The total reportedly increased from 5.5 to 6.5 through an aggregator. BOWMAN'S BEST St. Louis — underdog research lean. Tampa Bay's prolonged offensive struggles create a possible opportunity for the home underdog. Thomas's availability and the goaltending matchup remain important conditions. THE BOSS'S TAKE Tampa Bay's reputation may be stronger than its current offensive form. However, St. Louis's defensive volatility prevents a confident endorsement. SYNDICATE FINAL St. Louis ML: CAUTION. Tampa Bay ML at -130: AGAINST. St. Louis +1.5: CAUTION — price unresolved. Total: AUDIT ONLY. Final action: PASS. --- MONEYLINE POWER RANKINGS Independent research directions: 1. Carolina — SUPPORT 2. Columbus — CAUTION 3. Toronto — CAUTION 4. St. Louis — CAUTION No official engine win probabilities have been substituted. ---"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: G. Goncalves (TBL) UNDER 0.5 Assists -210 · EV +2.5%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "G. Goncalves",
+       "playerId": "8482201",
+       "team": "TBL",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-210 (draftkings)",
+       "projection": 0.21,
+       "engineProbability": "69.5%",
+       "marketProbability": "64.8%",
+       "ev": "+2.5%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "TBL at STL — S1-R pick TBL · Clear Favourite ★ · win TBL 56.4% / STL 43.6% · projected total 6.47.\n\nResearch (SUPPORT):\n8 PM| Pending| Pending| Pending| Pending\n\nOfficial December 13 engine outputs were not established during this research session. No independent projections have been substituted.\n\n---\n\nGAME REPORT — BOSTON @ CAROLINA\n\n1:00 PM ET\n\nTHE SCOUT\n\nMetric| Boston| Carolina\nRecord| 18–12–1| 24–4–3\nGoals/game| 3.53| 4.06\nGoals allowed/game| 2.93| 2.10\nPower play| 23.0%| 26.4%\nPenalty kill| 79.8%| 83.5%\n\nCarolina's reported five-on-five expected-goal share of 61.1% and approximately 22.69 shots allowed per game reinforce its territorial advantage.\n\nBoston played New Jersey yesterday and travels for an early afternoon start. Carolina benefits from home ice and additional recovery time.\n\nTHE GAME WITHIN THE GAME\n\nBoston's reported absences include David Pastrnak, Elias Lindholm and Nikita Zadorov.\n\nNikolaj Ehlers completed practice following an eight-game injury absence. His potential return strengthens Carolina's offensive depth but creates uncertainty surrounding Seth Jarvis's power-play assignment.\n\nProjected Boston starter: Michael DiPietro, with Jeremy Swayman appearing as an alternative.\n\nProjected Carolina starter: Pyotr Kochetkov, reported confirmed by a secondary source but not uniformly confirmed across providers.\n\nDiPietro's previously reported .925 save percentage presents a potential obstacle to a comfortable Carolina victory.\n\nMARKET INTELLIGENCE\n\nCarolina ML: -325 to -395.\nBoston ML: +260.\nCarolina -1.5: -130 to -142.\nTotal: 6.5.\n\nThese are reported market snapshots, not verified same-book movement.\n\nBOWMAN'S BEST\n\nCarolina — moneyline direction.\n\nThe Hurricanes possess the strongest combination of possession, offensive production, defensive suppression and scheduling advantages on the slate.\n\nTHE BOSS'S TAKE\n\nThe matchup supports Carolina, but the moneyline requires an exceptionally high winning probability. Boston's potential goaltending resistance prevents automatic puck-line support.\n\nSYNDICATE FINAL\n\nCarolina winning direction: SUPPORT.\nCarolina moneyline price: CAUTION.\nCarolina puck line: CAUTION.\nTotal: AUDIT ONLY.\n\nFinal action: No qualified wager established.\n\n---\n\nGAME REPORT — COLUMBUS @ NY RANGERS\n\n6:00 PM ET\n\nTHE SCOUT\n\nMetric| Columbus| NY Rangers\nRecord| 14–15–1| 16–14–2\nLast 10| 6–3–1| 3–6–1\nGoals/game| 2.53| 2.86\nGoals allowed/game| 3.02| 3.14\nPower play| 18.3%| 24.2%\nLast 10 goals/game| 2.90| 2.50\nLast 10 goals allowed/game| 2.60| 4.20\n\nColumbus has demonstrated stronger recent defensive performance. The Blue Jackets lost 5–2 to Montreal yesterday, while New York defeated Detroit 5–4 in overtime Friday.\n\nTHE GAME WITHIN THE GAME\n\nNew York's reported unavailable personnel include Igor Shesterkin, Pavel Dorofeyev, Oliver Bjorkstrand and Eeli Tolvanen.\n\nMika Zibanejad's return strengthens the Rangers, but the depleted lineup could concentrate offensive responsibilities around its remaining top players.\n\nProjected Columbus combinations:\n\nKnies — Del Bel Belluz — Johnson\nSillinger — Fantilli — Garland\nMonahan — Coyle — Nichushkin\nPyyhtia — Lundestrom — Williams\n\nProjected Rangers combinations:\n\nKartye — Zibanejad — Lafreniere\nCuylle — Miller — Tarasenko\nSasson — McLeod — Chmelar\nBlidh — Laba — Raddysh\n\nProjected goalies: Jet Greaves or Cam Talbot for Columbus; Joonas Korpisalo or Dylan Garand for New York.\n\nFinal starters remain unconfirmed.\n\nMARKET INTELLIGENCE\n\nDraftKings Columbus ML: +120.\nDraftKings Rangers ML: -142.\nColumbus +1.5: -215.\nRangers -1.5: +172.\n\nBOWMAN'S BEST\n\nColumbus — underdog research lean.\n\nNew York's recent defensive struggles create a legitimate upset possibility, although Columbus's back-to-back schedule reduces confidence.\n\nTHE BOSS'S TAKE\n\nThe Rangers are difficult to support at a meaningful favorite price given their recent defensive results. Columbus deserves consideration but faces a material scheduling disadvantage.\n\nSYNDICATE FINAL\n\nColumbus ML: CAUTION.\nColumbus +1.5: CAUTION.\nRangers ML at -142: AGAINST.\nTotal: AUDIT ONLY.\n\nFinal action: PASS.\n\n---\n\nGAME REPORT — ANAHEIM @ TORONTO\n\n7:00 PM ET\n\nTHE SCOUT\n\nMetric| Anaheim| Toronto\nGoals/game| 3.69| 3.10\nGoals allowed/game| 3.79| 3.38\nScheduling| Road back-to-back| Home back-to-back\n\nAnaheim played Buffalo yesterday, while Toronto hosted Vegas. Both teams face fatigue, but Toronto avoids additional travel.\n\nTHE GAME WITHIN THE GAME\n\nTroy Terry remains reportedly unavailable. Toronto's defensive injuries include Chris Tanev and Oliver Ekman-Larsson.\n\nProjected Anaheim top six:\n\nWahlberg — Carlsson — Gauthier\nKillorn — Granlund — Sennecke\n\nProjected Toronto top six:\n\nCowan — Matthews — Roslovic\nPaul — Tavares — Nylander\n\nProjected Anaheim PP1: Carlsson, Gauthier, Sennecke, Granlund and LaCombe.\n\nThe latest Anaheim goalie projection changed from Lukas Dostal to Ville Husso. Anthony Stolarz remains projected for Toronto.\n\nNeither starter is confirmed.\n\nMARKET INTELLIGENCE\n\nMarket| DraftKings| FanDuel\nAnaheim ML| +110| +108\nToronto ML| -130| -130\nAnaheim +1.5| -218| -220\nToronto -1.5| +180| +176\n\nToronto's reported FanDuel moneyline moved from -137 to -130.\n\nApproximate no-vig market probabilities: Toronto 54%, Anaheim 46%.\n\nBOWMAN'S BEST\n\nToronto — slight winning-direction lean.\n\nHome ice and the travel advantage provide modest support, but Anaheim's offensive capabilities and Toronto's defensive injuries prevent stronger conviction.\n\nTHE BOSS'S TAKE\n\nThe individual player research is more compelling than either team's moneyline. Solberg's increasing responsibilities, Gauthier's shot volume and Killorn's lower shooting threshold deserve attention.\n\nSYNDICATE FINAL\n\nToronto ML: CAUTION.\nAnaheim ML: CAUTION.\nAnaheim +1.5 at heavy juice: AGAINST.\nTotal: AUDIT ONLY.\n\nFinal action: PASS.\n\n---\n\nGAME REPORT — TAMPA BAY @ ST. LOUIS\n\n8:00 PM ET\n\nTHE SCOUT\n\nMetric| Tampa Bay| St. Louis\nRecord| 17–10–4| 17–13–3\nLast 10| 3–5–2| 5–4–1\nGoals/game| 3.06| 3.27\nGoals allowed/game| 2.90| 3.18\nLast 10 goals/game| 1.60| 3.20\nLast 10 goals allowed/game| 2.60| 3.20\nShots/game| 28.0| 26.1\nShots allowed/game| 24.3| 29.8\n\nTampa Bay has reportedly lost four consecutive games and scored two or fewer goals in nine straight appearances.\n\nSt. Louis has won three consecutive home games but suffered an 8–4 defeat against Dallas yesterday.\n\nTHE GAME WITHIN THE GAME\n\nTampa Bay's offensive injuries remain the central storyline. Nikita Kucherov, Brandon Hagel and Anthony Cirelli were listed among injured or unavailable personnel during the preceding research.\n\nRobert Thomas remains an unresolved variable for St. Louis. Reports conflict between day-to-day and unavailable status following a lower-body injury.\n\nHis reported six goals and 29 assists illustrate his importance to the Blues' offensive structure.\n\nEarlier goalie projections were Dennis Hildeby and Jordan Binnington. Later projections shifted toward Andrei Vasilevskiy and Joel Hofer.\n\nNeither change constitutes a confirmed starting-goalie announcement.\n\nMARKET INTELLIGENCE\n\nTampa Bay ML, FanDuel: -118.\nTampa Bay ML, consensus: -130.\nSt. Louis ML, DraftKings: +110.\nTampa Bay -1.5: +180.\nTotal: 6.5.\n\nSt. Louis previously appeared at +105. The total reportedly increased from 5.5 to 6.5 through an aggregator.\n\nBOWMAN'S BEST\n\nSt. Louis — underdog research lean.\n\nTampa Bay's prolonged offensive struggles create a possible opportunity for the home underdog. Thomas's availability and the goaltending matchup remain important conditions.\n\nTHE BOSS'S TAKE\n\nTampa Bay's reputation may be stronger than its current offensive form. However, St. Louis's defensive volatility prevents a confident endorsement.\n\nSYNDICATE FINAL\n\nSt. Louis ML: CAUTION.\nTampa Bay ML at -130: AGAINST.\nSt. Louis +1.5: CAUTION — price unresolved.\nTotal: AUDIT ONLY.\n\nFinal action: PASS.\n\n---\n\nMONEYLINE POWER RANKINGS\n\nIndependent research directions:\n\n1. Carolina — SUPPORT\n2. Columbus — CAUTION\n3. Toronto — CAUTION\n4. St. Louis — CAUTION\n\nNo official engine win probabilities have been substituted.\n\n---"
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020529",
+   "game_date": "2026-12-13",
+   "away": "ANA",
+   "home": "TOR",
+   "kickoff": "2026-12-14T00:00:00Z",
+   "as_of": "2026-12-13T09:45:09+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "TOR",
+    "pl": "ANA +1.5",
+    "win_probability": 0.5034,
+    "pl_probability": 0.7067,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261211)",
+     "rating": "Coin Flip",
+     "stars": 0,
+     "projectedTotal": 6.44,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.7067
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.2933
+      }
+     },
+     "fairMoneyline": "TOR -101",
+     "frozen": {
+      "asOf": "2026-12-13T09:45:09+00:00",
+      "awayWinProbability": 0.4966,
+      "winner": "TOR",
+      "projectedTotal": 6.44,
+      "fairMoneyline": "TOR -101",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick TOR · Coin Flip  · win ANA 49.7% / TOR 50.3% · projected total 6.44",
+     "puckDrop": "2026-12-14T00:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "ANA",
+       "playerName": "L. Dostal",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "TOR",
+       "playerName": "S. Bobrovsky",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "ANA ML +108 (fanduel) / TOR ML -130 (fanduel)",
+     "puckLine": "ANA +1.5 -220 (fanduel) / TOR -1.5 +176 (fanduel)",
+     "total": "Over 6.5 -144 (fanduel) / Under 6.5 +118 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -130 → -130",
+       "fanduel: -137 → -130"
+      ],
+      "home_pl": [
+       "draftkings: +180 → +180 (-1.5)",
+       "fanduel: +172 → +176 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +110 → +110",
+       "fanduel: +114 → +108"
+      ],
+      "away_pl": [
+       "draftkings: -218 → -218 (1.5)",
+       "fanduel: -215 → -220 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "TOR ML",
+     "pl": "ANA +1.5",
+     "bestEdge": "No priced edge · engine pick TOR",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261211))"
+    },
+    "bowman": {
+     "gameWithinGame": {
+      "advantage": "7 PM| Pending| Pending| Pending| Pending"
+     },
+     "recommendation": "7 PM| Pending| Pending| Pending| Pending",
+     "matchup": "7 PM| Pending| Pending| Pending| Pending"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: S. Solberg (ANA) OVER 0.5 Points +150 · EV +5.1%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "S. Solberg",
+       "playerId": "8484859",
+       "team": "ANA",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+150 (draftkings)",
+       "projection": 0.6,
+       "engineProbability": "42.0%",
+       "marketProbability": "36.2%",
+       "ev": "+5.1%",
+       "tier": "LEAN",
+       "cautions": "engine 53% vs market 36%: check news/role; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "ANA at TOR — S1-R pick TOR · Coin Flip  · win ANA 49.7% / TOR 50.3% · projected total 6.44.\n\nResearch:\n7 PM| Pending| Pending| Pending| Pending"
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020527",
+   "game_date": "2026-12-13",
+   "away": "BOS",
+   "home": "CAR",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "as_of": "2026-12-13T09:45:09+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "CAR",
+    "pl": "BOS +1.5",
+    "win_probability": 0.6587,
+    "pl_probability": 0.5544,
+    "probability_status": "engine",
+    "decision": "WAGER",
+    "units": 0,
+    "reason": "WAGER: BOS ML +320 (fanduel) · engine 34.1% / market 23.1% · EV +20.2%; WAGER: BOS +1.5 +130 (draftkings) · engine 55.4% / market 42.5% · EV +12.6%"
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261211)",
+     "rating": "Mismatch",
+     "stars": 3,
+     "projectedTotal": 6.54,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.5544
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.4456
+      }
+     },
+     "fairMoneyline": "CAR -193",
+     "frozen": {
+      "asOf": "2026-12-13T09:45:09+00:00",
+      "awayWinProbability": 0.3413,
+      "winner": "CAR",
+      "projectedTotal": 6.54,
+      "fairMoneyline": "CAR -193",
+      "scope": "S1-R engine output"
+     }
+    },
+    "nhl002": {
+     "pairedMarkets": [
+      {
+       "selection": "BOS ML",
+       "market": "ML",
+       "referenceOdds": 320,
+       "book": "fanduel",
+       "probability": 0.3413,
+       "marketProbability": 0.2309,
+       "estimatedEV": 0.2017,
+       "fairOdds": 193,
+       "decision": "WAGER",
+       "executable": false
+      },
+      {
+       "selection": "BOS +1.5",
+       "market": "PL",
+       "referenceOdds": 130,
+       "book": "draftkings",
+       "probability": 0.5544,
+       "marketProbability": 0.4247,
+       "estimatedEV": 0.1259,
+       "fairOdds": -124,
+       "decision": "WAGER",
+       "executable": false
+      }
+     ]
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick CAR · Mismatch ★★★ · win BOS 34.1% / CAR 65.9% · projected total 6.54",
+     "puckDrop": "2026-12-13T18:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "BOS",
+       "playerName": "M. DiPietro",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "CAR",
+       "playerName": "P. Kochetkov",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [
+      {
+       "selection": "BOS ML",
+       "market": "ML",
+       "referenceOdds": 320,
+       "book": "fanduel",
+       "probability": 0.3413,
+       "marketProbability": 0.2309,
+       "estimatedEV": 0.2017,
+       "fairOdds": 193,
+       "decision": "WAGER",
+       "executable": false
+      },
+      {
+       "selection": "BOS +1.5",
+       "market": "PL",
+       "referenceOdds": 130,
+       "book": "draftkings",
+       "probability": 0.5544,
+       "marketProbability": 0.4247,
+       "estimatedEV": 0.1259,
+       "fairOdds": -124,
+       "decision": "WAGER",
+       "executable": false
+      }
+     ],
+     "moneyline": "BOS ML +320 (fanduel) / CAR ML -420 (fanduel)",
+     "puckLine": "BOS +1.5 +120 (fanduel) / CAR -1.5 -148 (fanduel)",
+     "total": "Over 6.5 -102 (fanduel) / Under 6.5 -120 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -325 → -395",
+       "fanduel: -410 → -420"
+      ],
+      "home_pl": [
+       "draftkings: -135 → -155 (-1.5)",
+       "fanduel: -154 → -148 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +260 → +310",
+       "fanduel: +315 → +320"
+      ],
+      "away_pl": [
+       "draftkings: +114 → +130 (1.5)",
+       "fanduel: +126 → +120 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "WAGER",
+     "units": 0,
+     "ml": "CAR ML",
+     "pl": "BOS +1.5",
+     "bestEdge": "WAGER: BOS ML +320",
+     "reason": "WAGER: BOS ML +320 (fanduel) · engine 34.1% / market 23.1% · EV +20.2%; WAGER: BOS +1.5 +130 (draftkings) · engine 55.4% / market 42.5% · EV +12.6%",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261211))"
+    },
+    "bowman": {
+     "gameWithinGame": {
+      "advantage": "1 PM| Pending| Pending| Pending| Pending"
+     },
+     "recommendation": "1 PM| Pending| Pending| Pending| Pending",
+     "matchup": "1 PM| Pending| Pending| Pending| Pending"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: C. Mittelstadt (BOS) UNDER 0.5 Points -135 · EV +6.0%",
+      "LEAN: T. Hall (CAR) OVER 0.5 Points +110 · EV +5.6%",
+      "LEAN: S. Jarvis (CAR) OVER 0.5 Assists +145 · EV +5.5%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "C. Mittelstadt",
+       "playerId": "8479999",
+       "team": "BOS",
+       "market": "Points",
+       "selection": "UNDER 0.5",
+       "price": "-135 (draftkings)",
+       "projection": 0.31,
+       "engineProbability": "60.9%",
+       "marketProbability": "53.9%",
+       "ev": "+6.0%",
+       "tier": "LEAN",
+       "cautions": "engine 74% vs market 54%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "T. Hall",
+       "playerId": "8475791",
+       "team": "CAR",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+110 (draftkings)",
+       "projection": 0.83,
+       "engineProbability": "50.3%",
+       "marketProbability": "43.6%",
+       "ev": "+5.6%",
+       "tier": "LEAN",
+       "cautions": "engine 63% vs market 44%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "S. Jarvis",
+       "playerId": "8482093",
+       "team": "CAR",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+145 (draftkings)",
+       "projection": 0.7,
+       "engineProbability": "43.0%",
+       "marketProbability": "36.9%",
+       "ev": "+5.5%",
+       "tier": "LEAN",
+       "cautions": "engine 54% vs market 37%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Martinook",
+       "playerId": "8476921",
+       "team": "CAR",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+180 (draftkings)",
+       "projection": 0.59,
+       "engineProbability": "37.6%",
+       "marketProbability": "31.7%",
+       "ev": "+5.3%",
+       "tier": "LEAN",
+       "cautions": "engine 49% vs market 32%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "T. Hall",
+       "playerId": "8475791",
+       "team": "CAR",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+185 (draftkings)",
+       "projection": 0.56,
+       "engineProbability": "36.6%",
+       "marketProbability": "31.0%",
+       "ev": "+4.5%",
+       "tier": "LEAN",
+       "cautions": "engine 47% vs market 31%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "C. Mittelstadt",
+       "playerId": "8479999",
+       "team": "BOS",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-265 (draftkings)",
+       "projection": 0.13,
+       "engineProbability": "75.6%",
+       "marketProbability": "70.0%",
+       "ev": "+4.1%",
+       "tier": "LEAN",
+       "cautions": "engine 86% vs market 70%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "P. Zacha",
+       "playerId": "8478401",
+       "team": "BOS",
+       "market": "Points",
+       "selection": "UNDER 0.5",
+       "price": "-115 (draftkings)",
+       "projection": 0.41,
+       "engineProbability": "54.9%",
+       "marketProbability": "49.5%",
+       "ev": "+2.6%",
+       "tier": "LEAN",
+       "cautions": "engine 65% vs market 49%: check news/role; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "BOS at CAR — S1-R pick CAR · Mismatch ★★★ · win BOS 34.1% / CAR 65.9% · projected total 6.54.\nWAGER: BOS ML +320 (fanduel) · engine 34.1% / market 23.1% · EV +20.2%\nWAGER: BOS +1.5 +130 (draftkings) · engine 55.4% / market 42.5% · EV +12.6%\n\nResearch:\n1 PM| Pending| Pending| Pending| Pending"
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020528",
+   "game_date": "2026-12-13",
+   "away": "CBJ",
+   "home": "NYR",
+   "kickoff": "2026-12-13T23:00:00Z",
+   "as_of": "2026-12-13T09:45:09+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "NYR",
+    "pl": "CBJ +1.5",
+    "win_probability": 0.5199,
+    "pl_probability": 0.6934,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261211)",
+     "rating": "Coin Flip",
+     "stars": 0,
+     "projectedTotal": 6.37,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.6934
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.3066
+      }
+     },
+     "fairMoneyline": "NYR -108",
+     "frozen": {
+      "asOf": "2026-12-13T09:45:09+00:00",
+      "awayWinProbability": 0.4801,
+      "winner": "NYR",
+      "projectedTotal": 6.37,
+      "fairMoneyline": "NYR -108",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick NYR · Coin Flip  · win CBJ 48.0% / NYR 52.0% · projected total 6.37",
+     "puckDrop": "2026-12-13T23:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "CBJ",
+       "playerName": "J. Greaves",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "NYR",
+       "playerName": "J. Korpisalo",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "CBJ ML +120 (fanduel) / NYR ML -144 (fanduel)",
+     "puckLine": "CBJ +1.5 -215 (fanduel) / NYR -1.5 +172 (fanduel)",
+     "total": "Over 6.5 +114 (fanduel) / Under 6.5 -140 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -148 → -142",
+       "fanduel: -146 → -144"
+      ],
+      "home_pl": [
+       "draftkings: +170 → +180 (-1.5)",
+       "fanduel: +168 → +172 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +124 → +120",
+       "fanduel: +122 → +120"
+      ],
+      "away_pl": [
+       "draftkings: -205 → -218 (1.5)",
+       "fanduel: -210 → -215 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "NYR ML",
+     "pl": "CBJ +1.5",
+     "bestEdge": "No priced edge · engine pick NYR",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261211))"
+    },
+    "bowman": {
+     "gameWithinGame": {
+      "advantage": "6 PM| Pending| Pending| Pending| Pending"
+     },
+     "recommendation": "6 PM| Pending| Pending| Pending| Pending",
+     "matchup": "6 PM| Pending| Pending| Pending| Pending"
+    }
+   },
+   "report": "CBJ at NYR — S1-R pick NYR · Coin Flip  · win CBJ 48.0% / NYR 52.0% · projected total 6.37.\n\nResearch:\n6 PM| Pending| Pending| Pending| Pending"
   }
  ]
 }
