@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#070d10">
   <title>The Boss’s Card — Sports Edge Lab</title>
   <link rel="icon" href="./sel-icon-192.png" type="image/png">
-  <link rel="stylesheet" href="./boss-card.css">
+  <link rel="stylesheet" href="./boss-card.css?v=original-art-1">
 </head>
 <body>
 <main>
   <nav class="nav" aria-label="Site navigation"><a href="./homepage-v14.html">HOME</a><a href="./syndicate-report.html">THE SYNDICATE</a><a href="./rundown.html">THE RUN DOWN</a></nav>
-  <header class="hero">
-    <img class="boss-logo" src="./assets/boss-card/big-vern-logo.png" width="1448" height="1086" fetchpriority="high" alt="The Boss’s Card by Big Vern — original mascot artwork">
-    <div class="hero-copy"><p class="eyebrow">SPORTS EDGE LAB</p><h1>THE BOSS’S<br>CARD</h1><p class="hero-subtitle">BIG VERN’S PERSONAL WAGERS</p><p class="hero-note">The tickets. The results. The full history.</p><a class="hero-history" href="#tracker">View historical tracker ↓</a></div>
+  <header class="original-masthead">
+    <h1 class="sr-only">The Boss’s Card — Big Vern’s personal wagers</h1>
+    <img src="./assets/boss-card/all-wagers.png" width="1404" height="1536" fetchpriority="high" alt="Original Boss’s Card artwork featuring Jay and his son, Sports Edge Lab branding, and league logos">
   </header>
   <div class="league-tabs" id="sport-tabs" role="group" aria-label="Choose sport"></div>
   <div class="tools"><a class="add" href="https://github.com/SportsEdge9/sports-edge-lab/issues/new?template=boss-card.yml">+ Add a wager</a><button class="secondary" type="button" id="export" disabled>Export CSV</button><p class="updated" id="updated"></p></div>
@@ -26,6 +26,6 @@
   <p class="foot">Past wagers use their original event date. Stakes are units risked; profit is net of the stake. Hit rate uses wins and losses. ROI uses settled stakes, including pushes; open and void tickets are excluded. Dates are Eastern time.</p>
 </main>
 <script src="./sel-engine-feed.js"></script>
-<script type="module" src="./boss-card.mjs"></script>
+<script type="module" src="./boss-card.mjs?v=original-art-1"></script>
 </body>
 </html>
