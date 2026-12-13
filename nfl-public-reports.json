@@ -2643,7 +2643,265 @@
           },
           "note": "Saturday published quotes from prior report, not directly verified; TB Pinnacle conflicting. Original forecasts unchanged."
         }
-      ]
+      ],
+      "sniper_clv_preliminary": {
+        "review_date": "2026-12-13",
+        "status": "PARTIALLY_VERIFIED",
+        "baseline": [
+          {
+            "game_id": "325deaaa-0f8c-4357-a2bf-7680d08a249d",
+            "team": "BUF",
+            "book": "FanDuel",
+            "entry_line": -2.5,
+            "latest_line": -2.5,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": 0,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "9f861898-abac-4f74-9efa-73085df1a853",
+            "team": "NE",
+            "book": "FanDuel",
+            "entry_line": 5.5,
+            "latest_line": null,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": null,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "32c0ef08-436e-4ae6-b6af-0f3986b15a23",
+            "team": "WAS",
+            "book": "FanDuel",
+            "entry_line": 3.5,
+            "latest_line": 3,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": 0.5,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "8d6ca9ea-ba8c-4469-81d2-edf3a5a87c66",
+            "team": "IND",
+            "book": "FanDuel",
+            "entry_line": 3.5,
+            "latest_line": 2.5,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": 1,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "266b6a4a-cbd1-4766-a7ba-28b2105969f2",
+            "team": "TB",
+            "book": "FanDuel",
+            "entry_line": 2.5,
+            "latest_line": 2.5,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": 0,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "b42d16ce-4662-4713-8a3d-d7b151330635",
+            "team": "LV",
+            "book": "FanDuel",
+            "entry_line": -3.5,
+            "latest_line": -3,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": -0.5,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "8acaabf0-c291-4a7f-98c9-8399bae156ed",
+            "team": "LAR",
+            "book": "FanDuel",
+            "entry_line": 5.5,
+            "latest_line": 5.5,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": 0,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "0597567b-2364-453f-aa64-51f21ae1e5ee",
+            "team": "PIT",
+            "book": "FanDuel",
+            "entry_line": 6.5,
+            "latest_line": null,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": null,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "709d738e-dd5b-40c4-b068-25a763c0da2e",
+            "team": "NYG",
+            "book": "FanDuel",
+            "entry_line": 7,
+            "latest_line": 8.5,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": -1.5,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "2026-W14-ATL-CLE",
+            "team": "CLE",
+            "book": "FanDuel",
+            "entry_line": -5.5,
+            "latest_line": -3.5,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": -2,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "2026-W14-DEN-NYJ",
+            "team": "DEN",
+            "book": "FanDuel",
+            "entry_line": -3,
+            "latest_line": -2.5,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": -0.5,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "2026-W14-KC-CIN",
+            "team": "KC",
+            "book": "FanDuel",
+            "entry_line": -2.5,
+            "latest_line": -2.5,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": 0,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "2026-W14-CHI-MIA",
+            "team": "MIA",
+            "book": "FanDuel",
+            "entry_line": 17.5,
+            "latest_line": 15.5,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": 2,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          },
+          {
+            "game_id": "2026-W14-TEN-DET",
+            "team": "DET",
+            "book": "FanDuel",
+            "entry_line": -8.5,
+            "latest_line": -9.5,
+            "closing_line": null,
+            "closing_price": null,
+            "provisional_clv": 1,
+            "status": "UNVERIFIED_CLOSE",
+            "settlement": null
+          }
+        ],
+        "paper_wagers": [
+          {
+            "team": "CLE",
+            "entry_line": -4.5,
+            "entry_price": -115,
+            "book": "FanDuel",
+            "latest_line": -3.5,
+            "provisional_clv": -1,
+            "closing_line": null,
+            "closing_price": null,
+            "settlement": null
+          },
+          {
+            "team": "BUF",
+            "entry_line": -2.5,
+            "entry_price": -106,
+            "book": "FanDuel",
+            "latest_line": -2.5,
+            "provisional_clv": 0,
+            "closing_line": null,
+            "closing_price": null,
+            "settlement": null
+          },
+          {
+            "team": "KC",
+            "entry_line": -2.5,
+            "entry_price": null,
+            "book": "FanDuel",
+            "latest_line": -2.5,
+            "provisional_clv": 0,
+            "closing_line": null,
+            "closing_price": null,
+            "settlement": null
+          }
+        ],
+        "actual_wagers": [
+          {
+            "team": "KC",
+            "entry_line": -2.5,
+            "entry_price": null,
+            "stake": null,
+            "book": null,
+            "latest_comparison_book": "FanDuel",
+            "latest_line": -2.5,
+            "provisional_clv": 0,
+            "closing_line": null,
+            "closing_price": null,
+            "settlement": null,
+            "source": "User reported actual entry; price and book unknown"
+          },
+          {
+            "team": "BUF",
+            "entry_line": -2.5,
+            "entry_price": null,
+            "stake": null,
+            "book": null,
+            "latest_comparison_book": "FanDuel",
+            "latest_line": -2.5,
+            "provisional_clv": 0,
+            "closing_line": null,
+            "closing_price": null,
+            "settlement": null,
+            "source": "User reported actual entry; price and book unknown"
+          },
+          {
+            "team": "CLE",
+            "entry_line": -2.5,
+            "entry_price": null,
+            "stake": null,
+            "book": null,
+            "latest_comparison_book": "FanDuel",
+            "latest_line": -3.5,
+            "provisional_clv": 1,
+            "closing_line": null,
+            "closing_price": null,
+            "settlement": null,
+            "source": "User reported actual entry; price and book unknown"
+          }
+        ],
+        "notes": [
+          "Latest quotes from preceding CLV report, not confirmed closing lines; Miami conflicting quotes.",
+          "Actual entries user reported; Cleveland interpreted as -2.5. Actual sportsbook, prices and stakes unknown.",
+          "No final CLV, returns or settlement asserted. Actual comparisons use FanDuel as reference only."
+        ]
+      }
     }
   ]
 }
