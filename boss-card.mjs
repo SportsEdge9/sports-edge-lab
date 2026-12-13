@@ -253,7 +253,7 @@ function currentCard(wagers) {
     [wagers.filter(w => betType(w) === 'parlay'), [77,1079,1254,117], 'Parlays']
   ];
   artField(plane, [228,538,743,44], 'art-board-heading', 'GAME / OTHER WAGERS');
-  artField(plane, [232,1020,742,45], 'art-board-heading', 'PARLAYS');
+  artField(plane, [211,1007,779,59], 'art-board-heading', 'PARLAYS');
   for (const [group, bounds, label] of groups) {
     const list = element('div', 'original-board-list');
     group.forEach(w => {
@@ -268,7 +268,7 @@ function currentCard(wagers) {
   const exposure = summarize(wagers), potentials = wagers.map(w => ticketProfit({ ...w, result: 'WIN' }));
   const total = potentials.every(p => p !== null) ? potentials.reduce((a,b) => a+b,0) : null;
   const count = element('div', 'original-board-count'); count.append(element('small', '', 'TOTAL WAGERS'), element('strong', '', wagers.length));
-  artField(plane, [88,1250,412,106], 'art-board-total', count);
+  artField(plane, [86,1238,416,126], 'art-board-total', count);
   artField(plane, [537,1280,346,80], 'art-board-total art-money', exposure.unknownOpenRisk ? '—' : units(exposure.openRisk));
   artField(plane, [928,1280,399,80], 'art-board-total art-money positive', units(total,true));
   section.append(plane); return section;
@@ -278,14 +278,14 @@ function originalHistory(wagers, sportContent, recentContent, typeContent) {
   const plane = artPlane('history', 'history-art'), s = summarize(wagers);
   for (const [bounds, value, tone] of [
     [[27,472,430,94], s.total ? `${s.wins}–${s.losses}–${s.pushes}` : '—', ''],
-    [[487,472,283,94], percent(s.hitRate), ''],
-    [[801,472,326,94], units(s.net,true), color(s.net)],
-    [[1160,472,215,94], percent(s.roi), color(s.roi)]
+    [[487,472,287,94], percent(s.hitRate), ''],
+    [[801,472,333,94], units(s.net,true), color(s.net)],
+    [[1160,472,220,94], percent(s.roi), color(s.roi)]
   ]) artField(plane,bounds,`art-history-number ${tone}`,value);
-  artField(plane,[30,676,623,353],'art-history-table',sportContent);
-  artField(plane,[697,669,671,361],'art-history-table art-history-recent',recentContent);
-  artField(plane,[34,1125,727,259],'art-history-chart',chart(wagers));
-  artField(plane,[816,1131,557,251],'art-history-table',typeContent);
+  artField(plane,[30,676,627,359],'art-history-table',sportContent);
+  artField(plane,[697,669,682,365],'art-history-table art-history-recent',recentContent);
+  artField(plane,[34,1125,738,259],'art-history-chart',chart(wagers));
+  artField(plane,[816,1131,560,251],'art-history-table',typeContent);
   return plane;
 }
 

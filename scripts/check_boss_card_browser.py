@@ -56,6 +56,8 @@ def main():
             assert page.locator(".ticket-art-prop .art-player-name").first.inner_text().startswith("Test Skater")
             assert page.locator(".ticket-art-parlay .art-title").inner_text() == "2-LEG PARLAY"
             assert page.locator(".ticket-art-parlay .original-legs li").count() == 2
+            logo_bounds=page.locator(".art-team>.team-logo>img").evaluate_all("images => images.map(image => { const a=image.getBoundingClientRect(), b=image.closest('.art-team').getBoundingClientRect(); return {top:a.top-b.top,bottom:b.bottom-a.bottom,left:a.left-b.left,right:b.right-a.right}; })")
+            assert all(all(value >= -1 for value in bounds.values()) for bounds in logo_bounds), "A team logo extends beyond its artwork slot"
             for name, selector in [("all-wagers", ".original-card-board"),("single-game", ".ticket-art-game"),("player-prop", ".ticket-art-prop"),("parlay", ".ticket-art-parlay"),("history", ".history-art")]:
                 page.locator(selector).first.screenshot(path=str(args.output / f"desktop-{name}.png"))
             page.set_viewport_size({"width":393,"height":852})
