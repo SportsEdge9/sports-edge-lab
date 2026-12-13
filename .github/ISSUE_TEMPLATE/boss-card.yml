@@ -1,0 +1,92 @@
+name: The Boss's Card — Add a wager
+description: Log a new ticket or backfill a completed wager using its original date.
+title: "Boss Card — "
+body:
+  - type: markdown
+    attributes:
+      value: "Add an open wager or a completed historical ticket. Enter the original event date, odds and units risked. You can leave unknown historical odds or stakes blank; the result will still count in your record. To settle this ticket later, edit this issue's Result and final stat or score."
+  - type: input
+    id: date
+    attributes:
+      label: Event date
+      description: Original game date in Eastern time, including past dates.
+      placeholder: YYYY-MM-DD
+    validations: {required: true}
+  - type: dropdown
+    id: sport
+    attributes:
+      label: Sport
+      options: [NFL, NCAA Football, NHL, NCAA Basketball, MLB, NBA, Other]
+    validations: {required: true}
+  - type: dropdown
+    id: bet_type
+    attributes:
+      label: Bet type
+      options: [Game (ATS / ML), Player prop, Parlay, Other]
+    validations: {required: true}
+  - type: input
+    id: wager
+    attributes:
+      label: Wager
+      description: Include the team or player, market, side and line.
+      placeholder: Player under 2.5 shots
+    validations: {required: true}
+  - type: input
+    id: odds
+    attributes:
+      label: American odds
+      placeholder: "-135 or +120"
+  - type: input
+    id: units
+    attributes:
+      label: Units risked
+      description: The stake risked, rather than the amount to win. Leave blank if unknown.
+      placeholder: "1 or 0.5"
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options: [OPEN, WIN, LOSS, PUSH, VOID]
+    validations: {required: true}
+  - type: input
+    id: book
+    attributes:
+      label: Sportsbook
+      placeholder: FanDuel
+  - type: input
+    id: matchup
+    attributes:
+      label: Matchup
+      description: Team codes show matchup logos automatically, such as KC @ BUF.
+      placeholder: KC @ BUF
+  - type: input
+    id: teams
+    attributes:
+      label: Team codes
+      description: Optional team logos for a player prop or ticket, separated by commas.
+      placeholder: DET or KC, BUF
+  - type: input
+    id: player
+    attributes:
+      label: Player
+      placeholder: Lucas Raymond
+  - type: input
+    id: player_image
+    attributes:
+      label: Player photo
+      description: Optional official NHL or ESPN image URL. Leave blank to display initials.
+  - type: textarea
+    id: legs
+    attributes:
+      label: Parlay legs
+      description: Optional. One selection per line; enter the ticket's combined odds above. The stake is recorded once for the whole ticket.
+  - type: input
+    id: actual
+    attributes:
+      label: Final stat or score
+      placeholder: 2 shots
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional context for this wager.

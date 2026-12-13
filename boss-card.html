@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d10">
+  <title>The Boss’s Card — Sports Edge Lab</title>
+  <link rel="icon" href="./sel-icon-192.png" type="image/png">
+  <link rel="stylesheet" href="./boss-card.css">
+</head>
+<body>
+<main>
+  <nav class="nav" aria-label="Site navigation"><a href="./homepage-v14.html">HOME</a><a href="./syndicate-report.html">THE SYNDICATE</a><a href="./rundown.html">THE RUN DOWN</a></nav>
+  <header class="hero">
+    <img class="boss-logo" src="./assets/boss-card/big-vern-logo.png" width="1448" height="1086" fetchpriority="high" alt="The Boss’s Card by Big Vern — original mascot artwork">
+    <div class="hero-copy"><p class="eyebrow">SPORTS EDGE LAB</p><h1>THE BOSS’S<br>CARD</h1><p class="hero-subtitle">BIG VERN’S PERSONAL WAGERS</p><p class="hero-note">The tickets. The results. The full history.</p><a class="hero-history" href="#tracker">View historical tracker ↓</a></div>
+  </header>
+  <div class="league-tabs" id="sport-tabs" role="group" aria-label="Choose sport"></div>
+  <div class="tools"><a class="add" href="https://github.com/SportsEdge9/sports-edge-lab/issues/new?template=boss-card.yml">+ Add a wager</a><button class="secondary" type="button" id="export" disabled>Export CSV</button><p class="updated" id="updated"></p></div>
+  <div class="filters" aria-label="Filter wagers">
+    <div class="periods" role="group" aria-label="Date range"><button type="button" data-period="all" aria-pressed="true">All dates</button><button type="button" data-period="today" aria-pressed="false">Today</button><button type="button" data-period="week" aria-pressed="false">Last 7 days</button></div>
+    <div class="fields"><label>SPORT<select id="sport"><option value="all">All sports</option><option value="nfl">NFL</option><option value="ncaaf">NCAA Football</option><option value="nhl">NHL</option><option value="ncaab">NCAA Basketball</option><option value="mlb">MLB</option><option value="nba">NBA</option><option value="other">Other</option></select></label><label>SPECIFIC DATE<input type="date" id="date" aria-label="Show wagers from a specific date"></label></div>
+  </div>
+  <div id="content" aria-live="polite"><p class="loading">Loading your card…</p></div>
+  <noscript><p class="empty">Turn on JavaScript to view your wagers.</p></noscript>
+  <p class="foot">Past wagers use their original event date. Stakes are units risked; profit is net of the stake. Hit rate uses wins and losses. ROI uses settled stakes, including pushes; open and void tickets are excluded. Dates are Eastern time.</p>
+</main>
+<script src="./sel-engine-feed.js"></script>
+<script type="module" src="./boss-card.mjs"></script>
+</body>
+</html>
