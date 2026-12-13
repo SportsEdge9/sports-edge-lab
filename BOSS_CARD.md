@@ -54,10 +54,19 @@ CSV export includes the currently filtered wagers.
 
 ## Artwork and visual tickets
 
-The page and homepage button use the supplied original Big Vern logo at
-`assets/boss-card/big-vern-logo.png`. The supplied ticket and historical-tracker
-posters guide the navy/gold layout. Displayed wager statistics come from the
-ledger; the example wagers and results printed in the reference posters are not ledger entries.
+The homepage button retains the supplied Big Vern logo. The page masthead and
+combined wager board render `assets/boss-card/all-wagers.png` directly. Individual
+tickets render `single-game.png`, `player-prop.png` and `parlay.png`; the tracker
+renders `historical-tracker.png`. All five PNGs are byte-identical to the supplied
+artwork. CSS positions them without editing the image files.
+
+Opaque live-data regions cover the illustrated sample wagers, player identities,
+prices, stakes, results, totals and chart. The original mascots, lettering, frames
+and decorative artwork remain visible. Known matching Chiefs/Bills tiles and the
+explicitly identified Detroit Lucas Raymond portrait can remain from the source;
+other selections receive their actual logged identities or neutral fallbacks.
+No illustrated sample bet or record is imported into the ledger. Readable details
+and tables remain available beneath the art for small screens and accessibility.
 
 The historical dashboard includes by-sport records, a bet-type breakdown, recent
 ten results, and the last fifty accounted tickets on a cumulative units chart.
@@ -84,3 +93,8 @@ The shared site logo helper supplies team artwork and text fallbacks.
 `python -m unittest discover -s scripts -p 'test_boss_card.py'`
 
 `node --test scripts/boss-card.test.mjs`
+
+Browser verification runs on pull requests with Playwright. It renders an empty
+ledger and separate test-only fixtures for each ticket type, validates live values
+and mobile width, and saves screenshots as `boss-card-visual-check`. Fixtures never
+write to the wager ledger.

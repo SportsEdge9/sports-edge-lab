@@ -1,5 +1,6 @@
 export const SPORTS = { nfl: 'NFL', ncaaf: 'NCAA Football', nhl: 'NHL', ncaab: 'NCAA Basketball', mlb: 'MLB', nba: 'NBA', other: 'Other' };
 export const BET_TYPES = { game: 'GAME · ATS / ML', prop: 'PLAYER PROP', parlay: 'PARLAY', other: 'OTHER', unspecified: 'PERSONAL WAGER' };
+export const ARTWORK = { card: './assets/boss-card/all-wagers.png', game: './assets/boss-card/single-game.png', prop: './assets/boss-card/player-prop.png', parlay: './assets/boss-card/parlay.png', history: './assets/boss-card/historical-tracker.png' };
 const RESULTS = ['OPEN', 'WIN', 'LOSS', 'PUSH', 'VOID'];
 const validStake = n => typeof n === 'number' && Number.isFinite(n) && n > 0;
 const validOdds = n => Number.isInteger(n) && Math.abs(n) >= 100;
@@ -146,7 +147,7 @@ const oddsText = n => n == null ? '—' : `${n > 0 ? '+' : ''}${n}`;
 const resultText = r => ({ WIN: '✓ WIN', LOSS: '✕ LOSS', PUSH: 'PUSH', VOID: 'VOID', OPEN: 'OPEN' })[r];
 const shortSport = s => ({ ncaaf: 'NCAA FB', ncaab: 'NCAA BB', other: 'Other' })[s] || SPORTS[s];
 
-function ticket(w) {
+function readableTicket(w) {
   const row = element('article', `ticket ${w.result}`);
   const head = element('header', 'ticket-head'), type = element('span', 'ticket-type');
   type.append(sportIcon(w.sport), document.createTextNode(w.legs?.length ? `${w.legs.length}-LEG ${BET_TYPES[betType(w)]}` : BET_TYPES[betType(w)]));
@@ -181,6 +182,111 @@ function ticket(w) {
   }
   row.append(head, main, foot);
   return row;
+}
+
+function artPlane(kind, className = '') {
+  const plane = element('div', `original-art ${className}`), img = element('img', 'source-art');
+  img.src = ARTWORK[kind]; img.alt = ''; img.width = 1404; img.height = 1536; img.loading = 'lazy'; img.setAttribute('aria-hidden', 'true');
+  plane.append(img); return plane;
+}
+
+function artField(parent, bounds, className, content) {
+  const [x, y, width, height] = bounds, field = element('div', `art-field ${className}`);
+  field.style.left = `${x / 1404 * 100}%`; field.style.top = `${y / 1536 * 100}%`; field.style.width = `${width / 1404 * 100}%`; field.style.height = `${height / 1536 * 100}%`;
+  if (content instanceof Node) field.append(content); else if (content != null) field.textContent = content;
+  if (typeof content === 'string' && /art-money(?: |$)|art-history-number/.test(className)) field.style.fontSize = `${Math.min(7.5,height/1404*88,width/1404*100/(Math.max(1,content.length)*.65))}cqw`;
+  parent.append(field); return field;
+}
+
+function ticket(w) {
+  const kind = ['prop', 'parlay'].includes(betType(w)) ? betType(w) : 'game';
+  const row = element('article', `visual-ticket ${w.result}`); row.dataset.wagerId = w.id;
+  const plane = artPlane(kind, `ticket-art ticket-art-${kind}`);
+  const pick = element('h3', '', w.pick), teams = ticketTeams(w);
+  pick.style.setProperty('font-size', `${kind === 'prop' ? (w.pick.length > 40 ? 3.1 : 4.3) : (w.pick.length > 40 ? 3.2 : w.pick.length > 22 ? 4.5 : 6.3)}cqw`, 'important');
+  if (kind === 'game') {
+    artField(plane, [354, 598, 907, 113], 'art-title', 'SINGLE GAME');
+    for (const [index, x, expected] of [[0, 156, 'KC'], [1, 792, 'BUF']]) {
+      const team = teams[index];
+      // Keep the original matching logo tiles intact; replace only a different matchup.
+      if (team?.sport === 'nfl' && team.code === expected) continue;
+      artField(plane, [x, 735, 478, 181], `art-team art-team-${index}`, team ? teamIcon(team) : 'TEAM');
+      artField(plane, [x + 8, 919, 466, 63], `art-team-name art-team-${index}`, team?.code || '—');
+    }
+    artField(plane, [164, 1023, 1083, 127], 'art-pick art-pick-game', pick);
+  } else if (kind === 'prop') {
+    const preserveRaymond = w.sport === 'nhl' && String(w.player || '').toLowerCase() === 'lucas raymond' && teams.some(t => t.code === 'DET');
+    if (!preserveRaymond) artField(plane, [143, 749, 548, 433], 'art-portrait', w.player ? portrait(w) : 'PLAYER PROP');
+    const identity = element('div', 'art-player-identity'); identity.append(element('strong', '', w.player || 'PLAYER PROP'), sportIcon(w.sport));
+    const logos = element('div', 'team-line'); teams.forEach(t => logos.append(teamIcon(t))); identity.append(logos);
+    artField(plane, [691, 751, 635, 226], 'art-player-name', identity);
+    artField(plane, [695, 1000, 601, 154], 'art-pick art-pick-prop', pick);
+    artField(plane, [1060, 602, 271, 124], 'art-status', resultText(w.result));
+  } else {
+    artField(plane, [354, 598, 637, 126], 'art-title', w.legs?.length ? `${w.legs.length}-LEG PARLAY` : 'PARLAY');
+    artField(plane, [1013, 605, 314, 116], 'art-status', w.result === 'OPEN' ? 'PENDING' : resultText(w.result));
+    const legs = element('ol', 'original-legs');
+    (w.legs?.length ? w.legs : [{ pick: w.pick, sport: w.sport }]).forEach(leg => {
+      const item = element('li'); item.append(sportIcon(leg.sport), element('span', 'original-leg-pick', leg.pick));
+      ticketTeams(leg).slice(0, 2).forEach(t => item.append(teamIcon(t))); item.append(element('strong', '', oddsText(leg.odds))); legs.append(item);
+    });
+    const body = artField(plane, [141, 743, 1183, 393], 'art-parlay-body', legs); body.tabIndex = 0; body.setAttribute('aria-label', 'Parlay legs');
+  }
+  const profit = w.result === 'OPEN' ? ticketProfit({ ...w, result: 'WIN' }) : ticketProfit(w);
+  const numbersY = kind === 'prop' ? 1262 : 1245;
+  const money = kind === 'game' ? [[163, numbersY, 309, 102], [538, numbersY, 283, 102], [877, numbersY, 403, 102]] : kind === 'prop' ? [[153, numbersY, 345, 91], [529, numbersY, 288, 91], [851, numbersY, 458, 91]] : [[151, numbersY, 358, 109], [543, numbersY, 281, 109], [882, numbersY, 419, 109]];
+  artField(plane, money[0], 'art-money art-odds', oddsText(w.odds));
+  artField(plane, money[1], `art-money art-stake ${kind === 'parlay' ? 'paper' : ''}`, units(w.risk_units));
+  artField(plane, money[2], `art-money art-profit ${color(profit)}`, units(profit, true));
+  if (w.result !== 'OPEN') artField(plane, kind === 'game' ? [862,1191,433,48] : [869,1199,436,50], 'art-money-label', 'NET UNITS');
+  row.append(plane, element('p', 'art-caption', [displayDate(w.date), w.book, resultText(w.result)].filter(Boolean).join(' · ')));
+  const details = element('details', 'art-readable'); details.append(element('summary', '', 'Read wager details'), readableTicket(w)); row.append(details);
+  return row;
+}
+
+function currentCard(wagers) {
+  const section = element('section', 'original-card-board'); section.setAttribute('aria-label', 'All open wagers on one card');
+  const plane = artPlane('card', 'original-card-plane');
+  const groups = [
+    [wagers.filter(w => !['prop', 'parlay'].includes(betType(w))), [79,594,1252,148], 'Game and other wagers'],
+    [wagers.filter(w => betType(w) === 'prop'), [79,811,1252,183], 'Player props'],
+    [wagers.filter(w => betType(w) === 'parlay'), [77,1079,1254,117], 'Parlays']
+  ];
+  artField(plane, [228,538,743,44], 'art-board-heading', 'GAME / OTHER WAGERS');
+  artField(plane, [232,1020,742,45], 'art-board-heading', 'PARLAYS');
+  for (const [group, bounds, label] of groups) {
+    const list = element('div', 'original-board-list');
+    group.forEach(w => {
+      const row = element('div', 'original-board-row'), identity = element('div', 'original-board-identity'); identity.append(sportIcon(w.sport));
+      ticketTeams(w).slice(0, 2).forEach(t => identity.append(teamIcon(t)));
+      if (w.player && w.player_image) identity.append(portrait(w));
+      row.append(identity, element('strong', 'original-board-pick', w.pick), element('strong', '', oddsText(w.odds)), element('strong', '', units(w.risk_units))); list.append(row);
+    });
+    if (!group.length) list.append(element('p', 'original-board-empty', `No ${label.toLowerCase()} recorded`));
+    const field = artField(plane, bounds, 'art-board-body', list); field.tabIndex = 0; field.setAttribute('aria-label', label);
+  }
+  const exposure = summarize(wagers), potentials = wagers.map(w => ticketProfit({ ...w, result: 'WIN' }));
+  const total = potentials.every(p => p !== null) ? potentials.reduce((a,b) => a+b,0) : null;
+  const count = element('div', 'original-board-count'); count.append(element('small', '', 'TOTAL WAGERS'), element('strong', '', wagers.length));
+  artField(plane, [88,1250,412,106], 'art-board-total', count);
+  artField(plane, [537,1280,346,80], 'art-board-total art-money', exposure.unknownOpenRisk ? '—' : units(exposure.openRisk));
+  artField(plane, [928,1280,399,80], 'art-board-total art-money positive', units(total,true));
+  section.append(plane); return section;
+}
+
+function originalHistory(wagers, sportContent, recentContent, typeContent) {
+  const plane = artPlane('history', 'history-art'), s = summarize(wagers);
+  for (const [bounds, value, tone] of [
+    [[27,472,430,94], s.total ? `${s.wins}–${s.losses}–${s.pushes}` : '—', ''],
+    [[487,472,283,94], percent(s.hitRate), ''],
+    [[801,472,326,94], units(s.net,true), color(s.net)],
+    [[1160,472,215,94], percent(s.roi), color(s.roi)]
+  ]) artField(plane,bounds,`art-history-number ${tone}`,value);
+  artField(plane,[30,676,623,353],'art-history-table',sportContent);
+  artField(plane,[697,669,671,361],'art-history-table art-history-recent',recentContent);
+  artField(plane,[34,1125,727,259],'art-history-chart',chart(wagers));
+  artField(plane,[816,1131,557,251],'art-history-table',typeContent);
+  return plane;
 }
 
 function table(headers, rows) {
@@ -218,27 +324,26 @@ function chart(wagers) {
 
 function tracker(wagers) {
   const settled = wagers.filter(w => w.result !== 'OPEN'), section = element('section', 'tracker'); section.id = 'tracker';
-  const heading = element('header', 'tracker-heading'), text = element('div');
-  text.append(element('h2', '', 'HISTORICAL TRACKER'), element('p', '', `${settled.length} completed ticket${settled.length === 1 ? '' : 's'} · original dates and recorded prices`)); heading.append(text, element('span', 'tracker-seal', 'SEL')); section.append(heading);
-  const grid = element('div', 'dashboard-grid');
-  const panel = (title, content) => { const p = element('section', 'dashboard-panel'); p.append(element('h3', '', title), content); grid.append(p); };
-  const sportRows = Object.keys(SPORTS).filter(s => settled.some(w => w.sport === s)).map(s => { const label = element('span', 'sport-cell'); label.append(sportIcon(s), document.createTextNode(shortSport(s))); return recordCells(settled.filter(w => w.sport === s), label); });
-  panel('BY SPORT', sportRows.length ? table(['SPORT', 'W–L–P', 'WIN %', 'UNITS', 'ROI'], sportRows) : empty('Your sport records', 'Completed wagers will build your record here.'));
-  panel('CUMULATIVE UNITS', chart(settled));
-  const types = [...new Set(settled.map(betType))];
-  const typeRows = types.map(type => recordCells(settled.filter(w => betType(w) === type), type === 'unspecified' ? 'Unclassified' : BET_TYPES[type]));
-  panel('BET TYPE BREAKDOWN', typeRows.length ? table(['TYPE', 'W–L–P', 'WIN %', 'UNITS', 'ROI'], typeRows) : empty('Game wagers, props and parlays', 'Your completed tickets will be grouped by bet type.'));
-  const exposure = summarize(wagers);
-  const box = element('div'); box.append(stat('OPEN UNITS RISKED', units(exposure.openRisk), `${exposure.open} active tickets${exposure.unknownOpenRisk ? ` · ${exposure.unknownOpenRisk} missing stake` : ''}`));
-  panel('ON THE BOARD', box);
-  section.append(grid);
+  const makeSports = () => {
+    const rows = Object.keys(SPORTS).filter(s => settled.some(w => w.sport === s)).map(s => { const label = element('span', 'sport-cell'); label.append(sportIcon(s), document.createTextNode(shortSport(s))); return recordCells(settled.filter(w => w.sport === s), label); });
+    return rows.length ? table(['SPORT', 'W–L–P', 'WIN %', 'UNITS', 'ROI'], rows) : empty('No settled wagers yet', 'Enter completed wagers to build your history.');
+  };
+  const makeTypes = (includeROI = true) => {
+    const types = [...new Set(settled.map(betType))];
+    const rows = types.map(type => recordCells(settled.filter(w => betType(w) === type), type === 'unspecified' ? 'Unclassified' : BET_TYPES[type]));
+    return rows.length ? table(includeROI ? ['TYPE', 'W–L–P', 'WIN %', 'UNITS', 'ROI'] : ['TYPE', 'W–L–P', 'WIN %', 'UNITS'], includeROI ? rows : rows.map(row => row.slice(0,4))) : empty('No bet-type results yet', 'Game wagers, player props and parlays');
+  };
   const recent = settled.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
-  const recentPanel = element('section', 'dashboard-panel recent-wrap'); recentPanel.append(element('h3', '', 'RECENT 10 WAGERS'));
-  if (recent.length) recentPanel.append(table(['DATE', 'SPORT', 'WAGER', 'ODDS', 'RESULT', 'UNITS'], recent.slice(0, 10).map(w => [displayDate(w.date), shortSport(w.sport), element('span', 'recent-pick', w.pick), oddsText(w.odds), element('span', `recent-result ${w.result === 'WIN' ? 'positive' : w.result === 'LOSS' ? 'negative' : ''}`, resultText(w.result)), element('strong', color(ticketProfit(w)), units(ticketProfit(w), true))])));
-  else recentPanel.append(empty('Your completed wagers', 'Backfill any past date to start your historical tracker.'));
-  section.append(recentPanel);
-  if (recent.length) { const details = element('details', 'settled-list'), summary = element('summary', '', `Browse all ${recent.length} settled tickets`), list = element('div', 'tickets'); recent.forEach(w => list.append(ticket(w))); details.append(summary, list); section.append(details); }
-  return section;
+  const makeRecent = () => recent.length ? table(['DATE', 'SPORT', 'WAGER', 'ODDS', 'RESULT', 'UNITS'], recent.slice(0,10).map(w => [displayDate(w.date), shortSport(w.sport), element('span', 'recent-pick', w.pick), oddsText(w.odds), element('span', `recent-result ${w.result === 'WIN' ? 'positive' : w.result === 'LOSS' ? 'negative' : ''}`, resultText(w.result)), element('strong', color(ticketProfit(w)), units(ticketProfit(w),true))])) : empty('No completed tickets yet', 'Backfill any past date to start your tracker.');
+  section.append(element('h2', 'sr-only', 'Historical tracker'), originalHistory(settled,makeSports(),makeRecent(),makeTypes(false)));
+  const exposure=summarize(wagers);
+  section.append(element('p','art-caption',`${settled.length} completed tickets · ${exposure.open} open · ${units(exposure.openRisk)} known units at risk`));
+  const readable=element('details','art-readable'), summary=element('summary','','Readable tracker and full history'); readable.append(summary);
+  const grid=element('div','dashboard-grid');
+  for(const [title,content] of [['BY SPORT',makeSports()],['CUMULATIVE UNITS',chart(settled)],['BET TYPE BREAKDOWN',makeTypes()],['RECENT 10 WAGERS',makeRecent()]]) { const panel=element('section','dashboard-panel'); panel.append(element('h3','',title),content); grid.append(panel); }
+  readable.append(grid);
+  if(recent.length) { const list=element('div','tickets'); recent.forEach(w=>list.append(ticket(w))); readable.append(list); }
+  section.append(readable); return section;
 }
 
 export function csvText(wagers) {
@@ -279,7 +384,7 @@ async function boot() {
     root.replaceChildren();
     const range = state.date ? displayDate(state.date) : { all: 'All dates', today: 'Today', week: 'Last 7 days' }[state.period];
     root.append(element('p', 'view-label', `${state.sport === 'all' ? 'All sports' : SPORTS[state.sport]} · ${range} · ${visible.length} ticket${visible.length === 1 ? '' : 's'}`));
-    const stats = element('div', 'stats');
+    const stats = element('div', 'stats sr-only');
     stats.append(stat('OVERALL RECORD', s.total ? `${s.wins}–${s.losses}–${s.pushes}` : '—', `Wins · Losses · Pushes / ${s.voids} void`),
       stat('WIN RATE', percent(s.hitRate), `${s.wins + s.losses} decided tickets`),
       stat(s.incomplete ? 'UNITS PROFIT · KNOWN' : 'UNITS PROFIT', units(s.net, true), `${s.accounted} accounted tickets`, color(s.net)),
@@ -288,8 +393,10 @@ async function boot() {
     if (s.incomplete) root.append(element('p', 'partial', `${s.incomplete} settled ticket${s.incomplete === 1 ? ' needs' : 's need'} more price or stake details. The record includes every result; net units and ROI cover ${s.accounted} tickets with sufficient details.`));
     const open = visible.filter(w => w.result === 'OPEN').sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
     const heading = element('h2', 'section-heading', 'ON THE CARD'); heading.append(element('span', '', `${open.length} OPEN`)); root.append(heading);
-    const list = element('div', 'tickets'); open.forEach(w => list.append(ticket(w)));
-    root.append(open.length ? list : empty(!doc.wagers.length ? 'Your card starts here.' : 'No open wagers in this view.', 'Add a new ticket or backfill a completed wager using its original date.'));
+    root.append(currentCard(open));
+    const list = element('div', 'tickets original-ticket-list'); open.forEach(w => list.append(ticket(w)));
+    if (open.length) root.append(list);
+    else root.append(empty(!doc.wagers.length ? 'Your card starts here.' : 'No open wagers in this view.', 'Add a new ticket or backfill a completed wager using its original date.'));
     root.append(tracker(visible));
     if (s.incomplete) root.append(element('p', 'chart-note', '* Sport and bet-type ROI use recorded stakes with sufficient accounting details.'));
   }
