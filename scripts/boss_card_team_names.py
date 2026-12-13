@@ -1,5 +1,6 @@
 """Resolve common team names for optional wager logos, scoped to the sport."""
 import re
+import unicodedata
 
 
 TEAM_NAMES = {
@@ -48,7 +49,7 @@ EXTRA_CODES = {
 
 
 def name_key(value: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", value.casefold())
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", value.casefold()))
 
 
 def build_aliases() -> dict:
@@ -71,7 +72,7 @@ TEAM_ALIASES = build_aliases()
 def resolve_team(value: str, sport: str) -> str | None:
     """Return an unambiguous logo code; unknown human names stay non-blocking."""
     value = value.strip()
-    if len(value) > 200 or not re.fullmatch(r"[A-Za-z0-9 &.'()/\-]+", value):
+    if not value or len(value) > 200 or not all(c.isalnum() or c.isspace() or c in "&.'()/-’‘–—" for c in value):
         raise ValueError("A team logo must use a team name or abbreviation.")
     matches = TEAM_ALIASES.get(sport, {}).get(name_key(value), set())
     if len(matches) == 1:

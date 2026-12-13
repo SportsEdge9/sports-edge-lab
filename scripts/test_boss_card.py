@@ -158,6 +158,10 @@ class BossCardImportTests(unittest.TestCase):
         self.assertEqual(old,new)
         self.assertEqual(new["teams"],[{"code":"KC","sport":"nfl"}])
 
+    def test_accented_and_unrecognized_unicode_names_do_not_block_wagers(self):
+        self.assertEqual(normalize_teams("Montréal Canadiens","nhl")[0]["code"],"MTL")
+        self.assertEqual(normalize_teams("Unknown Men’s Team","ncaaf"),[])
+
 
 if __name__ == "__main__":
     unittest.main()
