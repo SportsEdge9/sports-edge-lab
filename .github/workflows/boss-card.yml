@@ -14,6 +14,7 @@ on:
       - 'data/boss-card/**'
       - 'assets/boss-card/**'
       - 'scripts/import_boss_card.py'
+      - 'scripts/boss_card_team_names.py'
       - 'scripts/test_boss_card.py'
       - 'scripts/boss-card.test.mjs'
       - 'scripts/check_boss_card_browser.py'

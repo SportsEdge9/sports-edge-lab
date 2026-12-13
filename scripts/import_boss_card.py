@@ -10,6 +10,8 @@ import re
 import sys
 from urllib.parse import urlsplit
 
+from boss_card_team_names import resolve_team
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 LEDGER = ROOT / "data" / "boss-card" / "wagers.json"
 SCHEMA = "SEL_BOSS_CARD_V1"
@@ -23,7 +25,7 @@ TYPES = {"game", "prop", "parlay", "other", "unspecified"}
 
 def normalize_teams(value: object, sport: str) -> list:
     if isinstance(value, str):
-        value = [code.strip() for code in re.split(r"[,\n@]", value) if code.strip()]
+        value = [code.strip() for code in re.split(r"[,\n@/]|\s+(?:vs\.?|at)\s+", value, flags=re.I) if code.strip()]
     if value is None:
         value = []
     if not isinstance(value, list) or len(value) > 12:
@@ -33,10 +35,12 @@ def normalize_teams(value: object, sport: str) -> list:
         team = {"code": team} if isinstance(team, str) else team
         if not isinstance(team, dict) or set(team) - {"code", "sport", "id"}:
             raise ValueError("A team logo accepts code, sport and optional college team id.")
-        code = str(team.get("code", "")).strip().upper()
         league = str(team.get("sport", sport)).lower()
-        if not re.fullmatch(r"[A-Z0-9&-]{1,10}", code) or league not in SPORTS:
-            raise ValueError("Use a valid team code and sport for each logo.")
+        if league not in SPORTS:
+            raise ValueError("Use a valid sport for each logo.")
+        code = resolve_team(str(team.get("code", "")), league)
+        if code is None:
+            continue  # optional, unmatched human team names never block the wager
         item = {"code": code, "sport": league}
         if team.get("id") is not None:
             if not re.fullmatch(r"\d{1,10}", str(team["id"])):
@@ -53,6 +57,13 @@ def normalize_visuals(out: dict) -> None:
         raise ValueError("Bet type must be game, prop, parlay, other or unspecified.")
     out["bet_type"] = kind
     out["teams"] = normalize_teams(out.get("teams"), out["sport"])
+    if len(out["teams"]) <= 1 and re.search(r"@|\s+(?:vs\.?|at)\s+", out.get("matchup", ""), re.I):
+        try:
+            matchup_teams = normalize_teams(out["matchup"], out["sport"])
+        except ValueError:
+            matchup_teams = []
+        if len(matchup_teams) == 2 and (not out["teams"] or out["teams"][0] in matchup_teams):
+            out["teams"] = matchup_teams
     for key in ("player", "player_image"):
         value = out.get(key, "")
         if not isinstance(value, str) or len(value) > 1000:
@@ -187,7 +198,7 @@ def issue_payload(body: str, issue_number: int) -> dict:
     fields = {key: "\n".join(value).strip() for key, value in fields.items()}
     fields = {key: "" if value == "_No response_" else value for key, value in fields.items()}
     mapping = {"event date": "date", "sport": "sport", "wager": "pick", "american odds": "odds", "units risked": "risk_units", "result": "result", "sportsbook": "book", "matchup": "matchup", "final stat or score": "actual", "notes": "notes"}
-    optional = {"bet type": "bet_type", "team codes": "teams", "player": "player", "player photo": "player_image", "parlay legs": "legs"}
+    optional = {"bet type": "bet_type", "team codes": "teams", "teams (optional)": "teams", "player": "player", "player photo": "player_image", "parlay legs": "legs"}
     return {"id": f"ticket-{issue_number}", "issue_number": issue_number, **{key: fields.get(label, "") for label, key in mapping.items()}, **{key: fields[label] for label, key in optional.items() if label in fields}}
 
 

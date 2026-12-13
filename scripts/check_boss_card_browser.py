@@ -35,6 +35,7 @@ def main():
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width":1280,"height":1000})
             page.on("pageerror", lambda error: errors.append(str(error)))
+            page.route("**/data/boss-card/wagers.json*", lambda route: route.fulfill(json={"schema":"SEL_BOSS_CARD_V1","updated_utc":None,"wagers":[]}))
             page.goto(base + "/boss-card.html")
             page.get_by_text("Your card starts here.", exact=True).wait_for()
             page.locator(".history-art .art-history-number").first.wait_for()
