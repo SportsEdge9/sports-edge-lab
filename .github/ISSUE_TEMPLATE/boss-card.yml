@@ -57,14 +57,14 @@ body:
     id: matchup
     attributes:
       label: Matchup
-      description: Team codes show matchup logos automatically, such as KC @ BUF.
-      placeholder: KC @ BUF
+      description: Team names or abbreviations, such as Atlanta @ Cleveland or ATL @ CLE.
+      placeholder: Atlanta @ Cleveland
   - type: input
     id: teams
     attributes:
-      label: Team codes
-      description: Optional team logos for a player prop or ticket, separated by commas.
-      placeholder: DET or KC, BUF
+      label: Teams (optional)
+      description: Names and abbreviations both work. You can leave this blank; unmatched names will save without a logo.
+      placeholder: Cleveland Browns or KC Chiefs
   - type: input
     id: player
     attributes:

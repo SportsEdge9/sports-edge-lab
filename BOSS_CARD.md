@@ -88,6 +88,13 @@ These presentation fields are also available on the entry form. The form accepts
 one parlay selection per line; batch JSON can supply separate sports and logos.
 The shared site logo helper supplies team artwork and text fallbacks.
 
+The optional Teams field accepts NFL/NHL full names, city names, nicknames and
+abbreviations (for example Cleveland Browns, Browns, CLE, or KC Chiefs). Matchups
+such as Atlanta @ Cleveland can supply both logos. Ambiguous or unrecognized human
+names save without a logo rather than rejecting the wager. Invalid financial
+inputs are still rejected; original odds, stakes and results remain authoritative.
+Legacy forms headed Team codes remain supported.
+
 ## Validation
 
 `python -m unittest discover -s scripts -p 'test_boss_card.py'`

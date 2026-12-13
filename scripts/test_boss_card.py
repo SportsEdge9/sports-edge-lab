@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from import_boss_card import SCHEMA, issue_payload, main, merge_ledger
+from import_boss_card import SCHEMA, issue_payload, main, merge_ledger, normalize_teams
 
 
 NOW = "2026-12-13T18:00:00+00:00"
@@ -120,6 +120,47 @@ class BossCardImportTests(unittest.TestCase):
         self.assertEqual(saved["bet_type"], "parlay")
         self.assertEqual(len(saved["legs"]), 2)
         self.assertEqual(saved["risk_units"], 1)
+
+    def test_completed_form_accepts_a_full_team_name_without_changing_wager_terms(self):
+        body="### Event date\n2026-12-13\n### Sport\nNFL\n### Bet type\nGame (ATS / ML)\n### Wager\nExample Browns -2.5\n### American odds\n-188\n### Units risked\n.5\n### Result\nWIN\n### Matchup\nATL @ CLE\n### Team codes\nCleveland Browns\n### Final stat or score\nCleveland 27 Atlanta 13\n"
+        payload=issue_payload(body, 998)
+        current=merge_ledger(blank(), payload, NOW)
+        saved=current["wagers"][0]
+        self.assertEqual((saved["result"],saved["odds"],saved["risk_units"]),("WIN",-188,0.5))
+        self.assertEqual([t["code"] for t in saved["teams"]],["ATL","CLE"])
+        self.assertEqual(merge_ledger(current,payload,NOW),current)
+
+    def test_open_form_accepts_code_plus_nickname_and_keeps_unknown_odds(self):
+        body="### Event date\n2026-12-13\n### Sport\nNFL\n### Bet type\nGame (ATS / ML)\n### Wager\nExample Chiefs -2.5\n### American odds\n_No response_\n### Units risked\n.5\n### Result\nOPEN\n### Matchup\nBENGALS VS Chiefs\n### Team codes\nKC CHIEFS\n"
+        saved=merge_ledger(blank(),issue_payload(body,999),NOW)["wagers"][0]
+        self.assertEqual(saved["odds"],None)
+        self.assertEqual(saved["risk_units"],0.5)
+        self.assertEqual(saved["result"],"OPEN")
+        self.assertEqual([t["code"] for t in saved["teams"]],["CIN","KC"])
+
+    def test_unknown_optional_team_name_does_not_block_a_wager(self):
+        current=merge_ledger(blank(),wager(teams="Unknown University Team"),NOW)
+        self.assertEqual(current["wagers"][0]["teams"],[])
+        self.assertEqual(current["wagers"][0]["result"],"WIN")
+        self.assertEqual(current["wagers"][0]["odds"],-135)
+
+    def test_team_aliases_are_scoped_to_sport_and_ambiguous_cities_are_not_guessed(self):
+        self.assertEqual(normalize_teams("Jets","nfl")[0]["code"],"NYJ")
+        self.assertEqual(normalize_teams("Jets","nhl")[0]["code"],"WPG")
+        self.assertEqual(normalize_teams("New York","nfl"),[])
+        self.assertEqual(normalize_teams("Los Angeles","nfl"),[])
+        self.assertEqual([t["code"] for t in normalize_teams("Detroit Red Wings, Toronto Maple Leafs","nhl")],["DET","TOR"])
+
+    def test_new_teams_heading_and_legacy_heading_both_work(self):
+        body="### Event date\n2026-12-13\n### Sport\nNFL\n### Wager\nExample selection\n### Result\nOPEN\n### Team codes\nKansas City Chiefs\n"
+        old=merge_ledger(blank(),issue_payload(body,997),NOW)["wagers"][0]
+        new=merge_ledger(blank(),issue_payload(body.replace("### Team codes","### Teams (optional)"),997),NOW)["wagers"][0]
+        self.assertEqual(old,new)
+        self.assertEqual(new["teams"],[{"code":"KC","sport":"nfl"}])
+
+    def test_accented_and_unrecognized_unicode_names_do_not_block_wagers(self):
+        self.assertEqual(normalize_teams("Montréal Canadiens","nhl")[0]["code"],"MTL")
+        self.assertEqual(normalize_teams("Unknown Men’s Team","ncaaf"),[])
 
 
 if __name__ == "__main__":
