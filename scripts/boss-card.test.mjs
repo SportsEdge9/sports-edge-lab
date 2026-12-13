@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { easternDate, ticketProfit, summarize, filterWagers, validateLedger, csvText } from '../boss-card.mjs';
+import { easternDate, ticketProfit, summarize, filterWagers, validateLedger, csvText, betType, cumulativeUnits, ticketTeams, safePlayerImage } from '../boss-card.mjs';
 
 const wager = changes => ({ id: 'example', date: '2026-12-13', sport: 'nhl', pick: 'Example under 2.5 shots', odds: -200, risk_units: 2, result: 'WIN', ...changes });
 
@@ -61,4 +61,45 @@ test('CSV preserves historical terms and quotes formula-like text safely', () =>
   assert.ok(csv.includes('"\'=HYPERLINK(""example"")"'));
   assert.ok(csv.includes('"-200","2","WIN","1"'));
   assert.ok(csv.includes('"Line one\nLine two"'));
+});
+
+test('units chart carries earlier returns into the latest fifty accounted tickets', () => {
+  const rows = Array.from({length:55}, (_,i) => wager({id:String(i).padStart(2,'0'),odds:100,risk_units:1}));
+  rows.push(wager({id:'unknown',odds:null}), wager({id:'open',result:'OPEN'}), wager({id:'void',result:'VOID'}));
+  const points=cumulativeUnits(rows);
+  assert.equal(points.length,51);
+  assert.equal(points[0].units,5);
+  assert.equal(points.at(-1).units,55);
+  assert.deepEqual(cumulativeUnits([wager({odds:null})]),[]);
+});
+
+test('a parlay is accounted once at the logged combined price, regardless of its legs', () => {
+  const ticket=wager({odds:264,risk_units:1,legs:[{pick:'A',sport:'nfl',odds:-110},{pick:'B',sport:'nhl',odds:-125}]});
+  assert.equal(betType(ticket),'parlay');
+  assert.equal(summarize([ticket]).total,1);
+  assert.equal(summarize([ticket]).net,2.64);
+  assert.equal(cumulativeUnits([ticket]).at(-1).units,2.64);
+  assert.equal(betType(wager({player:'Example Player'})),'prop');
+  assert.equal(betType(wager({bet_type:'game'})),'game');
+});
+
+test('logos use explicit team metadata or an unambiguous coded matchup', () => {
+  assert.deepEqual(ticketTeams(wager({matchup:'KC @ BUF',sport:'nfl'})),[{code:'KC',sport:'nfl'},{code:'BUF',sport:'nfl'}]);
+  assert.deepEqual(ticketTeams(wager({teams:[{code:'ALA',sport:'ncaaf',id:'333'}]})),[{code:'ALA',sport:'ncaaf',id:'333'}]);
+  assert.deepEqual(ticketTeams(wager({matchup:'An ambiguous name'})),[]);
+});
+
+test('player photos accept official HTTPS images and local artwork with safe fallbacks', () => {
+  assert.ok(safePlayerImage('https://assets.nhle.com/mugs/nhl/example.png'));
+  assert.ok(safePlayerImage('https://a.espncdn.com/i/headshots/nfl/players/full/1.png'));
+  assert.ok(safePlayerImage('./assets/boss-card/player.png'));
+  for(const url of ['javascript:alert(1)','https://assets.nhle.com.evil.example/image.png','https://user:password@a.espncdn.com/image.png','./assets/../../private.png']) assert.equal(safePlayerImage(url),false);
+});
+
+test('visual metadata is validated before rendering tickets', () => {
+  const ledger=wagers=>({schema:'SEL_BOSS_CARD_V1',wagers});
+  assert.throws(()=>validateLedger(ledger([wager({teams:[{code:'KC<script>',sport:'nfl'}]})])));
+  assert.throws(()=>validateLedger(ledger([wager({player_image:'javascript:alert(1)'})])));
+  assert.throws(()=>validateLedger(ledger([wager({legs:[{pick:'Bad',sport:'wrong'}]})])));
+  assert.equal(validateLedger(ledger([wager({sport:'nba',bet_type:'prop',teams:[{code:'BOS',sport:'nba'}]})])).wagers.length,1);
 });

@@ -12,6 +12,7 @@ on:
     paths:
       - 'boss-card.*'
       - 'data/boss-card/**'
+      - 'assets/boss-card/**'
       - 'scripts/import_boss_card.py'
       - 'scripts/test_boss_card.py'
       - 'scripts/boss-card.test.mjs'

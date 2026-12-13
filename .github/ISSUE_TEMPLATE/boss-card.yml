@@ -16,7 +16,13 @@ body:
     id: sport
     attributes:
       label: Sport
-      options: [NFL, NCAA Football, NHL, NCAA Basketball, MLB, Other]
+      options: [NFL, NCAA Football, NHL, NCAA Basketball, MLB, NBA, Other]
+    validations: {required: true}
+  - type: dropdown
+    id: bet_type
+    attributes:
+      label: Bet type
+      options: [Game (ATS / ML), Player prop, Parlay, Other]
     validations: {required: true}
   - type: input
     id: wager
@@ -51,7 +57,29 @@ body:
     id: matchup
     attributes:
       label: Matchup
-      placeholder: Away at Home
+      description: Team codes show matchup logos automatically, such as KC @ BUF.
+      placeholder: KC @ BUF
+  - type: input
+    id: teams
+    attributes:
+      label: Team codes
+      description: Optional team logos for a player prop or ticket, separated by commas.
+      placeholder: DET or KC, BUF
+  - type: input
+    id: player
+    attributes:
+      label: Player
+      placeholder: Lucas Raymond
+  - type: input
+    id: player_image
+    attributes:
+      label: Player photo
+      description: Optional official NHL or ESPN image URL. Leave blank to display initials.
+  - type: textarea
+    id: legs
+    attributes:
+      label: Parlay legs
+      description: Optional. One selection per line; enter the ticket's combined odds above. The stake is recorded once for the whole ticket.
   - type: input
     id: actual
     attributes:

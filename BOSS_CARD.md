@@ -52,6 +52,33 @@ Dates are event dates in America/New_York. All dates is the default; users can
 filter by sport, today, the last seven days, or any specific historical date.
 CSV export includes the currently filtered wagers.
 
+## Artwork and visual tickets
+
+The page and homepage button use the supplied original Big Vern logo at
+`assets/boss-card/big-vern-logo.png`. The supplied ticket and historical-tracker
+posters guide the navy/gold layout. Displayed wager statistics come from the
+ledger; the example wagers and results printed in the reference posters are not ledger entries.
+
+The historical dashboard includes by-sport records, a bet-type breakdown, recent
+ten results, and the last fifty accounted tickets on a cumulative units chart.
+Earlier known returns carry forward into that chart. Missing accounting details
+are disclosed, and open/void tickets never inflate settled returns.
+
+Optional wager presentation fields:
+
+- `bet_type`: `game`, `prop`, `parlay`, `other` or `unspecified`.
+- `teams`: team codes or objects such as `{"code":"ALA","sport":"ncaaf","id":"333"}`.
+  A matchup such as `KC @ BUF` also supplies two team logos automatically.
+- `player` and optional `player_image`: official ESPN/NHL HTTPS image, or a local
+  `./assets/` image. Missing or unavailable photos fall back to initials.
+- `legs`: selection objects with `pick`, `sport`, optional `odds`, `teams`,
+  `matchup` and `result`. A multi-leg ticket is one wager at its recorded combined
+  odds and risked stake; individual legs never add independent stakes or returns.
+
+These presentation fields are also available on the entry form. The form accepts
+one parlay selection per line; batch JSON can supply separate sports and logos.
+The shared site logo helper supplies team artwork and text fallbacks.
+
 ## Validation
 
 `python -m unittest discover -s scripts -p 'test_boss_card.py'`

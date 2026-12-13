@@ -86,6 +86,41 @@ class BossCardImportTests(unittest.TestCase):
             self.assertEqual(path.read_text(), original)
             self.assertFalse(path.with_suffix(".tmp").exists())
 
+    def test_presentation_metadata_and_nba_are_preserved(self):
+        current = merge_ledger(blank(), wager(sport="nba", bet_type="Player prop", player="Example Player", player_image="https://a.espncdn.com/i/headshots/nba/players/full/1.png", teams="BOS, NYK"), NOW)
+        saved = current["wagers"][0]
+        self.assertEqual(saved["bet_type"], "prop")
+        self.assertEqual(saved["teams"], [{"code": "BOS", "sport": "nba"}, {"code": "NYK", "sport": "nba"}])
+        self.assertEqual(merge_ledger(current, {"id": saved["id"], "actual": "2 shots"}, NOW)["wagers"][0]["player"], "Example Player")
+
+    def test_multi_leg_ticket_remains_one_wager_and_original_leg_prices_are_preserved(self):
+        entry = wager(result="OPEN", odds=596, legs=[{"pick":"Example A -2.5","sport":"nfl","odds":-110,"teams":["KC"]}, {"pick":"Example B ML","sport":"nhl","odds":-125,"teams":["NYR"]}])
+        current = merge_ledger(blank(), entry, NOW)
+        self.assertEqual(len(current["wagers"]), 1)
+        self.assertEqual(current["wagers"][0]["bet_type"], "parlay")
+        self.assertNotIn("risk_units", current["wagers"][0]["legs"][0])
+        settled = merge_ledger(current, {"id":entry["id"],"result":"WIN"}, NOW)
+        self.assertEqual(len(settled["wagers"]), 1)
+        changed = copy.deepcopy(entry)
+        changed["legs"][0]["odds"] = -150
+        with self.assertRaises(ValueError):
+            merge_ledger(current, changed, NOW)
+
+    def test_untrusted_image_urls_and_invalid_team_metadata_are_rejected(self):
+        for url in ("javascript:alert(1)","https://a.espncdn.com.evil.example/image.png","https://user:password@assets.nhle.com/image.png","./assets/../private.png"):
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                merge_ledger(blank(), wager(player_image=url), NOW)
+        for teams in ([{"code":"KC<script>"}],[{"code":"ALA","id":"../333"}],[{"code":"KC","sport":"wrong"}]):
+            with self.subTest(teams=teams), self.assertRaises(ValueError):
+                merge_ledger(blank(), wager(teams=teams), NOW)
+
+    def test_new_ticket_form_accepts_visual_details_and_plain_parlay_legs(self):
+        body="### Event date\n2025-01-03\n### Sport\nNFL\n### Wager\nTwo selections\n### American odds\n+264\n### Units risked\n1\n### Result\nWIN\n### Bet type\nParlay\n### Team codes\nKC, BUF\n### Parlay legs\nExample A -2.5\nExample B ML\n"
+        saved=merge_ledger(blank(), issue_payload(body, 321), NOW)["wagers"][0]
+        self.assertEqual(saved["bet_type"], "parlay")
+        self.assertEqual(len(saved["legs"]), 2)
+        self.assertEqual(saved["risk_units"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
