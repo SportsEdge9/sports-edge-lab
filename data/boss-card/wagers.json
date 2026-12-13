@@ -1,5 +1,66 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": null,
-  "wagers": []
+  "updated_utc": "2026-12-13T21:39:44+00:00",
+  "wagers": [
+    {
+      "id": "ticket-48",
+      "issue_number": 48,
+      "date": "2026-12-13",
+      "sport": "nfl",
+      "pick": "Played Cleveland Browns -2.5",
+      "odds": -188,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "FANDUEL",
+      "matchup": "ATL @ CLE",
+      "actual": "Cleveland 27   Atlanta 13",
+      "notes": "",
+      "bet_type": "game",
+      "teams": [
+        {
+          "code": "ATL",
+          "sport": "nfl"
+        },
+        {
+          "code": "CLE",
+          "sport": "nfl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-13T21:39:44+00:00",
+      "updated_utc": "2026-12-13T21:39:44+00:00"
+    },
+    {
+      "id": "ticket-47",
+      "issue_number": 47,
+      "date": "2026-12-13",
+      "sport": "nfl",
+      "pick": "KC CHIEFS -2.5",
+      "odds": null,
+      "risk_units": 0.5,
+      "result": "OPEN",
+      "book": "",
+      "matchup": "BENGALS VS Chiefs",
+      "actual": "",
+      "notes": "",
+      "bet_type": "game",
+      "teams": [
+        {
+          "code": "CIN",
+          "sport": "nfl"
+        },
+        {
+          "code": "KC",
+          "sport": "nfl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-13T21:39:44+00:00",
+      "updated_utc": "2026-12-13T21:39:44+00:00"
+    }
+  ]
 }
