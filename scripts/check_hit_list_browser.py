@@ -86,6 +86,8 @@ def main():
             assert "ENGINE PASS" not in page.locator("#sel-hit-list").inner_text()
             assert page.locator("#sel-hit-list").evaluate("el => el.scrollWidth <= el.clientWidth")
             assert page.get_by_role("link", name="View all evaluations ›").get_attribute("href") == "./hit-list.html"
+            page.locator("#sel-hit-list").scroll_into_view_if_needed()
+            page.wait_for_function("document.querySelector('#sel-hit-list .hl-banner img').naturalWidth === 2172")
             page.locator("#sel-hit-list").screenshot(path=str(args.output / "homepage-hit-list.png"))
 
             # A larger qualified slate is capped at three and preserves source identities.
