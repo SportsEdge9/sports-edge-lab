@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T15:06:26+00:00",
+  "updated_utc": "2026-12-14T15:07:47+00:00",
   "wagers": [
     {
       "id": "ticket-64",
@@ -599,6 +599,36 @@
       "legs": [],
       "recorded_utc": "2026-12-14T15:00:05+00:00",
       "updated_utc": "2026-12-14T15:00:05+00:00"
+    },
+    {
+      "id": "ticket-73",
+      "issue_number": 73,
+      "date": "2026-12-06",
+      "sport": "nhl",
+      "pick": "Dawson Mercer 3+ SOG",
+      "odds": 330,
+      "risk_units": 0.5,
+      "result": "LOSS",
+      "book": "FanDuel",
+      "matchup": "WIN @ NJ",
+      "actual": "",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "WIN",
+          "sport": "nhl"
+        },
+        {
+          "code": "NJD",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Dawson Mercer",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T15:07:47+00:00",
+      "updated_utc": "2026-12-14T15:07:47+00:00"
     },
     {
       "id": "ticket-71",
