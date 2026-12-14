@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T14:33:04+00:00",
+  "updated_utc": "2026-12-14T14:34:52+00:00",
   "wagers": [
     {
       "id": "ticket-59",
@@ -304,6 +304,36 @@
       "legs": [],
       "recorded_utc": "2026-12-14T01:52:40+00:00",
       "updated_utc": "2026-12-14T01:52:40+00:00"
+    },
+    {
+      "id": "ticket-63",
+      "issue_number": 63,
+      "date": "2026-12-11",
+      "sport": "nhl",
+      "pick": "LA Kings First Period Tie No Bet",
+      "odds": -125,
+      "risk_units": 0.5,
+      "result": "PUSH",
+      "book": "DraftKIngs",
+      "matchup": "LA @ SJ",
+      "actual": "1-1",
+      "notes": "",
+      "bet_type": "game",
+      "teams": [
+        {
+          "code": "LAK",
+          "sport": "nhl"
+        },
+        {
+          "code": "SJS",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T14:34:52+00:00",
+      "updated_utc": "2026-12-14T14:34:52+00:00"
     },
     {
       "id": "ticket-60",
