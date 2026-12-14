@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T02:01:23+00:00",
+  "updated_utc": "2026-12-14T02:04:55+00:00",
   "wagers": [
     {
       "id": "ticket-52",
@@ -103,6 +103,36 @@
       "legs": [],
       "recorded_utc": "2026-12-13T21:39:44+00:00",
       "updated_utc": "2026-12-13T21:39:44+00:00"
+    },
+    {
+      "id": "ticket-54",
+      "issue_number": 54,
+      "date": "2026-12-12",
+      "sport": "nhl",
+      "pick": "Frank Nazur under .5 assists",
+      "odds": -175,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "Draftkings",
+      "matchup": "Utah vs Chicago",
+      "actual": "0",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "UTA",
+          "sport": "nhl"
+        },
+        {
+          "code": "CHI",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Frank Nazar",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T02:04:55+00:00",
+      "updated_utc": "2026-12-14T02:04:55+00:00"
     },
     {
       "id": "ticket-53",
