@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#071226">
   <title>The Hit List | Sports Edge Lab</title>
   <link rel="stylesheet" href="./hit-list.css?v=20261214">
-  <script type="module" src="./hit-list.mjs?v=20261214"></script>
+  <script type="module" src="./hit-list.mjs?v=20261214"></script><script type="module" src="./hit-list-results.mjs?v=20261214"></script>
 </head>
 <body class="hl-page">
   <main class="hl-main">
@@ -22,8 +22,8 @@
       <h1 class="hl-banner"><img src="./assets/hit-list-logo.webp" width="2172" height="724" alt="The Hit List — Targeted Prop Evaluations"></h1>
       <p class="hl-status" data-hl-status role="status">Loading targeted prop evaluations…</p>
       <p class="hl-note">Every submitted prop, including passes and rejected evaluations. Engine tiers and Syndicate research verdicts are shown separately.</p>
-      <ol class="hl-list" data-hl-rows aria-label="Targeted props in submission order"></ol>
-      <p class="hl-footer">Targeted research · Separate from the official daily card and The Boss’s Card.</p>
+      <div class="hl-results" data-hl-results aria-live="polite">Loading independent results…</div><ol class="hl-list" data-hl-rows aria-label="Targeted props in submission order"></ol>
+      <section id="hit-list-history" class="hl-history" data-hl-history aria-label="Hit List results history"></section><p class="hl-footer">Targeted research · Separate from the official daily card and The Boss’s Card.</p>
     </section>
   </main>
 </body>
