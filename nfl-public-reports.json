@@ -2902,6 +2902,338 @@
           "No final CLV, returns or settlement asserted. Actual comparisons use FanDuel as reference only."
         ]
       }
+    },
+    {
+      "date": "2026-12-14",
+      "report_date": "2026-12-14",
+      "research_only": true,
+      "season": 2026,
+      "nfl_week": 15,
+      "sniper": {
+        "week": "2026-12-14",
+        "season": 2026,
+        "nfl_week": 15,
+        "baseline": "monday",
+        "research_only": true,
+        "imported_at_utc": "2026-12-14T13:21:26Z",
+        "last_imported_at_utc": "2026-12-14T13:21:26Z",
+        "coverage": {
+          "engine_games": 16,
+          "published_monday_early": 1,
+          "researched_games": 1,
+          "unreviewed_games": 15,
+          "scope": "Published Monday EARLY qualifiers only; the other 15 games have not received individual research reviews."
+        },
+        "baseline_tracking": {
+          "monday": "PUBLISHED",
+          "tuesday": "SEPARATE; not populated by this research import"
+        },
+        "games": [
+          {
+            "game_id": "2026_15_DET_MIN",
+            "away_team": "DET",
+            "home_team": "MIN",
+            "matchup": "DET @ MIN",
+            "kickoff_utc": "2026-12-21T01:20:00Z",
+            "kickoff_et": "Sunday, December 20, 2026, 8:20 PM ET",
+            "side": "DET",
+            "line": 3.5,
+            "price": -110,
+            "book": "FanDuel",
+            "fanduel_line": 3.5,
+            "fanduel_price": -110,
+            "pinnacle_line": null,
+            "pinnacle_price": null,
+            "model_spread": -0.9697830326467312,
+            "model_lean_pts": 5.2,
+            "model_p": 0.6506970260491096,
+            "ev": 0.2422397770028457,
+            "tier": "EARLY",
+            "projected_score": null,
+            "classification": "RESEARCH",
+            "research_only": true,
+            "official_wager": false,
+            "research_verdict": "CAUTION",
+            "verdict": "CAUTION",
+            "research_status": "PARTIALLY VERIFIED",
+            "reason": "Detroit's tackle injuries create a credible reason for the engine to overrate its offense; Gibbs and Miller availability remain unresolved.",
+            "confidence": "Low confidence in the market movement forecast; injury dependent.",
+            "evaluation_type": "Independent SNIPER research on the published Monday EARLY qualifier; published engine numbers preserved.",
+            "action": "WAIT",
+            "monday_action": "WAIT",
+            "action_reason": "Wait for the Blake Miller knee update and Jahmyr Gibbs ankle progress; personnel uncertainty and possible further movement toward Minnesota support patience.",
+            "monday_action_reason": "Wait for the Blake Miller knee update and Jahmyr Gibbs ankle progress; personnel uncertainty and possible further movement toward Minnesota support patience.",
+            "expected_market_movement": "Slight lean away from the engine and toward Minnesota through Sunday unless Detroit receives favorable injury news. Research forecast, low confidence.",
+            "key_number_impact": "Detroit +3.5 is above the key number 3. The available comparison remains +3.5; no more-than-one-point deterioration since the Monday card was found.",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 15,
+            "qb": "Jared Goff @ Kirk Cousins",
+            "qb_flags": [],
+            "qb_check": {
+              "status": "NO_MISMATCH_FOUND",
+              "card_expected": "Jared Goff @ Kirk Cousins",
+              "research_expected": "Jared Goff @ Kirk Cousins",
+              "game_day_confirmed": false,
+              "note": "Expected starters match current team reporting; final Week 15 availability remains pending."
+            },
+            "public_review_line": 3.5,
+            "public_review_price": -110,
+            "public_review_at_utc": "2026-12-14T10:08:00Z",
+            "public_review_evidence_ref": "https://www.oddslive.bet/nfl/minnesota-vikings-vs-detroit-lions-2026-12-20",
+            "market_movement": 0,
+            "opener_line": 1.5,
+            "move_since_open": 2,
+            "current_fanduel_line": 3.5,
+            "current_fanduel_price": -110,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "market_status": "Available public comparison snapshot; no direct live sportsbook verification.",
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Public comparison agrees with Monday FanDuel +3.5 (-110); Pinnacle quote unavailable.",
+            "market_context": [
+              {
+                "text": "The published Monday FanDuel opener was Detroit +1.5; the Monday baseline and public comparison are +3.5, movement toward Minnesota.",
+                "evidence_ref": "https://github.com/SportsEdge9/sports-edge-lab/blob/main/data/sel/nfl/2026-12-14.json"
+              },
+              {
+                "text": "The public comparison quoted FanDuel Detroit +3.5 (-110), last updated December 14 at 5:08 AM ET.",
+                "evidence_ref": "https://www.oddslive.bet/nfl/minnesota-vikings-vs-detroit-lions-2026-12-20"
+              }
+            ],
+            "research_findings": [
+              {
+                "topic": "Offensive line",
+                "effect": "CAUTION",
+                "finding": "Sewell was already unavailable; starting right tackle Blake Miller left Sunday's game with a knee injury and did not return. Protection against Minnesota pressure is the main matchup concern.",
+                "sources": [
+                  "https://www.detroitlions.com/news/recap-lions-vs-titans-goff-williams-wonnum",
+                  "https://www.vikings.com/news/nfl-expert-picks-patriots-rematch-kirk-cousins-week-14"
+                ]
+              },
+              {
+                "topic": "Running backs",
+                "effect": "CAUTION",
+                "finding": "Gibbs missed Sunday with his ankle injury; Sione Vaki also left injured. Minnesota availability needs clarification.",
+                "sources": [
+                  "https://www.detroitlions.com/news/recap-lions-vs-titans-goff-williams-wonnum"
+                ]
+              },
+              {
+                "topic": "Rest",
+                "effect": "CAUTION",
+                "finding": "Minnesota played Thursday and Detroit played Sunday, giving Minnesota three additional recovery days.",
+                "sources": [
+                  "https://www.vikings.com/news/inactives-patriots-week-14-2026",
+                  "https://www.detroitlions.com/news/recap-lions-vs-titans-goff-williams-wonnum"
+                ]
+              },
+              {
+                "topic": "Backup tackle performance",
+                "effect": "SUPPORT",
+                "finding": "Detroit's team report says the replacement tackles allowed no sacks Sunday.",
+                "sources": [
+                  "https://www.detroitlions.com/news/notebook-lions-looking-forward-final-stretch-of-the-season-borom-cochran-goff"
+                ]
+              },
+              {
+                "topic": "Minnesota pass rush",
+                "effect": "SUPPORT",
+                "finding": "Minnesota lost Andrew Van Ginkel to injured reserve, reducing the pass rush personnel available against Detroit.",
+                "sources": [
+                  "https://www.vikings.com/news/andrew-van-ginkel-outside-linebacker-injured-reserve-2026-nfl-season"
+                ]
+              },
+              {
+                "topic": "Weather and travel",
+                "effect": "NEUTRAL",
+                "finding": "The engine lists an indoor venue. Detroit travels to Minnesota; no outdoor wind or rain angle identified.",
+                "sources": [
+                  "https://github.com/SportsEdge9/sports-edge-lab/blob/main/data/sel/nfl/2026-12-14.json"
+                ]
+              },
+              {
+                "topic": "Quarterbacks",
+                "effect": "NO_MISMATCH_FOUND",
+                "finding": "Jared Goff versus Kirk Cousins matches current team reporting; final Week 15 availability remains pending.",
+                "sources": [
+                  "https://www.detroitlions.com/news/recap-lions-vs-titans-goff-williams-wonnum",
+                  "https://www.vikings.com/news/inactives-patriots-week-14-2026"
+                ]
+              }
+            ],
+            "next_review_conditions": [
+              "Blake Miller knee update",
+              "Jahmyr Gibbs ankle progress",
+              "Any starting quarterback change",
+              "FanDuel line movement relative to Monday +3.5"
+            ],
+            "pass_rule": "If the available Detroit spread is more than 1 point worse than the Monday +3.5 card number, PASS.",
+            "independent_engine_agreement": {
+              "SCOUT": null,
+              "CHET3": null,
+              "VEGAS_BREAKER": null,
+              "note": "Separate Week 15 outputs were not present in the retrieved published data."
+            },
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-13",
+              "source_url": "https://github.com/SportsEdge9/sports-edge-lab/blob/main/data/sel/nfl/2026-12-14.json",
+              "source_blob_sha": "6689f04fa2e8e640b99334b663892dd0997cac2f",
+              "baseline": "monday",
+              "run_at": "2026-12-14T13:01:41+00:00",
+              "pick": {
+                "game_id": "2026_15_DET_MIN",
+                "game": "DET @ MIN",
+                "kickoff": "2026-12-21T01:20",
+                "market_margin_at_pick": 4.2299999999886495,
+                "market_total_at_pick": 47.01499999999214,
+                "fair_margin": -0.9697830326467312,
+                "fair_total": 43.574741822475886,
+                "market": "spread",
+                "side": "away",
+                "team": "DET",
+                "line": 3.5,
+                "price": -110,
+                "book": "fanduel",
+                "tier": "EARLY",
+                "ev": 0.2422397770028457,
+                "model_p": 0.6506970260491096,
+                "market_p": null,
+                "model_lean_pts": 5.2
+              },
+              "fair": {
+                "game_id": "2026_15_DET_MIN",
+                "game": "DET @ MIN",
+                "home": "MIN",
+                "away": "DET",
+                "kickoff": "2026-12-21T01:20",
+                "fair_margin": -0.97,
+                "fair_total": 43.6,
+                "market_margin": 4.23,
+                "market_total": 47,
+                "total_line": 46.5,
+                "spread_line": -3.5,
+                "gap": -5.2,
+                "p_home_win": 0.466,
+                "qb": "Jared Goff @ Kirk Cousins",
+                "qb_flags": [],
+                "qb_values": "Jared Goff +0.091 | Kirk Cousins +0.024",
+                "wind": null,
+                "dome": true
+              },
+              "market_lines": {
+                "game_id": "2026_15_DET_MIN",
+                "kickoff": "2026-12-21T01:20",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -185,
+                      "line": null,
+                      "open_odds": 105,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -194,
+                      "line": null,
+                      "open_odds": -130,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 155,
+                      "line": null,
+                      "open_odds": -125,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 162,
+                      "line": null,
+                      "open_odds": 110,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -105,
+                      "line": 46.5,
+                      "open_odds": -110,
+                      "open_line": 46.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": 46.5,
+                      "open_odds": -120,
+                      "open_line": 45.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -114,
+                      "line": 46.5,
+                      "open_odds": -110,
+                      "open_line": 46.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": 46.5,
+                      "open_odds": 100,
+                      "open_line": 45.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -108,
+                      "line": -3.5,
+                      "open_odds": -110,
+                      "open_line": 1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": -3.5,
+                      "open_odds": -115,
+                      "open_line": -1.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -111,
+                      "line": 3.5,
+                      "open_odds": -110,
+                      "open_line": -1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": 3.5,
+                      "open_odds": -105,
+                      "open_line": 1.5
+                    }
+                  ]
+                }
+              }
+            },
+            "settlement": null,
+            "settlement_verified": false,
+            "closing_line": null,
+            "closing_price": null,
+            "clv": null,
+            "imported_at_utc": "2026-12-14T13:21:26Z"
+          }
+        ]
+      }
     }
   ]
 }
