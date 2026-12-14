@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T02:04:55+00:00",
+  "updated_utc": "2026-12-14T02:07:38+00:00",
   "wagers": [
     {
       "id": "ticket-52",
@@ -103,6 +103,36 @@
       "legs": [],
       "recorded_utc": "2026-12-13T21:39:44+00:00",
       "updated_utc": "2026-12-13T21:39:44+00:00"
+    },
+    {
+      "id": "ticket-55",
+      "issue_number": 55,
+      "date": "2026-12-12",
+      "sport": "nhl",
+      "pick": "Lehkonen over 2.5 shots",
+      "odds": -225,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "Draft Kings",
+      "matchup": "Washington vs Seattle",
+      "actual": "3",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "WSH",
+          "sport": "nhl"
+        },
+        {
+          "code": "SEA",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Arturri Lehkonen",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T02:07:38+00:00",
+      "updated_utc": "2026-12-14T02:07:38+00:00"
     },
     {
       "id": "ticket-54",
