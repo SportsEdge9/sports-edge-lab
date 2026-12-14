@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T14:28:25+00:00",
+  "updated_utc": "2026-12-14T14:30:59+00:00",
   "wagers": [
     {
       "id": "ticket-59",
@@ -334,6 +334,36 @@
       "legs": [],
       "recorded_utc": "2026-12-14T14:28:25+00:00",
       "updated_utc": "2026-12-14T14:28:25+00:00"
+    },
+    {
+      "id": "ticket-61",
+      "issue_number": 61,
+      "date": "2026-12-10",
+      "sport": "nhl",
+      "pick": "Brandon Montour under 2.5 SOG",
+      "odds": -155,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "",
+      "matchup": "WAS @ SEA",
+      "actual": "1 Shot",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "WAS",
+          "sport": "nhl"
+        },
+        {
+          "code": "SEA",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Brandon Montour",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T14:30:59+00:00",
+      "updated_utc": "2026-12-14T14:30:59+00:00"
     }
   ]
 }
