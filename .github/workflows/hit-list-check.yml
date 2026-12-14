@@ -1,0 +1,38 @@
+name: The Hit List checks
+on:
+  pull_request:
+    paths:
+      - 'hit-list.*'
+      - 'assets/hit-list-logo.webp'
+      - 'homepage-v14.html'
+      - 'prop-finder.html'
+      - 'scripts/*hit_list*'
+      - 'data/sel/targeted-props/**'
+      - '.github/workflows/hit-list-*.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the read-only importer
+        run: python -m unittest discover -s scripts -p test_hit_list_import.py -v
+      - name: Install browser checks
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Check both pages and mobile layouts
+        run: python scripts/check_hit_list_browser.py --output /tmp/hit-list-preview
+      - name: Retain layout previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hit-list-layouts
+          path: /tmp/hit-list-preview/
+          if-no-files-found: ignore

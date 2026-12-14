@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "sport": "NHL",
+  "date": "2026-12-14",
+  "engine": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated)",
+  "official_daily_card": false,
+  "grading": "excluded; independent targeted research",
+  "engine_source_sha256": {
+    "engines/prop_machine/propmachine/__init__.py": "86454712670a98caea6423d066720d5f7e67735ee541a9312a286a0654d0dcd0",
+    "engines/prop_machine/propmachine/config.py": "0e89e16f2c174a1e24fc92a65fc482cac36ad55db33ab5bfd04c44dfee933ab7",
+    "engines/prop_machine/propmachine/core.py": "b0807b3686be9ad2b266cbe130b62b572ed88befa19d55d76daa5673d4a48931",
+    "engines/prop_machine/propmachine/grade.py": "c8609ce459feaf66958e558bb8e209f240a330e1eb80faab469ab6f54ff53a9d",
+    "engines/prop_machine/propmachine/nfl.py": "5fd5c77347b3f0fa7a9c813a09fea4df121e682dd8494b8713adc60730ce895e",
+    "engines/prop_machine/propmachine/nhl.py": "bed011bc29e34ec83f8bcdff1e7c3f602b9961e10ac068ba5ff1334a0b855e51",
+    "engines/prop_machine/propmachine/runner.py": "b26d64cb5067d6acb1e092d9bb71faf91cf983e11349a45b4398e9d32a73f7e7",
+    "engines/prop_machine/backtest/locked_nfl.json": "da7cbe5f090a750b65e869fc10e35ee3da5537e08823fde8543f0de4b7da82bd",
+    "engines/prop_machine/backtest/locked_nhl.json": "1ba1c9f37046b2eabfc8a6978be11664192b93e595fe1239b91f127d1cf2dec8"
+  },
+  "slate_sha256": "5f339979d2f2ec6d826427b889531eef3fa6d028edb70f4d866f58554aed7c2b",
+  "data_through": "2026-12-13",
+  "odds_source": "SportsGameOdds (DK/FD)",
+  "probability_basis": "requested side, conditional on no push; EV refunds pushes",
+  "calibration_basis": "calibrated_probability includes the original full-slate centering; final_probability also blends the market",
+  "quote_basis": "submitted quote plus real same-line slate quotes; two-sided consensus preferred by the native engine",
+  "selections_requested": 8,
+  "selections_evaluated": 8,
+  "parity": {
+    "status": "PASS",
+    "native_rows_compared": 377,
+    "published_rows_compared": 377,
+    "centering": {
+      "sog": {
+        "gap_logit": -0.127,
+        "n": 69,
+        "shift": 0.127
+      },
+      "points": {
+        "gap_logit": -0.199,
+        "n": 69,
+        "shift": 0.199
+      },
+      "goals": {
+        "gap_logit": -0.078,
+        "n": 170,
+        "shift": 0.078
+      },
+      "assists": {
+        "gap_logit": -0.231,
+        "n": 69,
+        "shift": 0.231
+      }
+    },
+    "failures": []
+  },
+  "results": [
+    {
+      "selection_number": 1,
+      "requested": {
+        "player": "Evan Bouchard",
+        "market": "assists",
+        "side": "over",
+        "threshold": 0.5,
+        "sportsbook": "fanduel",
+        "odds": -135
+      },
+      "status": "EVALUATED",
+      "projection": 0.74,
+      "raw_probability": 0.5219,
+      "calibration_only_probability": 0.5219,
+      "calibrated_probability": 0.5789,
+      "market_probability": 0.574,
+      "break_even_probability": 0.5745,
+      "final_probability": 0.5758,
+      "push_probability": 0.0,
+      "fair_odds": -136,
+      "ev": 0.0023,
+      "edge_points": 0.0013,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "votes split 2/3",
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified",
+        "submitted price -135; slate quote was -162"
+      ],
+      "engine_evaluation": {
+        "player": "E. Bouchard",
+        "team": "EDM",
+        "market": "assists",
+        "line": 0.5,
+        "side": "over",
+        "best_book": "fanduel",
+        "best_price": -135,
+        "model_p": 0.5789,
+        "market_fair_p": 0.574,
+        "final_p": 0.5758,
+        "push_p": 0.0,
+        "ev": 0.0023,
+        "edge_pts": 0.0013,
+        "projection": 0.74,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "votes split 2/3",
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -136,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.5789,
+          "1": 0.3134,
+          "1.5": 0.2089,
+          "2": 0.0591,
+          "2.5": 0.0514,
+          "3": 0.0099,
+          "3.5": 0.0096
+        }
+      },
+      "player_id": "8480803",
+      "engine_player": "E. Bouchard",
+      "team": "EDM",
+      "game_id": "2026020533",
+      "commence_time": "2026-12-15T00:30:00Z"
+    },
+    {
+      "selection_number": 2,
+      "requested": {
+        "player": "Thomas Chabot",
+        "market": "sog",
+        "side": "under",
+        "threshold": 1.5,
+        "sportsbook": "fanduel",
+        "odds": 100
+      },
+      "status": "EVALUATED",
+      "projection": 1.0,
+      "raw_probability": 0.5706,
+      "calibration_only_probability": 0.5721,
+      "calibrated_probability": 0.5407,
+      "market_probability": 0.4724,
+      "break_even_probability": 0.5,
+      "final_probability": 0.4963,
+      "push_probability": 0.0,
+      "fair_odds": 101,
+      "ev": -0.0073,
+      "edge_points": -0.0037,
+      "tier": "PASS",
+      "votes": {
+        "blend": "under",
+        "season": "under",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "T. Chabot",
+        "team": "OTT",
+        "market": "sog",
+        "line": 1.5,
+        "side": "under",
+        "best_book": "fanduel",
+        "best_price": 100,
+        "model_p": 0.5407,
+        "market_fair_p": 0.4724,
+        "final_p": 0.4963,
+        "push_p": 0.0,
+        "ev": -0.0073,
+        "edge_pts": -0.0037,
+        "projection": 1.0,
+        "votes": {
+          "blend": "under",
+          "season": "under",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": 101,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.7523,
+          "1": 0.6484,
+          "1.5": 0.4593,
+          "2": 0.2895,
+          "2.5": 0.237,
+          "3": 0.1083,
+          "3.5": 0.1026,
+          "4": 0.0409,
+          "4.5": 0.0424
+        }
+      },
+      "player_id": "8478469",
+      "engine_player": "T. Chabot",
+      "team": "OTT",
+      "game_id": "2026020531",
+      "commence_time": "2026-12-14T19:00:00Z"
+    },
+    {
+      "selection_number": 3,
+      "requested": {
+        "player": "Seth Jones",
+        "market": "points",
+        "side": "over",
+        "threshold": 0.5,
+        "sportsbook": "fanduel",
+        "odds": -105
+      },
+      "status": "EVALUATED",
+      "projection": 0.64,
+      "raw_probability": 0.4713,
+      "calibration_only_probability": 0.522,
+      "calibrated_probability": 0.5712,
+      "market_probability": 0.5224,
+      "break_even_probability": 0.5122,
+      "final_probability": 0.5395,
+      "push_probability": 0.0,
+      "fair_odds": -117,
+      "ev": 0.0533,
+      "edge_points": 0.0273,
+      "tier": "LEAN",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "votes split 2/3",
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "S. Jones",
+        "team": "FLA",
+        "market": "points",
+        "line": 0.5,
+        "side": "over",
+        "best_book": "fanduel",
+        "best_price": -105,
+        "model_p": 0.5712,
+        "market_fair_p": 0.5224,
+        "final_p": 0.5395,
+        "push_p": 0.0,
+        "ev": 0.0533,
+        "edge_pts": 0.0273,
+        "projection": 0.64,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "under"
+        },
+        "tier": "LEAN",
+        "cautions": [
+          "votes split 2/3",
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -117,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.5712,
+          "1": 0.2159,
+          "1.5": 0.1289,
+          "2": 0.0197,
+          "2.5": 0.0171,
+          "3": 0.0016,
+          "3.5": 0.0015
+        }
+      },
+      "player_id": "8477495",
+      "engine_player": "S. Jones",
+      "team": "FLA",
+      "game_id": "2026020532",
+      "commence_time": "2026-12-15T00:00:00Z"
+    },
+    {
+      "selection_number": 4,
+      "requested": {
+        "player": "Jack Quinn",
+        "market": "sog",
+        "side": "over",
+        "threshold": 2.5,
+        "sportsbook": "fanduel",
+        "odds": 110
+      },
+      "status": "EVALUATED",
+      "projection": 2.0,
+      "raw_probability": 0.4202,
+      "calibration_only_probability": 0.4431,
+      "calibrated_probability": 0.4746,
+      "market_probability": 0.4568,
+      "break_even_probability": 0.4762,
+      "final_probability": 0.463,
+      "push_probability": 0.0,
+      "fair_odds": 116,
+      "ev": -0.0277,
+      "edge_points": -0.0132,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "J. Quinn",
+        "team": "BUF",
+        "market": "sog",
+        "line": 2.5,
+        "side": "over",
+        "best_book": "fanduel",
+        "best_price": 110,
+        "model_p": 0.4746,
+        "market_fair_p": 0.4568,
+        "final_p": 0.463,
+        "push_p": 0.0,
+        "ev": -0.0277,
+        "edge_pts": -0.0132,
+        "projection": 2.0,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": 116,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.8857,
+          "1": 0.8603,
+          "1.5": 0.6776,
+          "2": 0.5892,
+          "2.5": 0.4746,
+          "3": 0.3511,
+          "3.5": 0.3072,
+          "4": 0.186,
+          "4.5": 0.1763,
+          "5": 0.0845,
+          "5.5": 0.0789
+        }
+      },
+      "player_id": "8482097",
+      "engine_player": "J. Quinn",
+      "team": "BUF",
+      "game_id": "2026020531",
+      "commence_time": "2026-12-14T19:00:00Z"
+    },
+    {
+      "selection_number": 5,
+      "requested": {
+        "player": "Jiri Kulich",
+        "market": "sog",
+        "side": "over",
+        "threshold": 1.5,
+        "sportsbook": "fanduel",
+        "odds": -125
+      },
+      "status": "EVALUATED",
+      "projection": 1.0,
+      "raw_probability": 0.495,
+      "calibration_only_probability": 0.4777,
+      "calibrated_probability": 0.5094,
+      "market_probability": 0.5097,
+      "break_even_probability": 0.5556,
+      "final_probability": 0.5096,
+      "push_probability": 0.0,
+      "fair_odds": -104,
+      "ev": -0.0827,
+      "edge_points": -0.046,
+      "tier": "PASS",
+      "votes": {
+        "blend": "under",
+        "season": "under",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "one-sided market; fair price estimated",
+        "votes split 1/3",
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "J. Kulich",
+        "team": "BUF",
+        "market": "sog",
+        "line": 1.5,
+        "side": "over",
+        "best_book": "fanduel",
+        "best_price": -125,
+        "model_p": 0.5094,
+        "market_fair_p": 0.5097,
+        "final_p": 0.5096,
+        "push_p": 0.0,
+        "ev": -0.0827,
+        "edge_pts": -0.046,
+        "projection": 1.0,
+        "votes": {
+          "blend": "under",
+          "season": "under",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "one-sided market; fair price estimated",
+          "votes split 1/3",
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -104,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.7869,
+          "1": 0.71,
+          "1.5": 0.5094,
+          "2": 0.352,
+          "2.5": 0.2801,
+          "3": 0.1511,
+          "3.5": 0.1401,
+          "4": 0.0628,
+          "4.5": 0.0637
+        }
+      },
+      "player_id": "8483468",
+      "engine_player": "J. Kulich",
+      "team": "BUF",
+      "game_id": "2026020531",
+      "commence_time": "2026-12-14T19:00:00Z"
+    },
+    {
+      "selection_number": 6,
+      "requested": {
+        "player": "Ivar Stenberg",
+        "market": "points",
+        "side": "over",
+        "threshold": 0.5,
+        "sportsbook": "fanduel",
+        "odds": -160
+      },
+      "status": "EVALUATED",
+      "projection": 0.93,
+      "raw_probability": 0.6011,
+      "calibration_only_probability": 0.645,
+      "calibrated_probability": 0.6891,
+      "market_probability": 0.6045,
+      "break_even_probability": 0.6154,
+      "final_probability": 0.6341,
+      "push_probability": 0.0,
+      "fair_odds": -173,
+      "ev": 0.0304,
+      "edge_points": 0.0187,
+      "tier": "LEAN",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified",
+        "submitted price -160; slate quote was -188"
+      ],
+      "engine_evaluation": {
+        "player": "I. Stenberg",
+        "team": "SJS",
+        "market": "points",
+        "line": 0.5,
+        "side": "over",
+        "best_book": "fanduel",
+        "best_price": -160,
+        "model_p": 0.6891,
+        "market_fair_p": 0.6045,
+        "final_p": 0.6341,
+        "push_p": 0.0,
+        "ev": 0.0304,
+        "edge_pts": 0.0187,
+        "projection": 0.93,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "over"
+        },
+        "tier": "LEAN",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -173,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.6891,
+          "1": 0.4092,
+          "1.5": 0.2347,
+          "2": 0.0628,
+          "2.5": 0.0495,
+          "3": 0.0083,
+          "3.5": 0.0077
+        }
+      },
+      "player_id": "8486103",
+      "engine_player": "I. Stenberg",
+      "team": "SJS",
+      "game_id": "2026020535",
+      "commence_time": "2026-12-15T03:00:00Z"
+    },
+    {
+      "selection_number": 7,
+      "requested": {
+        "player": "Matvei Michkov",
+        "market": "points",
+        "side": "over",
+        "threshold": 0.5,
+        "sportsbook": "fanduel",
+        "odds": 100
+      },
+      "status": "EVALUATED",
+      "projection": 0.57,
+      "raw_probability": 0.4335,
+      "calibration_only_probability": 0.4359,
+      "calibrated_probability": 0.4853,
+      "market_probability": 0.4587,
+      "break_even_probability": 0.5,
+      "final_probability": 0.468,
+      "push_probability": 0.0,
+      "fair_odds": 114,
+      "ev": -0.064,
+      "edge_points": -0.032,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "one-sided market; fair price estimated",
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "M. Michkov",
+        "team": "PHI",
+        "market": "points",
+        "line": 0.5,
+        "side": "over",
+        "best_book": "fanduel",
+        "best_price": 100,
+        "model_p": 0.4853,
+        "market_fair_p": 0.4587,
+        "final_p": 0.468,
+        "push_p": 0.0,
+        "ev": -0.064,
+        "edge_pts": -0.032,
+        "projection": 0.57,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "one-sided market; fair price estimated",
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": 114,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.4853,
+          "1": 0.1492,
+          "1.5": 0.0908,
+          "2": 0.0116,
+          "2.5": 0.0103,
+          "3": 0.0005,
+          "3.5": 0.0005
+        }
+      },
+      "player_id": "8484387",
+      "engine_player": "M. Michkov",
+      "team": "PHI",
+      "game_id": "2026020532",
+      "commence_time": "2026-12-15T00:00:00Z"
+    },
+    {
+      "selection_number": 8,
+      "requested": {
+        "player": "Martin Necas",
+        "market": "sog",
+        "side": "over",
+        "threshold": 2.5,
+        "sportsbook": "fanduel",
+        "odds": 115
+      },
+      "status": "EVALUATED",
+      "projection": 2.0,
+      "raw_probability": 0.4085,
+      "calibration_only_probability": 0.4305,
+      "calibrated_probability": 0.4618,
+      "market_probability": 0.4357,
+      "break_even_probability": 0.4651,
+      "final_probability": 0.4448,
+      "push_probability": 0.0,
+      "fair_odds": 125,
+      "ev": -0.0436,
+      "edge_points": -0.0203,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified",
+        "submitted price +115; slate quote was +126"
+      ],
+      "engine_evaluation": {
+        "player": "M. Necas",
+        "team": "COL",
+        "market": "sog",
+        "line": 2.5,
+        "side": "over",
+        "best_book": "fanduel",
+        "best_price": 115,
+        "model_p": 0.4618,
+        "market_fair_p": 0.4357,
+        "final_p": 0.4448,
+        "push_p": 0.0,
+        "ev": -0.0436,
+        "edge_pts": -0.0203,
+        "projection": 2.0,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": 125,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.8715,
+          "1": 0.8437,
+          "1.5": 0.668,
+          "2": 0.575,
+          "2.5": 0.4618,
+          "3": 0.3377,
+          "3.5": 0.2967,
+          "4": 0.1813,
+          "4.5": 0.1731,
+          "5": 0.084,
+          "5.5": 0.0786
+        }
+      },
+      "player_id": "8480039",
+      "engine_player": "M. Necas",
+      "team": "COL",
+      "game_id": "2026020534",
+      "commence_time": "2026-12-15T02:00:00Z"
+    }
+  ],
+  "input_source": "out/2026-12-14/slate.json",
+  "run_id": "49347118832-1",
+  "source_commit": "5276a908e5071ff72f65be03e3bd5bfb09599ec6",
+  "run_url": "https://github.com/SportsEdge9/sel-daily/actions/runs/49347118832"
+}
