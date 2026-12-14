@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T15:03:19+00:00",
+  "updated_utc": "2026-12-14T15:04:45+00:00",
   "wagers": [
     {
       "id": "ticket-64",
@@ -599,6 +599,36 @@
       "legs": [],
       "recorded_utc": "2026-12-14T15:00:05+00:00",
       "updated_utc": "2026-12-14T15:00:05+00:00"
+    },
+    {
+      "id": "ticket-71",
+      "issue_number": 71,
+      "date": "2026-12-06",
+      "sport": "nhl",
+      "pick": "Brandon Montour 1+ Points",
+      "odds": 128,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "",
+      "matchup": "BUF @ SEA",
+      "actual": "1 point",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "BUF",
+          "sport": "nhl"
+        },
+        {
+          "code": "SEA",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Brandon Mountour",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T15:04:45+00:00",
+      "updated_utc": "2026-12-14T15:04:45+00:00"
     },
     {
       "id": "ticket-70",
