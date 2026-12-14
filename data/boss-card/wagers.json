@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T14:26:14+00:00",
+  "updated_utc": "2026-12-14T14:28:25+00:00",
   "wagers": [
     {
       "id": "ticket-59",
@@ -304,6 +304,36 @@
       "legs": [],
       "recorded_utc": "2026-12-14T01:52:40+00:00",
       "updated_utc": "2026-12-14T01:52:40+00:00"
+    },
+    {
+      "id": "ticket-60",
+      "issue_number": 60,
+      "date": "2026-12-11",
+      "sport": "nhl",
+      "pick": "Matthew Schaefer under .5 assists",
+      "odds": -175,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "Draft Kings",
+      "matchup": "NYI @ CAR",
+      "actual": "0",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "NYI",
+          "sport": "nhl"
+        },
+        {
+          "code": "CAR",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Matthew Schaefer",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T14:28:25+00:00",
+      "updated_utc": "2026-12-14T14:28:25+00:00"
     }
   ]
 }
