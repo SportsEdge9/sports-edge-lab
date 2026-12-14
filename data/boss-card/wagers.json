@@ -1,7 +1,28 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T01:52:40+00:00",
+  "updated_utc": "2026-12-14T01:57:39+00:00",
   "wagers": [
+    {
+      "id": "ticket-52",
+      "issue_number": 52,
+      "date": "2026-12-13",
+      "sport": "nfl",
+      "pick": "Irving under 3.5 receptions",
+      "odds": -128,
+      "risk_units": 0.5,
+      "result": "LOSS",
+      "book": "Draftkings",
+      "matchup": "",
+      "actual": "5 receptions",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [],
+      "player": "Bucky Irving",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T01:57:39+00:00",
+      "updated_utc": "2026-12-14T01:57:39+00:00"
+    },
     {
       "id": "ticket-50",
       "issue_number": 50,
