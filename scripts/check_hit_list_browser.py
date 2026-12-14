@@ -129,6 +129,35 @@ def main():
             }""", {"result": feed["results"][0], "writeup": json.loads((ROOT / "data/sel/nhl/writeups/latest.json").read_text()), "date": feed["date"]})
             assert all(checks), checks
 
+            # Grading displays original quotes and supplied results without changing projections.
+            graded = json.loads((ROOT / "data/sel/hit-list/ledger.json").read_text())
+            jones = next(r for r in graded["records"] if r["research"]["evaluation"]["requested"]["player"] == "Seth Jones")
+            for field in ["settlement", "hit_list_settlement"]:
+                jones[field].update(outcome="WIN", actual=1, reason="Isolated browser fixture: official final statistic", source="https://api-web.nhle.com/v1/gamecenter/2026020532/boxscore")
+            for cohort in ["research", "hit_list"]:
+                jones["returns"][cohort] = {"units": .9524, "risk_units": 1}
+            graded["summary"]["hit_list"].update(record="1-0-0", units=.9524, roi=.9524)
+            page.route("**/data/sel/hit-list/ledger.json*", lambda route: route.fulfill(json=graded))
+            page.goto(base + "/hit-list.html?v=grading-check")
+            page.locator(".hl-item[data-selection-number='3'] .hl-grade-win").wait_for()
+            assert "1-0-0" in page.locator("[data-hl-results]").inner_text()
+            assert "+0.95u" in page.locator("[data-hl-results]").inner_text()
+            assert "95.24%" in page.locator("[data-hl-results]").inner_text()
+            graded_item = page.locator(".hl-item[data-selection-number='3']")
+            assert "Original graded quote: -105 fanduel" in graded_item.locator(".hl-settlement").text_content()
+            assert "Actual: 1" in graded_item.locator(".hl-settlement").text_content()
+            assert graded_item.locator(".hl-summary-metric strong").all_text_contents() == ["0.64", "53.95%", "+5.33%"]
+            assert page.locator("#hit-list-history .hl-history-group").count() == 2
+            assert page.locator("#hit-list-history .hl-history-group").nth(1).locator("tbody tr").count() == 8
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Grading history overflows mobile"
+            page.locator("#sel-hit-list").screenshot(path=str(args.output / "mobile-hit-list-grading.png"))
+
+            page.unroute("**/data/sel/hit-list/ledger.json*")
+            page.route("**/data/sel/hit-list/ledger.json*", lambda route: route.fulfill(status=503, body="unavailable"))
+            page.goto(base + "/hit-list.html?v=grading-outage-check")
+            page.get_by_text("Results are not available yet. Prop evaluations remain unchanged.").wait_for()
+            assert page.locator(".hl-item").count() == 9
+
             fixture["date"] = "2025-01-01"
             page.goto(base + "/hit-list.html?v=older-slate-check")
             page.locator(".hl-item").nth(8).wait_for()
