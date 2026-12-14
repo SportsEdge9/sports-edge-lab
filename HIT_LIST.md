@@ -1,8 +1,8 @@
 # The Hit List
 
-The homepage displays every requested targeted prop in a numbered Prop Finder style list directly below Prop Finder. `hit-list.html` opens the same list by itself; Prop Finder's navigation menu links to it. The new transparent logo is `assets/hit-list-logo.webp`.
+The homepage displays **Top 3** targeted props in a numbered Prop Finder style list directly below Prop Finder. Only published WAGER/LEAN evaluations qualify, ranked by native tier, then EV, then final probability. When fewer than three qualify, it shows the available selections without adding a PASS. `hit-list.html` is the **View all evaluations** page and retains every submitted request, including passes and rejections; Prop Finder's navigation menu also links to it. The new transparent logo is `assets/hit-list-logo.webp`.
 
-Each row retains its original submission number, player photo, team, exact requested side/threshold/price, native engine tier, projection, final probability and EV. Expand a row to see every probability stage, market probability, break-even, fair odds, push probability and original cautions. PASS and rejected evaluations stay visible. Display formatting never recalculates an engine result or promotes a tier.
+The homepage uses rank numbers 1–3; each expanded evaluation retains its original request number. View all keeps original submission order and numbers. Rows include player photos, team, exact requested side/threshold/price, native engine tier, projection, final probability and EV. Expand a row to see every probability stage, market probability, break-even, fair odds, push probability and original cautions. Display formatting never recalculates an engine result or promotes a tier.
 
 Matching Syndicate notes come from `data/sel/nhl/writeups/latest.json`. A note is displayed only when its slate, full player name, market, side and threshold match. Its original text and research verdict stay separate from the engine tier. Matchups come from the matching slate's existing game feed. No new personnel research is implied.
 

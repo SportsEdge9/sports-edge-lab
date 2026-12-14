@@ -74,14 +74,32 @@ def main():
             page.set_viewport_size({"width": 393, "height": 852})
             page.locator("#sel-hit-list").screenshot(path=str(args.output / "mobile-hit-list.png"))
 
-            # The homepage mounts the same full list immediately after Prop Finder.
+            # The homepage shows up to three qualifying props; PASS stays in View all.
             page.goto(base + "/homepage-v14.html?v=browser-check")
-            page.locator("#sel-hit-list .hl-item").nth(7).wait_for()
-            assert page.locator("#sel-hit-list .hl-item").count() == 8
+            page.locator("#sel-hit-list .hl-item").nth(1).wait_for()
+            assert page.locator("#sel-hit-list .hl-item").count() == 2
             assert page.locator("#sel-hit-list").evaluate("el => el.previousElementSibling.id") == "sel-prop-finder"
-            assert page.locator("#sel-hit-list .hl-number").all_text_contents() == [str(i) for i in range(1, 9)]
+            assert page.locator("#sel-hit-list .hl-number").all_text_contents() == ["1", "2"]
+            assert page.locator("#sel-hit-list .hl-item").evaluate_all("rows => rows.map(r => r.dataset.selectionNumber)") == ["3", "6"]
+            assert "TOP 3" in page.locator("#sel-hit-list [data-hl-status]").inner_text()
+            assert page.locator("#sel-hit-list .hl-badge-lean").count() == 2
+            assert "ENGINE PASS" not in page.locator("#sel-hit-list").inner_text()
             assert page.locator("#sel-hit-list").evaluate("el => el.scrollWidth <= el.clientWidth")
+            assert page.get_by_role("link", name="View all evaluations ›").get_attribute("href") == "./hit-list.html"
             page.locator("#sel-hit-list").screenshot(path=str(args.output / "homepage-hit-list.png"))
+
+            # A larger qualified slate is capped at three and preserves source identities.
+            capacity = copy.deepcopy(feed)
+            for i, result in enumerate(capacity["results"]):
+                result["tier"] = "LEAN"
+                result["ev"] = i / 100
+            page.evaluate("""async feed => {
+                const {render} = await import('./hit-list.mjs?v=20261214');
+                render(document.getElementById('sel-hit-list'),feed);
+            }""", capacity)
+            assert page.locator("#sel-hit-list .hl-item").count() == 3
+            assert page.locator("#sel-hit-list .hl-number").all_text_contents() == ["1", "2", "3"]
+            assert page.locator("#sel-hit-list .hl-item").evaluate_all("rows => rows.map(r => r.dataset.selectionNumber)") == ["8", "7", "6"]
 
             # Rejects remain numbered; null values stay unavailable and zeros stay zero.
             fixture = copy.deepcopy(feed)
@@ -126,7 +144,7 @@ def main():
             assert page.locator(".hl-item").count() == 0
             assert not errors, errors
             browser.close()
-        print("Hit List browser checks passed: eight original rows, native fields, separate research, numbering, rejects, keyboard access, mobile layout, source failures and both destinations.")
+        print("Hit List browser checks passed: all eight evaluations, Top 3 qualification/ranking/capacity, native fields, separate research, numbering, rejects, keyboard access, mobile layout, source failures and both destinations.")
     finally:
         server.shutdown()
         server.server_close()

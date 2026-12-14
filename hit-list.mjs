@@ -57,16 +57,17 @@ function gameText(result,card,date) {
   return matchup+(Number.isFinite(Date.parse(kickoff))?' · '+new Date(kickoff).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET':'');
 }
 
-function entry(result,index,feed,card,writeup) {
+function entry(result,index,feed,card,writeup,ranked=false) {
   const q=result.requested || {}, name=q.player || 'Requested selection '+(index+1);
   const selection=(q.side || '').toUpperCase()+' '+(finite(q.threshold)?q.threshold:'—')+' '+(markets[q.market] || q.market || 'Market unavailable');
   const tier=typeof result.tier==='string'?result.tier:(result.status || 'UNAVAILABLE');
   const research=researchFor(result,writeup,feed.date);
   const li=node('li',undefined,'hl-item'), details=node('details'), summary=node('summary',undefined,'hl-row');
   const selectionNumber=Number.isInteger(result.selection_number)?result.selection_number:index+1;
-  li.value=selectionNumber; li.dataset.selectionNumber=String(selectionNumber);
+  const displayNumber=ranked?index+1:selectionNumber;
+  li.value=displayNumber; li.dataset.selectionNumber=String(selectionNumber);
   summary.setAttribute('aria-label',name+' '+selection+'; engine '+tier+'; expand evaluation');
-  summary.append(node('span',String(selectionNumber),'hl-number'),photo(result,feed.date));
+  summary.append(node('span',String(displayNumber),'hl-number'),photo(result,feed.date));
   const info=node('span',undefined,'hl-info'), player=node('span',undefined,'hl-player');
   if(/^[A-Z]{2,3}$/.test(result.team || '')) {
     const logo=node('img',undefined,'hl-team-logo'); logo.src='https://assets.nhle.com/logos/nhl/svg/'+result.team+'_light.svg'; logo.alt=result.team+' logo'; logo.loading='lazy'; logo.addEventListener('error',()=>logo.remove(),{once:true}); player.append(logo);
@@ -80,7 +81,7 @@ function entry(result,index,feed,card,writeup) {
   const metrics=node('span',undefined,'hl-summary-metrics');
   metrics.append(metric('Projection',number(result.projection)),metric('Final probability',pct(result.final_probability)),metric('EV',signedPct(result.ev),finite(result.ev)?result.ev>=0?'hl-positive':'hl-negative':''),node('span','Expand evaluation','hl-toggle'));
   summary.append(metrics); details.append(summary);
-  const analysis=node('div',undefined,'hl-analysis'); analysis.append(node('h3','Targeted engine evaluation'));
+  const analysis=node('div',undefined,'hl-analysis'); analysis.append(node('h3','Targeted engine evaluation'),node('p','Original request #'+selectionNumber+' · '+feed.date));
   const fields=node('dl',undefined,'hl-fields');
   for(const [label,value] of [
     ['Projection',number(result.projection)],['Raw probability',pct(result.raw_probability)],
@@ -100,18 +101,29 @@ function entry(result,index,feed,card,writeup) {
   details.append(analysis); li.append(details); return li;
 }
 
+export function qualifiedResults(results) {
+  const tiers={WAGER:0,LEAN:1};
+  return results.filter(r=>r.status==='EVALUATED' && Object.hasOwn(tiers,r.tier)).sort((a,b)=>tiers[a.tier]-tiers[b.tier] || (finite(b.ev)?b.ev:-Infinity)-(finite(a.ev)?a.ev:-Infinity) || (finite(b.final_probability)?b.final_probability:-Infinity)-(finite(a.final_probability)?a.final_probability:-Infinity) || a.selection_number-b.selection_number);
+}
+
+function viewRows(root,feed) {
+  const limit=Number(root.dataset.hlLimit);
+  return limit>0?qualifiedResults(feed.results).slice(0,limit):feed.results;
+}
+
 function statusFor(root,feed) {
   const status=root.querySelector('[data-hl-status]');
-  const evaluated=feed.results.filter(r=>r.status==='EVALUATED').length;
-  status.replaceChildren(node('span',String(feed.date)+' · '+feed.results.length+' props · '+evaluated+' evaluated'),node('span',feed.results.length+' EVALUATIONS','hl-count'));
+  const limit=Number(root.dataset.hlLimit), shown=viewRows(root,feed), evaluated=feed.results.filter(r=>r.status==='EVALUATED').length;
+  status.replaceChildren(node('span',String(feed.date)+' · '+(limit>0?shown.length+' qualifying · '+feed.results.length+' evaluations':feed.results.length+' props · '+evaluated+' evaluated')),node('span',limit>0?'TOP '+limit:feed.results.length+' EVALUATIONS','hl-count'));
 }
 
 export function render(root,feed,card=null,writeup=null) {
   if(feed?.sport!=='NHL' || feed.official_daily_card!==false || !Array.isArray(feed.results))throw Error('Targeted feed unavailable');
   const rows=root.querySelector('[data-hl-rows]');
   statusFor(root,feed);
-  rows.replaceChildren(...feed.results.map((r,i)=>entry(r,i,feed,card,writeup)));
-  if(!feed.results.length)rows.append(node('li','No targeted evaluations have been published.','hl-empty'));
+  const shown=viewRows(root,feed), ranked=Number(root.dataset.hlLimit)>0;
+  rows.replaceChildren(...shown.map((r,i)=>entry(r,i,feed,card,writeup,ranked)));
+  if(!shown.length)rows.append(node('li',ranked?'No WAGER or LEAN evaluations are currently published.':'No targeted evaluations have been published.','hl-empty'));
   root.dataset.runId=feed.run_id || '';
 }
 
