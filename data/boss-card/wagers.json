@@ -1,7 +1,37 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T02:13:20+00:00",
+  "updated_utc": "2026-12-14T14:26:14+00:00",
   "wagers": [
+    {
+      "id": "ticket-59",
+      "issue_number": 59,
+      "date": "2026-12-13",
+      "sport": "nhl",
+      "pick": "Gage Gonclaves under .5 points",
+      "odds": -115,
+      "risk_units": 0.5,
+      "result": "LOSS",
+      "book": "Draft Kings",
+      "matchup": "TB @ STL",
+      "actual": "1",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "TBL",
+          "sport": "nhl"
+        },
+        {
+          "code": "STL",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Gage Gonclaves",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T14:26:14+00:00",
+      "updated_utc": "2026-12-14T14:26:14+00:00"
+    },
     {
       "id": "ticket-57",
       "issue_number": 57,
