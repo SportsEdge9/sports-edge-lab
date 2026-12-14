@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T00:11:49+00:00",
+  "updated_utc": "2026-12-14T01:52:40+00:00",
   "wagers": [
     {
       "id": "ticket-50",
@@ -82,6 +82,36 @@
       "legs": [],
       "recorded_utc": "2026-12-13T21:39:44+00:00",
       "updated_utc": "2026-12-13T21:39:44+00:00"
+    },
+    {
+      "id": "ticket-51",
+      "issue_number": 51,
+      "date": "2026-12-12",
+      "sport": "nhl",
+      "pick": "Redwings +1.5",
+      "odds": 165,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "Draftkings",
+      "matchup": "Florida @ Detroit",
+      "actual": "5-4",
+      "notes": "",
+      "bet_type": "game",
+      "teams": [
+        {
+          "code": "FLA",
+          "sport": "nhl"
+        },
+        {
+          "code": "DET",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T01:52:40+00:00",
+      "updated_utc": "2026-12-14T01:52:40+00:00"
     }
   ]
 }
