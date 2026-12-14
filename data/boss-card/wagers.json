@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T15:01:45+00:00",
+  "updated_utc": "2026-12-14T15:03:19+00:00",
   "wagers": [
     {
       "id": "ticket-64",
@@ -599,6 +599,36 @@
       "legs": [],
       "recorded_utc": "2026-12-14T15:00:05+00:00",
       "updated_utc": "2026-12-14T15:00:05+00:00"
+    },
+    {
+      "id": "ticket-70",
+      "issue_number": 70,
+      "date": "2026-12-06",
+      "sport": "nhl",
+      "pick": "Gabriel Vilardi",
+      "odds": 265,
+      "risk_units": 0.5,
+      "result": "LOSS",
+      "book": "FanDuel",
+      "matchup": "WIN @ ANA",
+      "actual": "2",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "WIN",
+          "sport": "nhl"
+        },
+        {
+          "code": "ANA",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Gabriel Vilardi",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T15:03:19+00:00",
+      "updated_utc": "2026-12-14T15:03:19+00:00"
     }
   ]
 }
