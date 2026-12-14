@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T15:04:45+00:00",
+  "updated_utc": "2026-12-14T15:06:26+00:00",
   "wagers": [
     {
       "id": "ticket-64",
@@ -659,6 +659,36 @@
       "legs": [],
       "recorded_utc": "2026-12-14T15:03:19+00:00",
       "updated_utc": "2026-12-14T15:03:19+00:00"
+    },
+    {
+      "id": "ticket-72",
+      "issue_number": 72,
+      "date": "2026-12-05",
+      "sport": "nhl",
+      "pick": "Tristan Luneau 1+ points",
+      "odds": 190,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "WIN @ ANA",
+      "actual": "1",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "WIN",
+          "sport": "nhl"
+        },
+        {
+          "code": "ANA",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Tristan Luneau",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T15:06:26+00:00",
+      "updated_utc": "2026-12-14T15:06:26+00:00"
     }
   ]
 }
