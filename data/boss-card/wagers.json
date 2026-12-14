@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T14:55:37+00:00",
+  "updated_utc": "2026-12-14T15:00:05+00:00",
   "wagers": [
     {
       "id": "ticket-64",
@@ -539,6 +539,36 @@
       "legs": [],
       "recorded_utc": "2026-12-14T14:30:59+00:00",
       "updated_utc": "2026-12-14T14:30:59+00:00"
+    },
+    {
+      "id": "ticket-68",
+      "issue_number": 68,
+      "date": "2026-12-09",
+      "sport": "nhl",
+      "pick": "Josh Hofer Over 26.5 Saves",
+      "odds": -120,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "COL @ STL",
+      "actual": "32",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "COL",
+          "sport": "nhl"
+        },
+        {
+          "code": "STL",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Josh Hofer",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T15:00:05+00:00",
+      "updated_utc": "2026-12-14T15:00:05+00:00"
     }
   ]
 }
