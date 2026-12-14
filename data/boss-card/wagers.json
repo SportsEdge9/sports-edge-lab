@@ -1,7 +1,37 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T14:34:52+00:00",
+  "updated_utc": "2026-12-14T14:36:48+00:00",
   "wagers": [
+    {
+      "id": "ticket-64",
+      "issue_number": 64,
+      "date": "2026-12-13",
+      "sport": "nhl",
+      "pick": "Anaheim Ducks +1.5",
+      "odds": -225,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "ANA @ TOR",
+      "actual": "4-3",
+      "notes": "Win Outright",
+      "bet_type": "game",
+      "teams": [
+        {
+          "code": "ANA",
+          "sport": "nhl"
+        },
+        {
+          "code": "TOR",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T14:36:48+00:00",
+      "updated_utc": "2026-12-14T14:36:48+00:00"
+    },
     {
       "id": "ticket-59",
       "issue_number": 59,
