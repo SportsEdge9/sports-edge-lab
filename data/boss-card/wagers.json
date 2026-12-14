@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T14:30:59+00:00",
+  "updated_utc": "2026-12-14T14:33:04+00:00",
   "wagers": [
     {
       "id": "ticket-59",
@@ -334,6 +334,36 @@
       "legs": [],
       "recorded_utc": "2026-12-14T14:28:25+00:00",
       "updated_utc": "2026-12-14T14:28:25+00:00"
+    },
+    {
+      "id": "ticket-62",
+      "issue_number": 62,
+      "date": "2026-12-10",
+      "sport": "nhl",
+      "pick": "Washington Capitals ML",
+      "odds": -192,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "Draft Kings",
+      "matchup": "WAS @ SEA",
+      "actual": "6-3",
+      "notes": "",
+      "bet_type": "game",
+      "teams": [
+        {
+          "code": "WAS",
+          "sport": "nhl"
+        },
+        {
+          "code": "SEA",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T14:33:04+00:00",
+      "updated_utc": "2026-12-14T14:33:04+00:00"
     },
     {
       "id": "ticket-61",
