@@ -1,7 +1,28 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-13T21:39:44+00:00",
+  "updated_utc": "2026-12-14T00:11:49+00:00",
   "wagers": [
+    {
+      "id": "ticket-50",
+      "issue_number": 50,
+      "date": "2026-12-13",
+      "sport": "nfl",
+      "pick": "Braelon Allen",
+      "odds": 175,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "Denver Broncos vs NY Jets",
+      "actual": "83 yards",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [],
+      "player": "Braelon Allen",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T00:11:49+00:00",
+      "updated_utc": "2026-12-14T00:11:49+00:00"
+    },
     {
       "id": "ticket-48",
       "issue_number": 48,
