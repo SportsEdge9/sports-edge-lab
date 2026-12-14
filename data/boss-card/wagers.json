@@ -1,7 +1,37 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T02:07:38+00:00",
+  "updated_utc": "2026-12-14T02:10:54+00:00",
   "wagers": [
+    {
+      "id": "ticket-56",
+      "issue_number": 56,
+      "date": "2026-12-13",
+      "sport": "nfl",
+      "pick": "Buffalo -2.5",
+      "odds": -117,
+      "risk_units": 1.0,
+      "result": "OPEN",
+      "book": "Draftkings",
+      "matchup": "Buffalo @ Green Bay",
+      "actual": "",
+      "notes": "",
+      "bet_type": "game",
+      "teams": [
+        {
+          "code": "BUF",
+          "sport": "nfl"
+        },
+        {
+          "code": "GB",
+          "sport": "nfl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T02:10:54+00:00",
+      "updated_utc": "2026-12-14T02:10:54+00:00"
+    },
     {
       "id": "ticket-52",
       "issue_number": 52,
