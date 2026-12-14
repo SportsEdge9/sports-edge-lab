@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T14:53:52+00:00",
+  "updated_utc": "2026-12-14T14:55:37+00:00",
   "wagers": [
     {
       "id": "ticket-64",
@@ -334,6 +334,36 @@
       "legs": [],
       "recorded_utc": "2026-12-14T01:52:40+00:00",
       "updated_utc": "2026-12-14T01:52:40+00:00"
+    },
+    {
+      "id": "ticket-66",
+      "issue_number": 66,
+      "date": "2026-12-11",
+      "sport": "nhl",
+      "pick": "CAR 1st Period Puckline .5",
+      "odds": -102,
+      "risk_units": 0.5,
+      "result": "LOSS",
+      "book": "FanDuel",
+      "matchup": "CAR @ BOS",
+      "actual": "1-1",
+      "notes": "",
+      "bet_type": "game",
+      "teams": [
+        {
+          "code": "CAR",
+          "sport": "nhl"
+        },
+        {
+          "code": "BOS",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T14:55:37+00:00",
+      "updated_utc": "2026-12-14T14:55:37+00:00"
     },
     {
       "id": "ticket-65",
