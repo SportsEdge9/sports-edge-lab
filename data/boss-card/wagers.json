@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T01:57:39+00:00",
+  "updated_utc": "2026-12-14T02:01:23+00:00",
   "wagers": [
     {
       "id": "ticket-52",
@@ -103,6 +103,36 @@
       "legs": [],
       "recorded_utc": "2026-12-13T21:39:44+00:00",
       "updated_utc": "2026-12-13T21:39:44+00:00"
+    },
+    {
+      "id": "ticket-53",
+      "issue_number": 53,
+      "date": "2026-12-12",
+      "sport": "nhl",
+      "pick": "Artemi Panarinin",
+      "odds": -215,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "Draftkings",
+      "matchup": "Washington vs Colorado",
+      "actual": "",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "WSH",
+          "sport": "nhl"
+        },
+        {
+          "code": "COL",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Artemi Panarinin",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T02:01:23+00:00",
+      "updated_utc": "2026-12-14T02:01:23+00:00"
     },
     {
       "id": "ticket-51",
