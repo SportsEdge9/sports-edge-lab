@@ -1,7 +1,37 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T22:57:29+00:00",
+  "updated_utc": "2026-12-14T23:00:48+00:00",
   "wagers": [
+    {
+      "id": "ticket-79",
+      "issue_number": 79,
+      "date": "2026-12-14",
+      "sport": "nhl",
+      "pick": "Stenberg  over. 5 points",
+      "odds": -160,
+      "risk_units": 0.5,
+      "result": "OPEN",
+      "book": "FANDUEL",
+      "matchup": "VAN @ SJ",
+      "actual": "",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "VAN",
+          "sport": "nhl"
+        },
+        {
+          "code": "SJS",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Ivar Stenberg",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T23:00:48+00:00",
+      "updated_utc": "2026-12-14T23:00:48+00:00"
+    },
     {
       "id": "ticket-78",
       "issue_number": 78,
