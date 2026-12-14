@@ -1,7 +1,37 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-14T23:00:48+00:00",
+  "updated_utc": "2026-12-14T23:03:06+00:00",
   "wagers": [
+    {
+      "id": "ticket-80",
+      "issue_number": 80,
+      "date": "2026-12-14",
+      "sport": "nhl",
+      "pick": "Makar UNDER  1.5 POINTS",
+      "odds": -245,
+      "risk_units": 0.5,
+      "result": "OPEN",
+      "book": "Draftkings",
+      "matchup": "UTA @ COL",
+      "actual": "",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "UTA",
+          "sport": "nhl"
+        },
+        {
+          "code": "COL",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Cole Makar",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T23:03:06+00:00",
+      "updated_utc": "2026-12-14T23:03:06+00:00"
+    },
     {
       "id": "ticket-79",
       "issue_number": 79,
