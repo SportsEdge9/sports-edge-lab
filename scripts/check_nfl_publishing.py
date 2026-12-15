@@ -71,18 +71,24 @@ def main():
             assert page.locator(".sel-nfl-label").all_text_contents().count("SEL ENGINE — ATS PICK") == len(current["games"])
 
             # The legacy report bridge must not overwrite an NFL-G1 game center.
+            feed.update({"games": [fixture], "plays": [], "early": [], "props": []})
             page.goto(base + "/nfl-schedule.html?sport=NFL&v=823619")
-            page.wait_for_function("typeof window.SEL_ENGINE_MODEL === 'function'")
-            protected = page.evaluate("""() => {
-                const g = {sport:'NFL',id:'test-only',date:'2026-12-18T01:15:00Z',
-                    away:{name:'San Francisco 49ers',abbr:'SF'},home:{name:'Los Angeles Chargers',abbr:'LAC'}};
+            page.wait_for_function("""() => typeof window.SEL_ENGINE_MODEL === 'function' &&
+                window.SEL_ENGINE_MODEL({sport:'NFL',away:{name:'Pittsburgh Steelers'},home:{name:'Jacksonville Jaguars'}}) !== null""")
+            source = (ROOT / "nfl-schedule.html").read_text()
+            renderer = "function nativeRender(g,target)" + source.split("function nativeRender(g,target)", 1)[1].split("\nconst originalPregame=", 1)[0]
+            protected = page.evaluate("""renderer => {
+                const g = {sport:'NFL',id:'test-only',date:'2000-01-01T18:00:00Z',
+                    away:{name:'Pittsburgh Steelers',abbr:'PIT'},home:{name:'Jacksonville Jaguars',abbr:'JAX'}};
                 const target=document.createElement('div');target.innerHTML='<div class="reference-feature"><strong class="protected-score">ENGINE SCORE PRESERVED</strong></div>';
                 document.body.append(target);
-                const original=selReportFor;
-                selReportFor=()=>[{phase:'final_review',summary:{away_score:99,home_score:0,ml:'ALTERNATIVE TEAM',ats:'ALTERNATIVE TEAM +7'},engines:[]},
+                const reports=()=>[{phase:'final_review',summary:{away_score:99,home_score:0,ml:'ALTERNATIVE TEAM',ats:'ALTERNATIVE TEAM +7'},engines:[]},
                     {phase:'props',report:'INDEPENDENT PLAYER PROP REPORT PRESERVED'}];
-                try {nativeRender(g,target);return target.innerText;} finally {selReportFor=original;target.remove();}
-            }""")
+                // Exercise the real private renderer with a controlled report source.
+                const render=new Function('selReportFor','forecast','nonblank','selReportExport','return ('+renderer+')')(
+                    reports,rows=>rows.find(r=>r.phase==='final_review'),v=>typeof v==='string'&&v.trim(),()=>{});
+                try {render(g,target);return target.innerText;} finally {target.remove();}
+            }""", renderer)
             assert "ENGINE SCORE PRESERVED" in protected
             assert "SEL ENGINE — ATS PICK" in protected
             assert "ALTERNATIVE TEAM" not in protected
