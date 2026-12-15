@@ -45,13 +45,14 @@
     const now = Date.now(), today = ymd(new Date());
     let fresh = null;
     if (feed) {
-      if (cfg.daily) fresh = feed.date === today ? feed : null;
+      if (sport === 'nfl') fresh = feed; // Always use the published NFL card; dates never block research.
+      else if (cfg.daily) fresh = feed.date === today ? feed : null;
       else fresh = (feed.games || []).some(g => Date.parse(start(g)) > now - 4 * 3600000) && Date.parse(feed.date) > now - 7 * DAY ? feed : null;
     }
     let notes = null;
-    if (writeups && fresh) notes = cfg.daily ? (writeups.date === fresh.date ? writeups : null) : (Date.parse(writeups.date) >= Date.parse(fresh.date) - 6 * DAY ? writeups : null);
+    if (writeups && fresh) notes = sport === 'nfl' ? writeups : cfg.daily ? (writeups.date === fresh.date ? writeups : null) : (Date.parse(writeups.date) >= Date.parse(fresh.date) - 6 * DAY ? writeups : null);
     const byMatch = {};
-    (notes?.games || []).forEach(g => { byMatch[g.matchup] = g; });
+    (notes?.games || []).forEach(g => { byMatch[g.matchup] = sport === 'nfl' ? nflResearchNote(g) : g; });
     return { sport, cfg, feed: fresh, stale: feed && !fresh ? feed : null, writeups: notes, writeupFor: m => byMatch[m] || null };
   }
 
@@ -67,6 +68,49 @@
   const noteFor = (notes, p) => { const n = (notes || []).filter(x => x.toLowerCase().includes(String(p.player).toLowerCase()));
     return n.find(x => new RegExp('(^|[^0-9.])' + String(p.line).replace('.', '\\.') + '([^0-9]|$)').test(x)) || (n.length === 1 ? n[0] : null); };
   const gameAnchor = m => 'game-' + m.replace(' @ ', '-');
+
+  /* NFL-G1 is the only game-selection authority. These are display conversions of the
+     published home spread and market line, never a forecast or qualification model.
+     EARLY is a separate SNIPER baseline and cannot replace the current card's direction. */
+  function nflSelections(g, feed) {
+    const plays = (feed?.plays || []).filter(p => p.game_id === g.game_id && ['ml', 'spread'].includes(p.market));
+    const spread = sortPlays(plays.filter(p => p.market === 'spread'))[0];
+    const hasLines = Number.isFinite(g.engine_home_spread) && Number.isFinite(g.market_home_spread);
+    const gap = hasLines ? Math.round((g.market_home_spread - g.engine_home_spread) * 10) / 10 : null;
+    const team = spread?.team || (gap > 0 ? g.home : gap < 0 ? g.away : null);
+    const line = spread ? spread.line : team ? (team === g.home ? g.market_home_spread : -g.market_home_spread) : null;
+    const margin = team && Number.isFinite(g.engine_home_spread) ? (team === g.home ? -g.engine_home_spread : g.engine_home_spread) : null;
+    const edge = margin != null && Number.isFinite(line) ? Math.round((margin + line) * 10) / 10 : null;
+    const winProb = g.engine_pick === g.home ? g.home_win_prob : g.engine_pick === g.away && g.home_win_prob != null ? Math.round((1 - g.home_win_prob) * 10000) / 10000 : null;
+    const qualified = sortPlays(plays.filter(p => ['WAGER', 'LEAN'].includes(p.tier)))[0];
+    return { ml: g.engine_pick || null, winProb, ats: team, line, margin, edge,
+      atsLabel: team && Number.isFinite(line) ? nflCity(team) + ' ' + (line === 0 ? 'PK' : sgn(line)) : hasLines && gap === 0 ? 'NO EDGE' : 'UNAVAILABLE',
+      classification: qualified ? qualified.tier : Array.isArray(feed?.plays) ? 'PASS' : 'UNAVAILABLE' };
+  }
+  const NFL_CITIES = { ARI: 'ARIZONA', ATL: 'ATLANTA', BAL: 'BALTIMORE', BUF: 'BUFFALO', CAR: 'CAROLINA', CHI: 'CHICAGO', CIN: 'CINCINNATI', CLE: 'CLEVELAND', DAL: 'DALLAS', DEN: 'DENVER', DET: 'DETROIT', GB: 'GREEN BAY', HOU: 'HOUSTON', IND: 'INDIANAPOLIS', JAX: 'JACKSONVILLE', JAC: 'JACKSONVILLE', KC: 'KANSAS CITY', LV: 'LAS VEGAS', LAC: 'LA CHARGERS', LA: 'LA RAMS', LAR: 'LA RAMS', MIA: 'MIAMI', MIN: 'MINNESOTA', NE: 'NEW ENGLAND', NO: 'NEW ORLEANS', NYG: 'NY GIANTS', NYJ: 'NY JETS', PHI: 'PHILADELPHIA', PIT: 'PITTSBURGH', SF: 'SAN FRANCISCO', SEA: 'SEATTLE', TB: 'TAMPA BAY', TEN: 'TENNESSEE', WAS: 'WASHINGTON', WSH: 'WASHINGTON' };
+  const nflCity = code => NFL_CITIES[code] || code || 'UNAVAILABLE';
+  const NFL_RETIRED_PICK = /^(?:(?:SEL\s+ENGINE|ENGINE|SYNDICATE|CHET(?:\s+FINAL)?|SCOUT)\s*[-—:]?\s*)?(?:(?:ATS|ML|MONEYLINE|SPREAD)\s*(?:DIRECTION|PICK|SELECTION|LEAN)?|PREFERRED\s+(?:RESEARCH\s+)?NUMBER|(?:OFFICIAL\s+)?(?:WAGER\s+CLASSIFICATION|GAME\s+PICK)|ENGINE\s+EV)\s*[:—|]/i;
+  const nflResearchText = text => String(text || '').split('\n').filter(l => !NFL_RETIRED_PICK.test(l.replace(/^[\s#>*•-]+/, '').trim())).join('\n').trim();
+  function nflResearchNote(g) {
+    const text = nflResearchText(g.text), removed = text !== String(g.text || '').trim();
+    const trusted = !removed && g.verdict_basis === 'SEL NFL-G1';
+    return { ...g, text: trusted ? text : text.split('\n').filter(l => !/^(?:(?:RESEARCH|SYNDICATE)\s+)?VERDICT\s*[:—|]/i.test(l.trim())).join('\n').trim(),
+      verdict: trusted && ['SUPPORT', 'CAUTION', 'AGAINST'].includes(g.verdict) ? g.verdict : null };
+  }
+  function nflPickBlock(g, feed) {
+    const p = nflSelections(g, feed), box = el('div', 'sel-nfl-picks');
+    box.style.cssText = 'display:grid;gap:10px;margin:10px 0;padding:12px;border:1px solid #577780;border-radius:8px;overflow-wrap:anywhere';
+    const field = (label, value, detail) => { const row = el('div'); const h = el('div', 'sel-nfl-label', label); h.style.cssText = 'font-size:11px;font-weight:800;color:#bfcdd2';
+      const pick = el('div', 'sel-pick', value); pick.style.cssText = 'font-size:20px;font-weight:900;color:#ffdb69'; row.append(h, pick); if (detail) row.append(el('p', 'sel-note', detail)); box.append(row); };
+    field('SEL ENGINE — ML PICK', nflCity(p.ml), 'Win probability: ' + pct(p.winProb));
+    field('SEL ENGINE — ATS PICK', p.atsLabel, 'Projected margin: ' + (p.margin ?? '—') + ' | Edge: ' + sgn(p.edge) + ' points');
+    field('Wager classification', p.classification);
+    return box;
+  }
+  function nflSummary(g, feed) {
+    const p = nflSelections(g, feed);
+    return 'SEL ENGINE — ML PICK: ' + nflCity(p.ml) + ' ' + pct(p.winProb) + ' · ATS PICK: ' + p.atsLabel + ' · ' + p.classification;
+  }
 
   /* one-line engine summary of a game, for boards */
   function gameLine(g) {
@@ -127,14 +171,16 @@
     board.style.display = 'none'; board.after(box);
     if (!d.feed) { box.append(el('p', 'sel-board-note', d.cfg.label + ' engine card not posted yet' + (d.cfg.daily ? ' (after 2:00 pm ET).' : ' for this week.'))); return; }
     const used = new Set(), rows = [];
-    for (const p of sortPlays([...(d.feed.plays || []), ...(d.feed.early || [])])) {
+    for (const p of sortPlays([...(d.feed.plays || []), ...(d.sport === 'nfl' ? [] : d.feed.early || [])])) {
       if (used.has(p.game_id)) continue; used.add(p.game_id);
-      rows.push({ match: p.matchup, gid: p.game_id, proj: playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' · EV ' + evs(p.ev) : ''), tier: p.tier });
+      const g = d.sport === 'nfl' && d.feed.games.find(g => g.game_id === p.game_id);
+      rows.push({ match: p.matchup, gid: p.game_id, proj: (g ? nflSummary(g, d.feed) : playLabel(p)) + ' ' + odds(p.price) + (p.ev != null ? ' · EV ' + evs(p.ev) : ''), tier: p.tier });
     }
-    const upcoming = d.feed.games.filter(g => !start(g) || Date.parse(start(g)) > Date.now() - 4 * 3600000);
+    let upcoming = d.feed.games.filter(g => !start(g) || Date.parse(start(g)) > Date.now() - 4 * 3600000);
+    if (d.sport === 'nfl' && !upcoming.length) upcoming = d.feed.games;
     for (const g of upcoming.slice().sort((a, b) => gameStrength(b) - gameStrength(a))) {
       if (rows.length >= 5) break; if (used.has(g.game_id)) continue; used.add(g.game_id);
-      rows.push({ match: g.matchup, gid: g.game_id, proj: gameLine(g), tier: d.sport === 'ncaaf' ? (g.stars ? stars(g.stars) + ' ' : '') + 'PICK ' + (g.engine_pick || '') : g.rating ? g.rating + ' ' + stars(g.stars) : 'PICK ' + (g.engine_pick || '') });
+      rows.push({ match: g.matchup, gid: g.game_id, proj: d.sport === 'nfl' ? nflSummary(g, d.feed) : gameLine(g), tier: d.sport === 'nfl' ? nflSelections(g, d.feed).classification : d.sport === 'ncaaf' ? (g.stars ? stars(g.stars) + ' ' : '') + 'PICK ' + (g.engine_pick || '') : g.rating ? g.rating + ' ' + stars(g.stars) : 'PICK ' + (g.engine_pick || '') });
     }
     rows.slice(0, 5).forEach((r, i) => {
       const a = el('a', 'sel-native-row'); a.href = d.sport === 'nfl' ? nflCenter(r.match) : d.sport === 'ncaaf' && r.gid ? './nfl-schedule.html?sport=CFB&selgame=' + encodeURIComponent(r.gid) + '#games' : d.sport === 'nhl' && r.gid ? './nhl-pregame.html?game=' + encodeURIComponent(r.gid) : pageOf(d.sport) + '#' + gameAnchor(r.match);
@@ -229,19 +275,26 @@
   const nflLogo = t => teamLogo('nfl', t);
   function featureNFL(d) {
     const e = document.getElementById('sel-feature-teams');
-    if (!e || !d || !d.feed) return;
-    const now = Date.now(), up = d.feed.games.filter(g => Date.parse(g.kickoff_utc) > now - 4 * 3600000);
+    if (!e) return;
+    if (!d?.feed) {
+      for (const [id, text] of [['sel-feature-ats', 'SEL ENGINE — ATS PICK: UNAVAILABLE'], ['sel-feature-ml', 'SEL ENGINE — ML PICK: UNAVAILABLE']]) {
+        const n = document.getElementById(id); if (n) n.textContent = text;
+      }
+      return;
+    }
+    const now = Date.now(), future = d.feed.games.filter(g => Date.parse(g.kickoff_utc) > now - 4 * 3600000), up = future.length ? future : d.feed.games;
     if (!up.length) return;
-    const top = sortPlays([...(d.feed.plays || []), ...(d.feed.early || [])]).find(p => up.some(g => g.game_id === p.game_id));
+    const top = sortPlays(d.feed.plays || []).find(p => up.some(g => g.game_id === p.game_id));
     const g = (top && up.find(x => x.game_id === top.game_id)) || up.slice().sort((a, b) => gameStrength(b) - gameStrength(a))[0];
     const club = (t, side) => { const c = el('div', 'feature-club sel-eng ' + side); c.append(nflLogo(t), el('span', '', t)); return c; };
     e.replaceChildren(club(g.away, 'away'), el('strong', 'feature-vs', 'VS'), club(g.home, 'home'));
     e.classList.add('has-match'); e.removeAttribute('aria-disabled'); e.href = nflCenter(g.matchup);
     const set = (id, t) => { const n = document.getElementById(id); if (n) { n.textContent = t; n.removeAttribute('aria-disabled'); } };
     set('sel-feature-score', 'Total ' + (g.engine_total ?? '—'));
-    set('sel-feature-ats', 'Engine ' + g.home + ' ' + sgn(g.engine_home_spread) + ' · mkt ' + sgn(g.market_home_spread));
+    const picks = nflSelections(g, d.feed);
+    set('sel-feature-ats', 'SEL ENGINE — ATS PICK: ' + picks.atsLabel);
     const pw = g.engine_pick === g.home ? g.home_win_prob : (g.home_win_prob != null ? 1 - g.home_win_prob : null);
-    set('sel-feature-ml', g.engine_pick + ' · ' + pct(pw));
+    set('sel-feature-ml', 'SEL ENGINE — ML PICK: ' + nflCity(picks.ml) + ' · ' + pct(pw) + ' · ' + picks.classification);
     const w = d.writeupFor(g.matchup);
     set('sel-feature-tier', top && top.game_id === g.game_id ? top.tier + ': ' + playLabel(top) : (w && w.verdict ? 'RESEARCH ' + w.verdict : 'ENGINE PICK'));
     const act = document.getElementById('sel-feature-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = nflCenter(g.matchup); act.removeAttribute('aria-disabled'); }
@@ -349,7 +402,11 @@
     const lg = (c, id) => { const n = teamLogo(d.sport, c, id); if (n.tagName === 'IMG') n.style.cssText = 'width:24px;height:24px;object-fit:contain;vertical-align:middle;margin-right:4px'; return n; };
     const h = el('h3', ''); h.append(lg(g.away, g.away_team_id), lg(g.home, g.home_team_id), ' ' + g.matchup + ' · ' + time(start(g)));
     c.append(h);
-    if (g.ml_win_prob) {   // hockey-style
+    if (d.sport === 'nfl') {
+      c.append(nflPickBlock(g, d.feed));
+      const extra = [g.qb, (g.qb_flags || []).join(', '), g.dome ? 'dome' : g.wind_mph != null ? 'wind ' + g.wind_mph + ' mph' : ''].filter(Boolean).join(' · ');
+      if (extra) c.append(el('p', 'sel-muted', extra));
+    } else if (g.ml_win_prob) {   // hockey-style
       c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · ' + (g.rating || '') + ' ' + stars(g.stars) + (g.projected_total != null ? ' · total ' + g.projected_total : '')));
       const pl = Object.entries(g.puckline || {}).map(([s, x]) => (s === 'away' ? g.away : g.home) + ' ' + sgn(x.line) + ' ' + pct(x.cover_prob)).join(' / ');
       c.append(el('p', '', 'Win: ' + g.away + ' ' + pct(g.ml_win_prob.away) + ' / ' + g.home + ' ' + pct(g.ml_win_prob.home) + (pl ? ' · ' + d.cfg.spread + ': ' + pl : '')));
@@ -363,7 +420,7 @@
       if (extra) c.append(el('p', 'sel-muted', extra));
     }
     [...(d.feed.plays || []), ...(d.feed.early || [])].filter(p => p.game_id === g.game_id)
-      .forEach(p => c.append(el('p', 'sel-play', p.tier + ': ' + playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' · EV ' + evs(p.ev) : ''))));
+      .forEach(p => c.append(el('p', 'sel-play', (d.sport === 'nfl' && p.tier === 'EARLY' ? 'SNIPER EARLY (baseline)' : p.tier) + ': ' + playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' · EV ' + evs(p.ev) : ''))));
     (d.feed.totals_audit || []).filter(p => p.game_id === g.game_id)
       .forEach(p => c.append(el('p', 'sel-muted', 'Totals audit (not a pick): ' + playLabel(p) + ' · ' + (p.reason || ''))));
     const w = d.writeupFor(g.matchup);
@@ -471,13 +528,22 @@
     decorate(); obs.observe(document.body, { childList: true, subtree: true });
   }
 
+  let nflScheduleData = null;
+  function nflCardFor(g) {
+    const d = nflScheduleData;
+    if (!d || !g || g.sport !== 'NFL') return null;
+    const x = d.feed.games.find(x => x.away === teamCode(g.away?.name) && x.home === teamCode(g.home?.name));
+    if (!x) return null;
+    return gameCard(d, x);
+  }
   async function nflSchedule() {
     cfbSchedule();   // college cards are matched by ESPN game id; runs alongside the NFL decorations
     const d = await load('nfl');
     if (!d.feed) return;
+    nflScheduleData = d;
     const byTeams = (a, h) => d.feed.games.find(x => x.away === a && x.home === h) || null;
     const playsFor = x => [...(d.feed.plays || []), ...(d.feed.early || [])].filter(p => p.game_id === x.game_id);
-    const short = x => 'Engine: ' + x.engine_pick + ' · ' + x.home + ' ' + sgn(x.engine_home_spread) + ' (mkt ' + sgn(x.market_home_spread) + ') · win ' + x.home + ' ' + pct(x.home_win_prob);
+    const short = x => nflSummary(x, d.feed);
     const seen = {};   // ESPN game id -> engine game, learned from the cards
     function cardGame(card) {
       const names = [...card.querySelectorAll('.small-name')].map(n => n.textContent);
@@ -494,8 +560,8 @@
       const gap = x.market_home_spread != null ? Math.round(Math.abs(x.engine_home_spread - x.market_home_spread) * 10) / 10 : null;
       return { sport: 'NFL', away: g.away.name, home: g.home.name, a: awayPts, h: homePts,
         p: x.home_win_prob != null ? 1 - x.home_win_prob : 0.5, source: d.feed.engines.games,
-        confidence: pl.length ? pl[0].tier : 'NO PLAY', confidenceLabel: pl.length ? playLabel(pl[0]) + (pl[0].ev != null ? ' · EV ' + evs(pl[0].ev) : '') : 'NFL-G1',
-        edgeText: gap != null ? gap + ' PTS' : '—', edgeLabel: gap != null ? 'ENGINE ' + x.home + ' ' + sgn(x.engine_home_spread) + ' vs ' + sgn(x.market_home_spread) : 'LINE PENDING' };
+        confidence: nflSelections(x, d.feed).classification, confidenceLabel: 'SEL NFL-G1 · wager classification',
+        edgeText: gap != null ? gap + ' PTS' : '—', edgeLabel: 'SEL ENGINE — ATS PICK: ' + nflSelections(x, d.feed).atsLabel };
     });
     /* THE MADDEN EFFECT panel: engine facts plus the posted write-up's labelled lines */
     const MADDEN = [['01 · GAME FLOW', ['GAME FLOW', 'GAME SCRIPT', 'WEATHER / SPOT', 'WEATHER AND SPOT']],
@@ -513,9 +579,9 @@
       const pw = x.engine_pick === x.home ? x.home_win_prob : (x.home_win_prob != null ? 1 - x.home_win_prob : null);
       const plays = sortPlays([...(d.feed.plays || []), ...(d.feed.early || [])].filter(p => p.game_id === x.game_id));
       const audit = (d.feed.totals_audit || []).filter(p => p.game_id === x.game_id);
-      const engineWhy = 'NFL-G1 picks ' + x.engine_pick + ' (' + pct(pw) + ' to win). Engine line ' + x.home + ' ' + sgn(x.engine_home_spread) + ' vs market ' + sgn(x.market_home_spread) + '; engine total ' + x.engine_total + ' vs market ' + x.market_total + '.' + ((x.qb_flags || []).length ? ' QB flags: ' + x.qb_flags.join(', ') + '.' : '');
+      const engineWhy = nflSummary(x, d.feed) + '. Projected home spread ' + sgn(x.engine_home_spread) + '; market home spread ' + sgn(x.market_home_spread) + '.' + ((x.qb_flags || []).length ? ' QB flags: ' + x.qb_flags.join(', ') + '.' : '');
       const engineBet = plays.length ? plays.map(p => p.tier + ': ' + playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' (EV ' + evs(p.ev) + ')' : '')).join(' · ')
-        : 'No priced play from the engine for this game.' + (audit.length ? ' Totals audit (not a pick): ' + audit.map(p => playLabel(p) + ' — ' + (p.reason || '')).join('; ') : '');
+        : 'Wager classification: PASS.' + (audit.length ? ' Totals audit (not a pick): ' + audit.map(p => playLabel(p) + ' — ' + (p.reason || '')).join('; ') : '');
       const body = (t, fallback) => got[t] || fallback;
       return Object.assign([
         ['01 · GAME FLOW', body('01 · GAME FLOW', rest.join(' ') || (x.dome ? 'Indoors.' : x.wind_mph != null ? 'Forecast wind ' + x.wind_mph + ' mph.' : 'Research not posted yet.'))],
@@ -571,5 +637,5 @@
     const t = el('div', 'sel-list'); sortPlays(e).forEach(p => t.append(playRow(p))); root.append(t);
   }
 
-  window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, cfbSchedule, sniper, SPORTS, logoUrl, teamLogo };
+  window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, cfbSchedule, sniper, SPORTS, logoUrl, teamLogo, nflSelections, nflPickBlock, nflCardFor, nflResearchText, nflResearchNote };
 })();

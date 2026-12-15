@@ -31,6 +31,56 @@ DIRS = {"ncaa": "ncaaf"}   # NCAA write-ups sit next to the NCAA football engine
 SECTION = re.compile(r"^\W*(GAME REPORTS|MARKET MOVERS|PROP NOTES)\b[^@]*$", re.I)   # extra words allowed, e.g. "PROP NOTES — HIT CITY"
 VERDICT = re.compile(r"\bverdict\W*(SUPPORT|CAUTION|AGAINST)\b", re.I)
 VERDICT_WORD = re.compile(r"\b(SUPPORT|CAUTION|AGAINST)\b")
+NFL_AUTHORITY = "SEL NFL-G1"
+NFL_GAME_PICK = re.compile(
+    r"^(?:(?:SEL\s+ENGINE|ENGINE|SYNDICATE|CHET(?:\s+FINAL)?|SCOUT)\s*[-—:]?\s*)?"
+    r"(?:(?:ATS|ML|MONEYLINE|SPREAD)\s*(?:DIRECTION|PICK|SELECTION|LEAN)?|"
+    r"PREFERRED\s+(?:RESEARCH\s+)?NUMBER|(?:OFFICIAL\s+)?(?:WAGER\s+CLASSIFICATION|GAME\s+PICK)|ENGINE\s+EV)\s*[:—|]", re.I)
+NFL_PROP_HEAD = re.compile(r"^(?:(?:THE\s+)?HIT LIST|(?:COMPLETE\s+)?SYNDICATE PROP (?:DEEP DIVE|TRACKER)|PROP NOTES)\s*(?:[—–-].*)?$", re.I)
+
+
+def parse_nfl_copy(text: str) -> dict:
+    """Publish evidence and verdicts only; keep independent prop text intact."""
+    # Accept the full team-name headings produced by NFL WEBSITE COPY as well as codes.
+    teams = {
+        "Arizona Cardinals": "ARI", "Atlanta Falcons": "ATL", "Baltimore Ravens": "BAL",
+        "Buffalo Bills": "BUF", "Carolina Panthers": "CAR", "Chicago Bears": "CHI",
+        "Cincinnati Bengals": "CIN", "Cleveland Browns": "CLE", "Dallas Cowboys": "DAL",
+        "Denver Broncos": "DEN", "Detroit Lions": "DET", "Green Bay Packers": "GB",
+        "Houston Texans": "HOU", "Indianapolis Colts": "IND", "Jacksonville Jaguars": "JAX",
+        "Kansas City Chiefs": "KC", "Las Vegas Raiders": "LV", "Los Angeles Chargers": "LAC",
+        "Los Angeles Rams": "LA", "Miami Dolphins": "MIA", "Minnesota Vikings": "MIN",
+        "New England Patriots": "NE", "New Orleans Saints": "NO", "New York Giants": "NYG",
+        "New York Jets": "NYJ", "Philadelphia Eagles": "PHI", "Pittsburgh Steelers": "PIT",
+        "San Francisco 49ers": "SF", "Seattle Seahawks": "SEA", "Tampa Bay Buccaneers": "TB",
+        "Tennessee Titans": "TEN", "Washington Commanders": "WAS",
+    }
+    lines, props = [], False
+    for line in text.splitlines():
+        heading = line.strip().strip("#* ")
+        if NFL_PROP_HEAD.match(heading):
+            lines.append("PROP NOTES")
+            props = True
+        if not props and " @ " in heading:
+            for name, code in teams.items():
+                heading = re.sub(re.escape(name), code, heading, flags=re.I)
+            line = heading
+        lines.append(line)
+    parsed = parse_copy("\n".join(lines))
+    for game in parsed["games"]:
+        kept = [line for line in game["text"].splitlines()
+                if not NFL_GAME_PICK.match(line.lstrip(" #>*•-"))]
+        removed = len(kept) != len(game["text"].splitlines())
+        game["text"] = "\n".join(kept).strip()
+        game["selection_authority"] = NFL_AUTHORITY
+        game["verdict_basis"] = NFL_AUTHORITY
+        if removed:
+            # A legacy SUPPORT may refer to the opposite team. Do not silently relabel it.
+            game["verdict"] = None
+            game["text"] = "\n".join(line for line in game["text"].splitlines()
+                                      if not re.match(r"^(?:(?:RESEARCH|SYNDICATE)\s+)?VERDICT\s*[:—|]", line.strip(), re.I)).strip()
+            game["publishing_note"] = "Independent game selections retired; research verdict against SEL NFL-G1 requires review."
+    return parsed
 
 
 # NCAA football SYNDICATE REPORT (ChatGPT: "THE SKINNY"): section headings inside each game's write-up.
@@ -145,7 +195,7 @@ def main() -> int:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         date = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date().isoformat()
     text = f.get("website copy") or body
-    parsed = parse_copy(text, MATCHUP_NCAA if sport == "ncaa" else MATCHUP)
+    parsed = parse_nfl_copy(text) if sport == "nfl" else parse_copy(text, MATCHUP_NCAA if sport == "ncaa" else MATCHUP)
     if sport == "ncaa":   # SYNDICATE REPORT sections; the final verdict section decides the research verdict
         for g in parsed["games"]:
             rep = split_sections(g["text"])
@@ -165,6 +215,10 @@ def main() -> int:
         **parsed,
         "raw_text": text.strip(),
     }
+    if sport == "nfl":
+        doc["game_selection_authority"] = NFL_AUTHORITY
+        doc["game_research_role"] = "VERDICTS_ONLY"
+        doc["game_grading_authority"] = NFL_AUTHORITY
     d = OUT / DIRS.get(sport, sport) / "writeups"
     d.mkdir(parents=True, exist_ok=True)
     out = json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
