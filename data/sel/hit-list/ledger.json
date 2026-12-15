@@ -102,9 +102,19 @@
         }
       ],
       "settlement": {
-        "outcome": "OPEN",
-        "actual": null,
-        "reason": "Awaiting an official final box score"
+        "outcome": "WIN",
+        "actual": 1,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8480803,
+          "name": "E. Bouchard",
+          "team": "EDM",
+          "toi": "25:19",
+          "starter": null
+        },
+        "verified_utc": "2026-12-15T16:48:32.400101+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020533/boxscore",
+        "box_sha256": "c9ae7759551494be9fed91e2871e1da1afa986bae4245cff3694e0ae202ab12b"
       },
       "hit_list_settlement": {
         "outcome": "OPEN",
@@ -114,8 +124,8 @@
       "corrections": [],
       "returns": {
         "research": {
-          "units": null,
-          "risk_units": null
+          "units": 0.7407,
+          "risk_units": 1.0
         }
       }
     },
@@ -428,24 +438,44 @@
         }
       ],
       "settlement": {
-        "outcome": "OPEN",
-        "actual": null,
-        "reason": "Awaiting an official final box score"
+        "outcome": "WIN",
+        "actual": 1,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8477495,
+          "name": "S. Jones",
+          "team": "FLA",
+          "toi": "26:59",
+          "starter": null
+        },
+        "verified_utc": "2026-12-15T16:48:32.400101+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020532/boxscore",
+        "box_sha256": "86fde11fda553d0b56b71b91ae24ae516e81733060333e9378da1bce39a38614"
       },
       "hit_list_settlement": {
-        "outcome": "OPEN",
-        "actual": null,
-        "reason": "Awaiting an official final box score"
+        "outcome": "WIN",
+        "actual": 1,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8477495,
+          "name": "S. Jones",
+          "team": "FLA",
+          "toi": "26:59",
+          "starter": null
+        },
+        "verified_utc": "2026-12-15T16:48:32.400101+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020532/boxscore",
+        "box_sha256": "86fde11fda553d0b56b71b91ae24ae516e81733060333e9378da1bce39a38614"
       },
       "corrections": [],
       "returns": {
         "research": {
-          "units": null,
-          "risk_units": null
+          "units": 0.9524,
+          "risk_units": 1.0
         },
         "hit_list": {
-          "units": null,
-          "risk_units": null
+          "units": 0.9524,
+          "risk_units": 1.0
         }
       }
     },
@@ -887,24 +917,44 @@
         }
       ],
       "settlement": {
-        "outcome": "OPEN",
-        "actual": null,
-        "reason": "Awaiting an official final box score"
+        "outcome": "WIN",
+        "actual": 2,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8486103,
+          "name": "I. Stenberg",
+          "team": "SJS",
+          "toi": "17:06",
+          "starter": null
+        },
+        "verified_utc": "2026-12-15T16:48:32.400101+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020535/boxscore",
+        "box_sha256": "5f725809b798e393f1a2078b95906d27f963ab046c9f2135218ec9af27a9997f"
       },
       "hit_list_settlement": {
-        "outcome": "OPEN",
-        "actual": null,
-        "reason": "Awaiting an official final box score"
+        "outcome": "WIN",
+        "actual": 2,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8486103,
+          "name": "I. Stenberg",
+          "team": "SJS",
+          "toi": "17:06",
+          "starter": null
+        },
+        "verified_utc": "2026-12-15T16:48:32.400101+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020535/boxscore",
+        "box_sha256": "5f725809b798e393f1a2078b95906d27f963ab046c9f2135218ec9af27a9997f"
       },
       "corrections": [],
       "returns": {
         "research": {
-          "units": null,
-          "risk_units": null
+          "units": 0.625,
+          "risk_units": 1.0
         },
         "hit_list": {
-          "units": null,
-          "risk_units": null
+          "units": 0.625,
+          "risk_units": 1.0
         }
       }
     },
@@ -1006,9 +1056,19 @@
         }
       ],
       "settlement": {
-        "outcome": "OPEN",
-        "actual": null,
-        "reason": "Awaiting an official final box score"
+        "outcome": "WIN",
+        "actual": 2,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8484387,
+          "name": "M. Michkov",
+          "team": "PHI",
+          "toi": "17:21",
+          "starter": null
+        },
+        "verified_utc": "2026-12-15T16:48:32.400101+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020532/boxscore",
+        "box_sha256": "86fde11fda553d0b56b71b91ae24ae516e81733060333e9378da1bce39a38614"
       },
       "hit_list_settlement": {
         "outcome": "OPEN",
@@ -1018,8 +1078,8 @@
       "corrections": [],
       "returns": {
         "research": {
-          "units": null,
-          "risk_units": null
+          "units": 1.0,
+          "risk_units": 1.0
         }
       }
     },
@@ -1124,9 +1184,19 @@
         }
       ],
       "settlement": {
-        "outcome": "OPEN",
-        "actual": null,
-        "reason": "Awaiting an official final box score"
+        "outcome": "LOSS",
+        "actual": 2,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8480039,
+          "name": "M. Necas",
+          "team": "COL",
+          "toi": "21:41",
+          "starter": null
+        },
+        "verified_utc": "2026-12-15T16:48:32.400101+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020534/boxscore",
+        "box_sha256": "ba2548bb2b2fa4fabde0f24dffefec74bcb59e81e8b4a627537e6fdde00f9e7c"
       },
       "hit_list_settlement": {
         "outcome": "OPEN",
@@ -1136,8 +1206,8 @@
       "corrections": [],
       "returns": {
         "research": {
-          "units": null,
-          "risk_units": null
+          "units": -1,
+          "risk_units": 1.0
         }
       }
     }
@@ -1146,35 +1216,35 @@
     "hit_list": {
       "tracked": 2,
       "counts": {
-        "WIN": 0,
+        "WIN": 2,
         "LOSS": 0,
         "PUSH": 0,
         "VOID": 0,
-        "OPEN": 2,
+        "OPEN": 0,
         "UNRESOLVED": 0
       },
-      "record": "0-0-0",
-      "units": 0,
-      "risk_units": 0,
-      "roi": null,
-      "hit_rate": null
+      "record": "2-0-0",
+      "units": 1.5774,
+      "risk_units": 2.0,
+      "roi": 0.7887,
+      "hit_rate": 1.0
     },
     "research": {
       "tracked": 8,
       "counts": {
-        "WIN": 1,
-        "LOSS": 2,
+        "WIN": 5,
+        "LOSS": 3,
         "PUSH": 0,
         "VOID": 0,
-        "OPEN": 5,
+        "OPEN": 0,
         "UNRESOLVED": 0
       },
-      "record": "1-2-0",
-      "units": -1.0,
-      "risk_units": 3.0,
-      "roi": -0.3333333333333333,
-      "hit_rate": 0.3333333333333333
+      "record": "5-3-0",
+      "units": 1.3181,
+      "risk_units": 8.0,
+      "roi": 0.1647625,
+      "hit_rate": 0.625
     }
   },
-  "updated_utc": "2026-12-14T22:46:46.756677+00:00"
+  "updated_utc": "2026-12-15T16:48:32.400101+00:00"
 }
