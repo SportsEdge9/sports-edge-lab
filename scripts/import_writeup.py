@@ -36,7 +36,7 @@ NFL_GAME_PICK = re.compile(
     r"^(?:(?:SEL\s+ENGINE|ENGINE|SYNDICATE|CHET(?:\s+FINAL)?|SCOUT)\s*[-—:]?\s*)?"
     r"(?:(?:ATS|ML|MONEYLINE|SPREAD)\s*(?:DIRECTION|PICK|SELECTION|LEAN)?|"
     r"PREFERRED\s+(?:RESEARCH\s+)?NUMBER|(?:OFFICIAL\s+)?(?:WAGER\s+CLASSIFICATION|GAME\s+PICK)|ENGINE\s+EV)\s*[:—|]", re.I)
-NFL_PROP_HEAD = re.compile(r"^(?:(?:THE\s+)?HIT LIST|(?:COMPLETE\s+)?SYNDICATE PROP (?:DEEP DIVE|TRACKER)|PROP NOTES)\b", re.I)
+NFL_PROP_HEAD = re.compile(r"^(?:(?:THE\s+)?HIT LIST|(?:COMPLETE\s+)?SYNDICATE PROP (?:DEEP DIVE|TRACKER)|PROP NOTES)\s*(?:[—–-].*)?$", re.I)
 
 
 def parse_nfl_copy(text: str) -> dict:

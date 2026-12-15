@@ -69,6 +69,24 @@ def main():
             page.wait_for_function("document.querySelectorAll('.sel-nfl-picks').length === " + str(len(current["games"])))
             assert page.locator(".sel-nfl-picks").count() == len(current["games"])
             assert page.locator(".sel-nfl-label").all_text_contents().count("SEL ENGINE — ATS PICK") == len(current["games"])
+
+            # The legacy report bridge must not overwrite an NFL-G1 game center.
+            page.goto(base + "/nfl-schedule.html?sport=NFL&v=823619")
+            page.wait_for_function("typeof window.SEL_ENGINE_MODEL === 'function'")
+            protected = page.evaluate("""() => {
+                const g = {sport:'NFL',id:'test-only',date:'2026-12-18T01:15:00Z',
+                    away:{name:'San Francisco 49ers',abbr:'SF'},home:{name:'Los Angeles Chargers',abbr:'LAC'}};
+                const target=document.createElement('div');target.innerHTML='<div class="reference-feature"><strong class="protected-score">ENGINE SCORE PRESERVED</strong></div>';
+                document.body.append(target);
+                const original=selReportFor;
+                selReportFor=()=>[{phase:'final_review',summary:{away_score:99,home_score:0,ml:'ALTERNATIVE TEAM',ats:'ALTERNATIVE TEAM +7'},engines:[]},
+                    {phase:'props',report:'INDEPENDENT PLAYER PROP REPORT PRESERVED'}];
+                try {nativeRender(g,target);return target.innerText;} finally {selReportFor=original;target.remove();}
+            }""")
+            assert "ENGINE SCORE PRESERVED" in protected
+            assert "SEL ENGINE — ATS PICK" in protected
+            assert "ALTERNATIVE TEAM" not in protected
+            assert "INDEPENDENT PLAYER PROP REPORT PRESERVED" in protected
             assert not errors, errors
             browser.close()
     finally:

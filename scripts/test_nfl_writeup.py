@@ -40,6 +40,13 @@ class NFLWriteupTests(unittest.TestCase):
         self.assertIn("ML direction: NYR", game["text"])
         self.assertEqual(game["verdict"], "SUPPORT")
 
+    def test_summary_counts_do_not_start_the_prop_section(self):
+        text = "Hit List selections: 2\nPITTSBURGH STEELERS @ JACKSONVILLE JAGUARS\nResearch verdict: AGAINST\nTHE HIT LIST\nPlayer Under 57.5 -113"
+        doc = parse_nfl_copy(text)
+        self.assertEqual(len(doc["games"]), 1)
+        self.assertEqual(doc["games"][0]["verdict"], "AGAINST")
+        self.assertIn("Player Under 57.5 -113", doc["prop_notes"])
+
 
 if __name__ == "__main__":
     unittest.main()
