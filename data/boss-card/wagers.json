@@ -1,7 +1,37 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-15T05:22:13+00:00",
+  "updated_utc": "2026-12-15T21:45:03+00:00",
   "wagers": [
+    {
+      "id": "ticket-86",
+      "issue_number": 86,
+      "date": "2026-12-15",
+      "sport": "nhl",
+      "pick": "Aho over .5 Assists",
+      "odds": -115,
+      "risk_units": 0.5,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "CAR @ CBJ",
+      "actual": "",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "CAR",
+          "sport": "nhl"
+        },
+        {
+          "code": "CBJ",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Sebastian Aho",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-15T21:45:03+00:00",
+      "updated_utc": "2026-12-15T21:45:03+00:00"
+    },
     {
       "id": "ticket-80",
       "issue_number": 80,
