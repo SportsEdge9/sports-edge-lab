@@ -1,7 +1,37 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-15T21:46:21+00:00",
+  "updated_utc": "2026-12-15T21:47:44+00:00",
   "wagers": [
+    {
+      "id": "ticket-88",
+      "issue_number": 88,
+      "date": "2026-12-15",
+      "sport": "nhl",
+      "pick": "Ovechkin under 1.5 Shots on Goal",
+      "odds": -110,
+      "risk_units": 0.5,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "WSH @ DAL",
+      "actual": "",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "WSH",
+          "sport": "nhl"
+        },
+        {
+          "code": "DAL",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Alex Ovechkin",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-15T21:47:44+00:00",
+      "updated_utc": "2026-12-15T21:47:44+00:00"
+    },
     {
       "id": "ticket-87",
       "issue_number": 87,
