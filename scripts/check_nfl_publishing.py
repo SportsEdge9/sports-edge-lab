@@ -87,7 +87,7 @@ def main():
                 // Exercise the real private renderer with a controlled report source.
                 const render=new Function('selReportFor','forecast','nonblank','selReportExport','return ('+renderer+')')(
                     reports,rows=>rows.find(r=>r.phase==='final_review'),v=>typeof v==='string'&&v.trim(),()=>{});
-                try {render(g,target);return target.innerText;} finally {target.remove();}
+                try {render(g,target);target.querySelectorAll('details').forEach(d=>d.open=true);return target.innerText;} finally {target.remove();}
             }""", renderer)
             assert "ENGINE SCORE PRESERVED" in protected
             assert "SEL ENGINE — ATS PICK" in protected
