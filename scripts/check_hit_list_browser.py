@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "data/sel/targeted-props/nhl/2026-12-14/49347118832-1.json"
+WRITEUP = ROOT / "data/sel/nhl/writeups/2026-12-14.json"   # same slate as SEED; the live files change every day
 
 
 def main():
@@ -35,6 +36,8 @@ def main():
             browser = p.chromium.launch(executable_path=shutil.which("chromium"))
             context = browser.new_context(viewport={"width": 1280, "height": 1000})
             context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+            context.route("**/data/sel/targeted-props/nhl/latest.json*", lambda route: route.fulfill(body=SEED.read_text(), content_type="application/json"))
+            context.route("**/data/sel/nhl/writeups/latest.json*", lambda route: route.fulfill(body=WRITEUP.read_text(), content_type="application/json"))
             page = context.new_page()
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(base + "/hit-list.html?v=browser-check")
@@ -126,7 +129,7 @@ def main():
                   researchFor({...r,requested:{...r.requested,side:'under'}},w,d)===null,
                   researchFor({...r,requested:{...r.requested,market:'goals'}},w,d)===null,
                   researchFor(r,{...w,date:'2000-01-01'},d)===null];
-            }""", {"result": feed["results"][0], "writeup": json.loads((ROOT / "data/sel/nhl/writeups/latest.json").read_text()), "date": feed["date"]})
+            }""", {"result": feed["results"][0], "writeup": json.loads(WRITEUP.read_text()), "date": feed["date"]})
             assert all(checks), checks
 
             # Grading displays original quotes and supplied results without changing projections.
