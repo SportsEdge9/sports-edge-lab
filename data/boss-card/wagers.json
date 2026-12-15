@@ -1,7 +1,37 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-15T21:45:03+00:00",
+  "updated_utc": "2026-12-15T21:46:21+00:00",
   "wagers": [
+    {
+      "id": "ticket-87",
+      "issue_number": 87,
+      "date": "2026-12-15",
+      "sport": "nhl",
+      "pick": "Benson over .5 points",
+      "odds": -145,
+      "risk_units": 0.5,
+      "result": "OPEN",
+      "book": "Draft Kings",
+      "matchup": "CGY @ BUF",
+      "actual": "",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "CGY",
+          "sport": "nhl"
+        },
+        {
+          "code": "BUF",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Zach Benson",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-15T21:46:21+00:00",
+      "updated_utc": "2026-12-15T21:46:21+00:00"
+    },
     {
       "id": "ticket-86",
       "issue_number": 86,
