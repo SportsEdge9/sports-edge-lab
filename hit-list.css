@@ -69,3 +69,11 @@
 .hit-list .hl-history-table th,.hit-list .hl-history-table td{padding:8px 5px;text-align:left;border-bottom:1px solid #345570;overflow-wrap:anywhere;color:#e1edf6}
 .hit-list .hl-history-table th{color:#b4cedf}.hit-list .hl-history-table tr:nth-child(even){background:#112a3d}
 @media(max-width:380px){.hit-list .hl-results-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Today's Top 6 (homepage): black, teal and gold, same rows as The Hit List */
+.hit-list .t6-banner{margin:0;padding:13px 10px;background:linear-gradient(180deg,#193a50,#091a2a);border-bottom:3px solid #167d85;color:#ffe15d;font:italic 1000 clamp(20px,6vw,32px)/1.1 system-ui,sans-serif;text-shadow:2px 2px #000}
+.hit-list .t6-banner small{display:block;margin-top:5px;color:#74d9dd;font:900 11px/1.2 system-ui,sans-serif;letter-spacing:.06em;text-shadow:none}
+.hit-list .t6-group{margin:0;padding:9px 10px;background:#071422;border-bottom:1px solid #167d85;font-size:13px;font-weight:950;letter-spacing:.05em}
+.hit-list .t6-group a{color:#ffd34c}
+.hit-list .t6-row{grid-template-columns:28px 62px minmax(0,1fr);grid-template-areas:'rank photo info';cursor:default}
+.hit-list .t6-row .hl-number{grid-area:rank;align-self:center;margin:0}.hit-list .t6-row .hl-portrait{grid-area:photo}.hit-list .t6-row .hl-info{grid-area:info}
