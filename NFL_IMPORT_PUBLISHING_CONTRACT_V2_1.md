@@ -1,4 +1,23 @@
-# NFL unified import — V2.2 DIRECT IMPORT
+# NFL publishing — NFL-G1 sole game-selection authority
+
+## Permanent NFL rules — December 15, 2026
+
+This section supersedes every conflicting NFL game-selection, forecast-routing, ranking and grading instruction below. The older sections remain historical operating context.
+
+- SEL NFL-G1 is the sole authority for NFL ATS and moneyline selections. Read the published engine feed; research and website code never execute, rewrite or replace engine forecasts, probabilities, fair lines, EV or tiers.
+- Every NFL game explicitly shows **SEL ENGINE — ML PICK**, the selected team's win probability, **SEL ENGINE — ATS PICK** at the published market spread, projected margin, edge in points and **Wager classification**. Show the directions even when classification is PASS. Qualification remains separate from direction. A fair spread is a projection, not the selected market handicap. ATS and ML may select different teams.
+- Use an explicitly published spread play when present; otherwise display the direction already implied by the published fair home spread versus the market home spread. Home is the ATS direction when market home spread exceeds fair home spread; away when it is lower. Equality displays NO EDGE; a missing line displays UNAVAILABLE. These are display conversions, not new forecasts. Never replace missing lines with zero. Never generate a probability, EV or qualifying tier.
+- Syndicate game research supplies SUPPORT / CAUTION / AGAINST verdicts about SEL NFL-G1, supported by personnel, weather, rest, travel, scheme and market evidence. It supplies no alternative ML/ATS selection, score forecast, game wager tier or game-performance record. Former independent Syndicate ATS/ML directions are retired from public game views and rankings. Legacy SUPPORT verdicts are not reassigned to a different engine selection; they require review against NFL-G1.
+- Grade official engine selections only for NFL game performance. Keep research opinions and experimental PHENOM records outside the official NFL game record. Preserve original historical records for audit; never relabel historical research as an official engine forecast.
+- Independent Syndicate Prop Deep Dive, the Hit List, Prop Finder, original prop odds/verdicts and separate prop grading remain unchanged.
+- Preserve SNIPER, its Monday and Tuesday baselines, original lines, collection, CLV and grading. EARLY baseline selections remain in their SNIPER cohort and do not replace the current engine card's ATS direction.
+- Use whatever NFL card is published. No time window, freeze or date check blocks display or research. Keep identifiers and source dates visible for context.
+
+Implementation: `sel-engine-feed.js` supplies the shared NFL display; `nfl-schedule.html` and `live-game-center.html` use it. `scripts/import_writeup.py` publishes NFL research verdicts and strips retired structured game-selection fields while retaining original input in `raw_text` for audit. Raw original research is never a source of official picks or grading.
+
+---
+
+# Historical NFL unified import — V2.2 DIRECT IMPORT
 Effective 2026-12-06 ET. Supersedes V2.1 workflow requirements.
 
 ## RUN IMPORT

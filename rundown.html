@@ -56,9 +56,9 @@ a{color:var(--teal)}
   <button type="button" data-sport="nhl" aria-pressed="false">NHL</button>
 </div>
 <div id="rdRoot" aria-live="polite"><p class="rd-empty">Loading results…</p></div>
-<p class="rd-foot">Units are 1-unit stakes at the logged price. ROI = units ÷ decided bets; hit rate excludes pushes. NCAA "TRACK" rows are MATRIX's every-game record (ATS at ESPN's line and straight-up winner), not bets. Totals are audit-only and not graded here.</p>
+<p class="rd-foot">Units are 1-unit stakes at the logged price. ROI = units ÷ decided bets; hit rate excludes pushes. NCAA "TRACK" rows are MATRIX's every-game record (ATS at ESPN's line and straight-up winner), not bets. NFL game performance grades SEL NFL-G1 selections only; Syndicate game verdicts are research. Independent prop records remain separate. Totals are audit-only and not graded here.</p>
 </main>
-<script src="./sel-engine-feed.js?v=20261211gc"></script>
+<script src="./sel-engine-feed.js?v=20261215-nfl-authority"></script>
 <script>
 (function () {
   'use strict';
@@ -148,7 +148,7 @@ a{color:var(--teal)}
       const d4 = r.ok ? await r.json() : null;
       if (d4 && (d4.graded || []).length) {
         doc = doc || { generated_utc: d4.generated_utc, sports: {} };
-        for (const sp of ['ncaaf', 'nfl']) {
+        for (const sp of ['ncaaf']) {
           const g = d4.graded.filter(c => c.sport === sp); if (!g.length) continue;
           const x = doc.sports[sp] = doc.sports[sp] || { label: sp === 'nfl' ? 'NFL' : 'NCAA FB', summary: [], results: [] };
           const w = g.filter(c => c.result.q4_ml === 'WIN').length, l = g.filter(c => c.result.q4_ml === 'LOSS').length;

@@ -154,8 +154,8 @@ function renderExecution(target,row){
   if(dive.recorded_at)det.append(node('small','Recorded '+dive.recorded_at));
   if(dive.gap)det.append(node('p',dive.gap));
   for(const s of dive.sections){if(!s.value)continue;const child=node('details');child.className='sel-madden-detail';child.append(node('summary',s.label),node('p',s.value));det.append(child);}
-  if(dive.ml||dive.ats)det.append(node('p','ML: '+(dive.ml||'Unavailable')+' · ATS: '+(dive.ats||'Unavailable')));
-  if(dive.ml_action||dive.ats_action)det.append(node('p','ML review: '+(dive.ml_action||'Unavailable')+' · ATS review: '+(dive.ats_action||'Unavailable')));
+  // Archived research directions cannot become public NFL game selections.
+  // Current research verdicts are displayed against NFL-G1 by the engine-card module.
   if(dive.counterargument)det.append(node('p','Counterargument: '+dive.counterargument));
   box.append(det);
  }
