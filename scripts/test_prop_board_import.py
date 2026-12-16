@@ -1,8 +1,10 @@
 """The Prop Finder board import: complete boards only, kept apart from the pick feeds."""
+import io
 import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 import import_sel_daily as imp
 
@@ -24,6 +26,10 @@ class BoardImport(unittest.TestCase):
             for bad in ({**self.board, "count": 2}, {**self.board, "schema": "x"}, {**self.board, "sport": "NFL"}):
                 with self.assertRaises(ValueError):
                     imp.save_board("nhl", bad, Path(tmp))
+
+    def test_nan_in_a_feed_is_saved_as_null(self):
+        with mock.patch.object(imp.urllib.request, "urlopen", return_value=io.BytesIO(b'{"away_rank": NaN, "home_rank": 13.0}')):
+            self.assertEqual(imp.fetch("https://example.test/x.json"), {"away_rank": None, "home_rank": 13.0})
 
 
 if __name__ == "__main__":
