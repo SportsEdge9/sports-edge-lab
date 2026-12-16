@@ -49059,6 +49059,746 @@
     }
    },
    "report": "WPG at STL — S1-R pick STL · Coin Flip  · win WPG 49.3% / STL 50.7% · projected total 6.61.\n\nResearch (CAUTION):\nENGINE: STL | Coin Flip | total 6.61 | ML WPG 49% / STL 51%\nFIVE-ON-FIVE: The engine identifies an essentially even matchup. Robert Thomas' reported absence reduces St. Louis' offensive depth.\nSPECIAL TEAMS: J. Barron is projected to receive PP2 involvement despite limited even-strength deployment.\nGOALTENDING: N. Daws UNCONFIRMED; J. Hofer UNCONFIRMED.\nPERSONNEL: Robert Thomas reportedly unavailable. Barron projected on the third defensive pairing.\nRECENT FORM: Complete recent team and player statistics not found.\nREST AND TRAVEL: Not found.\nTACTICAL BATTLE: St. Louis must compensate for Thomas' reported absence while managing a matchup with almost no separation in the original engine probabilities.\nPLAYERS TO WATCH: J. Barron, J. Hofer and N. Daws.\nRISKS: Unconfirmed goalies, Thomas' reported absence and limited Barron even-strength opportunities.\nVERDICT: CAUTION - The original engine advantage is minimal and personnel uncertainty remains significant.\nSt. Louis holds only a 51% engine win probability. Thomas' reported absence and unresolved starting goalies introduce additional uncertainty. Barron's projected secondary power-play role provides some offensive opportunity, but his limited deployment prevents stronger support for his points prop."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020549",
+   "game_date": "2026-12-16",
+   "away": "VAN",
+   "home": "ANA",
+   "kickoff": "2026-12-17T02:00:00Z",
+   "as_of": "2026-12-16T16:55:56+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "ANA",
+    "pl": "VAN +1.5",
+    "win_probability": 0.6339,
+    "pl_probability": 0.5765,
+    "probability_status": "engine",
+    "decision": "LEAN",
+    "units": 0,
+    "reason": "LEAN: VAN ML +220 (fanduel) · engine 36.6% / market 30.1% · EV +6.8%"
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261215)",
+     "rating": "Mismatch",
+     "stars": 3,
+     "projectedTotal": 6.78,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.5765
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.4235
+      }
+     },
+     "fairMoneyline": "ANA -173",
+     "frozen": {
+      "asOf": "2026-12-16T16:55:56+00:00",
+      "awayWinProbability": 0.3661,
+      "winner": "ANA",
+      "projectedTotal": 6.78,
+      "fairMoneyline": "ANA -173",
+      "scope": "S1-R engine output"
+     }
+    },
+    "nhl002": {
+     "pairedMarkets": [
+      {
+       "selection": "VAN ML",
+       "market": "ML",
+       "referenceOdds": 220,
+       "book": "fanduel",
+       "probability": 0.3661,
+       "marketProbability": 0.3015,
+       "estimatedEV": 0.0681,
+       "fairOdds": 173,
+       "decision": "LEAN",
+       "executable": false
+      }
+     ]
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick ANA · Mismatch ★★★ · win VAN 36.6% / ANA 63.4% · projected total 6.78",
+     "puckDrop": "2026-12-17T02:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "VAN",
+       "playerName": "L. Meriläinen",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "ANA",
+       "playerName": "L. Dostal",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [
+      {
+       "selection": "VAN ML",
+       "market": "ML",
+       "referenceOdds": 220,
+       "book": "fanduel",
+       "probability": 0.3661,
+       "marketProbability": 0.3015,
+       "estimatedEV": 0.0681,
+       "fairOdds": 173,
+       "decision": "LEAN",
+       "executable": false
+      }
+     ],
+     "moneyline": "VAN ML +220 (fanduel) / ANA ML -275 (fanduel)",
+     "puckLine": "VAN +1.5 -110 (fanduel) / ANA -1.5 -110 (fanduel)",
+     "total": "Over 6.5 -150 (fanduel) / Under 6.5 +122 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -265 → -265",
+       "fanduel: -280 → -275"
+      ],
+      "home_pl": [
+       "draftkings: -118 → -112 (-1.5)",
+       "fanduel: -115 → -110 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +215 → +215",
+       "fanduel: +225 → +220"
+      ],
+      "away_pl": [
+       "draftkings: -102 → -108 (1.5)",
+       "fanduel: -105 → -110 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "LEAN",
+     "units": 0,
+     "ml": "ANA ML",
+     "pl": "VAN +1.5",
+     "bestEdge": "LEAN: VAN ML +220",
+     "reason": "LEAN: VAN ML +220 (fanduel) · engine 36.6% / market 30.1% · EV +6.8%",
+     "verdict": "SUPPORT"
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261215))"
+    },
+    "bowman": {
+     "fiveOnFive": "Anaheim averages 3.69 goals and 26.6 shots per game compared with Vancouver's 2.58 goals and 23.0 shots. Vancouver allows 4.39 goals and 29.9 shots per game. These are reported overall team statistics rather than isolated five-on-five metrics.",
+     "specialTeams": "Anaheim's reported 32.7% power play faces Vancouver's 57.8% penalty kill. Vancouver operates at 20.2% on the power play against Anaheim's 75.9% penalty kill.",
+     "goaltendingAnalysis": "L. Meriläinen LIKELY for Vancouver. Ville Husso CONFIRMED for Anaheim at 1:06 PM ET, replacing original projected starter L. Dostal. Original engine goalie input stale. Meriläinen reportedly owns a .875 season save percentage and .857 over his last ten.",
+     "personnel": "Troy Terry and Tim Washe reportedly unavailable. Thatcher Demko reported on IR. Solberg and Luneau projected D2/PP2. Granlund remains expected PP1.",
+     "form": "Vancouver 7-27-2 overall and 1-8-1 over its last ten. Anaheim 16-16-3 overall and 5-3-2 over its last ten.",
+     "rest": "Complete rest and travel information not found.",
+     "gameWithinGame": {
+      "advantage": "Anaheim's offensive production and special-teams advantages create a favorable scoring environment. Vancouver needs disciplined defensive hockey to avoid exposing its struggling penalty kill."
+     },
+     "playersToWatch": "Mikael Granlund, Stian Solberg and Tristan Luneau benefit from the favorable offensive matchup.",
+     "risks": "Anaheim allows 3.77 goals per game. Confirmed goalie change creates additional uncertainty. Official Vancouver moneyline value selection receives an AGAINST research verdict. Original engine numbers remain unchanged.",
+     "recommendation": "SUPPORT - Anaheim's offensive and special-teams advantages support the outright engine prediction, although its original goalie input is stale.",
+     "verdict": "SUPPORT",
+     "matchup": "Anaheim enters with the stronger offensive profile and substantially better recent form. Vancouver's penalty kill presents a significant vulnerability against Anaheim's power play. The Syndicate supports Anaheim's outright direction but opposes the official Vancouver moneyline selection. Sources reported: Daily Faceoff, DraftKings Network, Inside the Rink, Squawka, SportsbookGuys and Statsbench."
+    },
+    "ice": {
+     "topProps": [
+      "WAGER: S. Solberg (ANA) OVER 0.5 Points +115 · EV +8.1%",
+      "LEAN: T. Luneau (ANA) OVER 0.5 Points +125 · EV +3.0%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "S. Solberg",
+       "playerId": "8484859",
+       "team": "ANA",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+115 (draftkings)",
+       "projection": 0.77,
+       "engineProbability": "50.3%",
+       "marketProbability": "42.6%",
+       "ev": "+8.1%",
+       "tier": "WAGER",
+       "cautions": "engine 65% vs market 43%: check news/role; opposing goalie not confirmed",
+       "research": "S. Solberg (ANA) Points OVER 0.5 +115: SUPPORT. DraftKings. Projection 0.77, engine 50%, market 43%, EV +8.1%. Reported 7/10 recent points hits, season 0.9 points/game, last five 0.6, TOI 19.7. D2/PP2 against Vancouver's 57.8% penalty kill. New points engine DISAGREES: 39% versus standalone PM 65%, market 43%, blend 42%. Original goalie input stale. Sources: Daily Faceoff, Statsbench."
+      },
+      {
+       "playerName": "T. Luneau",
+       "playerId": "8483482",
+       "team": "ANA",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+125 (draftkings)",
+       "projection": 0.63,
+       "engineProbability": "45.8%",
+       "marketProbability": "40.4%",
+       "ev": "+3.0%",
+       "tier": "LEAN",
+       "cautions": "engine 56% vs market 40%: check news/role; opposing goalie not confirmed",
+       "research": "T. Luneau (ANA) Points OVER 0.5 +125: SUPPORT. DraftKings. Projection 0.63, engine 46%, market 40%, EV +3.0%. Season 0.6 points/game, last five 0.4, TOI 19.7. D2/PP2 against Vancouver's struggling penalty kill. New points engine NEUTRAL: 42% versus standalone PM 56%, market 40%, blend 41%. Exact last-ten hit rate not found. Original goalie input stale. Source: Inside the Rink."
+      }
+     ]
+    }
+   },
+   "report": "VAN at ANA — S1-R pick ANA · Mismatch ★★★ · win VAN 36.6% / ANA 63.4% · projected total 6.78.\nLEAN: VAN ML +220 (fanduel) · engine 36.6% / market 30.1% · EV +6.8%\n\nResearch (SUPPORT):\nENGINE: ANA | Mismatch *** | Total 6.78 | ML VAN 37% / ANA 63%. [GAME] VAN @ ANA ML VAN +220 fanduel | model 37% / mkt 30% -> 33% | EV +6.8% | Mismatch *** | pick ANA | total 6.78\nFIVE-ON-FIVE: Anaheim averages 3.69 goals and 26.6 shots per game compared with Vancouver's 2.58 goals and 23.0 shots. Vancouver allows 4.39 goals and 29.9 shots per game. These are reported overall team statistics rather than isolated five-on-five metrics.\nSPECIAL TEAMS: Anaheim's reported 32.7% power play faces Vancouver's 57.8% penalty kill. Vancouver operates at 20.2% on the power play against Anaheim's 75.9% penalty kill.\nGOALTENDING: L. Meriläinen LIKELY for Vancouver. Ville Husso CONFIRMED for Anaheim at 1:06 PM ET, replacing original projected starter L. Dostal. Original engine goalie input stale. Meriläinen reportedly owns a .875 season save percentage and .857 over his last ten.\nPERSONNEL: Troy Terry and Tim Washe reportedly unavailable. Thatcher Demko reported on IR. Solberg and Luneau projected D2/PP2. Granlund remains expected PP1.\nRECENT FORM: Vancouver 7-27-2 overall and 1-8-1 over its last ten. Anaheim 16-16-3 overall and 5-3-2 over its last ten.\nREST AND TRAVEL: Complete rest and travel information not found.\nTACTICAL BATTLE: Anaheim's offensive production and special-teams advantages create a favorable scoring environment. Vancouver needs disciplined defensive hockey to avoid exposing its struggling penalty kill.\nPLAYERS TO WATCH: Mikael Granlund, Stian Solberg and Tristan Luneau benefit from the favorable offensive matchup.\nRISKS: Anaheim allows 3.77 goals per game. Confirmed goalie change creates additional uncertainty. Official Vancouver moneyline value selection receives an AGAINST research verdict. Original engine numbers remain unchanged.\nVERDICT: SUPPORT - Anaheim's offensive and special-teams advantages support the outright engine prediction, although its original goalie input is stale.\nAnaheim enters with the stronger offensive profile and substantially better recent form. Vancouver's penalty kill presents a significant vulnerability against Anaheim's power play. The Syndicate supports Anaheim's outright direction but opposes the official Vancouver moneyline selection. Sources reported: Daily Faceoff, DraftKings Network, Inside the Rink, Squawka, SportsbookGuys and Statsbench."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020550",
+   "game_date": "2026-12-16",
+   "away": "SJS",
+   "home": "VGK",
+   "kickoff": "2026-12-17T03:00:00Z",
+   "as_of": "2026-12-16T16:55:56+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "VGK",
+    "pl": "SJS +1.5",
+    "win_probability": 0.5622,
+    "pl_probability": 0.6507,
+    "probability_status": "engine",
+    "decision": "WAGER",
+    "units": 0,
+    "reason": "WAGER: SJS ML +198 (fanduel) · engine 43.8% / market 32.3% · EV +13.4%; WAGER: SJS +1.5 -122 (draftkings) · engine 65.1% / market 53.2% · EV +7.6%"
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261215)",
+     "rating": "Clear Favourite",
+     "stars": 1,
+     "projectedTotal": 6.61,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.6507
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.3493
+      }
+     },
+     "fairMoneyline": "VGK -128",
+     "frozen": {
+      "asOf": "2026-12-16T16:55:56+00:00",
+      "awayWinProbability": 0.4378,
+      "winner": "VGK",
+      "projectedTotal": 6.61,
+      "fairMoneyline": "VGK -128",
+      "scope": "S1-R engine output"
+     }
+    },
+    "nhl002": {
+     "pairedMarkets": [
+      {
+       "selection": "SJS ML",
+       "market": "ML",
+       "referenceOdds": 198,
+       "book": "fanduel",
+       "probability": 0.4378,
+       "marketProbability": 0.3229,
+       "estimatedEV": 0.1335,
+       "fairOdds": 128,
+       "decision": "WAGER",
+       "executable": false
+      },
+      {
+       "selection": "SJS +1.5",
+       "market": "PL",
+       "referenceOdds": -122,
+       "book": "draftkings",
+       "probability": 0.6507,
+       "marketProbability": 0.532,
+       "estimatedEV": 0.0761,
+       "fairOdds": -186,
+       "decision": "WAGER",
+       "executable": false
+      }
+     ]
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick VGK · Clear Favourite ★ · win SJS 43.8% / VGK 56.2% · projected total 6.61",
+     "puckDrop": "2026-12-17T03:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "SJS",
+       "playerName": "Y. Askarov",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "VGK",
+       "playerName": "C. Hart",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [
+      {
+       "selection": "SJS ML",
+       "market": "ML",
+       "referenceOdds": 198,
+       "book": "fanduel",
+       "probability": 0.4378,
+       "marketProbability": 0.3229,
+       "estimatedEV": 0.1335,
+       "fairOdds": 128,
+       "decision": "WAGER",
+       "executable": false
+      },
+      {
+       "selection": "SJS +1.5",
+       "market": "PL",
+       "referenceOdds": -122,
+       "book": "draftkings",
+       "probability": 0.6507,
+       "marketProbability": 0.532,
+       "estimatedEV": 0.0761,
+       "fairOdds": -186,
+       "decision": "WAGER",
+       "executable": false
+      }
+     ],
+     "moneyline": "SJS ML +198 (fanduel) / VGK ML -245 (fanduel)",
+     "puckLine": "SJS +1.5 -130 (fanduel) / VGK -1.5 +106 (fanduel)",
+     "total": "Over 6.5 -128 (fanduel) / Under 6.5 +104 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -245 → -238",
+       "fanduel: -245 → -245"
+      ],
+      "home_pl": [
+       "draftkings: +102 → +102 (-1.5)",
+       "fanduel: +102 → +106 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +200 → +195",
+       "fanduel: +198 → +198"
+      ],
+      "away_pl": [
+       "draftkings: -122 → -122 (1.5)",
+       "fanduel: -124 → -130 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "WAGER",
+     "units": 0,
+     "ml": "VGK ML",
+     "pl": "SJS +1.5",
+     "bestEdge": "WAGER: SJS ML +198",
+     "reason": "WAGER: SJS ML +198 (fanduel) · engine 43.8% / market 32.3% · EV +13.4%; WAGER: SJS +1.5 -122 (draftkings) · engine 65.1% / market 53.2% · EV +7.6%",
+     "verdict": "SUPPORT"
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261215))"
+    },
+    "bowman": {
+     "fiveOnFive": "Vegas averages 3.44 goals and 29.0 shots per game while allowing 2.91 goals and 25.7 shots. San Jose averages 2.78 goals and 28.1 shots while allowing 3.78 goals and 30.2 shots. These are reported overall team statistics rather than isolated five-on-five metrics.",
+     "specialTeams": "Vegas holds reported advantages in power-play efficiency, 28.3% to 22.3%, and penalty killing, 81.8% to 70.1%.",
+     "goaltendingAnalysis": "Original engine projections Y. Askarov and C. Hart. Competing projections Alex Nedeljkovic and Adin Hill remain UNCONFIRMED. Potential stale goalie inputs.",
+     "personnel": "Tyler Toffoli replaces Will Smith on projected San Jose PP1. Shea Theodore replaces Victor Olofsson on projected Vegas PP1. Olofsson reportedly day-to-day.",
+     "form": "San Jose 16-18-3 overall. Vegas 19-8-7 overall. Exact last-ten records not found.",
+     "rest": "San Jose last played December 14. Complete travel details not verified.",
+     "gameWithinGame": {
+      "advantage": "Vegas possesses the stronger defensive and special-teams profile. San Jose's competitive shot generation creates a plausible close-game scenario, but Vegas can generate sustained offensive pressure."
+     },
+     "playersToWatch": "Macklin Celebrini, Mark Stone, Tyler Toffoli, Shea Theodore and Mitch Marner.",
+     "risks": "Unresolved goaltending, altered power-play personnel and San Jose's defensive vulnerability. Official San Jose moneyline and puck-line selections both receive CAUTION research verdicts.",
+     "recommendation": "SUPPORT - Vegas has the stronger overall matchup profile, although unresolved goalie assignments limit confidence.",
+     "verdict": "SUPPORT",
+     "matchup": "Vegas enters with advantages in scoring, defensive suppression and special teams. San Jose generates enough shots to remain competitive, but its defensive profile creates concern. The Syndicate supports the outright Vegas prediction while maintaining caution on both official San Jose value selections. Sources reported: Daily Faceoff, DraftKings Network, Sheng Peng, SinBin Vegas, SportsbookGuys and KOOGA."
+    }
+   },
+   "report": "SJS at VGK — S1-R pick VGK · Clear Favourite ★ · win SJS 43.8% / VGK 56.2% · projected total 6.61.\nWAGER: SJS ML +198 (fanduel) · engine 43.8% / market 32.3% · EV +13.4%\nWAGER: SJS +1.5 -122 (draftkings) · engine 65.1% / market 53.2% · EV +7.6%\n\nResearch (SUPPORT):\nENGINE: VGK | Clear Favourite * | Total 6.61 | ML SJS 44% / VGK 56%. [GAME] SJS @ VGK ML SJS +198 fanduel | model 44% / mkt 32% -> 38% | EV +13.4% | Clear Favourite * | pick VGK | total 6.61. [GAME] SJS @ VGK PUCKLINE SJS +1.5 -122 draftkings | model 65% / mkt 53% -> 59% | EV +7.6% | Clear Favourite * | pick VGK | total 6.61\nFIVE-ON-FIVE: Vegas averages 3.44 goals and 29.0 shots per game while allowing 2.91 goals and 25.7 shots. San Jose averages 2.78 goals and 28.1 shots while allowing 3.78 goals and 30.2 shots. These are reported overall team statistics rather than isolated five-on-five metrics.\nSPECIAL TEAMS: Vegas holds reported advantages in power-play efficiency, 28.3% to 22.3%, and penalty killing, 81.8% to 70.1%.\nGOALTENDING: Original engine projections Y. Askarov and C. Hart. Competing projections Alex Nedeljkovic and Adin Hill remain UNCONFIRMED. Potential stale goalie inputs.\nPERSONNEL: Tyler Toffoli replaces Will Smith on projected San Jose PP1. Shea Theodore replaces Victor Olofsson on projected Vegas PP1. Olofsson reportedly day-to-day.\nRECENT FORM: San Jose 16-18-3 overall. Vegas 19-8-7 overall. Exact last-ten records not found.\nREST AND TRAVEL: San Jose last played December 14. Complete travel details not verified.\nTACTICAL BATTLE: Vegas possesses the stronger defensive and special-teams profile. San Jose's competitive shot generation creates a plausible close-game scenario, but Vegas can generate sustained offensive pressure.\nPLAYERS TO WATCH: Macklin Celebrini, Mark Stone, Tyler Toffoli, Shea Theodore and Mitch Marner.\nRISKS: Unresolved goaltending, altered power-play personnel and San Jose's defensive vulnerability. Official San Jose moneyline and puck-line selections both receive CAUTION research verdicts.\nVERDICT: SUPPORT - Vegas has the stronger overall matchup profile, although unresolved goalie assignments limit confidence.\nVegas enters with advantages in scoring, defensive suppression and special teams. San Jose generates enough shots to remain competitive, but its defensive profile creates concern. The Syndicate supports the outright Vegas prediction while maintaining caution on both official San Jose value selections. Sources reported: Daily Faceoff, DraftKings Network, Sheng Peng, SinBin Vegas, SportsbookGuys and KOOGA."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020547",
+   "game_date": "2026-12-16",
+   "away": "NYR",
+   "home": "PHI",
+   "kickoff": "2026-12-17T00:30:00Z",
+   "as_of": "2026-12-16T16:55:56+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "PHI",
+    "pl": "NYR +1.5",
+    "win_probability": 0.5471,
+    "pl_probability": 0.6675,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261215)",
+     "rating": "Clear Favourite",
+     "stars": 1,
+     "projectedTotal": 6.44,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.6675
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.3325
+      }
+     },
+     "fairMoneyline": "PHI -121",
+     "frozen": {
+      "asOf": "2026-12-16T16:55:56+00:00",
+      "awayWinProbability": 0.4529,
+      "winner": "PHI",
+      "projectedTotal": 6.44,
+      "fairMoneyline": "PHI -121",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick PHI · Clear Favourite ★ · win NYR 45.3% / PHI 54.7% · projected total 6.44",
+     "puckDrop": "2026-12-17T00:30:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "NYR",
+       "playerName": "D. Garand",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "PHI",
+       "playerName": "J. Woll",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "NYR ML +130 (fanduel) / PHI ML -156 (fanduel)",
+     "puckLine": "NYR +1.5 -196 (fanduel) / PHI -1.5 +158 (fanduel)",
+     "total": "Over 5.5 -134 (fanduel) / Under 5.5 +110 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -148 → -148",
+       "fanduel: -154 → -156"
+      ],
+      "home_pl": [
+       "draftkings: +170 → +170 (-1.5)",
+       "fanduel: +158 → +158 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +124 → +124",
+       "fanduel: +128 → +130"
+      ],
+      "away_pl": [
+       "draftkings: -205 → -205 (1.5)",
+       "fanduel: -196 → -196 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "PHI ML",
+     "pl": "NYR +1.5",
+     "bestEdge": "No priced edge · engine pick PHI",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": "CAUTION"
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261215))"
+    },
+    "bowman": {
+     "fiveOnFive": "Complete verified five-on-five matchup statistics not found. Philadelphia's potential rest advantage supports sustained offensive pressure against a Rangers team playing consecutive nights.",
+     "specialTeams": "Matvei Michkov remains projected PP1. Travis Sanheim remains outside both power-play units. Adam Fox retains reported PP1 responsibilities. Complete tonight-specific units not fully verified.",
+     "goaltendingAnalysis": "Original engine projections D. Garand and J. Woll. Joonas Korpisalo is a competing UNCONFIRMED Rangers projection. Woll previously reported LIKELY. Original goalie match unresolved.",
+     "personnel": "Igor Shesterkin and Dan Vladar reportedly on IR. Michkov remains L1/PP1 without an adverse role change. Sanheim remains D1/PK1 without a power-play assignment.",
+     "form": "Complete verified recent team records not found.",
+     "rest": "Rangers playing the second half of a back-to-back. Philadelphia has a potential rest advantage.",
+     "gameWithinGame": {
+      "advantage": "Philadelphia could benefit from sustained offensive pressure against a fatigued opponent. Michkov's first-line and power-play assignments remain intact, while Sanheim's lack of power-play deployment limits premium assist opportunities."
+     },
+     "playersToWatch": "Matvei Michkov, Travis Sanheim, Mika Zibanejad and Adam Fox.",
+     "risks": "Narrow engine advantage, unresolved goaltending and incomplete five-on-five statistics. Reported Rangers moneyline handle of 94% against 49% of tickets does not independently establish sharp action.",
+     "recommendation": "CAUTION - Philadelphia's rest advantage supports the direction, but unresolved goalie assignments and incomplete matchup data limit confidence.",
+     "verdict": "CAUTION",
+     "matchup": "Philadelphia holds a narrow engine advantage against a Rangers team playing consecutive nights. Michkov retains his established offensive role, while Sanheim remains outside both power-play units. No official game or player-prop selections were issued for this matchup. Sources reported: Daily Faceoff, DraftKings Network, Squawka, KOOGA, SportsbookGuys, StatPick and HaterPicks."
+    }
+   },
+   "report": "NYR at PHI — S1-R pick PHI · Clear Favourite ★ · win NYR 45.3% / PHI 54.7% · projected total 6.44.\n\nResearch (CAUTION):\nENGINE: PHI | Clear Favourite * | Total 6.44 | ML NYR 45% / PHI 55%. No official game selections.\nFIVE-ON-FIVE: Complete verified five-on-five matchup statistics not found. Philadelphia's potential rest advantage supports sustained offensive pressure against a Rangers team playing consecutive nights.\nSPECIAL TEAMS: Matvei Michkov remains projected PP1. Travis Sanheim remains outside both power-play units. Adam Fox retains reported PP1 responsibilities. Complete tonight-specific units not fully verified.\nGOALTENDING: Original engine projections D. Garand and J. Woll. Joonas Korpisalo is a competing UNCONFIRMED Rangers projection. Woll previously reported LIKELY. Original goalie match unresolved.\nPERSONNEL: Igor Shesterkin and Dan Vladar reportedly on IR. Michkov remains L1/PP1 without an adverse role change. Sanheim remains D1/PK1 without a power-play assignment.\nRECENT FORM: Complete verified recent team records not found.\nREST AND TRAVEL: Rangers playing the second half of a back-to-back. Philadelphia has a potential rest advantage.\nTACTICAL BATTLE: Philadelphia could benefit from sustained offensive pressure against a fatigued opponent. Michkov's first-line and power-play assignments remain intact, while Sanheim's lack of power-play deployment limits premium assist opportunities.\nPLAYERS TO WATCH: Matvei Michkov, Travis Sanheim, Mika Zibanejad and Adam Fox.\nRISKS: Narrow engine advantage, unresolved goaltending and incomplete five-on-five statistics. Reported Rangers moneyline handle of 94% against 49% of tickets does not independently establish sharp action.\nVERDICT: CAUTION - Philadelphia's rest advantage supports the direction, but unresolved goalie assignments and incomplete matchup data limit confidence.\nPhiladelphia holds a narrow engine advantage against a Rangers team playing consecutive nights. Michkov retains his established offensive role, while Sanheim remains outside both power-play units. No official game or player-prop selections were issued for this matchup. Sources reported: Daily Faceoff, DraftKings Network, Squawka, KOOGA, SportsbookGuys, StatPick and HaterPicks."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020548",
+   "game_date": "2026-12-16",
+   "away": "NYI",
+   "home": "COL",
+   "kickoff": "2026-12-17T02:00:00Z",
+   "as_of": "2026-12-16T16:55:56+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "COL",
+    "pl": "NYI +1.5",
+    "win_probability": 0.6791,
+    "pl_probability": 0.5342,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261215)",
+     "rating": "Mismatch",
+     "stars": 3,
+     "projectedTotal": 6.42,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.5342
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.4658
+      }
+     },
+     "fairMoneyline": "COL -212",
+     "frozen": {
+      "asOf": "2026-12-16T16:55:56+00:00",
+      "awayWinProbability": 0.3209,
+      "winner": "COL",
+      "projectedTotal": 6.42,
+      "fairMoneyline": "COL -212",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick COL · Mismatch ★★★ · win NYI 32.1% / COL 67.9% · projected total 6.42",
+     "puckDrop": "2026-12-17T02:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "NYI",
+       "playerName": "S. Varlamov",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "COL",
+       "playerName": "S. Wedgewood",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "NYI ML +210 (fanduel) / COL ML -260 (fanduel)",
+     "puckLine": "NYI +1.5 -114 (fanduel) / COL -1.5 -106 (fanduel)",
+     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -238 → -265",
+       "fanduel: -250 → -260"
+      ],
+      "home_pl": [
+       "draftkings: -108 → -102 (-1.5)",
+       "fanduel: +104 → -106 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +195 → +215",
+       "fanduel: +202 → +210"
+      ],
+      "away_pl": [
+       "draftkings: -112 → -118 (1.5)",
+       "fanduel: -128 → -114 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "COL ML",
+     "pl": "NYI +1.5",
+     "bestEdge": "No priced edge · engine pick COL",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": "CAUTION"
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261215))"
+    },
+    "bowman": {
+     "fiveOnFive": "Colorado averages 3.76 goals and 30.9 shots per game while allowing 2.73 goals and 26.5 shots. New York averages 2.82 goals and 26.8 shots while allowing 2.76 goals and 29.0 shots. These are reported overall team statistics rather than isolated five-on-five metrics.",
+     "specialTeams": "Colorado's reported power play operates at 23.1% against New York's 84.0% penalty kill. Islanders power play 15.1% against Colorado's 82.5% penalty kill. Nicolas Roy replaces T.J. Hughes on projected Colorado PP1. Hughes moves to PP2. Holmstrom reportedly replaces Schenn on Islanders PP1.",
+     "goaltendingAnalysis": "Original engine projections S. Varlamov and S. Wedgewood. Ilya Nabokov CONFIRMED for Colorado at 1:31 PM ET. Ilya Sorokin remains a competing UNCONFIRMED Islanders projection. Original Colorado goalie input stale.",
+     "personnel": "Nathan MacKinnon and Josh Manson reportedly on IR. Mackenzie Blackwood unavailable. Colorado projected L1 consists of Lehkonen, Nelson and T.J. Hughes. Projected PP2 consists of Hughes, Nelson, Lehkonen, Toews and Schwartz. Malinski projected D2 without either power-play assignment.",
+     "form": "Islanders 15-11-7 overall and 4-4-2 over their last ten. Colorado 20-9-4 overall and 7-2-1 over its last ten.",
+     "rest": "Islanders playing consecutive nights. Colorado last played December 14. Rest and altitude potentially favor Colorado.",
+     "gameWithinGame": {
+      "advantage": "Colorado's superior shot generation and offensive pressure could force the Islanders into extended defensive shifts. New York's strong penalty kill and Colorado's altered power-play personnel could limit special-teams production."
+     },
+     "playersToWatch": "Artturi Lehkonen, Brock Nelson, T.J. Hughes, Nicolas Roy and Sam Malinski.",
+     "risks": "Confirmed goalie change, MacKinnon's reported absence and altered power-play deployment weaken original assumptions. Malinski points and assists receive AGAINST verdicts. Lehkonen shots, Hughes points and Nelson shots receive CAUTION verdicts.",
+     "recommendation": "CAUTION - Colorado retains the stronger overall matchup profile, but stale goalie inputs and personnel changes introduce meaningful uncertainty.",
+     "verdict": "CAUTION",
+     "matchup": "Colorado enters with superior recent form, offensive production and a potential rest advantage. The Islanders possess a strong penalty kill that could limit Colorado's restructured power play. Colorado remains the engine's outright prediction, but the Syndicate maintains caution because of significant personnel changes. Sources reported: Daily Faceoff, DraftKings Network, Aarif Deen, LineCombos, SportsbookGuys, HaterPicks and KOOGA."
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: S. Malinski (COL) OVER 0.5 Points +155 · EV +7.0%",
+      "LEAN: S. Malinski (COL) OVER 0.5 Assists +195 · EV +6.2%",
+      "LEAN: A. Lehkonen (COL) OVER 2.5 Shots on goal +142 · EV +4.4%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "S. Malinski",
+       "playerId": "8484258",
+       "team": "COL",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+155 (draftkings)",
+       "projection": 0.62,
+       "engineProbability": "42.0%",
+       "marketProbability": "34.9%",
+       "ev": "+7.0%",
+       "tier": "LEAN",
+       "cautions": "engine 55% vs market 35%: check news/role; opposing goalie not confirmed",
+       "research": "S. Malinski (COL) Points OVER 0.5 +155: AGAINST. DraftKings. Projection 0.62, engine 42%, market 35%, EV +7.0%. Season 0.6 points/game, last five 0.4, TOI 19.4. D2 without either power-play assignment. New points engine DISAGREES: 31% versus standalone PM 55%, market 35%, blend 34%. Exact last-ten hit rate not found. Original goalie input stale. Sources: Daily Faceoff, SportsbookGuys."
+      },
+      {
+       "playerName": "S. Malinski",
+       "playerId": "8484258",
+       "team": "COL",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+195 (draftkings)",
+       "projection": 0.57,
+       "engineProbability": "36.0%",
+       "marketProbability": "30.0%",
+       "ev": "+6.2%",
+       "tier": "LEAN",
+       "cautions": "engine 47% vs market 30%: check news/role; opposing goalie not confirmed",
+       "research": "S. Malinski (COL) Points OVER 0.5 +155: AGAINST. DraftKings. Projection 0.62, engine 42%, market 35%, EV +7.0%. Season 0.6 points/game, last five 0.4, TOI 19.4. D2 without either power-play assignment. New points engine DISAGREES: 31% versus standalone PM 55%, market 35%, blend 34%. Exact last-ten hit rate not found. Original goalie input stale. Sources: Daily Faceoff, SportsbookGuys."
+      },
+      {
+       "playerName": "A. Lehkonen",
+       "playerId": "8477476",
+       "team": "COL",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+142 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "43.1%",
+       "marketProbability": "38.8%",
+       "ev": "+4.4%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": "A. Lehkonen (COL) Shots on Goal OVER 2.5 +142: CAUTION. FanDuel. Projection 2, engine 43%, market 39%, EV +4.4%. Reported 5/10 recent overs, season 2.6 shots/game, last five 2.2. L1/PP2. New Shots Engine NEUTRAL: 38% versus standalone PM 51%, market 39%, expected shots 2.2. FanDuel reportedly improved to +146. Official price unchanged. Original goalie input stale. Sources: Daily Faceoff, HaterPicks."
+      },
+      {
+       "playerName": "T. Hughes",
+       "playerId": "8486171",
+       "team": "COL",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+105 (draftkings)",
+       "projection": 0.76,
+       "engineProbability": "50.3%",
+       "marketProbability": "45.1%",
+       "ev": "+3.0%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": "T. Hughes (COL) Points OVER 0.5 +105: CAUTION. DraftKings. Projection 0.76, engine 50%, market 45%, EV +3.0%. Season 0.8 points/game, last five 0.4, TOI 16.2. Retains L1 but demoted from PP1 to PP2. New points engine AGREES: 48% versus standalone PM 60%, market 45%, blend 46%. Exact last-ten hit rate not found. Original goalie input stale. Sources: Daily Faceoff, Aarif Deen."
+      },
+      {
+       "playerName": "B. Nelson",
+       "playerId": "8475754",
+       "team": "COL",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+142 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "42.5%",
+       "marketProbability": "37.6%",
+       "ev": "+2.8%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": "B. Nelson (COL) Shots on Goal OVER 2.5 +142: CAUTION. FanDuel. Projection 2, engine 42%, market 38%, EV +2.8%. Reported 4/10 recent overs. L1/PP2. New Shots Engine NEUTRAL: 39% versus standalone PM 52%, market 38%, expected shots 2.2. Individual TOI and season shot average not found. Original goalie input stale. Sources: Daily Faceoff, KOOGA."
+      }
+     ]
+    }
+   },
+   "report": "NYI at COL — S1-R pick COL · Mismatch ★★★ · win NYI 32.1% / COL 67.9% · projected total 6.42.\n\nResearch (CAUTION):\nENGINE: COL | Mismatch *** | Total 6.42 | ML NYI 32% / COL 68%. No official game selections.\nFIVE-ON-FIVE: Colorado averages 3.76 goals and 30.9 shots per game while allowing 2.73 goals and 26.5 shots. New York averages 2.82 goals and 26.8 shots while allowing 2.76 goals and 29.0 shots. These are reported overall team statistics rather than isolated five-on-five metrics.\nSPECIAL TEAMS: Colorado's reported power play operates at 23.1% against New York's 84.0% penalty kill. Islanders power play 15.1% against Colorado's 82.5% penalty kill. Nicolas Roy replaces T.J. Hughes on projected Colorado PP1. Hughes moves to PP2. Holmstrom reportedly replaces Schenn on Islanders PP1.\nGOALTENDING: Original engine projections S. Varlamov and S. Wedgewood. Ilya Nabokov CONFIRMED for Colorado at 1:31 PM ET. Ilya Sorokin remains a competing UNCONFIRMED Islanders projection. Original Colorado goalie input stale.\nPERSONNEL: Nathan MacKinnon and Josh Manson reportedly on IR. Mackenzie Blackwood unavailable. Colorado projected L1 consists of Lehkonen, Nelson and T.J. Hughes. Projected PP2 consists of Hughes, Nelson, Lehkonen, Toews and Schwartz. Malinski projected D2 without either power-play assignment.\nRECENT FORM: Islanders 15-11-7 overall and 4-4-2 over their last ten. Colorado 20-9-4 overall and 7-2-1 over its last ten.\nREST AND TRAVEL: Islanders playing consecutive nights. Colorado last played December 14. Rest and altitude potentially favor Colorado.\nTACTICAL BATTLE: Colorado's superior shot generation and offensive pressure could force the Islanders into extended defensive shifts. New York's strong penalty kill and Colorado's altered power-play personnel could limit special-teams production.\nPLAYERS TO WATCH: Artturi Lehkonen, Brock Nelson, T.J. Hughes, Nicolas Roy and Sam Malinski.\nRISKS: Confirmed goalie change, MacKinnon's reported absence and altered power-play deployment weaken original assumptions. Malinski points and assists receive AGAINST verdicts. Lehkonen shots, Hughes points and Nelson shots receive CAUTION verdicts.\nVERDICT: CAUTION - Colorado retains the stronger overall matchup profile, but stale goalie inputs and personnel changes introduce meaningful uncertainty.\nColorado enters with superior recent form, offensive production and a potential rest advantage. The Islanders possess a strong penalty kill that could limit Colorado's restructured power play. Colorado remains the engine's outright prediction, but the Syndicate maintains caution because of significant personnel changes. Sources reported: Daily Faceoff, DraftKings Network, Aarif Deen, LineCombos, SportsbookGuys, HaterPicks and KOOGA."
   }
  ]
 }
