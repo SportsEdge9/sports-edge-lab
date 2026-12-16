@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'hit-list*'
+      - 'my-hit-list.mjs'
+      - 'top-6.mjs'
       - 'assets/hit-list-logo.webp'
       - 'homepage-v14.html'
       - 'prop-finder.html'
@@ -23,6 +25,8 @@ jobs:
           python-version: '3.12'
       - name: Check the read-only importer
         run: python -m unittest discover -s scripts -p 'test_hit_list*.py' -v
+      - name: Check the short list and Top 6 rules
+        run: node scripts/test_top_6.mjs
       - name: Install browser checks
         run: |
           pip install playwright

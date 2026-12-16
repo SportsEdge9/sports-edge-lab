@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#071226">
   <title>The Hit List | Sports Edge Lab</title>
-  <link rel="stylesheet" href="./hit-list.css?v=20261214">
-  <script type="module" src="./hit-list.mjs?v=20261214"></script><script type="module" src="./hit-list-results.mjs?v=20261214"></script>
+  <link rel="stylesheet" href="./hit-list.css?v=20261216">
+  <script type="module" src="./my-hit-list.mjs?v=20261216"></script><script type="module" src="./hit-list.mjs?v=20261214"></script><script type="module" src="./hit-list-results.mjs?v=20261214"></script>
 </head>
 <body class="hl-page">
   <main class="hl-main">
@@ -18,6 +18,11 @@
       <a href="./syndicate-report.html?sport=nhl">THE SYNDICATE</a>
       <a href="./boss-card.html">THE BOSS’S CARD</a>
     </nav>
+    <section id="my-hit-list" class="hit-list" data-my-hit-list aria-label="The Hit List — today's short list">
+      <h2 class="t6-banner">TODAY'S HIT LIST <small>MY SHORT LIST</small></h2>
+      <p class="hl-status" data-my-status role="status">Loading today's Hit List…</p>
+      <ol class="hl-list" data-my-rows aria-label="Today's Hit List in order"></ol>
+    </section>
     <section id="sel-hit-list" class="hit-list" data-hit-list aria-label="The Hit List — Targeted Prop Evaluations">
       <h1 class="hl-banner"><img src="./assets/hit-list-logo.webp" width="2172" height="724" alt="The Hit List — Targeted Prop Evaluations"></h1>
       <p class="hl-status" data-hl-status role="status">Loading targeted prop evaluations…</p>

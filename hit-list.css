@@ -77,3 +77,6 @@
 .hit-list .t6-group a{color:#ffd34c}
 .hit-list .t6-row{grid-template-columns:28px 62px minmax(0,1fr);grid-template-areas:'rank photo info';cursor:default}
 .hit-list .t6-row .hl-number{grid-area:rank;align-self:center;margin:0}.hit-list .t6-row .hl-portrait{grid-area:photo}.hit-list .t6-row .hl-info{grid-area:info}
+
+.hit-list .hl-mine-reason{margin:0;padding:0 12px 12px;font-size:14px;line-height:1.45;color:#c8d6e4}.hit-list .t6-row .hl-badge{font-size:11px}
+#my-hit-list{margin-bottom:18px}
