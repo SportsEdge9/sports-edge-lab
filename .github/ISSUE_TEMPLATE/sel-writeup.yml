@@ -7,7 +7,7 @@ body:
     id: sport
     attributes:
       label: Sport
-      options: ["NHL", "NFL", "NCAA"]
+      options: ["NHL", "NFL", "NCAA", "NCAAB"]
       default: 0
     validations: {required: true}
   - type: input

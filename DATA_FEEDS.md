@@ -35,7 +35,12 @@ Schema `SEL_SITE_NCAAF_V1` (THE MATRIX). Updated after the 10:31 am and 5:01 pm 
 Same football fields as NFL (`engine_home_spread`, `market_home_spread` from ESPN's line, `home_win_prob`, `engine_total`), plus `rating`, `stars` (0-3: how closely the play matches MATRIX's proven zones, not win chance), `strength[]` (ATS 7-10 ZONE / E1 SPLIT / SHORT DOG ML), `flags[]`, `bowl`, `away_name`/`home_name`. Team codes are ESPN's (`NAVY @ ARMY`). `plays[]` holds the best bets (max 3). No props, no totals plays.
 NCAA write-ups (issue form Sport: NCAA) are saved to `data/sel/ncaaf/writeups/`.
 
-## 1d. Full Prop Finder board: `data/sel/prop-board/nhl.json` and `nfl.json`
+## 1d. NCAA basketball engine results: `data/sel/ncaab/latest.json`
+Schema `SEL_SITE_NCAAB_V1` (SEL NCAAB ENGINE). Updated after each NCAAB card run, which the owner starts by hand. It's a daily sport, so `sel-sport.html?sport=ncaab` and the homepage NCAA BASKETBALL TOP 5 board (`#sel-top-ncaab-board`) show only today's card.
+`games[]` has the same football-style fields: `engine_home_spread` (the engine's fair line), `market_home_spread` (ESPN), `home_win_prob`, `engine_total`, `market_total`, `rating` (WAGER/LEAN/PASS) and `stars` (3 = WAGER, 2 = LEAN, 1 = 3+ points off the line). It also has `tipoff_utc` (also as `kickoff_utc`), `projected_score.away/.home`, `ats_pick`/`ats_cover_prob`/`ats_tier`, `ml_pick`/`ml_prob`/`ml_tier`, `total_lean` (research only, never a play), `low_data`, `neutral`, and ESPN team ids for logos.
+`plays[]` holds the best 3 (`market` spread/ml), never filled with PASS. `props` is empty. NCAAB write-ups (issue form Sport: NCAAB, simple GAME REPORTS format) are saved to `data/sel/ncaab/writeups/`. THE RUN DOWN has an `ncaab` section.
+
+## 1e. Full Prop Finder board: `data/sel/prop-board/nhl.json` and `nfl.json`
 Schema `SEL_SITE_PROP_BOARD_V1`, imported with the other feeds after every card run. The file has **every** prop the engine evaluated. `prop-finder.html` lists only the best of them, through `prop-board.mjs` and `prop-board.css`: positive EV, highest probability first, at most 50 (`LIST_MAX`).
 - `props[]`: `player`, `team`, `opponent`, `matchup`, `market`, `market_label`, `side`, `line`, `projection`, `final_prob`, `book`, `price`, `other_prices`, `implied_prob`, `fair_odds`, `ev`, `tier` (WAGER / LEAN / PASS / UNPRICED), `min_lean`, `min_wager` (worst price that still qualifies, or null if no price would), `second_opinion` (or null), `cautions[]`, `start_utc`, `score`.
 - `score` (0-100) is the average of the prop's probability rank and EV rank within its sport. The combined order lists plus-EV props first, then by `score`.
