@@ -1,7 +1,37 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-16T21:20:39+00:00",
+  "updated_utc": "2026-12-16T21:21:04+00:00",
   "wagers": [
+    {
+      "id": "ticket-95",
+      "issue_number": 95,
+      "date": "2026-12-16",
+      "sport": "nhl",
+      "pick": "Mika Zibanejad under 2.5 shots",
+      "odds": -190,
+      "risk_units": 0.5,
+      "result": "OPEN",
+      "book": "",
+      "matchup": "NYR @ PHI",
+      "actual": "",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "NYR",
+          "sport": "nhl"
+        },
+        {
+          "code": "PHI",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Mika Zibanejad",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-16T21:21:04+00:00",
+      "updated_utc": "2026-12-16T21:21:04+00:00"
+    },
     {
       "id": "ticket-94",
       "issue_number": 94,
