@@ -1,7 +1,37 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-16T02:46:51+00:00",
+  "updated_utc": "2026-12-16T21:20:17+00:00",
   "wagers": [
+    {
+      "id": "ticket-93",
+      "issue_number": 93,
+      "date": "2026-12-16",
+      "sport": "nhl",
+      "pick": "Mikael Granlund over 0.5 points",
+      "odds": -210,
+      "risk_units": 0.5,
+      "result": "OPEN",
+      "book": "",
+      "matchup": "VAN @ ANA",
+      "actual": "",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "VAN",
+          "sport": "nhl"
+        },
+        {
+          "code": "ANA",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Mikael Granlund",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-16T21:20:17+00:00",
+      "updated_utc": "2026-12-16T21:20:17+00:00"
+    },
     {
       "id": "ticket-88",
       "issue_number": 88,
