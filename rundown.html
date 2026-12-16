@@ -52,17 +52,18 @@ a{color:var(--teal)}
 <div class="rd-tabs" role="group" aria-label="Sport">
   <button type="button" data-sport="all" aria-pressed="true">ALL</button>
   <button type="button" data-sport="ncaaf" aria-pressed="false">NCAA FB</button>
+  <button type="button" data-sport="ncaab" aria-pressed="false">NCAA BB</button>
   <button type="button" data-sport="nfl" aria-pressed="false">NFL</button>
   <button type="button" data-sport="nhl" aria-pressed="false">NHL</button>
 </div>
 <div id="rdRoot" aria-live="polite"><p class="rd-empty">Loading results…</p></div>
-<p class="rd-foot">Units are 1-unit stakes at the logged price. ROI = units ÷ decided bets; hit rate excludes pushes. NCAA "TRACK" rows are MATRIX's every-game record (ATS at ESPN's line and straight-up winner), not bets. NFL game performance grades SEL NFL-G1 selections only; Syndicate game verdicts are research. Independent prop records remain separate. Totals are audit-only and not graded here.</p>
+<p class="rd-foot">Units are 1-unit stakes at the logged price. ROI = units ÷ decided bets; hit rate excludes pushes. NCAA "TRACK" rows are MATRIX's every-game record (ATS at ESPN's line and straight-up winner), not bets. NFL game performance grades SEL NFL-G1 selections only; Syndicate game verdicts are research. Independent prop records remain separate. Totals are audit-only and not graded here (NCAA BB totals research shows in its summary only).</p>
 </main>
-<script src="./sel-engine-feed.js?v=20261215-nfl-authority"></script>
+<script src="./sel-engine-feed.js?v=20261216-ncaab"></script>
 <script>
 (function () {
   'use strict';
-  const ORDER = ['ncaaf', 'nfl', 'nhl'];
+  const ORDER = ['ncaaf', 'ncaab', 'nfl', 'nhl'];
   const root = document.getElementById('rdRoot');
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const units = u => (u == null ? '—' : (u > 0 ? '+' : '') + Number(u).toFixed(2) + 'u');
@@ -90,7 +91,7 @@ a{color:var(--teal)}
   }
   function row(r) {
     const d = document.createElement('div'); d.className = 'rd-row';
-    const lbl = { ncaaf: 'NCAA FB', nfl: 'NFL', nhl: 'NHL' }[r.sport] || r.sport;
+    const lbl = { ncaaf: 'NCAA FB', ncaab: 'NCAA BB', nfl: 'NFL', nhl: 'NHL' }[r.sport] || r.sport;
     const main = document.createElement('div'); main.className = 'rd-main';
     main.innerHTML = '<strong>' + esc(r.pick) + '<span class="rd-tier" style="display:inline-block">' + esc(r.tier || '') + '</span></strong>' +
       '<span>' + esc(day(r.date) + ' · ' + lbl + (r.matchup ? ' · ' + r.matchup : '') + ((r.flags || []).length ? ' · ' + r.flags.join(', ') : '')) + '</span>';

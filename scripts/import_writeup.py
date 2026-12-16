@@ -188,14 +188,14 @@ def main() -> int:
     body = sys.stdin.read()
     f = form_fields(body)
     sport = (f.get("sport") or "NHL").strip().lower()
-    if sport not in ("nhl", "nfl", "ncaa"):
+    if sport not in ("nhl", "nfl", "ncaa", "ncaab"):
         print(f"unknown sport {sport!r}")
         return 1
     date = (f.get("date") or "").strip()
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         date = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date().isoformat()
     text = f.get("website copy") or body
-    parsed = parse_nfl_copy(text) if sport == "nfl" else parse_copy(text, MATCHUP_NCAA if sport == "ncaa" else MATCHUP)
+    parsed = parse_nfl_copy(text) if sport == "nfl" else parse_copy(text, MATCHUP_NCAA if sport in ("ncaa", "ncaab") else MATCHUP)
     if sport == "ncaa":   # SYNDICATE REPORT sections; the final verdict section decides the research verdict
         for g in parsed["games"]:
             rep = split_sections(g["text"])
@@ -251,6 +251,7 @@ def main() -> int:
 NEXT = {
     "nhl": "Next: RECHECK <#> before puck drop in SEL NHL Research, or REPORT tomorrow.",
     "nfl": "Next: NFL DEEP DIVE again before kickoff if news breaks, or NFL REPORT after the games.",
+    "ncaab": "Next: NCAAB RECHECK <AWAY @ HOME> before tip-off in NCAAB RESEARCH, or NCAAB REPORT tomorrow, then NCAAB CARD.",
     "ncaa": "Next: NCAA RECHECK <#> before kickoff in NCAA FOOTBALL RESEARCH, or NCAA REPORT tomorrow, then NCAA CARD.",
 }
 

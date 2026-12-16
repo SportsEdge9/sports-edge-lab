@@ -1,7 +1,7 @@
 """Import the daily engine results from the sel-daily pipeline into the website.
 
 Runs in GitHub Actions on a schedule. Reads the published feed (no ChatGPT, no uploads):
-  https://sel-daily.jyburns9.workers.dev/site/<sport>.json (nhl, nfl, ncaaf)
+  https://sel-daily.jyburns9.workers.dev/site/<sport>.json (nhl, nfl, ncaaf, ncaab)
 and writes:
   data/sel/<sport>/latest.json        latest engine results (what pages should read)
   data/sel/<sport>/<YYYY-MM-DD>.json  one file per run day, kept as history
@@ -20,9 +20,10 @@ FEEDS = {
     "nhl": "https://sel-daily.jyburns9.workers.dev/site/nhl.json",
     "nfl": "https://sel-daily.jyburns9.workers.dev/site/nfl.json",
     "ncaaf": "https://sel-daily.jyburns9.workers.dev/site/ncaaf.json",
+    "ncaab": "https://sel-daily.jyburns9.workers.dev/site/ncaab.json",
     "rundown": "https://sel-daily.jyburns9.workers.dev/site/rundown.json",
 }
-EXPECTED = {"nhl": "SEL_SITE_NHL_V1", "nfl": "SEL_SITE_NFL_V1", "ncaaf": "SEL_SITE_NCAAF_V1", "rundown": "SEL_SITE_RUNDOWN_V1"}
+EXPECTED = {"nhl": "SEL_SITE_NHL_V1", "nfl": "SEL_SITE_NFL_V1", "ncaaf": "SEL_SITE_NCAAF_V1", "ncaab": "SEL_SITE_NCAAB_V1", "rundown": "SEL_SITE_RUNDOWN_V1"}
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "sel"
 
