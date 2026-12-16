@@ -1,8 +1,15 @@
 # The Hit List
 
-The homepage displays **Top 3** targeted props in a numbered Prop Finder style list directly below Prop Finder. Only published WAGER/LEAN evaluations qualify, ranked by native tier, then EV, then final probability. When fewer than three qualify, it shows the available selections without adding a PASS. `hit-list.html` is the **View all evaluations** page and retains every submitted request, including passes and rejections; Prop Finder's navigation menu also links to it. The new transparent logo is `assets/hit-list-logo.webp`.
+**The Hit List is the owner's own short list.** He picks it in the research chat, and WEBSITE COPY posts it as `HIT LIST:` lines under PROP NOTES. The site shows every pick as written, in his order. The engine's grade is information only: it never adds, drops or reorders a pick. `my-hit-list.mjs` shows the list on the homepage, in Today's Top 6 (first three) and at the top of `hit-list.html`.
 
-The homepage uses rank numbers 1–3; each expanded evaluation retains its original request number. View all keeps original submission order and numbers. Rows include player photos, team, exact requested side/threshold/price, native engine tier, projection, final probability and EV. Expand a row to see every probability stage, market probability, break-even, fair odds, push probability and original cautions. Display formatting never recalculates an engine result or promotes a tier.
+```
+HIT LIST: M. Michkov (PHI) Shots on Goal UNDER 2.5 -196: CAUTION. Rank 1. Reason.
+HIT LIST: NYI @ COL Moneyline COL -260: CAUTION. Rank 2. Reason.
+```
+
+Props and games both work. Engine numbers are looked up for the exact player, market, line and side in the full prop board or the day's game card, never calculated. If the engine's grade was at a different price, that price is shown. A line written another way still appears, without engine numbers. Only today's write-up counts. The older `DD1 — … Original Hit List rank 1` notes also work.
+
+Below the short list, `hit-list.html` keeps every targeted engine evaluation, including passes and rejections, with original order and numbers. Rows include player photos, team, exact requested side/threshold/price, native engine tier, projection, final probability and EV. Expand a row to see every probability stage, market probability, break-even, fair odds, push probability and original cautions. Display formatting never recalculates an engine result or promotes a tier.
 
 Matching Syndicate notes come from `data/sel/nhl/writeups/latest.json`. A note is displayed only when its slate, full player name, market, side and threshold match. Its original text and research verdict stay separate from the engine tier. Matchups come from the matching slate's existing game feed. No new personnel research is implied.
 
@@ -23,7 +30,7 @@ The importer tests exercise byte preservation, all eight rows, rejection retenti
 
 **The Hit List grading** is a separate GitHub action, scheduled twice each hour and available on demand. It captures imported targeted run archives and reads official NHL final box scores. It writes only `data/sel/hit-list/ledger.json` and `report.txt`. It never imports engine code or writes to official card/tracker files, the Syndicate Deep Dive ledger or The Boss’s Card.
 
-The homepage displays the cumulative published Top 3 record, net units and ROI. The full Hit List page adds results history for two cohorts: every unique selection that appeared in a Top 3 snapshot, and the complete targeted research archive including PASS/rejected requests. The cohorts overlap intentionally and are never added together. A selection that moves out of the current Top 3 remains in the results history.
+Grading is unchanged by the short list: it still covers targeted engine evaluations, and its "Top 3" cohort still means the best WAGER/LEAN evaluations of a run, not the hand-picked list. The Hit List page shows that record and adds results history for two cohorts: every unique selection that appeared in a Top 3 snapshot, and the complete targeted research archive including PASS/rejected requests. The cohorts overlap intentionally and are never added together. A selection that moves out of the current Top 3 remains in the results history.
 
 Repeated imports of the same player/game/side/threshold do not count as additional bets. Every run remains linked in observations. The first research evaluation and the first qualifying Top 3 evaluation keep their respective original quotes, projections, probabilities, EV and tiers. If a PASS later qualifies, research and Top 3 can have different original quotes; each receives its own payout and applicable action rule. Later repricing never overwrites either snapshot. Original source IDs remain available for audit. These are hypothetical records at submitted, potentially unverified quotes, not actual sportsbook settlements or personal wagers. Archive discovery is not proof of a pregame bet or a prospective backtest.
 

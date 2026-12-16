@@ -77,34 +77,40 @@ def main():
             page.set_viewport_size({"width": 393, "height": 852})
             page.locator("#sel-hit-list").screenshot(path=str(args.output / "mobile-hit-list.png"))
 
-            # The homepage shows up to three qualifying props; PASS stays in View all.
+            # The homepage shows the owner's own short list as written, whatever the engine graded it.
+            mine = {"date": None, "prop_notes": ["HIT LIST: Z. Two (PHI) Points OVER 0.5 -120: CAUTION. Rank 2. Second reason.",
+                                                 "HIT LIST: M. Michkov (PHI) Shots on Goal UNDER 2.5 -196: SUPPORT. Rank 1. First reason.",
+                                                 "HIT LIST: NYI @ COL Moneyline COL -260: AGAINST. Rank 3. Third reason."]}
+            mine["date"] = page.evaluate("new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())")
+            board = {"date": mine["date"], "props": [{"player": "M. Michkov", "player_id": "8484387", "team": "PHI", "matchup": "NYR @ PHI", "market": "sog", "side": "under", "line": 2.5,
+                                                       "price": -175, "final_prob": .6475, "tier": "PASS", "start_utc": "2026-12-17T00:30:00Z", "second_opinion": {"prob": .6803}}]}
+            page.route("**/data/sel/nhl/writeups/latest.json*", lambda route: route.fulfill(json=mine))
+            page.route("**/data/sel/prop-board/nhl.json*", lambda route: route.fulfill(json=board))
+            page.route("**/data/sel/nfl/writeups/latest.json*", lambda route: route.fulfill(json={"date": "2000-01-01", "prop_notes": []}))
             page.goto(base + "/homepage-v14.html?v=browser-check")
-            page.locator("#sel-hit-list .hl-item").nth(1).wait_for()
-            assert page.locator("#sel-hit-list .hl-item").count() == 2
+            page.locator("#sel-hit-list .hl-item").nth(2).wait_for()
+            assert page.locator("#sel-hit-list .hl-item").count() == 3
             assert page.locator("#sel-hit-list").evaluate("el => el.previousElementSibling.id") == "sel-prop-finder"
-            assert page.locator("#sel-hit-list .hl-number").all_text_contents() == ["1", "2"]
-            assert page.locator("#sel-hit-list .hl-item").evaluate_all("rows => rows.map(r => r.dataset.selectionNumber)") == ["3", "6"]
-            assert "TOP 3" in page.locator("#sel-hit-list [data-hl-status]").inner_text()
-            assert page.locator("#sel-hit-list .hl-badge-lean").count() == 2
-            assert "ENGINE PASS" not in page.locator("#sel-hit-list").inner_text()
+            assert page.locator("#sel-hit-list .hl-player").all_text_contents() == ["M. Michkov (PHI)", "Z. Two (PHI)", "COL"]
+            first = page.locator("#sel-hit-list .hl-item").first.inner_text()
+            assert all(t in first for t in ["UNDER 2.5 Shots on goal · -196", "Engine 64.8%", "New engine 68.0%", "RESEARCH SUPPORT", "ENGINE PASS AT -175", "First reason."]), first
+            assert "No engine number" in page.locator("#sel-hit-list .hl-item").nth(1).inner_text()
+            assert "3 picks" in page.locator("#sel-hit-list [data-my-status]").inner_text()
+            assert page.locator("[data-top6-rows] [data-hit-list-pick]").count() == 3
             assert page.locator("#sel-hit-list").evaluate("el => el.scrollWidth <= el.clientWidth")
-            assert page.get_by_role("link", name="View all evaluations ›").get_attribute("href") == "./hit-list.html"
             page.locator("#sel-hit-list").scroll_into_view_if_needed()
             page.wait_for_function("document.querySelector('#sel-hit-list .hl-banner img').naturalWidth === 2172")
             page.locator("#sel-hit-list").screenshot(path=str(args.output / "homepage-hit-list.png"))
 
-            # A larger qualified slate is capped at three and preserves source identities.
-            capacity = copy.deepcopy(feed)
-            for i, result in enumerate(capacity["results"]):
-                result["tier"] = "LEAN"
-                result["ev"] = i / 100
-            page.evaluate("""async feed => {
-                const {render} = await import('./hit-list.mjs?v=20261214');
-                render(document.getElementById('sel-hit-list'),feed);
-            }""", capacity)
-            assert page.locator("#sel-hit-list .hl-item").count() == 3
-            assert page.locator("#sel-hit-list .hl-number").all_text_contents() == ["1", "2", "3"]
-            assert page.locator("#sel-hit-list .hl-item").evaluate_all("rows => rows.map(r => r.dataset.selectionNumber)") == ["8", "7", "6"]
+            # The full page leads with the same list; an older write-up is never shown as today's.
+            page.goto(base + "/hit-list.html?v=mine-check")
+            page.locator("#my-hit-list .hl-item").nth(2).wait_for()
+            page.locator("#my-hit-list").screenshot(path=str(args.output / "my-hit-list.png"))
+            mine["date"] = "2026-12-01"
+            page.goto(base + "/homepage-v14.html?v=old-list-check")
+            page.locator("#sel-hit-list").get_by_text("isn't posted yet").wait_for()
+            assert page.locator("#sel-hit-list .hl-item").count() == 0
+            page.unroute("**/data/sel/nhl/writeups/latest.json*")
 
             # Rejects remain numbered; null values stay unavailable and zeros stay zero.
             fixture = copy.deepcopy(feed)
@@ -181,7 +187,7 @@ def main():
             assert page.locator(".hl-item").count() == 0
             assert not errors, errors
             browser.close()
-        print("Hit List browser checks passed: all eight evaluations, Top 3 qualification/ranking/capacity, native fields, separate research, numbering, rejects, keyboard access, mobile layout, source failures and both destinations.")
+        print("Hit List browser checks passed: all eight evaluations, the owner's short list, native fields, separate research, numbering, rejects, keyboard access, mobile layout, source failures and both destinations.")
     finally:
         server.shutdown()
         server.server_close()
