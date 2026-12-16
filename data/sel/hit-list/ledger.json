@@ -1210,41 +1210,716 @@
           "risk_units": 1.0
         }
       }
+    },
+    {
+      "id": "61fdebabd64abadda98d375e",
+      "date": "2026-12-15",
+      "research": {
+        "run_id": "49630417175-1",
+        "date": "2026-12-15",
+        "observed_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "data/sel/targeted-props/nhl/2026-12-15/49630417175-1.json",
+        "source_run_url": "https://github.com/SportsEdge9/sel-daily/actions/runs/49630417175",
+        "evaluation": {
+          "selection_number": 1,
+          "requested": {
+            "player": "Zach Benson",
+            "market": "points",
+            "side": "over",
+            "threshold": 0.5,
+            "sportsbook": "draftkings",
+            "odds": -155
+          },
+          "status": "EVALUATED",
+          "projection": 1.07,
+          "raw_probability": 0.6539,
+          "calibration_only_probability": 0.7072,
+          "calibrated_probability": 0.748,
+          "market_probability": 0.574,
+          "break_even_probability": 0.6078,
+          "final_probability": 0.6349,
+          "push_probability": 0.0,
+          "fair_odds": -174,
+          "ev": 0.0445,
+          "edge_points": 0.0271,
+          "tier": "LEAN",
+          "votes": {
+            "blend": "over",
+            "season": "over",
+            "recent": "over"
+          },
+          "movement": "",
+          "cautions": [
+            "engine 75% vs market 57%: check news/role",
+            "opposing goalie not confirmed",
+            "user-submitted quote; not independently verified"
+          ],
+          "engine_evaluation": {
+            "player": "Z. Benson",
+            "team": "BUF",
+            "market": "points",
+            "line": 0.5,
+            "side": "over",
+            "best_book": "draftkings",
+            "best_price": -155,
+            "model_p": 0.748,
+            "market_fair_p": 0.574,
+            "final_p": 0.6349,
+            "push_p": 0.0,
+            "ev": 0.0445,
+            "edge_pts": 0.0271,
+            "projection": 1.07,
+            "votes": {
+              "blend": "over",
+              "season": "over",
+              "recent": "over"
+            },
+            "tier": "LEAN",
+            "cautions": [
+              "engine 75% vs market 57%: check news/role",
+              "opposing goalie not confirmed"
+            ],
+            "movement": "",
+            "fair_odds": -174,
+            "ladder": {
+              "0": 0.9999,
+              "0.5": 0.748,
+              "1": 0.5124,
+              "1.5": 0.297,
+              "2": 0.0965,
+              "2.5": 0.0734,
+              "3": 0.015,
+              "3.5": 0.0136
+            }
+          },
+          "player_id": "8484145",
+          "engine_player": "Z. Benson",
+          "team": "BUF",
+          "game_id": "2026020537",
+          "commence_time": "2026-12-16T00:00:00Z"
+        },
+        "rank": 2
+      },
+      "hit_list": {
+        "run_id": "49630417175-1",
+        "date": "2026-12-15",
+        "observed_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "data/sel/targeted-props/nhl/2026-12-15/49630417175-1.json",
+        "source_run_url": "https://github.com/SportsEdge9/sel-daily/actions/runs/49630417175",
+        "evaluation": {
+          "selection_number": 1,
+          "requested": {
+            "player": "Zach Benson",
+            "market": "points",
+            "side": "over",
+            "threshold": 0.5,
+            "sportsbook": "draftkings",
+            "odds": -155
+          },
+          "status": "EVALUATED",
+          "projection": 1.07,
+          "raw_probability": 0.6539,
+          "calibration_only_probability": 0.7072,
+          "calibrated_probability": 0.748,
+          "market_probability": 0.574,
+          "break_even_probability": 0.6078,
+          "final_probability": 0.6349,
+          "push_probability": 0.0,
+          "fair_odds": -174,
+          "ev": 0.0445,
+          "edge_points": 0.0271,
+          "tier": "LEAN",
+          "votes": {
+            "blend": "over",
+            "season": "over",
+            "recent": "over"
+          },
+          "movement": "",
+          "cautions": [
+            "engine 75% vs market 57%: check news/role",
+            "opposing goalie not confirmed",
+            "user-submitted quote; not independently verified"
+          ],
+          "engine_evaluation": {
+            "player": "Z. Benson",
+            "team": "BUF",
+            "market": "points",
+            "line": 0.5,
+            "side": "over",
+            "best_book": "draftkings",
+            "best_price": -155,
+            "model_p": 0.748,
+            "market_fair_p": 0.574,
+            "final_p": 0.6349,
+            "push_p": 0.0,
+            "ev": 0.0445,
+            "edge_pts": 0.0271,
+            "projection": 1.07,
+            "votes": {
+              "blend": "over",
+              "season": "over",
+              "recent": "over"
+            },
+            "tier": "LEAN",
+            "cautions": [
+              "engine 75% vs market 57%: check news/role",
+              "opposing goalie not confirmed"
+            ],
+            "movement": "",
+            "fair_odds": -174,
+            "ladder": {
+              "0": 0.9999,
+              "0.5": 0.748,
+              "1": 0.5124,
+              "1.5": 0.297,
+              "2": 0.0965,
+              "2.5": 0.0734,
+              "3": 0.015,
+              "3.5": 0.0136
+            }
+          },
+          "player_id": "8484145",
+          "engine_player": "Z. Benson",
+          "team": "BUF",
+          "game_id": "2026020537",
+          "commence_time": "2026-12-16T00:00:00Z"
+        },
+        "rank": 2
+      },
+      "observations": [
+        {
+          "run_id": "49630417175-1",
+          "selection_number": 1,
+          "evaluation_sha256": "5c7d81f688e0badc57bdc52c020dd965b623808f926bfc928f3f3d6680597078",
+          "source": "data/sel/targeted-props/nhl/2026-12-15/49630417175-1.json"
+        }
+      ],
+      "settlement": {
+        "outcome": "LOSS",
+        "actual": 0,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8484145,
+          "name": "Z. Benson",
+          "team": "BUF",
+          "toi": "24:23",
+          "starter": null
+        },
+        "verified_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020537/boxscore",
+        "box_sha256": "8ed526a56e231c5fec768a709b3eef8c362e0312d4d5d22530740e5b41f72509"
+      },
+      "hit_list_settlement": {
+        "outcome": "LOSS",
+        "actual": 0,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8484145,
+          "name": "Z. Benson",
+          "team": "BUF",
+          "toi": "24:23",
+          "starter": null
+        },
+        "verified_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020537/boxscore",
+        "box_sha256": "8ed526a56e231c5fec768a709b3eef8c362e0312d4d5d22530740e5b41f72509"
+      },
+      "corrections": [],
+      "returns": {
+        "research": {
+          "units": -1,
+          "risk_units": 1.0
+        },
+        "hit_list": {
+          "units": -1,
+          "risk_units": 1.0
+        }
+      }
+    },
+    {
+      "id": "86d7df1d5fdaa499d15d11ed",
+      "date": "2026-12-15",
+      "research": {
+        "run_id": "49630417175-1",
+        "date": "2026-12-15",
+        "observed_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "data/sel/targeted-props/nhl/2026-12-15/49630417175-1.json",
+        "source_run_url": "https://github.com/SportsEdge9/sel-daily/actions/runs/49630417175",
+        "evaluation": {
+          "selection_number": 2,
+          "requested": {
+            "player": "Sebastian Aho",
+            "market": "assists",
+            "side": "over",
+            "threshold": 0.5,
+            "sportsbook": "fanduel",
+            "odds": 100
+          },
+          "status": "EVALUATED",
+          "projection": 0.74,
+          "raw_probability": 0.5208,
+          "calibration_only_probability": 0.5208,
+          "calibrated_probability": 0.5691,
+          "market_probability": 0.5165,
+          "break_even_probability": 0.5,
+          "final_probability": 0.5349,
+          "push_probability": 0.0,
+          "fair_odds": -115,
+          "ev": 0.0699,
+          "edge_points": 0.0349,
+          "tier": "LEAN",
+          "votes": {
+            "blend": "over",
+            "season": "over",
+            "recent": "over"
+          },
+          "movement": "",
+          "cautions": [
+            "opposing goalie not confirmed",
+            "user-submitted quote; not independently verified"
+          ],
+          "engine_evaluation": {
+            "player": "S. Aho",
+            "team": "CAR",
+            "market": "assists",
+            "line": 0.5,
+            "side": "over",
+            "best_book": "fanduel",
+            "best_price": 100,
+            "model_p": 0.5691,
+            "market_fair_p": 0.5165,
+            "final_p": 0.5349,
+            "push_p": 0.0,
+            "ev": 0.0699,
+            "edge_pts": 0.0349,
+            "projection": 0.74,
+            "votes": {
+              "blend": "over",
+              "season": "over",
+              "recent": "over"
+            },
+            "tier": "LEAN",
+            "cautions": [
+              "opposing goalie not confirmed"
+            ],
+            "movement": "",
+            "fair_odds": -115,
+            "ladder": {
+              "0": 0.9999,
+              "0.5": 0.5691,
+              "1": 0.2994,
+              "1.5": 0.1976,
+              "2": 0.0532,
+              "2.5": 0.0463,
+              "3": 0.0085,
+              "3.5": 0.0083
+            }
+          },
+          "player_id": "8478427",
+          "engine_player": "S. Aho",
+          "team": "CAR",
+          "game_id": "2026020541",
+          "commence_time": "2026-12-16T00:00:00Z"
+        },
+        "rank": 1
+      },
+      "hit_list": {
+        "run_id": "49630417175-1",
+        "date": "2026-12-15",
+        "observed_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "data/sel/targeted-props/nhl/2026-12-15/49630417175-1.json",
+        "source_run_url": "https://github.com/SportsEdge9/sel-daily/actions/runs/49630417175",
+        "evaluation": {
+          "selection_number": 2,
+          "requested": {
+            "player": "Sebastian Aho",
+            "market": "assists",
+            "side": "over",
+            "threshold": 0.5,
+            "sportsbook": "fanduel",
+            "odds": 100
+          },
+          "status": "EVALUATED",
+          "projection": 0.74,
+          "raw_probability": 0.5208,
+          "calibration_only_probability": 0.5208,
+          "calibrated_probability": 0.5691,
+          "market_probability": 0.5165,
+          "break_even_probability": 0.5,
+          "final_probability": 0.5349,
+          "push_probability": 0.0,
+          "fair_odds": -115,
+          "ev": 0.0699,
+          "edge_points": 0.0349,
+          "tier": "LEAN",
+          "votes": {
+            "blend": "over",
+            "season": "over",
+            "recent": "over"
+          },
+          "movement": "",
+          "cautions": [
+            "opposing goalie not confirmed",
+            "user-submitted quote; not independently verified"
+          ],
+          "engine_evaluation": {
+            "player": "S. Aho",
+            "team": "CAR",
+            "market": "assists",
+            "line": 0.5,
+            "side": "over",
+            "best_book": "fanduel",
+            "best_price": 100,
+            "model_p": 0.5691,
+            "market_fair_p": 0.5165,
+            "final_p": 0.5349,
+            "push_p": 0.0,
+            "ev": 0.0699,
+            "edge_pts": 0.0349,
+            "projection": 0.74,
+            "votes": {
+              "blend": "over",
+              "season": "over",
+              "recent": "over"
+            },
+            "tier": "LEAN",
+            "cautions": [
+              "opposing goalie not confirmed"
+            ],
+            "movement": "",
+            "fair_odds": -115,
+            "ladder": {
+              "0": 0.9999,
+              "0.5": 0.5691,
+              "1": 0.2994,
+              "1.5": 0.1976,
+              "2": 0.0532,
+              "2.5": 0.0463,
+              "3": 0.0085,
+              "3.5": 0.0083
+            }
+          },
+          "player_id": "8478427",
+          "engine_player": "S. Aho",
+          "team": "CAR",
+          "game_id": "2026020541",
+          "commence_time": "2026-12-16T00:00:00Z"
+        },
+        "rank": 1
+      },
+      "observations": [
+        {
+          "run_id": "49630417175-1",
+          "selection_number": 2,
+          "evaluation_sha256": "9b5df83d8776d8fc213b2e884a3afa278032df04ab1fbb9dad733d25ce5abc5d",
+          "source": "data/sel/targeted-props/nhl/2026-12-15/49630417175-1.json"
+        }
+      ],
+      "settlement": {
+        "outcome": "LOSS",
+        "actual": 0,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8478427,
+          "name": "S. Aho",
+          "team": "CAR",
+          "toi": "17:41",
+          "starter": null
+        },
+        "verified_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020541/boxscore",
+        "box_sha256": "4e328bff6dd5f76f4dc2a626080e54f686be591e7f4283065e96e48f0b3f9891"
+      },
+      "hit_list_settlement": {
+        "outcome": "LOSS",
+        "actual": 0,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8478427,
+          "name": "S. Aho",
+          "team": "CAR",
+          "toi": "17:41",
+          "starter": null
+        },
+        "verified_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020541/boxscore",
+        "box_sha256": "4e328bff6dd5f76f4dc2a626080e54f686be591e7f4283065e96e48f0b3f9891"
+      },
+      "corrections": [],
+      "returns": {
+        "research": {
+          "units": -1,
+          "risk_units": 1.0
+        },
+        "hit_list": {
+          "units": -1,
+          "risk_units": 1.0
+        }
+      }
+    },
+    {
+      "id": "d2ddf7ff5a966a1852000ccc",
+      "date": "2026-12-15",
+      "research": {
+        "run_id": "49630417175-1",
+        "date": "2026-12-15",
+        "observed_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "data/sel/targeted-props/nhl/2026-12-15/49630417175-1.json",
+        "source_run_url": "https://github.com/SportsEdge9/sel-daily/actions/runs/49630417175",
+        "evaluation": {
+          "selection_number": 3,
+          "requested": {
+            "player": "Alex Ovechkin",
+            "market": "sog",
+            "side": "under",
+            "threshold": 1.5,
+            "sportsbook": "draftkings",
+            "odds": -105
+          },
+          "status": "EVALUATED",
+          "projection": 1.0,
+          "raw_probability": 0.6508,
+          "calibration_only_probability": 0.6755,
+          "calibrated_probability": 0.6466,
+          "market_probability": 0.4724,
+          "break_even_probability": 0.5122,
+          "final_probability": 0.5334,
+          "push_probability": 0.0,
+          "fair_odds": -114,
+          "ev": 0.0414,
+          "edge_points": 0.0212,
+          "tier": "LEAN",
+          "votes": {
+            "blend": "under",
+            "season": "under",
+            "recent": "under"
+          },
+          "movement": "",
+          "cautions": [
+            "engine 65% vs market 47%: check news/role",
+            "opposing goalie not confirmed",
+            "user-submitted quote; not independently verified"
+          ],
+          "engine_evaluation": {
+            "player": "A. Ovechkin",
+            "team": "WSH",
+            "market": "sog",
+            "line": 1.5,
+            "side": "under",
+            "best_book": "draftkings",
+            "best_price": -105,
+            "model_p": 0.6466,
+            "market_fair_p": 0.4724,
+            "final_p": 0.5334,
+            "push_p": 0.0,
+            "ev": 0.0414,
+            "edge_pts": 0.0212,
+            "projection": 1.0,
+            "votes": {
+              "blend": "under",
+              "season": "under",
+              "recent": "under"
+            },
+            "tier": "LEAN",
+            "cautions": [
+              "engine 65% vs market 47%: check news/role",
+              "opposing goalie not confirmed"
+            ],
+            "movement": "",
+            "fair_odds": -114,
+            "ladder": {
+              "0": 0.9999,
+              "0.5": 0.675,
+              "1": 0.5239,
+              "1.5": 0.3534,
+              "2": 0.1804,
+              "2.5": 0.1514,
+              "3": 0.0596,
+              "3.5": 0.0589,
+              "4": 0.0162,
+              "4.5": 0.017
+            }
+          },
+          "player_id": "8471214",
+          "engine_player": "A. Ovechkin",
+          "team": "WSH",
+          "game_id": "2026020546",
+          "commence_time": "2026-12-16T02:30:00Z"
+        },
+        "rank": 3
+      },
+      "hit_list": {
+        "run_id": "49630417175-1",
+        "date": "2026-12-15",
+        "observed_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "data/sel/targeted-props/nhl/2026-12-15/49630417175-1.json",
+        "source_run_url": "https://github.com/SportsEdge9/sel-daily/actions/runs/49630417175",
+        "evaluation": {
+          "selection_number": 3,
+          "requested": {
+            "player": "Alex Ovechkin",
+            "market": "sog",
+            "side": "under",
+            "threshold": 1.5,
+            "sportsbook": "draftkings",
+            "odds": -105
+          },
+          "status": "EVALUATED",
+          "projection": 1.0,
+          "raw_probability": 0.6508,
+          "calibration_only_probability": 0.6755,
+          "calibrated_probability": 0.6466,
+          "market_probability": 0.4724,
+          "break_even_probability": 0.5122,
+          "final_probability": 0.5334,
+          "push_probability": 0.0,
+          "fair_odds": -114,
+          "ev": 0.0414,
+          "edge_points": 0.0212,
+          "tier": "LEAN",
+          "votes": {
+            "blend": "under",
+            "season": "under",
+            "recent": "under"
+          },
+          "movement": "",
+          "cautions": [
+            "engine 65% vs market 47%: check news/role",
+            "opposing goalie not confirmed",
+            "user-submitted quote; not independently verified"
+          ],
+          "engine_evaluation": {
+            "player": "A. Ovechkin",
+            "team": "WSH",
+            "market": "sog",
+            "line": 1.5,
+            "side": "under",
+            "best_book": "draftkings",
+            "best_price": -105,
+            "model_p": 0.6466,
+            "market_fair_p": 0.4724,
+            "final_p": 0.5334,
+            "push_p": 0.0,
+            "ev": 0.0414,
+            "edge_pts": 0.0212,
+            "projection": 1.0,
+            "votes": {
+              "blend": "under",
+              "season": "under",
+              "recent": "under"
+            },
+            "tier": "LEAN",
+            "cautions": [
+              "engine 65% vs market 47%: check news/role",
+              "opposing goalie not confirmed"
+            ],
+            "movement": "",
+            "fair_odds": -114,
+            "ladder": {
+              "0": 0.9999,
+              "0.5": 0.675,
+              "1": 0.5239,
+              "1.5": 0.3534,
+              "2": 0.1804,
+              "2.5": 0.1514,
+              "3": 0.0596,
+              "3.5": 0.0589,
+              "4": 0.0162,
+              "4.5": 0.017
+            }
+          },
+          "player_id": "8471214",
+          "engine_player": "A. Ovechkin",
+          "team": "WSH",
+          "game_id": "2026020546",
+          "commence_time": "2026-12-16T02:30:00Z"
+        },
+        "rank": 3
+      },
+      "observations": [
+        {
+          "run_id": "49630417175-1",
+          "selection_number": 3,
+          "evaluation_sha256": "f5320ba6ba7a62ca007db0069eb09d2ccfdb310d3f47b84cb215482337da8a13",
+          "source": "data/sel/targeted-props/nhl/2026-12-15/49630417175-1.json"
+        }
+      ],
+      "settlement": {
+        "outcome": "LOSS",
+        "actual": 3,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8471214,
+          "name": "A. Ovechkin",
+          "team": "WSH",
+          "toi": "13:02",
+          "starter": null
+        },
+        "verified_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020546/boxscore",
+        "box_sha256": "6250f9bd766652bc892012ac8e6369ba801bf8e413536b661db59761dba79500"
+      },
+      "hit_list_settlement": {
+        "outcome": "LOSS",
+        "actual": 3,
+        "reason": "Official final NHL statistic",
+        "participation": {
+          "player_id": 8471214,
+          "name": "A. Ovechkin",
+          "team": "WSH",
+          "toi": "13:02",
+          "starter": null
+        },
+        "verified_utc": "2026-12-16T08:03:59.091131+00:00",
+        "source": "https://api-web.nhle.com/v1/gamecenter/2026020546/boxscore",
+        "box_sha256": "6250f9bd766652bc892012ac8e6369ba801bf8e413536b661db59761dba79500"
+      },
+      "corrections": [],
+      "returns": {
+        "research": {
+          "units": -1,
+          "risk_units": 1.0
+        },
+        "hit_list": {
+          "units": -1,
+          "risk_units": 1.0
+        }
+      }
     }
   ],
   "summary": {
     "hit_list": {
-      "tracked": 2,
+      "tracked": 5,
       "counts": {
         "WIN": 2,
-        "LOSS": 0,
-        "PUSH": 0,
-        "VOID": 0,
-        "OPEN": 0,
-        "UNRESOLVED": 0
-      },
-      "record": "2-0-0",
-      "units": 1.5774,
-      "risk_units": 2.0,
-      "roi": 0.7887,
-      "hit_rate": 1.0
-    },
-    "research": {
-      "tracked": 8,
-      "counts": {
-        "WIN": 5,
         "LOSS": 3,
         "PUSH": 0,
         "VOID": 0,
         "OPEN": 0,
         "UNRESOLVED": 0
       },
-      "record": "5-3-0",
-      "units": 1.3181,
-      "risk_units": 8.0,
-      "roi": 0.1647625,
-      "hit_rate": 0.625
+      "record": "2-3-0",
+      "units": -1.4226,
+      "risk_units": 5.0,
+      "roi": -0.28452,
+      "hit_rate": 0.4
+    },
+    "research": {
+      "tracked": 11,
+      "counts": {
+        "WIN": 5,
+        "LOSS": 6,
+        "PUSH": 0,
+        "VOID": 0,
+        "OPEN": 0,
+        "UNRESOLVED": 0
+      },
+      "record": "5-6-0",
+      "units": -1.6819,
+      "risk_units": 11.0,
+      "roi": -0.1529,
+      "hit_rate": 0.45454545454545453
     }
   },
-  "updated_utc": "2026-12-15T16:48:32.400101+00:00"
+  "updated_utc": "2026-12-16T08:03:59.091131+00:00"
 }
