@@ -40,6 +40,13 @@ Schema `SEL_SITE_NCAAB_V1` (SEL NCAAB ENGINE). Updated after each NCAAB card run
 `games[]` has the same football-style fields: `engine_home_spread` (the engine's fair line), `market_home_spread` (ESPN), `home_win_prob`, `engine_total`, `market_total`, `rating` (WAGER/LEAN/PASS) and `stars` (3 = WAGER, 2 = LEAN, 1 = 3+ points off the line). It also has `tipoff_utc` (also as `kickoff_utc`), `projected_score.away/.home`, `ats_pick`/`ats_cover_prob`/`ats_tier`, `ml_pick`/`ml_prob`/`ml_tier`, `total_lean` (research only, never a play), `low_data`, `neutral`, and ESPN team ids for logos.
 `plays[]` holds the best 3 (`market` spread/ml), never filled with PASS. `props` is empty. NCAAB write-ups (issue form Sport: NCAAB, simple GAME REPORTS format) are saved to `data/sel/ncaab/writeups/`. THE RUN DOWN has an `ncaab` section.
 
+## 1e. Full Prop Finder board: `data/sel/prop-board/nhl.json` and `nfl.json`
+Schema `SEL_SITE_PROP_BOARD_V1`, imported with the other feeds after every card run. The file has **every** prop the engine evaluated. `prop-finder.html` lists only the best of them, through `prop-board.mjs` and `prop-board.css`: positive EV, highest probability first, at most 50 (`LIST_MAX`).
+- `props[]`: `player`, `team`, `opponent`, `matchup`, `market`, `market_label`, `side`, `line`, `projection`, `final_prob`, `book`, `price`, `other_prices`, `implied_prob`, `fair_odds`, `ev`, `tier` (WAGER / LEAN / PASS / UNPRICED), `min_lean`, `min_wager` (worst price that still qualifies, or null if no price would), `second_opinion` (or null), `cautions[]`, `start_utc`, `score`.
+- `score` (0-100) is the average of the prop's probability rank and EV rank within its sport. The combined order lists plus-EV props first, then by `score`.
+- **Display only.** Being on the board doesn't make a prop a pick. Grading, THE RUN DOWN, the homepage top props, The Hit List and The Boss's Card don't read it. Don't use it to count results.
+- Restyle freely in `prop-board.css`; keep the `data-pb` attributes. The earlier Prop Finder view and Paper Test are in the folded section below the board.
+
 ## 2. ChatGPT write-ups: `data/sel/nhl/writeups/latest.json`
 Created when the owner pastes ChatGPT's WEBSITE COPY into a **"SEL write-up"** GitHub issue. The issue closes automatically when it's saved. Daily history is in `writeups/YYYY-MM-DD.json`. Schema `SEL_SITE_WRITEUP_V1`:
 

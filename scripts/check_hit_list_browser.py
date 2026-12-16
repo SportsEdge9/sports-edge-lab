@@ -151,7 +151,10 @@ def main():
             assert "Actual: 1" in graded_item.locator(".hl-settlement").text_content()
             assert graded_item.locator(".hl-summary-metric strong").all_text_contents() == ["0.64", "53.95%", "+5.33%"]
             assert page.locator("#hit-list-history .hl-history-group").count() == 2
-            assert page.locator("#hit-list-history .hl-history-group").nth(1).locator("tbody tr").count() == 8
+            # The live history grows every day, so compare with the ledger rather than a fixed number.
+            for group, cohort in enumerate(["hit_list", "research"]):
+                expected = sum(bool(r.get(cohort)) for r in graded["records"])
+                assert expected and page.locator("#hit-list-history .hl-history-group").nth(group).locator("tbody tr").count() == expected
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Grading history overflows mobile"
             page.locator("#sel-hit-list").screenshot(path=str(args.output / "mobile-hit-list-grading.png"))
 

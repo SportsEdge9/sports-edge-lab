@@ -1,0 +1,30 @@
+"""The Prop Finder board import: complete boards only, kept apart from the pick feeds."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+import import_sel_daily as imp
+
+
+class BoardImport(unittest.TestCase):
+    board = {"schema": imp.BOARD_SCHEMA, "sport": "NHL", "date": "2026-12-16", "count": 1, "props": [{"tier": "PASS"}]}
+
+    def test_saved_whole_and_only_in_its_own_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            self.assertTrue(imp.save_board("nhl", self.board, out))
+            self.assertFalse(imp.save_board("nhl", self.board, out))
+            self.assertFalse(imp.save_board("nhl", {**self.board, "date": "2026-12-15"}, out))   # never go back a day
+            self.assertEqual([str(p.relative_to(out)) for p in out.rglob("*.json")], ["prop-board/nhl.json"])
+            self.assertEqual(json.loads((out / "prop-board/nhl.json").read_text()), self.board)
+
+    def test_incomplete_or_wrong_board_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for bad in ({**self.board, "count": 2}, {**self.board, "schema": "x"}, {**self.board, "sport": "NFL"}):
+                with self.assertRaises(ValueError):
+                    imp.save_board("nhl", bad, Path(tmp))
+
+
+if __name__ == "__main__":
+    unittest.main()

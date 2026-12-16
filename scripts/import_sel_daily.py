@@ -5,6 +5,7 @@ Runs in GitHub Actions on a schedule. Reads the published feed (no ChatGPT, no u
 and writes:
   data/sel/<sport>/latest.json        latest engine results (what pages should read)
   data/sel/<sport>/<YYYY-MM-DD>.json  one file per run day, kept as history
+  data/sel/prop-board/<sport>.json    every evaluated prop, for the Prop Finder board (display only, latest run only)
 
 Only data/sel/ is written. Existing pages and feeds are never touched.
 Exit code 0 with "no change" when the feed hasn't changed.
@@ -24,6 +25,8 @@ FEEDS = {
     "rundown": "https://sel-daily.jyburns9.workers.dev/site/rundown.json",
 }
 EXPECTED = {"nhl": "SEL_SITE_NHL_V1", "nfl": "SEL_SITE_NFL_V1", "ncaaf": "SEL_SITE_NCAAF_V1", "ncaab": "SEL_SITE_NCAAB_V1", "rundown": "SEL_SITE_RUNDOWN_V1"}
+BOARDS = {s: f"https://sel-daily.jyburns9.workers.dev/site/board/{s}.json" for s in ("nhl", "nfl")}
+BOARD_SCHEMA = "SEL_SITE_PROP_BOARD_V1"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "sel"
 
@@ -69,6 +72,25 @@ def save(sport: str, feed: dict, out: pathlib.Path = OUT) -> bool:
     return True
 
 
+def save_board(sport: str, board: dict, out: pathlib.Path = OUT) -> bool:
+    """The full Prop Finder board. Kept apart from the WAGER/LEAN feeds; the full history stays in sel-daily."""
+    if board.get("schema") != BOARD_SCHEMA:
+        raise ValueError(f"unexpected schema {board.get('schema')!r}")
+    if board.get("sport") != sport.upper() or not isinstance(board.get("props"), list) or len(str(board.get("date"))) != 10:
+        raise ValueError("not a complete board")
+    if len(board["props"]) != board.get("count"):
+        raise ValueError(f"{len(board['props'])} props but count says {board.get('count')}")
+    f = out / "prop-board" / f"{sport}.json"
+    text = json.dumps(board, separators=(",", ":")) + "\n"
+    if f.exists():
+        old = f.read_text()
+        if old == text or json.loads(old).get("date", "") > board["date"]:
+            return False
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text)
+    return True
+
+
 def main(argv=None) -> int:
     changed = False
     for sport, url in FEEDS.items():
@@ -95,6 +117,14 @@ def main(argv=None) -> int:
         changed |= did
         print(f"{sport}: {feed['date']} games={len(feed['games'])} plays={len(feed['plays'])} "
               f"props={len(feed['props'])} -> {'updated' if did else 'no change'}")
+    for sport, url in BOARDS.items():
+        try:
+            board = fetch(url)
+            did = save_board(sport, board)
+        except Exception as e:  # a missing board must not stop the other feeds
+            print(f"{sport} prop board: skipped ({e})")
+            continue
+        print(f"{sport} prop board: {board['date']} props={board['count']} -> {'updated' if did else 'no change'}")
     return 0
 
 
