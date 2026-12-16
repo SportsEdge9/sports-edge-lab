@@ -34,7 +34,7 @@ OUT = ROOT / "data" / "sel"
 def fetch(url: str) -> dict:
     req = urllib.request.Request(url + "?nocache=1", headers={"User-Agent": "sel-site-import", "Cache-Control": "no-cache"})
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+        return json.load(r, parse_constant=lambda _: None)   # NaN is not valid JSON; browsers would reject the whole file
 
 
 def check(sport: str, feed: dict) -> None:
