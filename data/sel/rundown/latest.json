@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-17T17:21:17+00:00",
+ "generated_utc": "2026-12-17T19:28:39+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -3468,76 +3468,204 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 41,
-     "wins": 21,
+     "bets": 45,
+     "wins": 25,
      "losses": 20,
      "pushes": 0,
-     "units": -5.85,
-     "roi": -0.1427,
-     "hit_rate": 0.5122
+     "units": -1.62,
+     "roi": -0.036,
+     "hit_rate": 0.5556
     },
     {
      "group": "Every game - ML (engine's winner)",
-     "bets": 46,
-     "wins": 23,
-     "losses": 23,
+     "bets": 50,
+     "wins": 26,
+     "losses": 24,
      "pushes": 0,
-     "units": -9.98,
-     "roi": -0.217,
-     "hit_rate": 0.5
+     "units": -9.55,
+     "roi": -0.191,
+     "hit_rate": 0.52
     },
     {
      "group": "WAGER",
-     "bets": 2,
-     "wins": 0,
+     "bets": 3,
+     "wins": 1,
      "losses": 2,
      "pushes": 0,
-     "units": -2.0,
-     "roi": -1.0,
-     "hit_rate": 0.0
+     "units": 0.05,
+     "roi": 0.0167,
+     "hit_rate": 0.3333
     },
     {
      "group": "LEAN",
-     "bets": 39,
-     "wins": 21,
+     "bets": 42,
+     "wins": 24,
      "losses": 18,
      "pushes": 0,
-     "units": -3.85,
-     "roi": -0.0987,
-     "hit_rate": 0.5385
+     "units": -1.67,
+     "roi": -0.0398,
+     "hit_rate": 0.5714
     },
     {
      "group": "ML plays (WAGER/LEAN)",
-     "bets": 6,
-     "wins": 1,
+     "bets": 7,
+     "wins": 2,
      "losses": 5,
      "pushes": 0,
-     "units": -3.5,
-     "roi": -0.5833,
-     "hit_rate": 0.1667
+     "units": -1.45,
+     "roi": -0.2071,
+     "hit_rate": 0.2857
     },
     {
      "group": "Puck line",
-     "bets": 5,
-     "wins": 1,
+     "bets": 6,
+     "wins": 2,
      "losses": 4,
      "pushes": 0,
-     "units": -2.6,
-     "roi": -0.52,
-     "hit_rate": 0.2
+     "units": -1.78,
+     "roi": -0.2967,
+     "hit_rate": 0.3333
     },
     {
      "group": "Props (55%+)",
-     "bets": 30,
-     "wins": 19,
+     "bets": 32,
+     "wins": 21,
      "losses": 11,
      "pushes": 0,
-     "units": 0.25,
-     "roi": 0.0083,
-     "hit_rate": 0.6333
+     "units": 1.61,
+     "roi": 0.0503,
+     "hit_rate": 0.6562
     }
    ],
    "results": [
+    {
+     "sport": "nhl",
+     "date": "2026-12-16",
+     "matchup": "NYR @ PHI",
+     "away": "NYR",
+     "home": "PHI",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "PHI ML -148",
+     "result": "WIN",
+     "units": 0.68,
+     "kind": "game",
+     "actual": "2-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-16",
+     "matchup": "NYI @ COL",
+     "away": "NYI",
+     "home": "COL",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "COL ML -275",
+     "result": "WIN",
+     "units": 0.36,
+     "kind": "game",
+     "actual": "3-5 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-16",
+     "matchup": "VAN @ ANA",
+     "away": "VAN",
+     "home": "ANA",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "ANA ML -255",
+     "result": "WIN",
+     "units": 0.39,
+     "kind": "game",
+     "actual": "2-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-16",
+     "matchup": "SJS @ VGK",
+     "away": "SJS",
+     "home": "VGK",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "VGK ML -235",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "4-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-16",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "assists",
+     "tier": "LEAN",
+     "pick": "S. Theodore assists under 0.5 -155",
+     "result": "WIN",
+     "units": 0.65,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-16",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "A. Lehkonen points over 0.5 -140",
+     "result": "WIN",
+     "units": 0.71,
+     "kind": "prop",
+     "actual": 1.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-16",
+     "matchup": "SJS @ VGK",
+     "away": "SJS",
+     "home": "VGK",
+     "market": "ml",
+     "tier": "WAGER",
+     "pick": "SJS ML +205",
+     "result": "WIN",
+     "units": 2.05,
+     "kind": "game",
+     "actual": "4-3 (away-home)"
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-16",
+     "matchup": "SJS @ VGK",
+     "away": "SJS",
+     "home": "VGK",
+     "market": "puckline",
+     "tier": "LEAN",
+     "pick": "SJS +1.5 -122 (puck line)",
+     "result": "WIN",
+     "units": 0.82,
+     "kind": "game",
+     "actual": "4-3 (away-home)"
+    },
     {
      "sport": "nhl",
      "date": "2026-12-15",
