@@ -226,34 +226,6 @@
     rowsBox.before(box);
   }
 
-  const implied = o => (o > 0 ? 100 / (o + 100) : -o / (-o + 100));
-  /* biggest moneyline moves since open, from the odds feed (DK/FD) */
-  function priceMoves(d) {
-    const out = [];
-    (d.feed?.games || []).forEach(g => {
-      ['away', 'home'].forEach(side => (g.market?.[side + '_ml'] || []).forEach(r => {
-        if (r.odds == null || r.open_odds == null || r.odds === r.open_odds) return;
-        out.push({ g, side, r, size: Math.abs(implied(r.odds) - implied(r.open_odds)) });
-      }));
-    });
-    const best = {};
-    out.forEach(x => { const k = x.g.matchup; if (!best[k] || x.size > best[k].size) best[k] = x; });
-    return Object.values(best).filter(x => x.size >= 0.015).sort((a, b) => b.size - a.size).slice(0, 4)
-      .map(x => d.cfg.label + ' · ' + x.g.matchup + ': ' + (x.side === 'away' ? x.g.away : x.g.home) + ' ML ' + odds(x.r.open_odds) + ' → ' + odds(x.r.odds) + ' (' + x.r.book + ')');
-  }
-
-  function homeMovers(all) {
-    const m = document.getElementById('sel-market');
-    const lines = [];
-    all.forEach(d => (d.writeups?.market_movers || []).forEach(t => lines.push(d.cfg.label + ' · ' + t)));
-    if (!lines.length) all.forEach(d => lines.push(...priceMoves(d)));
-    if (!m || !lines.length) return;
-    let box = document.getElementById('sel-engine-movers');
-    if (!box) { box = el('div'); box.id = 'sel-engine-movers'; m.after(box); }
-    box.replaceChildren(...lines.map(t => { const a = el('a', 'sel-board-note', t); a.style.cssText = 'display:block;padding:7px 0'; a.href = pageOf(t.startsWith('NFL') ? 'nfl' : 'nhl'); return a; }));
-    m.style.display = 'none';
-  }
-
   /* featured NHL game: the top play's game, otherwise the engine's strongest pick */
   const logo = t => teamLogo('nhl', t);
   function featureNHL(d) {
@@ -330,33 +302,20 @@
     set('sel-feature-cfb-tier', top && top.game_id === g.game_id ? top.tier + ': ' + playLabel(top) : (w && w.verdict ? 'RESEARCH ' + w.verdict : (g.rating || 'MATRIX PICK')));
     const act = document.getElementById('sel-feature-cfb-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = cfbCenter(g); act.removeAttribute('aria-disabled'); }
   }
-  /* underdog of the day: best-EV plus-money moneyline play */
-  function dogOfDay(all) {
-    const sel = document.getElementById('sel-dog-selection'), detail = document.getElementById('sel-dog-detail'), lg = document.getElementById('sel-dog-logo');
-    if (!sel || !detail) return;
-    const pool = [];
-    all.forEach(d => (d.feed?.plays || []).forEach(p => { if (p.market === 'ml' && p.price > 100 && p.ev > 0) pool.push({ d, p }); }));
-    pool.sort((a, b) => tierRank(a.p.tier) - tierRank(b.p.tier) || b.p.ev - a.p.ev);
-    const x = pool[0]; if (!x) return;
-    sel.textContent = x.p.team + ' ML ' + odds(x.p.price); sel.dataset.sel = '1'; sel.removeAttribute('aria-disabled'); sel.href = pageOf(x.d.sport) + '#' + gameAnchor(x.p.matchup);
-    detail.textContent = x.p.matchup + ' · ' + x.d.cfg.label + ' · engine ' + pct(x.p.model_prob) + ' vs market ' + pct(x.p.market_prob) + ' · EV ' + evs(x.p.ev) + ' · ' + x.p.tier;
-    if (lg) lg.replaceChildren(teamLogo(x.d.sport, x.p.team));
-  }
-
   async function home(sports) {
     const all = await Promise.all((sports || ['nhl', 'nfl', 'ncaaf', 'ncaab']).map(load));
     all.forEach(homeTop5); homeProps(all);
     /* The older homepage script redraws these spots as its own files load. Re-apply ours only when one of
        them has actually been overwritten (no loop on our own changes). */
     const nhl = all.find(d => d.sport === 'nhl');
-    const ids = ['sel-feature-nhl-teams', 'sel-feature-teams', 'sel-feature-cfb-teams', 'sel-dog-selection', 'sel-dog-detail', 'sel-market'];
+    const ids = ['sel-feature-nhl-teams', 'sel-feature-teams', 'sel-feature-cfb-teams'];
     const watch = ids.map(id => document.getElementById(id)).filter(Boolean);
     const obs = new MutationObserver(() => { if (overwritten()) apply(); });
     let mine = {};
     function overwritten() {
-      const t = document.getElementById('sel-feature-nhl-teams'), s = document.getElementById('sel-dog-selection'), m = document.getElementById('sel-market');
+      const t = document.getElementById('sel-feature-nhl-teams');
       const ft = document.getElementById('sel-feature-teams'), fc = document.getElementById('sel-feature-cfb-teams');
-      return (mine.cfbFeature && fc && !fc.querySelector('.sel-eng')) || (mine.nflFeature && ft && !ft.querySelector('.sel-eng')) || (mine.feature && t && !t.querySelector('.sel-eng')) || (mine.dog && s && s.textContent !== mine.dog) || (mine.movers && m && m.style.display !== 'none');
+      return (mine.cfbFeature && fc && !fc.querySelector('.sel-eng')) || (mine.nflFeature && ft && !ft.querySelector('.sel-eng')) || (mine.feature && t && !t.querySelector('.sel-eng'));
     }
     function apply() {
       obs.disconnect();
@@ -364,10 +323,9 @@
         if (nhl) featureNHL(nhl);
         const nfl = all.find(d => d.sport === 'nfl'); if (nfl) featureNFL(nfl);
         const cfb = all.find(d => d.sport === 'ncaaf'); if (cfb) featureCFB(cfb);
-        dogOfDay(all); homeMovers(all);
-        const t = document.getElementById('sel-feature-nhl-teams'), s = document.getElementById('sel-dog-selection'), m = document.getElementById('sel-market');
+        const t = document.getElementById('sel-feature-nhl-teams');
         const ft = document.getElementById('sel-feature-teams'), fc = document.getElementById('sel-feature-cfb-teams');
-        mine = { cfbFeature: !!(fc && fc.querySelector('.sel-eng')), nflFeature: !!(ft && ft.querySelector('.sel-eng')), feature: !!(t && t.querySelector('.sel-eng')), dog: s && s.dataset.sel === '1' ? s.textContent : null, movers: !!(m && m.style.display === 'none') };
+        mine = { cfbFeature: !!(fc && fc.querySelector('.sel-eng')), nflFeature: !!(ft && ft.querySelector('.sel-eng')), feature: !!(t && t.querySelector('.sel-eng')) };
       } finally { watch.forEach(n => obs.observe(n, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['style'] })); }
     }
     apply();

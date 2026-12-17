@@ -10,7 +10,7 @@ Effective 2026-12-10. Engine results and ChatGPT write-ups reach the site as dat
 - Probabilities are 0–1 decimals (0.5758 means 57.6%). EV is a decimal (0.0721 means +7.2%). Odds are American.
 
 ## Where it shows today
-- `sel-engine-feed.js` reads the files and fills the homepage spots: NHL Top 5 (`#sel-engine-nhl-board`), NFL Top 5 (`#sel-engine-nfl-board`), the Prop Finder rows (`#sel-engine-props`) and Market Movers (`#sel-engine-movers`). It also builds the full cards on `sel-sport.html?sport=nhl` and `?sport=nfl`.
+- `sel-engine-feed.js` reads the files and fills the homepage spots: NHL Top 5 (`#sel-engine-nhl-board`), NFL Top 5 (`#sel-engine-nfl-board`), and the Prop Finder rows (`#sel-engine-props`). Market Movers is its own file, `market-movers.mjs`: NFL moves run from SNIPER's Monday DraftKings line (`sniper_baselines.monday.market_lines`) to the live DraftKings line on ESPN; other sports run from the opening line. Display only. `sel-engine-feed.js` also builds the full cards on `sel-sport.html?sport=nhl` and `?sport=nfl`.
 - The old NHL and NFL Top 5 boards are hidden, not deleted. Other NFL sections (SNIPER, BIG VERN, Featured Game) are unchanged.
 - Restyle freely, by editing the CSS in `sel-sport.html` or adding CSS for the ids above. Keep the `<script>` tags that load `sel-engine-feed.js`.
 - New sports use the same page: `sel-sport.html?sport=nfl`, `ncaaf`, `nba`, `mlb` or `ncaab`, once their feed exists.
