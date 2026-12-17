@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-17T19:28:39+00:00",
+ "generated_utc": "2026-12-17T19:55:36+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8,26 +8,64 @@
    "summary": [
     {
      "group": "MATRIX every game - ATS",
-     "bets": 3,
+     "bets": 4,
      "wins": 1,
-     "losses": 2,
+     "losses": 3,
      "pushes": 0,
-     "units": -1.11,
-     "roi": -0.37,
-     "hit_rate": 0.3333
+     "units": -2.11,
+     "roi": -0.5275,
+     "hit_rate": 0.25
     },
     {
      "group": "MATRIX every game - ML",
-     "bets": 3,
-     "wins": 2,
+     "bets": 4,
+     "wins": 3,
      "losses": 1,
      "pushes": 0,
-     "units": -0.25,
-     "roi": -0.0833,
-     "hit_rate": 0.6667
+     "units": 0.4,
+     "roi": 0.1,
+     "hit_rate": 0.75
     }
    ],
    "results": [
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-16",
+     "matchup": "USA @ FRES",
+     "away": "USA",
+     "home": "FRES",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "South Alabama +3 -112",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "South Alabama @ Fresno State",
+     "away_team_id": 6.0,
+     "home_team_id": 278.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-16",
+     "matchup": "USA @ FRES",
+     "away": "USA",
+     "home": "FRES",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "Fresno State ML -155",
+     "result": "WIN",
+     "units": 0.65,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "South Alabama @ Fresno State",
+     "away_team_id": 6.0,
+     "home_team_id": 278.0
+    },
     {
      "sport": "ncaaf",
      "date": "2026-12-15",
