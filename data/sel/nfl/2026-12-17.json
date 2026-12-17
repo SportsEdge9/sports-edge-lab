@@ -3,7 +3,7 @@
  "sport": "NFL",
  "date": "2026-12-17",
  "week": 15,
- "generated_utc": "2026-12-17T14:36:25+00:00",
+ "generated_utc": "2026-12-17T15:51:51+00:00",
  "engines": {
   "games": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-14",
   "props": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated)"
@@ -107,7 +107,9 @@
    "engine_total": 42.7,
    "market_total": 42.5,
    "qb": "Trevor Lawrence @ C.J. Stroud",
-   "qb_flags": [],
+   "qb_flags": [
+    "Trevor Lawrence (JAX) did not practice, concussion"
+   ],
    "wind_mph": 7.3,
    "dome": false
   },
@@ -285,7 +287,42 @@
   }
  ],
  "plays": [],
- "early": [],
+ "early": [
+  {
+   "game_id": "2026_15_JAX_HOU",
+   "matchup": "JAX @ HOU",
+   "market": "spread",
+   "side": "away",
+   "team": "JAX",
+   "line": 3.5,
+   "price": -112,
+   "book": "fanduel",
+   "model_prob": 0.71,
+   "market_prob": null,
+   "ev": null,
+   "tier": "EARLY",
+   "reason": null,
+   "gap": 6.5,
+   "caution": "Trevor Lawrence (JAX) did not practice, concussion"
+  },
+  {
+   "game_id": "2026_15_DET_MIN",
+   "matchup": "DET @ MIN",
+   "market": "spread",
+   "side": "away",
+   "team": "DET",
+   "line": 3.5,
+   "price": -113,
+   "book": "draftkings",
+   "model_prob": 0.65,
+   "market_prob": null,
+   "ev": null,
+   "tier": "EARLY",
+   "reason": null,
+   "gap": 5.0,
+   "caution": "starting QBs not confirmed yet"
+  }
+ ],
  "totals_audit": [
   {
    "game_id": "2026_15_CHI_BUF",
@@ -413,9 +450,9 @@
    "price": -113,
    "book": "fanduel",
    "projection": 43.0,
-   "model_prob": 0.5558,
-   "market_prob": 0.5023,
-   "ev": 0.0477,
+   "model_prob": 0.5548,
+   "market_prob": 0.5,
+   "ev": 0.0458,
    "fair_odds": -125,
    "tier": "LEAN",
    "cautions": [
@@ -2493,6 +2530,61 @@
      }
     }
    ]
+  },
+  "tuesday": {
+   "date": "2026-12-15",
+   "run_at": "2026-12-15T17:13:24+00:00",
+   "season": 2026,
+   "week": 15,
+   "early": true,
+   "baseline": "tuesday",
+   "engine_games": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-14",
+   "note": "Restored Dec 17, 2026 from the log of GitHub run 2026-12-15 17:12 UTC, whose save step failed. Teams, lines, prices, books and gaps are as logged. The exact market margin wasn't logged: it is the logged gap plus the engine margin from the Dec 17 run (same results data), so CLV on these two is good to about 0.1 point.",
+   "games": [
+    {
+     "game_id": "2026_15_JAX_HOU",
+     "game": "JAX @ HOU",
+     "kickoff": "2026-12-20T18:00",
+     "market_margin_at_pick": 3.71,
+     "market_total_at_pick": null,
+     "fair_margin": -2.79,
+     "fair_total": 43.1,
+     "market": "spread",
+     "side": "away",
+     "team": "JAX",
+     "line": 3.5,
+     "price": -112,
+     "book": "fanduel",
+     "tier": "EARLY",
+     "ev": null,
+     "model_p": 0.71,
+     "market_p": null,
+     "model_lean_pts": 6.5,
+     "qb": "Trevor Lawrence @ C.J. Stroud"
+    },
+    {
+     "game_id": "2026_15_DET_MIN",
+     "game": "DET @ MIN",
+     "kickoff": "2026-12-21T01:20",
+     "market_margin_at_pick": 4.09,
+     "market_total_at_pick": null,
+     "fair_margin": -0.91,
+     "fair_total": 43.6,
+     "market": "spread",
+     "side": "away",
+     "team": "DET",
+     "line": 3.5,
+     "price": -113,
+     "book": "draftkings",
+     "tier": "EARLY",
+     "ev": null,
+     "model_p": 0.65,
+     "market_p": null,
+     "model_lean_pts": 5.0,
+     "qb": "Jared Goff @ Kirk Cousins"
+    }
+   ],
+   "props": []
   }
  }
 }
