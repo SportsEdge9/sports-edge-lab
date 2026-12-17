@@ -286,6 +286,34 @@
     set('sel-feature-cfb-tier', top && top.game_id === g.game_id ? top.tier + ': ' + playLabel(top) : (w && w.verdict ? 'RESEARCH ' + w.verdict : (g.rating || 'MATRIX PICK')));
     const act = document.getElementById('sel-feature-cfb-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = cfbCenter(g); act.removeAttribute('aria-disabled'); }
   }
+  /* NCAA basketball featured game: the artwork stays as supplied; today's game covers its sample matchup and numbers */
+  function featureNCAAB(d) {
+    const card = document.getElementById('sel-fg-ncaab');
+    if (!card || !d || !d.feed) return;
+    const now = Date.now(), up = d.feed.games.filter(g => !g.low_data && Date.parse(start(g)) > now - 3 * 3600000);
+    if (!up.length) return;
+    const top = sortPlays(d.feed.plays || []).find(p => up.some(g => g.game_id === p.game_id));
+    const g = (top && up.find(x => x.game_id === top.game_id)) ||
+      up.slice().sort((a, b) => (b.stars || 0) - (a.stars || 0) || gameStrength(b) - gameStrength(a))[0];
+    for (const side of ['away', 'home']) {
+      const box = card.querySelector('.sel-fgb-team.' + side), code = g[side];
+      if (box) box.replaceChildren(teamLogo('ncaab', code, g[side + '_team_id']), el('b', '', code));
+    }
+    const row = document.getElementById('sel-feature-ncaab-line');
+    const pw = g.engine_pick === g.home ? g.home_win_prob : (g.home_win_prob != null ? 1 - g.home_win_prob : null);
+    const call = top && top.game_id === g.game_id ? top.tier + ': ' + playLabel(top) + ' · ' + pct(top.blended_prob ?? top.model_prob)
+      : 'ML lean: ' + g.engine_pick + ' · ' + pct(pw);
+    if (row) row.replaceChildren('Engine ' + g.home + ' ' + sgn(g.engine_home_spread), el('b', '', '|'), 'mkt ' + sgn(g.market_home_spread), el('b', '', '|'), call);
+    const href = './sel-sport.html?sport=ncaab#' + gameAnchor(g.matchup), w = d.writeupFor(g.matchup);
+    const rep = document.getElementById('sel-feature-ncaab-action'), res = document.getElementById('sel-feature-ncaab-research');
+    if (rep) { rep.href = href; rep.setAttribute('aria-label', 'Game report: ' + g.matchup); }
+    if (res) { res.href = href; res.setAttribute('aria-label', 'Research write-up: ' + g.matchup + (w && w.verdict ? ' (' + w.verdict + ')' : ' (not posted yet)')); }
+    const cap = document.getElementById('sel-fg-ncaab-caption');
+    if (cap) cap.textContent = 'Featured NCAA Basketball game · ' + (g.away_name || g.away) + ' at ' + (g.home_name || g.home) + ' · ' +
+      new Date(start(g)).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET' + (w && w.verdict ? ' · research ' + w.verdict : '');
+    card.classList.add('sel-fgb-live');
+    card.setAttribute('aria-label', 'Featured NCAA Basketball Game: ' + g.matchup);
+  }
   async function home(sports) {
     const all = await (window.SEL_ENGINE.homeData = Promise.all((sports || ['nhl', 'nfl', 'ncaaf', 'ncaab']).map(load)));
     homeProps(all);
@@ -307,6 +335,7 @@
         if (nhl) featureNHL(nhl);
         const nfl = all.find(d => d.sport === 'nfl'); if (nfl) featureNFL(nfl);
         const cfb = all.find(d => d.sport === 'ncaaf'); if (cfb) featureCFB(cfb);
+        const bb = all.find(d => d.sport === 'ncaab'); if (bb) featureNCAAB(bb);
         const t = document.getElementById('sel-feature-nhl-teams');
         const ft = document.getElementById('sel-feature-teams'), fc = document.getElementById('sel-feature-cfb-teams');
         mine = { cfbFeature: !!(fc && fc.querySelector('.sel-eng')), nflFeature: !!(ft && ft.querySelector('.sel-eng')), feature: !!(t && t.querySelector('.sel-eng')) };
