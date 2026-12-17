@@ -26,3 +26,5 @@
  .pb-row.tier-wager{border-left-color:var(--gold)}.pb-row.tier-lean{border-left-color:var(--cyan)}
  .pb-row.pb-head{display:none}.pb-who{grid-column:1/-1}.pb-cell small{display:block;font-size:12px;color:#a9c3cd}.pb-notes{margin-left:0}
  .pb .bar{display:block}.pb .bar h2{font-size:19px}.pb .bar small{display:block;text-align:left;font-size:12px;margin-top:3px}}
+
+.pb .pb-all{display:block;margin:12px auto 10px;min-height:48px;padding:10px 26px;font-size:16px}.pb .pb-all[hidden],.pb [data-targeted][hidden]{display:none}

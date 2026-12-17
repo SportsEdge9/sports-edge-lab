@@ -3,11 +3,12 @@
    Display only. Numbers are shown exactly as the engine published them; only filtering and ordering happen here.
    A listed prop is not an official pick. Official picks and grading come from the WAGER/LEAN feeds, which this file never reads.
    To add a sport, add its line to SPORTS once sel-daily publishes site/board/<sport>.json. */
-import {need} from './need.mjs?v=20261217';
+import {MIN_PROP, need} from './need.mjs?v=20261217';
 export const SPORTS = [['nhl', 'NHL'], ['nfl', 'NFL']];
 export const PAGE_SIZE = 30, LIST_MAX = 50;
 const TIERS = ['WAGER', 'LEAN', 'PASS', 'UNPRICED'];
 const BOOKS = {draftkings:'DraftKings', fanduel:'FanDuel'}, SHORT = {draftkings:'DK', fanduel:'FD'};
+const LABEL = {sog:'Shots on goal', points:'Points', assists:'Assists', goals:'Goals', saves:'Saves'}, TARGETED_FIRST = 10;
 const LISTED_AFTER_START = 6 * 3600e3;         // a prop stays listed until its game is over
 
 const num = v => typeof v === 'number' && Number.isFinite(v);
@@ -47,6 +48,22 @@ export function filter(list, f) {
 export const best = (list, sport = '') => list.filter(r => r.ev > 0 && (!sport || r.sport === sport)).sort(ORDER.prob).slice(0, LIST_MAX);
 
 export const topFive = (list, now) => list.filter(r => r.tier !== 'UNPRICED' && !started(r, now)).sort(ORDER.combined).slice(0, 5);
+
+/* Today's targeted run (the props the owner sent through the engine), every selection, best EV first, unpriced last.
+   Copied as published; the new engine's number is looked up on the board for the same player, market and line. */
+export function targeted(feed, board, day) {
+  if (feed?.date !== day || feed.parity?.status !== 'PASS' || !Array.isArray(feed.results)) return [];
+  const seen = new Map((board?.date === day ? board.props : []).map(p => [[p.player_id, p.market, Number(p.line)].join('|'), p]));
+  return feed.results.map(r => {
+    const q = r.requested || {}, b = seen.get([r.player_id, q.market, q.threshold].join('|')), s = b?.second_opinion, same = b?.side === q.side;
+    const priced = r.status === 'EVALUATED', held = priced && r.tier !== 'PASS' && r.final_probability < MIN_PROP;
+    return {sport:'NHL', game_id:r.game_id, player:q.player || 'Selection ' + r.selection_number, player_id:r.player_id, team:r.team || '', pos:b?.pos, opponent:b?.opponent, start_utc:r.commence_time,
+      market:q.market, market_label:LABEL[q.market] || q.market || '', side:q.side || '', line:q.threshold ?? '', projection:r.projection, price:q.odds, book:q.sportsbook,
+      final_prob:priced ? r.final_probability : r.calibrated_probability, prob_basis:priced ? 'final' : 'engine only', ev:r.ev, fair_odds:r.fair_odds, tier:priced ? r.tier : 'UNPRICED', min_lean:null, min_wager:null,
+      second_opinion:s ? {prob:same ? s.prob : 1 - s.prob, verdict:same ? s.verdict : {AGREES:'DISAGREES', DISAGREES:'AGREES'}[s.verdict] || s.verdict} : null,
+      cautions:[...(held ? ['under 55%, so the official card would not play it'] : []), ...(r.cautions || []).filter(c => !/^user-submitted quote/.test(c))]};
+  }).sort(ORDER.ev);
+}
 
 /* ---------------------------------------------------------------- page */
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -143,6 +160,20 @@ export function mount(root, getBoards, clockNow = Date.now) {
   return {refresh};
 }
 
+export function showTargeted(root, list, now) {
+  const $ = k => root.querySelector('[data-pbt="' + k + '"]'), all = root.dataset.all === '1', n = all ? list.length : Math.min(TARGETED_FIRST, list.length);
+  root.hidden = !list.length; if (!list.length) return;
+  $('rows').replaceChildren(header(), ...list.slice(0, n).map(r => propRow(r, now)));
+  $('count').textContent = list.length + ' props · ' + TIERS.map(t => [t, list.filter(r => r.tier === t).length]).filter(x => x[1]).map(x => x[1] + ' ' + x[0]).join(' · ');
+  $('more').hidden = n >= list.length; $('more').textContent = 'Show all ' + list.length;
+  $('more').onclick = () => { root.dataset.all = '1'; showTargeted(root, list, now); };
+}
+async function refreshTargeted(root) {
+  const day = new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+  const [feed, board] = await Promise.all([json('./data/sel/targeted-props/nhl/latest.json'), json('./data/sel/prop-board/nhl.json')]);
+  if (feed) showTargeted(root, targeted(feed, board, day), Date.now());      // a failed refresh keeps what is shown
+}
+
 async function json(path) { try { const r = await fetch(path + '?v=' + Date.now(), {cache:'no-store'}); return r.ok ? await r.json() : null; } catch { return null; } }
 
 if (typeof document !== 'undefined' && document.querySelector('[data-prop-board]')) {
@@ -156,5 +187,6 @@ if (typeof document !== 'undefined' && document.querySelector('[data-prop-board]
   nflPhotos = (await json('./data/nfl-portrait-map.json'))?.players || null;
   if (await view.refresh()) { root.hidden = false; if (old) old.open = false; }
   else if (old) old.open = true;               // no board file: fall back to the earlier Prop Finder
-  setInterval(() => { if (document.visibilityState !== 'hidden') view.refresh(); }, 300000);
+  const mine = root.querySelector('[data-targeted]'); if (mine) refreshTargeted(mine);
+  setInterval(() => { if (document.visibilityState !== 'hidden') { view.refresh(); if (mine) refreshTargeted(mine); } }, 300000);
 }

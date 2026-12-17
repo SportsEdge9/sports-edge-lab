@@ -1,7 +1,7 @@
 // node --test scripts/test_prop_board.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LIST_MAX, ORDER, best, filter, rows, topFive} from '../prop-board.mjs';
+import {LIST_MAX, ORDER, best, filter, rows, topFive, targeted} from '../prop-board.mjs';
 
 const NOW = Date.parse('2026-12-16T20:00:00Z'), LATER = '2026-12-17T00:30:00Z';
 const p = (player, x = {}) => ({sport:'NHL', game_id:'1', player, team:'ANA', market:'sog', start_utc:LATER, tier:'PASS', book:'draftkings', final_prob:.5, ev:-.02, score:50, ...x});
@@ -41,4 +41,16 @@ test('the list is plus-EV only, most likely first, capped at 50', () => {
   assert.equal(got.length, LIST_MAX); assert.equal(LIST_MAX, 50);
   assert.equal(got[0].player, 'x79'); assert.equal(got.at(-1).player, 'x30');
   assert.equal(best([p('a', {ev:.1}), p('n', {sport:'NFL', ev:.1})], 'NFL').map(r => r.player).join(), 'n');
+});
+
+test('targeted props: today only, parity passed, nothing dropped, numbers as published', () => {
+  const r = (n, x = {}) => ({selection_number:n, status:'EVALUATED', tier:'PASS', player_id:'1', team:'BUF', final_probability:.6, ev:-.01, projection:2, fair_odds:-150, commence_time:LATER, cautions:[], requested:{player:'P' + n, market:'sog', side:'under', threshold:1.5, odds:-120, sportsbook:'betmgm'}, ...x});
+  const feed = {date:'2026-12-17', parity:{status:'PASS'}, results:[r(1), r(2, {tier:'LEAN', ev:.05, final_probability:.48}), r(3, {status:'UNPRICED', tier:'MODEL', ev:null, final_probability:null, calibrated_probability:.7})]};
+  const board = {date:'2026-12-17', props:[{player_id:'1', market:'sog', line:1.5, side:'over', second_opinion:{prob:.4, verdict:'AGREES'}}]};
+  const got = targeted(feed, board, '2026-12-17');
+  assert.equal(got.map(x => x.player).join(), 'P2,P1,P3');
+  assert.deepEqual([got[0].tier, got[0].price, got[0].ev, got[0].second_opinion.prob, got[0].second_opinion.verdict], ['LEAN', -120, .05, .6, 'DISAGREES']);
+  assert.match(got[0].cautions[0], /under 55%/); assert.deepEqual([got[2].tier, got[2].ev], ['UNPRICED', null]);
+  assert.equal(targeted(feed, board, '2026-12-18').length, 0);
+  assert.equal(targeted({...feed, parity:{status:'FAIL'}}, board, '2026-12-17').length, 0);
 });
