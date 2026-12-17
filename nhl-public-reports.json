@@ -49965,10 +49965,26 @@
      "pl": "DAL +1.5",
      "bestEdge": "No priced edge · engine pick EDM",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261216))"
+    },
+    "bowman": {
+     "fiveOnFive": "Dallas presents a difficult shot-generation matchup. Edmonton's offensive personnel and home-ice advantage provide a narrow edge. Detailed five-on-five metrics not found.",
+     "specialTeams": "Draisaitl retains substantial power-play responsibilities. Exact special-teams matchup statistics not found.",
+     "goaltendingAnalysis": "C. DeSmith and D. Levi reported CONFIRMED. DeSmith replaces Oettinger. Original engine goalie input is stale.",
+     "personnel": "Draisaitl maintains significant offensive responsibilities. Robertson retains substantial offensive and power-play involvement. Final scratches not verified.",
+     "form": "Robertson has reported favorable road production. Draisaitl has experienced a recent decline in shot volume but maintains stronger home production.",
+     "rest": "Not independently verified.",
+     "gameWithinGame": {
+      "advantage": "Edmonton must establish offensive-zone possession against a difficult Dallas matchup. The goalie replacement changes the original scoring assumptions and increases uncertainty surrounding Draisaitl's points under."
+     },
+     "playersToWatch": "Draisaitl, Robertson, Johnston, Nugent-Hopkins, Hintz and DeSmith.",
+     "risks": "Narrow engine advantage, stale goalie input and Dallas offensive personnel.",
+     "recommendation": "CAUTION - Edmonton's original 52% projection depends on a goaltending assumption that is no longer valid.",
+     "verdict": "CAUTION",
+     "matchup": "Edmonton holds a narrow engine advantage in what projects as a competitive matchup. Dallas has sufficient offensive talent to challenge that prediction. The change from Oettinger to DeSmith introduces uncertainty into the original projection. No official game selection qualifies."
     },
     "ice": {
      "topProps": [
@@ -49990,12 +50006,12 @@
        "ev": "+5.5%",
        "tier": "LEAN",
        "cautions": "engine 76% vs market 56%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "research": "L. Draisaitl (EDM) Points UNDER 1.5 -150 draftkings | proj 0.96 | engine 63% / mkt 56% | EV +5.5%: AGAINST. DeSmith replacing Oettinger invalidates the original goalie assumption. Second-opinion standalone probability 60%, Prop Machine comparison 76%, market 56% and blended probability 57%. Required probability 60%. Significant offensive and power-play responsibilities create additional risk. Exact last-ten hit rate not found."
       }
      ]
     }
    },
-   "report": "DAL at EDM — S1-R pick EDM · Coin Flip  · win DAL 48.5% / EDM 51.5% · projected total 6.21."
+   "report": "DAL at EDM — S1-R pick EDM · Coin Flip  · win DAL 48.5% / EDM 51.5% · projected total 6.21.\n\nResearch (CAUTION):\nENGINE: EDM | Coin Flip | Total 6.21 | ML DAL 48% / EDM 52%. No official game selection.\nFIVE-ON-FIVE: Dallas presents a difficult shot-generation matchup. Edmonton's offensive personnel and home-ice advantage provide a narrow edge. Detailed five-on-five metrics not found.\nSPECIAL TEAMS: Draisaitl retains substantial power-play responsibilities. Exact special-teams matchup statistics not found.\nGOALTENDING: C. DeSmith and D. Levi reported CONFIRMED. DeSmith replaces Oettinger. Original engine goalie input is stale.\nPERSONNEL: Draisaitl maintains significant offensive responsibilities. Robertson retains substantial offensive and power-play involvement. Final scratches not verified.\nRECENT FORM: Robertson has reported favorable road production. Draisaitl has experienced a recent decline in shot volume but maintains stronger home production.\nREST AND TRAVEL: Not independently verified.\nTACTICAL BATTLE: Edmonton must establish offensive-zone possession against a difficult Dallas matchup. The goalie replacement changes the original scoring assumptions and increases uncertainty surrounding Draisaitl's points under.\nPLAYERS TO WATCH: Draisaitl, Robertson, Johnston, Nugent-Hopkins, Hintz and DeSmith.\nRISKS: Narrow engine advantage, stale goalie input and Dallas offensive personnel.\nVERDICT: CAUTION - Edmonton's original 52% projection depends on a goaltending assumption that is no longer valid.\nEdmonton holds a narrow engine advantage in what projects as a competitive matchup. Dallas has sufficient offensive talent to challenge that prediction. The change from Oettinger to DeSmith introduces uncertainty into the original projection. No official game selection qualifies."
   },
   {
    "sport": "NHL",
@@ -50106,10 +50122,26 @@
      "pl": "UTA +1.5",
      "bestEdge": "No priced edge · engine pick CAR",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "SUPPORT"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261216))"
+    },
+    "bowman": {
+     "fiveOnFive": "Carolina reportedly generates 33.9 shots per game while allowing 22.4. Its possession and suppression profile creates a substantial territorial advantage.",
+     "specialTeams": "Sergachev moved onto projected Utah PP1 while Simashev dropped off. Jarvis has reportedly moved to Carolina L3/PP2. Svechnikov and Aho retain significant offensive responsibilities.",
+     "goaltendingAnalysis": "B. Bussi reported CONFIRMED in the handoff but independent confirmation remains unresolved. K. Vejmelka LIKELY.",
+     "personnel": "Jarvis's reduced deployment affects his offensive outlook. Utah's projected power-play changes require final confirmation.",
+     "form": "Jarvis reportedly cleared 2.5 shots in 80% of his last ten games. Svechnikov stayed under 2.5 shots in 70% of his last ten but only 40% of his last five. Blake reportedly carries an 11-game point streak. Aho recorded a point in 90% of his last ten.",
+     "rest": "Not independently verified.",
+     "gameWithinGame": {
+      "advantage": "Carolina's sustained offensive pressure and shot suppression should restrict Utah's offensive opportunities. Utah must generate efficient scoring chances and capitalize on special teams to offset Carolina's possession advantage."
+     },
+     "playersToWatch": "Aho, Svechnikov, Jarvis, Blake, Guenther, Sergachev and Vejmelka.",
+     "risks": "Goalie confirmation remains incomplete. Utah's goaltending could offset Carolina's territorial advantage. New Shots Engine disagrees with Guenther's official shots under.",
+     "recommendation": "SUPPORT - Carolina's reported shot-generation and suppression advantages support the engine's direction.",
+     "verdict": "SUPPORT",
+     "matchup": "Carolina possesses the stronger reported territorial profile entering this matchup. Its ability to generate shots while restricting opposing opportunities provides a clear path to victory. Utah's goaltending and revised power-play deployment remain important variables. The engine favors Carolina, but no official game selection qualifies."
     },
     "ice": {
      "topProps": [
@@ -50131,12 +50163,12 @@
        "ev": "+5.1%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "D. Guenther (UTA) Shots on Goal UNDER 2.5 -132 fanduel | proj 2 | engine 60% / mkt 56% | EV +5.1%: CAUTION. Carolina reportedly allows 22.4 shots per game. New Shots Engine DISAGREES, with probability 53%, Prop Machine comparison 68%, market 56% and expected shots 2.6. Exact last-ten hit rate not found."
       }
      ]
     }
    },
-   "report": "CAR at UTA — S1-R pick CAR · Mismatch ★★★ · win CAR 64.1% / UTA 35.9% · projected total 6.41."
+   "report": "CAR at UTA — S1-R pick CAR · Mismatch ★★★ · win CAR 64.1% / UTA 35.9% · projected total 6.41.\n\nResearch (SUPPORT):\nENGINE: CAR | Mismatch *** | Total 6.41 | ML CAR 64% / UTA 36%. No official game selection.\nFIVE-ON-FIVE: Carolina reportedly generates 33.9 shots per game while allowing 22.4. Its possession and suppression profile creates a substantial territorial advantage.\nSPECIAL TEAMS: Sergachev moved onto projected Utah PP1 while Simashev dropped off. Jarvis has reportedly moved to Carolina L3/PP2. Svechnikov and Aho retain significant offensive responsibilities.\nGOALTENDING: B. Bussi reported CONFIRMED in the handoff but independent confirmation remains unresolved. K. Vejmelka LIKELY.\nPERSONNEL: Jarvis's reduced deployment affects his offensive outlook. Utah's projected power-play changes require final confirmation.\nRECENT FORM: Jarvis reportedly cleared 2.5 shots in 80% of his last ten games. Svechnikov stayed under 2.5 shots in 70% of his last ten but only 40% of his last five. Blake reportedly carries an 11-game point streak. Aho recorded a point in 90% of his last ten.\nREST AND TRAVEL: Not independently verified.\nTACTICAL BATTLE: Carolina's sustained offensive pressure and shot suppression should restrict Utah's offensive opportunities. Utah must generate efficient scoring chances and capitalize on special teams to offset Carolina's possession advantage.\nPLAYERS TO WATCH: Aho, Svechnikov, Jarvis, Blake, Guenther, Sergachev and Vejmelka.\nRISKS: Goalie confirmation remains incomplete. Utah's goaltending could offset Carolina's territorial advantage. New Shots Engine disagrees with Guenther's official shots under.\nVERDICT: SUPPORT - Carolina's reported shot-generation and suppression advantages support the engine's direction.\nCarolina possesses the stronger reported territorial profile entering this matchup. Its ability to generate shots while restricting opposing opportunities provides a clear path to victory. Utah's goaltending and revised power-play deployment remain important variables. The engine favors Carolina, but no official game selection qualifies."
   },
   {
    "sport": "NHL",
@@ -50247,10 +50279,26 @@
      "pl": "SEA +1.5",
      "bestEdge": "No priced edge · engine pick CBJ",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261216))"
+    },
+    "bowman": {
+     "fiveOnFive": "Seattle presents a favorable shot-generation matchup for Columbus. Werenski's substantial offensive involvement provides additional production from the blue line.",
+     "specialTeams": "Del Bel Belluz moved onto projected Columbus PP1 while Fantilli dropped off. Gaudreau and Firkus moved onto projected Seattle PP1 while Stephenson and Eberle dropped off. Dunn's PP1/PP2 assignment remains disputed.",
+     "goaltendingAnalysis": "P. Grubauer UNCONFIRMED. C. Talbot reported CONFIRMED. Talbot replaces Greaves, making the original engine goalie input stale.",
+     "personnel": "Coyle maintains a substantial offensive role and approximately 20 minutes of ice time. Final power-play combinations require confirmation. Jenner reportedly unavailable with an upper-body injury.",
+     "form": "Coyle reportedly averages 0.82 points per game at home compared with 0.53 away. Werenski reportedly averages 3.24 shots per game this season.",
+     "rest": "Not independently verified.",
+     "gameWithinGame": {
+      "advantage": "Columbus can exploit Seattle's defensive environment through sustained offensive pressure and production from its defensemen. Seattle's revised power-play deployment creates additional uncertainty in the projected scoring environment."
+     },
+     "playersToWatch": "Werenski, Coyle, Dunn, Del Bel Belluz, Fantilli and Kent Johnson.",
+     "risks": "Stale Columbus goalie input, unconfirmed Seattle starter and multiple projected power-play changes.",
+     "recommendation": "CAUTION - Columbus has a favorable offensive matchup, but goalie and personnel changes weaken confidence in the original projection.",
+     "verdict": "CAUTION",
+     "matchup": "Columbus has a favorable offensive matchup against Seattle. Werenski and Coyle provide significant offensive involvement, while both teams have reported power-play changes. Talbot replacing Greaves invalidates the original Columbus goaltending assumption. The engine favors Columbus without qualifying an official game selection."
     },
     "ice": {
      "topProps": [
@@ -50272,12 +50320,12 @@
        "ev": "+2.5%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "Z. Werenski (CBJ) Points UNDER 1.5 -220 draftkings | proj 0.83 | engine 70% / mkt 66% | EV +2.5%: CAUTION. Favorable Seattle matchup, substantial ice time and PP1 deployment create multi-point risk. Required probability 68.75%. New Points and Assists Engine NEUTRAL, with standalone probability 66%, Prop Machine comparison 79%, market 66% and blended probability 66%. Exact last-ten hit rate not found."
       }
      ]
     }
    },
-   "report": "SEA at CBJ — S1-R pick CBJ · Strong Favourite ★★ · win SEA 42.9% / CBJ 57.1% · projected total 6.75."
+   "report": "SEA at CBJ — S1-R pick CBJ · Strong Favourite ★★ · win SEA 42.9% / CBJ 57.1% · projected total 6.75.\n\nResearch (CAUTION):\nENGINE: CBJ | Strong Favourite ** | Total 6.75 | ML SEA 43% / CBJ 57%. No official game selection.\nFIVE-ON-FIVE: Seattle presents a favorable shot-generation matchup for Columbus. Werenski's substantial offensive involvement provides additional production from the blue line.\nSPECIAL TEAMS: Del Bel Belluz moved onto projected Columbus PP1 while Fantilli dropped off. Gaudreau and Firkus moved onto projected Seattle PP1 while Stephenson and Eberle dropped off. Dunn's PP1/PP2 assignment remains disputed.\nGOALTENDING: P. Grubauer UNCONFIRMED. C. Talbot reported CONFIRMED. Talbot replaces Greaves, making the original engine goalie input stale.\nPERSONNEL: Coyle maintains a substantial offensive role and approximately 20 minutes of ice time. Final power-play combinations require confirmation. Jenner reportedly unavailable with an upper-body injury.\nRECENT FORM: Coyle reportedly averages 0.82 points per game at home compared with 0.53 away. Werenski reportedly averages 3.24 shots per game this season.\nREST AND TRAVEL: Not independently verified.\nTACTICAL BATTLE: Columbus can exploit Seattle's defensive environment through sustained offensive pressure and production from its defensemen. Seattle's revised power-play deployment creates additional uncertainty in the projected scoring environment.\nPLAYERS TO WATCH: Werenski, Coyle, Dunn, Del Bel Belluz, Fantilli and Kent Johnson.\nRISKS: Stale Columbus goalie input, unconfirmed Seattle starter and multiple projected power-play changes.\nVERDICT: CAUTION - Columbus has a favorable offensive matchup, but goalie and personnel changes weaken confidence in the original projection.\nColumbus has a favorable offensive matchup against Seattle. Werenski and Coyle provide significant offensive involvement, while both teams have reported power-play changes. Talbot replacing Greaves invalidates the original Columbus goaltending assumption. The engine favors Columbus without qualifying an official game selection."
   },
   {
    "sport": "NHL",
@@ -50388,13 +50436,29 @@
      "pl": "TOR +1.5",
      "bestEdge": "No priced edge · engine pick NJD",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "SUPPORT"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261216))"
+    },
+    "bowman": {
+     "fiveOnFive": "New Jersey holds the engine's projected advantage. Detailed five-on-five possession and expected-goal statistics not found.",
+     "specialTeams": "Hughes retains a significant offensive and shot-generation role. Final power-play combinations and matchup percentages not verified.",
+     "goaltendingAnalysis": "A. Stolarz UNCONFIRMED. C. Hellebuyck UNCONFIRMED in the supplied handoff. Final starting-goalie verification remains outstanding.",
+     "personnel": "Independent research examined Meier, Nylander, Hughes and Connor Brown. Final scratches and line combinations not verified.",
+     "form": "Meier reportedly stayed under 3.5 shots in 70% of his last ten games. Nylander reportedly stayed under 0.5 points in 80% of his last ten. Hughes has displayed an inconsistent shots-under trend.",
+     "rest": "Not independently verified.",
+     "gameWithinGame": {
+      "advantage": "New Jersey's projected advantage depends partly on controlling Toronto's offensive opportunities. Toronto retains sufficient offensive talent to overcome a territorial disadvantage. Goaltending remains a critical variable."
+     },
+     "playersToWatch": "Hellebuyck, Stolarz, Hughes, Meier and Nylander.",
+     "risks": "Unconfirmed starting goalies and Toronto's offensive ceiling. Independent player-prop research failed pricing requirements.",
+     "recommendation": "SUPPORT - New Jersey's projected goaltending advantage supports the engine's direction, conditional on Hellebuyck starting.",
+     "verdict": "SUPPORT",
+     "matchup": "New Jersey enters with a 60% engine win probability. Its projected goaltending advantage provides an important component of that assessment, although the starters require confirmation. Toronto's offensive personnel remain capable of producing a competitive game. No official game or player-prop selection qualifies."
     }
    },
-   "report": "TOR at NJD — S1-R pick NJD · Strong Favourite ★★ · win TOR 39.7% / NJD 60.3% · projected total 6.56."
+   "report": "TOR at NJD — S1-R pick NJD · Strong Favourite ★★ · win TOR 39.7% / NJD 60.3% · projected total 6.56.\n\nResearch (SUPPORT):\nENGINE: NJD | Strong Favourite ** | Total 6.56 | ML TOR 40% / NJD 60%. No official game selection.\nFIVE-ON-FIVE: New Jersey holds the engine's projected advantage. Detailed five-on-five possession and expected-goal statistics not found.\nSPECIAL TEAMS: Hughes retains a significant offensive and shot-generation role. Final power-play combinations and matchup percentages not verified.\nGOALTENDING: A. Stolarz UNCONFIRMED. C. Hellebuyck UNCONFIRMED in the supplied handoff. Final starting-goalie verification remains outstanding.\nPERSONNEL: Independent research examined Meier, Nylander, Hughes and Connor Brown. Final scratches and line combinations not verified.\nRECENT FORM: Meier reportedly stayed under 3.5 shots in 70% of his last ten games. Nylander reportedly stayed under 0.5 points in 80% of his last ten. Hughes has displayed an inconsistent shots-under trend.\nREST AND TRAVEL: Not independently verified.\nTACTICAL BATTLE: New Jersey's projected advantage depends partly on controlling Toronto's offensive opportunities. Toronto retains sufficient offensive talent to overcome a territorial disadvantage. Goaltending remains a critical variable.\nPLAYERS TO WATCH: Hellebuyck, Stolarz, Hughes, Meier and Nylander.\nRISKS: Unconfirmed starting goalies and Toronto's offensive ceiling. Independent player-prop research failed pricing requirements.\nVERDICT: SUPPORT - New Jersey's projected goaltending advantage supports the engine's direction, conditional on Hellebuyck starting.\nNew Jersey enters with a 60% engine win probability. Its projected goaltending advantage provides an important component of that assessment, although the starters require confirmation. Toronto's offensive personnel remain capable of producing a competitive game. No official game or player-prop selection qualifies."
   },
   {
    "sport": "NHL",
@@ -50505,10 +50569,26 @@
      "pl": "STL +1.5",
      "bestEdge": "No priced edge · engine pick BOS",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261216))"
+    },
+    "bowman": {
+     "fiveOnFive": "Boston's offensive outlook improves if Pastrnak returns. Detailed five-on-five matchup statistics not found.",
+     "specialTeams": "Geekie's power-play deployment remains sensitive to Pastrnak's projected return. Minten's final power-play assignment remains unverified.",
+     "goaltendingAnalysis": "J. Binnington LIKELY in the supplied handoff. J. Swayman reported CONFIRMED. Hofer was identified as a possible alternative starter during the earlier write-up, but that change remains unverified.",
+     "personnel": "Pastrnak projected to return. Minten projected on the second line. Geekie's offensive responsibilities may change with Pastrnak's availability.",
+     "form": "Geekie reportedly cleared 2.5 shots in 70% of his last ten games and four consecutive games without Pastrnak. Neighbours reportedly cleared 1.5 shots in 70% of his last ten but only 40% of his last five.",
+     "rest": "Not independently verified.",
+     "gameWithinGame": {
+      "advantage": "Boston's offensive distribution could change substantially with Pastrnak returning. St. Louis must restrict high-quality opportunities while taking advantage of Boston's adjusted line combinations."
+     },
+     "playersToWatch": "Pastrnak, Minten, Geekie, Neighbours and Swayman.",
+     "risks": "Potential St. Louis goalie change, Pastrnak's final availability and disagreement from the New Shots Engine on Minten.",
+     "recommendation": "CAUTION - Boston's narrow projected advantage remains sensitive to goalie and personnel confirmation.",
+     "verdict": "CAUTION",
+     "matchup": "Boston holds a modest engine advantage over St. Louis. Pastrnak's projected return improves Boston's offensive ceiling but complicates individual player-role projections. Minten's second-line assignment improves his shot opportunity outlook, although the independent shots model remains less optimistic. Final goalie and lineup confirmation remain important."
     },
     "ice": {
      "topProps": [
@@ -50530,12 +50610,12 @@
        "ev": "+4.2%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "F. Minten (BOS) Shots on Goal OVER 1.5 -114 fanduel | proj 2 | engine 55% / mkt 54% | EV +4.2%: CAUTION. Upgraded from AGAINST following projected second-line deployment. New Shots Engine DISAGREES, with probability 51%, Prop Machine comparison 59%, market 54% and expected shots 1.8. Pastrnak's projected return changes Boston's offensive distribution. Exact last-ten hit rate not found."
       }
      ]
     }
    },
-   "report": "STL at BOS — S1-R pick BOS · Clear Favourite ★ · win STL 46.1% / BOS 53.9% · projected total 6.71."
+   "report": "STL at BOS — S1-R pick BOS · Clear Favourite ★ · win STL 46.1% / BOS 53.9% · projected total 6.71.\n\nResearch (CAUTION):\nENGINE: BOS | Clear Favourite * | Total 6.71 | ML STL 46% / BOS 54%. No official game selection.\nFIVE-ON-FIVE: Boston's offensive outlook improves if Pastrnak returns. Detailed five-on-five matchup statistics not found.\nSPECIAL TEAMS: Geekie's power-play deployment remains sensitive to Pastrnak's projected return. Minten's final power-play assignment remains unverified.\nGOALTENDING: J. Binnington LIKELY in the supplied handoff. J. Swayman reported CONFIRMED. Hofer was identified as a possible alternative starter during the earlier write-up, but that change remains unverified.\nPERSONNEL: Pastrnak projected to return. Minten projected on the second line. Geekie's offensive responsibilities may change with Pastrnak's availability.\nRECENT FORM: Geekie reportedly cleared 2.5 shots in 70% of his last ten games and four consecutive games without Pastrnak. Neighbours reportedly cleared 1.5 shots in 70% of his last ten but only 40% of his last five.\nREST AND TRAVEL: Not independently verified.\nTACTICAL BATTLE: Boston's offensive distribution could change substantially with Pastrnak returning. St. Louis must restrict high-quality opportunities while taking advantage of Boston's adjusted line combinations.\nPLAYERS TO WATCH: Pastrnak, Minten, Geekie, Neighbours and Swayman.\nRISKS: Potential St. Louis goalie change, Pastrnak's final availability and disagreement from the New Shots Engine on Minten.\nVERDICT: CAUTION - Boston's narrow projected advantage remains sensitive to goalie and personnel confirmation.\nBoston holds a modest engine advantage over St. Louis. Pastrnak's projected return improves Boston's offensive ceiling but complicates individual player-role projections. Minten's second-line assignment improves his shot opportunity outlook, although the independent shots model remains less optimistic. Final goalie and lineup confirmation remain important."
   },
   {
    "sport": "NHL",
@@ -50646,13 +50726,29 @@
      "pl": "DET +1.5",
      "bestEdge": "No priced edge · engine pick WSH",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261216))"
+    },
+    "bowman": {
+     "fiveOnFive": "Washington reportedly averages 28.87 shots per game overall and 30.19 at home. Detroit allows 25.15 shots per game overall and 22.40 over its last ten, representing approximately 11% improvement in shot suppression.",
+     "specialTeams": "Washington's reported power play operates at 25.6% against Detroit's 71.4% penalty kill. Detroit's discipline is a critical matchup factor.",
+     "goaltendingAnalysis": "M. Postava and L. Thompson reported CONFIRMED in the handoff. Postava replaces Tarasov, making the original engine goalie input stale. Postava reportedly carries a .942 NHL save percentage, 1.47 GAA and 27 saves per start, including a 30-save shutout in his previous start. NHL sample remains small.",
+     "personnel": "Edvinsson's return provides additional qualitative defensive support. His individual impact on recent puck-line results remains unverified. Ovechkin reportedly has reduced ice time and projected L3/PP2 deployment.",
+     "form": "Detroit's recent defensive suppression has improved. Washington averages 28.70 shots over its last ten, 27.80 over its last five and 29.67 over its last three. Hutson reportedly carries a ten-game point streak. Dubois reportedly stayed under 1.5 shots in eight consecutive games.",
+     "rest": "Not independently verified.",
+     "gameWithinGame": {
+      "advantage": "Detroit must maintain its improving defensive structure, protect Postava from high-quality chances and avoid unnecessary penalties. Washington's special-teams advantage provides its clearest path to separating from Detroit."
+     },
+     "playersToWatch": "Postava, Edvinsson, Thompson, Ovechkin, Hutson and Dubois.",
+     "risks": "Washington's power play, Detroit's weak penalty kill, Postava's limited NHL sample and stale engine goalie input. Detroit +1.5 was placed by the user as a separate personal wager, not an official engine selection.",
+     "recommendation": "CAUTION - Detroit's improved defensive profile and Postava's confirmed start weaken confidence in the original Washington mismatch projection.",
+     "verdict": "CAUTION",
+     "matchup": "Washington remains the engine's projected winner, but Detroit presents a more competitive defensive profile than its original goalie assumption suggests. Postava's early NHL performance and Edvinsson's return provide additional reasons for caution. Washington's special-teams advantage remains Detroit's greatest vulnerability. The personal Detroit puck-line wager is separate from official engine grading."
     }
    },
-   "report": "DET at WSH — S1-R pick WSH · Mismatch ★★★ · win DET 36.3% / WSH 63.7% · projected total 6.53."
+   "report": "DET at WSH — S1-R pick WSH · Mismatch ★★★ · win DET 36.3% / WSH 63.7% · projected total 6.53.\n\nResearch (CAUTION):\nENGINE: WSH | Mismatch *** | Total 6.53 | ML DET 36% / WSH 64%. No official game selection.\nFIVE-ON-FIVE: Washington reportedly averages 28.87 shots per game overall and 30.19 at home. Detroit allows 25.15 shots per game overall and 22.40 over its last ten, representing approximately 11% improvement in shot suppression.\nSPECIAL TEAMS: Washington's reported power play operates at 25.6% against Detroit's 71.4% penalty kill. Detroit's discipline is a critical matchup factor.\nGOALTENDING: M. Postava and L. Thompson reported CONFIRMED in the handoff. Postava replaces Tarasov, making the original engine goalie input stale. Postava reportedly carries a .942 NHL save percentage, 1.47 GAA and 27 saves per start, including a 30-save shutout in his previous start. NHL sample remains small.\nPERSONNEL: Edvinsson's return provides additional qualitative defensive support. His individual impact on recent puck-line results remains unverified. Ovechkin reportedly has reduced ice time and projected L3/PP2 deployment.\nRECENT FORM: Detroit's recent defensive suppression has improved. Washington averages 28.70 shots over its last ten, 27.80 over its last five and 29.67 over its last three. Hutson reportedly carries a ten-game point streak. Dubois reportedly stayed under 1.5 shots in eight consecutive games.\nREST AND TRAVEL: Not independently verified.\nTACTICAL BATTLE: Detroit must maintain its improving defensive structure, protect Postava from high-quality chances and avoid unnecessary penalties. Washington's special-teams advantage provides its clearest path to separating from Detroit.\nPLAYERS TO WATCH: Postava, Edvinsson, Thompson, Ovechkin, Hutson and Dubois.\nRISKS: Washington's power play, Detroit's weak penalty kill, Postava's limited NHL sample and stale engine goalie input. Detroit +1.5 was placed by the user as a separate personal wager, not an official engine selection.\nVERDICT: CAUTION - Detroit's improved defensive profile and Postava's confirmed start weaken confidence in the original Washington mismatch projection.\nWashington remains the engine's projected winner, but Detroit presents a more competitive defensive profile than its original goalie assumption suggests. Postava's early NHL performance and Edvinsson's return provide additional reasons for caution. Washington's special-teams advantage remains Detroit's greatest vulnerability. The personal Detroit puck-line wager is separate from official engine grading."
   },
   {
    "sport": "NHL",
@@ -50763,10 +50859,26 @@
      "pl": "CGY +1.5",
      "bestEdge": "No priced edge · engine pick TBL",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261216))"
+    },
+    "bowman": {
+     "fiveOnFive": "Tampa Bay's offensive personnel provide a projected advantage. Detailed five-on-five expected-goal and possession statistics not found.",
+     "specialTeams": "Point projected L1/PP1. Hedman projected PP2 with reduced offensive responsibilities. Parekh projected PP1 for Calgary. Kucherov's final availability and deployment require verification.",
+     "goaltendingAnalysis": "D. Wolf and D. Hildeby reported CONFIRMED. Hildeby replaces Vasilevskiy, making the original engine goalie input stale.",
+     "personnel": "Hedman has reportedly experienced reduced ice time, unusual forward deployment and removal from PP1. Second-opinion projections estimate 14.7 minutes of total ice time and 1.0 minute of power-play time.",
+     "form": "Frost reportedly stayed under 0.5 points in 80% of his last ten games and has gone ten games without a power-play point. Coronato reportedly cleared 1.5 shots in 90% of his last ten. Farabee reportedly cleared 2.5 shots in 80% of his last five.",
+     "rest": "Not independently verified.",
+     "gameWithinGame": {
+      "advantage": "Tampa Bay must capitalize on its offensive personnel while protecting its replacement starting goalie. Calgary's ability to generate quality opportunities against Hildeby creates additional upset potential."
+     },
+     "playersToWatch": "Point, Hedman, Kucherov, Parekh, Coronato, Wolf and Hildeby.",
+     "risks": "Stale Tampa Bay goalie input, Kucherov's uncertain availability and changing power-play responsibilities. Hedman's displayed blended probability does not establish that his required price threshold is met.",
+     "recommendation": "CAUTION - Tampa Bay retains the offensive advantage, but the replacement starting goalie invalidates the original goaltending assumption.",
+     "verdict": "CAUTION",
+     "matchup": "Tampa Bay enters with a substantial engine advantage, although Hildeby replacing Vasilevskiy creates meaningful uncertainty. Hedman's reduced offensive responsibilities support his official points-under research verdict. Point retains substantial offensive opportunity through his projected first-line and PP1 deployment. Final personnel confirmation remains important."
     },
     "ice": {
      "topProps": [
@@ -50788,12 +50900,12 @@
        "ev": "+3.2%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "V. Hedman (TBL) Points UNDER 0.5 -165 draftkings | proj 0.28 | engine 64% / mkt 59% | EV +3.2%: SUPPORT. Reduced offensive responsibilities and projected PP2 deployment support the under. Required probability 62.26%. New Points and Assists Engine AGREES, with standalone probability 72%, Prop Machine comparison 74%, market 59%, blended probability 62%, expected points 0.33, expected TOI 14.7 minutes and expected PP time 1.0 minute. Displayed blended probability does not establish price qualification. Exact last-ten hit rate not found."
       }
      ]
     }
    },
-   "report": "CGY at TBL — S1-R pick TBL · Mismatch ★★★ · win CGY 36.3% / TBL 63.7% · projected total 6.63."
+   "report": "CGY at TBL — S1-R pick TBL · Mismatch ★★★ · win CGY 36.3% / TBL 63.7% · projected total 6.63.\n\nResearch (CAUTION):\nENGINE: TBL | Mismatch *** | Total 6.63 | ML CGY 36% / TBL 64%. No official game selection.\nFIVE-ON-FIVE: Tampa Bay's offensive personnel provide a projected advantage. Detailed five-on-five expected-goal and possession statistics not found.\nSPECIAL TEAMS: Point projected L1/PP1. Hedman projected PP2 with reduced offensive responsibilities. Parekh projected PP1 for Calgary. Kucherov's final availability and deployment require verification.\nGOALTENDING: D. Wolf and D. Hildeby reported CONFIRMED. Hildeby replaces Vasilevskiy, making the original engine goalie input stale.\nPERSONNEL: Hedman has reportedly experienced reduced ice time, unusual forward deployment and removal from PP1. Second-opinion projections estimate 14.7 minutes of total ice time and 1.0 minute of power-play time.\nRECENT FORM: Frost reportedly stayed under 0.5 points in 80% of his last ten games and has gone ten games without a power-play point. Coronato reportedly cleared 1.5 shots in 90% of his last ten. Farabee reportedly cleared 2.5 shots in 80% of his last five.\nREST AND TRAVEL: Not independently verified.\nTACTICAL BATTLE: Tampa Bay must capitalize on its offensive personnel while protecting its replacement starting goalie. Calgary's ability to generate quality opportunities against Hildeby creates additional upset potential.\nPLAYERS TO WATCH: Point, Hedman, Kucherov, Parekh, Coronato, Wolf and Hildeby.\nRISKS: Stale Tampa Bay goalie input, Kucherov's uncertain availability and changing power-play responsibilities. Hedman's displayed blended probability does not establish that his required price threshold is met.\nVERDICT: CAUTION - Tampa Bay retains the offensive advantage, but the replacement starting goalie invalidates the original goaltending assumption.\nTampa Bay enters with a substantial engine advantage, although Hildeby replacing Vasilevskiy creates meaningful uncertainty. Hedman's reduced offensive responsibilities support his official points-under research verdict. Point retains substantial offensive opportunity through his projected first-line and PP1 deployment. Final personnel confirmation remains important."
   },
   {
    "sport": "NHL",
@@ -50904,13 +51016,29 @@
      "pl": "LAK +1.5",
      "bestEdge": "No priced edge · engine pick PIT",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261216))"
+    },
+    "bowman": {
+     "fiveOnFive": "Pittsburgh holds a narrow projected advantage. Los Angeles can challenge that advantage through structured defensive play. Detailed five-on-five matchup statistics not found.",
+     "specialTeams": "Rust retains projected L1/PP1 responsibilities. Los Angeles's reported penalty-kill vulnerability creates risk for his shots under.",
+     "goaltendingAnalysis": "D. Kuemper and S. Murashov reported CONFIRMED in the handoff. Independent confirmation of Kuemper remains unresolved.",
+     "personnel": "Rust maintains substantial offensive deployment. Independent research examined Laferriere, Kempe, Karlsson and Panarin. Final scratches not verified.",
+     "form": "Rust reportedly stayed under 2.5 shots in 80% of both his last five and ten games. Laferriere reportedly cleared 2.5 shots in 80% of his last ten. Kempe reportedly recorded a point in 80% of his last ten.",
+     "rest": "Not independently verified.",
+     "gameWithinGame": {
+      "advantage": "Pittsburgh must establish offensive-zone possession while preventing Los Angeles from controlling the pace through structured defensive play. Special-teams opportunities could become decisive in a closely projected matchup."
+     },
+     "playersToWatch": "Rust, Laferriere, Kempe, Karlsson, Panarin, Kuemper and Murashov.",
+     "risks": "Narrow engine advantage, incomplete goalie verification and Rust's significant offensive deployment.",
+     "recommendation": "CAUTION - Pittsburgh's marginal projected advantage leaves substantial uncertainty in a competitive matchup.",
+     "verdict": "CAUTION",
+     "matchup": "Pittsburgh holds only a slight engine advantage over Los Angeles. Rust's favorable recent shots-under trend is counterbalanced by his significant offensive responsibilities. Los Angeles has enough offensive personnel to challenge Pittsburgh's projected edge. No official game selection qualifies."
     }
    },
-   "report": "LAK at PIT — S1-R pick PIT · Coin Flip  · win LAK 48.2% / PIT 51.7% · projected total 6.44."
+   "report": "LAK at PIT — S1-R pick PIT · Coin Flip  · win LAK 48.2% / PIT 51.7% · projected total 6.44.\n\nResearch (CAUTION):\nENGINE: PIT | Coin Flip | Total 6.44 | ML LAK 48% / PIT 52%. No official game selection.\nFIVE-ON-FIVE: Pittsburgh holds a narrow projected advantage. Los Angeles can challenge that advantage through structured defensive play. Detailed five-on-five matchup statistics not found.\nSPECIAL TEAMS: Rust retains projected L1/PP1 responsibilities. Los Angeles's reported penalty-kill vulnerability creates risk for his shots under.\nGOALTENDING: D. Kuemper and S. Murashov reported CONFIRMED in the handoff. Independent confirmation of Kuemper remains unresolved.\nPERSONNEL: Rust maintains substantial offensive deployment. Independent research examined Laferriere, Kempe, Karlsson and Panarin. Final scratches not verified.\nRECENT FORM: Rust reportedly stayed under 2.5 shots in 80% of both his last five and ten games. Laferriere reportedly cleared 2.5 shots in 80% of his last ten. Kempe reportedly recorded a point in 80% of his last ten.\nREST AND TRAVEL: Not independently verified.\nTACTICAL BATTLE: Pittsburgh must establish offensive-zone possession while preventing Los Angeles from controlling the pace through structured defensive play. Special-teams opportunities could become decisive in a closely projected matchup.\nPLAYERS TO WATCH: Rust, Laferriere, Kempe, Karlsson, Panarin, Kuemper and Murashov.\nRISKS: Narrow engine advantage, incomplete goalie verification and Rust's significant offensive deployment.\nVERDICT: CAUTION - Pittsburgh's marginal projected advantage leaves substantial uncertainty in a competitive matchup.\nPittsburgh holds only a slight engine advantage over Los Angeles. Rust's favorable recent shots-under trend is counterbalanced by his significant offensive responsibilities. Los Angeles has enough offensive personnel to challenge Pittsburgh's projected edge. No official game selection qualifies."
   }
  ]
 }
