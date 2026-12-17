@@ -337,9 +337,21 @@
     if (!root.children.length) root.append(el('p', 'sel-note', "Today's Prop Machine plays post after 2:00 pm ET."));
   }
 
+  /* NFL EARLY (SNIPER): the engine's cover % tested no better than a coin flip, so these show the point gap and the past
+     record instead of a % or EV (sel-daily research/nfl_cover_percent). The caution is the current QB status. */
+  const EARLY_RECORD = 'Past record of 4+ point gaps against the Tuesday line: covered 55.5% (227 games, 2021-26). Break-even at -110 is 52.4%. Not proven yet.';
+  const earlyGap = p => (p.gap != null ? 'engine ' + p.gap + ' points off this line' : 'engine 4+ points off the line when picked');
+  const playTail = p => (p.tier === 'EARLY' ? ' · ' + earlyGap(p) + (p.caution ? ' · CAUTION: ' + p.caution : '') : p.ev != null ? ' · EV ' + evs(p.ev) : '');
+
   /* ---------- full sport page ---------- */
   function playRow(p) {
     const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
+    if (p.tier === 'EARLY') {
+      r.append(el('strong', '', playLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')), el('span', '', p.matchup + ' · ' + earlyGap(p)), el('em', 'sel-tier', p.tier));
+      if (p.caution) { const c = el('span', '', 'CAUTION: ' + p.caution); c.style.cssText = 'color:#ffd76a;font-weight:800'; r.append(c); }
+      r.append(el('span', 'sel-muted', EARLY_RECORD));
+      return r;
+    }
     r.append(el('strong', '', playLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
       el('span', '', p.matchup + ' · engine ' + pct(p.model_prob) + (p.market_prob != null ? ' / market ' + pct(p.market_prob) : '') + (p.ev != null ? ' · EV ' + evs(p.ev) : '') + (p.fair_odds != null ? ' · fair ' + odds(p.fair_odds) : '')), needTag(p, p.blended_prob ?? p.market_prob, false)   /* NFL-G1 prices games at the books' fair chance, published as market_prob */,
       el('em', 'sel-tier', p.tier));
@@ -377,7 +389,7 @@
       if (extra) c.append(el('p', 'sel-muted', extra));
     }
     [...(d.feed.plays || []), ...(d.feed.early || [])].filter(p => p.game_id === g.game_id)
-      .forEach(p => c.append(el('p', 'sel-play', (d.sport === 'nfl' && p.tier === 'EARLY' ? 'SNIPER EARLY (baseline)' : p.tier) + ': ' + playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' · EV ' + evs(p.ev) : ''))));
+      .forEach(p => c.append(el('p', 'sel-play', (d.sport === 'nfl' && p.tier === 'EARLY' ? 'SNIPER EARLY (baseline)' : p.tier) + ': ' + playLabel(p) + ' ' + odds(p.price) + playTail(p))));
     (d.feed.totals_audit || []).filter(p => p.game_id === g.game_id)
       .forEach(p => c.append(el('p', 'sel-muted', 'Totals audit (not a pick): ' + playLabel(p) + ' · ' + (p.reason || ''))));
     const w = d.writeupFor(g.matchup);
@@ -537,7 +549,7 @@
       const plays = sortPlays([...(d.feed.plays || []), ...(d.feed.early || [])].filter(p => p.game_id === x.game_id));
       const audit = (d.feed.totals_audit || []).filter(p => p.game_id === x.game_id);
       const engineWhy = nflSummary(x, d.feed) + '. Projected home spread ' + sgn(x.engine_home_spread) + '; market home spread ' + sgn(x.market_home_spread) + '.' + ((x.qb_flags || []).length ? ' QB flags: ' + x.qb_flags.join(', ') + '.' : '');
-      const engineBet = plays.length ? plays.map(p => p.tier + ': ' + playLabel(p) + ' ' + odds(p.price) + (p.ev != null ? ' (EV ' + evs(p.ev) + ')' : '')).join(' · ')
+      const engineBet = plays.length ? plays.map(p => p.tier + ': ' + playLabel(p) + ' ' + odds(p.price) + (p.tier === 'EARLY' ? playTail(p) : p.ev != null ? ' (EV ' + evs(p.ev) + ')' : '')).join(' · ')
         : 'Wager classification: PASS.' + (audit.length ? ' Totals audit (not a pick): ' + audit.map(p => playLabel(p) + ' — ' + (p.reason || '')).join('; ') : '');
       const body = (t, fallback) => got[t] || fallback;
       return Object.assign([
