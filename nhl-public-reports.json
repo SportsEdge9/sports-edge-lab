@@ -49268,192 +49268,6 @@
    "embargo_released": true,
    "synthetic": false,
    "identity_verified": true,
-   "game_id": "2026020550",
-   "game_date": "2026-12-16",
-   "away": "SJS",
-   "home": "VGK",
-   "kickoff": "2026-12-17T03:00:00Z",
-   "as_of": "2026-12-16T16:55:56+00:00",
-   "paper_only": true,
-   "wager_gate_passed": false,
-   "source": "sel-daily",
-   "summary": {
-    "away_score": null,
-    "home_score": null,
-    "ml": "VGK",
-    "pl": "SJS +1.5",
-    "win_probability": 0.5622,
-    "pl_probability": 0.6507,
-    "probability_status": "engine",
-    "decision": "WAGER",
-    "units": 0,
-    "reason": "WAGER: SJS ML +198 (fanduel) · engine 43.8% / market 32.3% · EV +13.4%; WAGER: SJS +1.5 -122 (draftkings) · engine 65.1% / market 53.2% · EV +7.6%"
-   },
-   "homepage": {
-    "featured": false,
-    "lock": false
-   },
-   "engines": {
-    "s1r": {
-     "status": "automated pipeline",
-     "engine": "S1-R v1.2 (data through 20261215)",
-     "rating": "Clear Favourite",
-     "stars": 1,
-     "projectedTotal": 6.61,
-     "puckline": {
-      "away": {
-       "line": 1.5,
-       "cover_prob": 0.6507
-      },
-      "home": {
-       "line": -1.5,
-       "cover_prob": 0.3493
-      }
-     },
-     "fairMoneyline": "VGK -128",
-     "frozen": {
-      "asOf": "2026-12-16T16:55:56+00:00",
-      "awayWinProbability": 0.4378,
-      "winner": "VGK",
-      "projectedTotal": 6.61,
-      "fairMoneyline": "VGK -128",
-      "scope": "S1-R engine output"
-     }
-    },
-    "nhl002": {
-     "pairedMarkets": [
-      {
-       "selection": "SJS ML",
-       "market": "ML",
-       "referenceOdds": 198,
-       "book": "fanduel",
-       "probability": 0.4378,
-       "marketProbability": 0.3229,
-       "estimatedEV": 0.1335,
-       "fairOdds": 128,
-       "decision": "WAGER",
-       "executable": false
-      },
-      {
-       "selection": "SJS +1.5",
-       "market": "PL",
-       "referenceOdds": -122,
-       "book": "draftkings",
-       "probability": 0.6507,
-       "marketProbability": 0.532,
-       "estimatedEV": 0.0761,
-       "fairOdds": -186,
-       "decision": "WAGER",
-       "executable": false
-      }
-     ]
-    }
-   },
-   "sections": {
-    "rink": {
-     "engine": "S1-R pick VGK · Clear Favourite ★ · win SJS 43.8% / VGK 56.2% · projected total 6.61",
-     "puckDrop": "2026-12-17T03:00:00Z"
-    },
-    "lineup": {
-     "goalies": [
-      {
-       "team": "SJS",
-       "playerName": "Y. Askarov",
-       "status": "unconfirmed"
-      },
-      {
-       "team": "VGK",
-       "playerName": "C. Hart",
-       "status": "unconfirmed"
-      }
-     ]
-    },
-    "market": {
-     "markets": [
-      {
-       "selection": "SJS ML",
-       "market": "ML",
-       "referenceOdds": 198,
-       "book": "fanduel",
-       "probability": 0.4378,
-       "marketProbability": 0.3229,
-       "estimatedEV": 0.1335,
-       "fairOdds": 128,
-       "decision": "WAGER",
-       "executable": false
-      },
-      {
-       "selection": "SJS +1.5",
-       "market": "PL",
-       "referenceOdds": -122,
-       "book": "draftkings",
-       "probability": 0.6507,
-       "marketProbability": 0.532,
-       "estimatedEV": 0.0761,
-       "fairOdds": -186,
-       "decision": "WAGER",
-       "executable": false
-      }
-     ],
-     "moneyline": "SJS ML +198 (fanduel) / VGK ML -245 (fanduel)",
-     "puckLine": "SJS +1.5 -130 (fanduel) / VGK -1.5 +106 (fanduel)",
-     "total": "Over 6.5 -128 (fanduel) / Under 6.5 +104 (fanduel)",
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: -245 → -238",
-       "fanduel: -245 → -245"
-      ],
-      "home_pl": [
-       "draftkings: +102 → +102 (-1.5)",
-       "fanduel: +102 → +106 (-1.5)"
-      ],
-      "away_ml": [
-       "draftkings: +200 → +195",
-       "fanduel: +198 → +198"
-      ],
-      "away_pl": [
-       "draftkings: -122 → -122 (1.5)",
-       "fanduel: -124 → -130 (1.5)"
-      ]
-     }
-    },
-    "chet": {
-     "decision": "WAGER",
-     "units": 0,
-     "ml": "VGK ML",
-     "pl": "SJS +1.5",
-     "bestEdge": "WAGER: SJS ML +198",
-     "reason": "WAGER: SJS ML +198 (fanduel) · engine 43.8% / market 32.3% · EV +13.4%; WAGER: SJS +1.5 -122 (draftkings) · engine 65.1% / market 53.2% · EV +7.6%",
-     "verdict": "SUPPORT"
-    },
-    "audit": {
-     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261215))"
-    },
-    "bowman": {
-     "fiveOnFive": "Vegas averages 3.44 goals and 29.0 shots per game while allowing 2.91 goals and 25.7 shots. San Jose averages 2.78 goals and 28.1 shots while allowing 3.78 goals and 30.2 shots. These are reported overall team statistics rather than isolated five-on-five metrics.",
-     "specialTeams": "Vegas holds reported advantages in power-play efficiency, 28.3% to 22.3%, and penalty killing, 81.8% to 70.1%.",
-     "goaltendingAnalysis": "Original engine projections Y. Askarov and C. Hart. Competing projections Alex Nedeljkovic and Adin Hill remain UNCONFIRMED. Potential stale goalie inputs.",
-     "personnel": "Tyler Toffoli replaces Will Smith on projected San Jose PP1. Shea Theodore replaces Victor Olofsson on projected Vegas PP1. Olofsson reportedly day-to-day.",
-     "form": "San Jose 16-18-3 overall. Vegas 19-8-7 overall. Exact last-ten records not found.",
-     "rest": "San Jose last played December 14. Complete travel details not verified.",
-     "gameWithinGame": {
-      "advantage": "Vegas possesses the stronger defensive and special-teams profile. San Jose's competitive shot generation creates a plausible close-game scenario, but Vegas can generate sustained offensive pressure."
-     },
-     "playersToWatch": "Macklin Celebrini, Mark Stone, Tyler Toffoli, Shea Theodore and Mitch Marner.",
-     "risks": "Unresolved goaltending, altered power-play personnel and San Jose's defensive vulnerability. Official San Jose moneyline and puck-line selections both receive CAUTION research verdicts.",
-     "recommendation": "SUPPORT - Vegas has the stronger overall matchup profile, although unresolved goalie assignments limit confidence.",
-     "verdict": "SUPPORT",
-     "matchup": "Vegas enters with advantages in scoring, defensive suppression and special teams. San Jose generates enough shots to remain competitive, but its defensive profile creates concern. The Syndicate supports the outright Vegas prediction while maintaining caution on both official San Jose value selections. Sources reported: Daily Faceoff, DraftKings Network, Sheng Peng, SinBin Vegas, SportsbookGuys and KOOGA."
-    }
-   },
-   "report": "SJS at VGK — S1-R pick VGK · Clear Favourite ★ · win SJS 43.8% / VGK 56.2% · projected total 6.61.\nWAGER: SJS ML +198 (fanduel) · engine 43.8% / market 32.3% · EV +13.4%\nWAGER: SJS +1.5 -122 (draftkings) · engine 65.1% / market 53.2% · EV +7.6%\n\nResearch (SUPPORT):\nENGINE: VGK | Clear Favourite * | Total 6.61 | ML SJS 44% / VGK 56%. [GAME] SJS @ VGK ML SJS +198 fanduel | model 44% / mkt 32% -> 38% | EV +13.4% | Clear Favourite * | pick VGK | total 6.61. [GAME] SJS @ VGK PUCKLINE SJS +1.5 -122 draftkings | model 65% / mkt 53% -> 59% | EV +7.6% | Clear Favourite * | pick VGK | total 6.61\nFIVE-ON-FIVE: Vegas averages 3.44 goals and 29.0 shots per game while allowing 2.91 goals and 25.7 shots. San Jose averages 2.78 goals and 28.1 shots while allowing 3.78 goals and 30.2 shots. These are reported overall team statistics rather than isolated five-on-five metrics.\nSPECIAL TEAMS: Vegas holds reported advantages in power-play efficiency, 28.3% to 22.3%, and penalty killing, 81.8% to 70.1%.\nGOALTENDING: Original engine projections Y. Askarov and C. Hart. Competing projections Alex Nedeljkovic and Adin Hill remain UNCONFIRMED. Potential stale goalie inputs.\nPERSONNEL: Tyler Toffoli replaces Will Smith on projected San Jose PP1. Shea Theodore replaces Victor Olofsson on projected Vegas PP1. Olofsson reportedly day-to-day.\nRECENT FORM: San Jose 16-18-3 overall. Vegas 19-8-7 overall. Exact last-ten records not found.\nREST AND TRAVEL: San Jose last played December 14. Complete travel details not verified.\nTACTICAL BATTLE: Vegas possesses the stronger defensive and special-teams profile. San Jose's competitive shot generation creates a plausible close-game scenario, but Vegas can generate sustained offensive pressure.\nPLAYERS TO WATCH: Macklin Celebrini, Mark Stone, Tyler Toffoli, Shea Theodore and Mitch Marner.\nRISKS: Unresolved goaltending, altered power-play personnel and San Jose's defensive vulnerability. Official San Jose moneyline and puck-line selections both receive CAUTION research verdicts.\nVERDICT: SUPPORT - Vegas has the stronger overall matchup profile, although unresolved goalie assignments limit confidence.\nVegas enters with advantages in scoring, defensive suppression and special teams. San Jose generates enough shots to remain competitive, but its defensive profile creates concern. The Syndicate supports the outright Vegas prediction while maintaining caution on both official San Jose value selections. Sources reported: Daily Faceoff, DraftKings Network, Sheng Peng, SinBin Vegas, SportsbookGuys and KOOGA."
-  },
-  {
-   "sport": "NHL",
-   "phase": "final_review",
-   "embargo_released": true,
-   "synthetic": false,
-   "identity_verified": true,
    "game_id": "2026020547",
    "game_date": "2026-12-16",
    "away": "NYR",
@@ -49799,6 +49613,248 @@
     }
    },
    "report": "NYI at COL — S1-R pick COL · Mismatch ★★★ · win NYI 32.1% / COL 67.9% · projected total 6.42.\n\nResearch (CAUTION):\nENGINE: COL | Mismatch *** | Total 6.42 | ML NYI 32% / COL 68%. No official game selections.\nFIVE-ON-FIVE: Colorado averages 3.76 goals and 30.9 shots per game while allowing 2.73 goals and 26.5 shots. New York averages 2.82 goals and 26.8 shots while allowing 2.76 goals and 29.0 shots. These are reported overall team statistics rather than isolated five-on-five metrics.\nSPECIAL TEAMS: Colorado's reported power play operates at 23.1% against New York's 84.0% penalty kill. Islanders power play 15.1% against Colorado's 82.5% penalty kill. Nicolas Roy replaces T.J. Hughes on projected Colorado PP1. Hughes moves to PP2. Holmstrom reportedly replaces Schenn on Islanders PP1.\nGOALTENDING: Original engine projections S. Varlamov and S. Wedgewood. Ilya Nabokov CONFIRMED for Colorado at 1:31 PM ET. Ilya Sorokin remains a competing UNCONFIRMED Islanders projection. Original Colorado goalie input stale.\nPERSONNEL: Nathan MacKinnon and Josh Manson reportedly on IR. Mackenzie Blackwood unavailable. Colorado projected L1 consists of Lehkonen, Nelson and T.J. Hughes. Projected PP2 consists of Hughes, Nelson, Lehkonen, Toews and Schwartz. Malinski projected D2 without either power-play assignment.\nRECENT FORM: Islanders 15-11-7 overall and 4-4-2 over their last ten. Colorado 20-9-4 overall and 7-2-1 over its last ten.\nREST AND TRAVEL: Islanders playing consecutive nights. Colorado last played December 14. Rest and altitude potentially favor Colorado.\nTACTICAL BATTLE: Colorado's superior shot generation and offensive pressure could force the Islanders into extended defensive shifts. New York's strong penalty kill and Colorado's altered power-play personnel could limit special-teams production.\nPLAYERS TO WATCH: Artturi Lehkonen, Brock Nelson, T.J. Hughes, Nicolas Roy and Sam Malinski.\nRISKS: Confirmed goalie change, MacKinnon's reported absence and altered power-play deployment weaken original assumptions. Malinski points and assists receive AGAINST verdicts. Lehkonen shots, Hughes points and Nelson shots receive CAUTION verdicts.\nVERDICT: CAUTION - Colorado retains the stronger overall matchup profile, but stale goalie inputs and personnel changes introduce meaningful uncertainty.\nColorado enters with superior recent form, offensive production and a potential rest advantage. The Islanders possess a strong penalty kill that could limit Colorado's restructured power play. Colorado remains the engine's outright prediction, but the Syndicate maintains caution because of significant personnel changes. Sources reported: Daily Faceoff, DraftKings Network, Aarif Deen, LineCombos, SportsbookGuys, HaterPicks and KOOGA."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020550",
+   "game_date": "2026-12-16",
+   "away": "SJS",
+   "home": "VGK",
+   "kickoff": "2026-12-17T03:00:00Z",
+   "as_of": "2026-12-17T02:39:50+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "VGK",
+    "pl": "SJS +1.5",
+    "win_probability": 0.5622,
+    "pl_probability": 0.6507,
+    "probability_status": "engine",
+    "decision": "WAGER",
+    "units": 0,
+    "reason": "WAGER: SJS ML +205 (draftkings) · engine 43.8% / market 32.0% · EV +15.6%; LEAN: SJS +1.5 -122 (draftkings) · engine 65.1% / market 52.7% · EV +7.1%"
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261215)",
+     "rating": "Clear Favourite",
+     "stars": 1,
+     "projectedTotal": 6.61,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.6507
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.3493
+      }
+     },
+     "fairMoneyline": "VGK -128",
+     "frozen": {
+      "asOf": "2026-12-17T02:39:50+00:00",
+      "awayWinProbability": 0.4378,
+      "winner": "VGK",
+      "projectedTotal": 6.61,
+      "fairMoneyline": "VGK -128",
+      "scope": "S1-R engine output"
+     }
+    },
+    "nhl002": {
+     "pairedMarkets": [
+      {
+       "selection": "SJS ML",
+       "market": "ML",
+       "referenceOdds": 205,
+       "book": "draftkings",
+       "probability": 0.4378,
+       "marketProbability": 0.3202,
+       "estimatedEV": 0.156,
+       "fairOdds": 128,
+       "decision": "WAGER",
+       "executable": false
+      },
+      {
+       "selection": "SJS +1.5",
+       "market": "PL",
+       "referenceOdds": -122,
+       "book": "draftkings",
+       "probability": 0.6507,
+       "marketProbability": 0.527,
+       "estimatedEV": 0.0715,
+       "fairOdds": -186,
+       "decision": "LEAN",
+       "executable": false
+      }
+     ]
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick VGK · Clear Favourite ★ · win SJS 43.8% / VGK 56.2% · projected total 6.61",
+     "puckDrop": "2026-12-17T03:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "SJS",
+       "playerName": "Y. Askarov",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "VGK",
+       "playerName": "C. Hart",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [
+      {
+       "selection": "SJS ML",
+       "market": "ML",
+       "referenceOdds": 205,
+       "book": "draftkings",
+       "probability": 0.4378,
+       "marketProbability": 0.3202,
+       "estimatedEV": 0.156,
+       "fairOdds": 128,
+       "decision": "WAGER",
+       "executable": false
+      },
+      {
+       "selection": "SJS +1.5",
+       "market": "PL",
+       "referenceOdds": -122,
+       "book": "draftkings",
+       "probability": 0.6507,
+       "marketProbability": 0.527,
+       "estimatedEV": 0.0715,
+       "fairOdds": -186,
+       "decision": "LEAN",
+       "executable": false
+      }
+     ],
+     "moneyline": "SJS ML +195 (fanduel) / VGK ML -235 (fanduel)",
+     "puckLine": "SJS +1.5 -124 (fanduel) / VGK -1.5 +102 (fanduel)",
+     "total": "Over 6.5 -124 (fanduel) / Under 6.5 +102 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -245 → -250",
+       "fanduel: -245 → -235"
+      ],
+      "home_pl": [
+       "draftkings: +102 → +102 (-1.5)",
+       "fanduel: +102 → +102 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +200 → +205",
+       "fanduel: +198 → +195"
+      ],
+      "away_pl": [
+       "draftkings: -122 → -122 (1.5)",
+       "fanduel: -124 → -124 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "WAGER",
+     "units": 0,
+     "ml": "VGK ML",
+     "pl": "SJS +1.5",
+     "bestEdge": "WAGER: SJS ML +205",
+     "reason": "WAGER: SJS ML +205 (draftkings) · engine 43.8% / market 32.0% · EV +15.6%; LEAN: SJS +1.5 -122 (draftkings) · engine 65.1% / market 52.7% · EV +7.1%",
+     "verdict": "SUPPORT"
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261215))"
+    },
+    "bowman": {
+     "fiveOnFive": "Vegas averages 3.44 goals and 29.0 shots per game while allowing 2.91 goals and 25.7 shots. San Jose averages 2.78 goals and 28.1 shots while allowing 3.78 goals and 30.2 shots. These are reported overall team statistics rather than isolated five-on-five metrics.",
+     "specialTeams": "Vegas holds reported advantages in power-play efficiency, 28.3% to 22.3%, and penalty killing, 81.8% to 70.1%.",
+     "goaltendingAnalysis": "Original engine projections Y. Askarov and C. Hart. Competing projections Alex Nedeljkovic and Adin Hill remain UNCONFIRMED. Potential stale goalie inputs.",
+     "personnel": "Tyler Toffoli replaces Will Smith on projected San Jose PP1. Shea Theodore replaces Victor Olofsson on projected Vegas PP1. Olofsson reportedly day-to-day.",
+     "form": "San Jose 16-18-3 overall. Vegas 19-8-7 overall. Exact last-ten records not found.",
+     "rest": "San Jose last played December 14. Complete travel details not verified.",
+     "gameWithinGame": {
+      "advantage": "Vegas possesses the stronger defensive and special-teams profile. San Jose's competitive shot generation creates a plausible close-game scenario, but Vegas can generate sustained offensive pressure."
+     },
+     "playersToWatch": "Macklin Celebrini, Mark Stone, Tyler Toffoli, Shea Theodore and Mitch Marner.",
+     "risks": "Unresolved goaltending, altered power-play personnel and San Jose's defensive vulnerability. Official San Jose moneyline and puck-line selections both receive CAUTION research verdicts.",
+     "recommendation": "SUPPORT - Vegas has the stronger overall matchup profile, although unresolved goalie assignments limit confidence.",
+     "verdict": "SUPPORT",
+     "matchup": "Vegas enters with advantages in scoring, defensive suppression and special teams. San Jose generates enough shots to remain competitive, but its defensive profile creates concern. The Syndicate supports the outright Vegas prediction while maintaining caution on both official San Jose value selections. Sources reported: Daily Faceoff, DraftKings Network, Sheng Peng, SinBin Vegas, SportsbookGuys and KOOGA."
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: Y. Askarov (SJS) OVER 25.5 Saves -112 · EV +3.3%",
+      "LEAN: R. Andersson (VGK) OVER 0.5 Points +175 · EV +3.1%",
+      "LEAN: S. Theodore (VGK) UNDER 0.5 Assists -155 · EV +2.7%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "Y. Askarov",
+       "playerId": "8482137",
+       "team": "SJS",
+       "market": "Saves",
+       "selection": "OVER 25.5",
+       "price": "-112 (fanduel)",
+       "projection": 28.3,
+       "engineProbability": "54.6%",
+       "marketProbability": "49.7%",
+       "ev": "+3.3%",
+       "tier": "LEAN",
+       "cautions": "goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "R. Andersson",
+       "playerId": "8478397",
+       "team": "VGK",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+175 (draftkings)",
+       "projection": 0.47,
+       "engineProbability": "37.5%",
+       "marketProbability": "32.3%",
+       "ev": "+3.1%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "S. Theodore",
+       "playerId": "8477447",
+       "team": "VGK",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-155 (draftkings)",
+       "projection": 0.27,
+       "engineProbability": "62.4%",
+       "marketProbability": "57.4%",
+       "ev": "+2.7%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "SJS at VGK — S1-R pick VGK · Clear Favourite ★ · win SJS 43.8% / VGK 56.2% · projected total 6.61.\nWAGER: SJS ML +205 (draftkings) · engine 43.8% / market 32.0% · EV +15.6%\nLEAN: SJS +1.5 -122 (draftkings) · engine 65.1% / market 52.7% · EV +7.1%\n\nResearch (SUPPORT):\nENGINE: VGK | Clear Favourite * | Total 6.61 | ML SJS 44% / VGK 56%. [GAME] SJS @ VGK ML SJS +198 fanduel | model 44% / mkt 32% -> 38% | EV +13.4% | Clear Favourite * | pick VGK | total 6.61. [GAME] SJS @ VGK PUCKLINE SJS +1.5 -122 draftkings | model 65% / mkt 53% -> 59% | EV +7.6% | Clear Favourite * | pick VGK | total 6.61\nFIVE-ON-FIVE: Vegas averages 3.44 goals and 29.0 shots per game while allowing 2.91 goals and 25.7 shots. San Jose averages 2.78 goals and 28.1 shots while allowing 3.78 goals and 30.2 shots. These are reported overall team statistics rather than isolated five-on-five metrics.\nSPECIAL TEAMS: Vegas holds reported advantages in power-play efficiency, 28.3% to 22.3%, and penalty killing, 81.8% to 70.1%.\nGOALTENDING: Original engine projections Y. Askarov and C. Hart. Competing projections Alex Nedeljkovic and Adin Hill remain UNCONFIRMED. Potential stale goalie inputs.\nPERSONNEL: Tyler Toffoli replaces Will Smith on projected San Jose PP1. Shea Theodore replaces Victor Olofsson on projected Vegas PP1. Olofsson reportedly day-to-day.\nRECENT FORM: San Jose 16-18-3 overall. Vegas 19-8-7 overall. Exact last-ten records not found.\nREST AND TRAVEL: San Jose last played December 14. Complete travel details not verified.\nTACTICAL BATTLE: Vegas possesses the stronger defensive and special-teams profile. San Jose's competitive shot generation creates a plausible close-game scenario, but Vegas can generate sustained offensive pressure.\nPLAYERS TO WATCH: Macklin Celebrini, Mark Stone, Tyler Toffoli, Shea Theodore and Mitch Marner.\nRISKS: Unresolved goaltending, altered power-play personnel and San Jose's defensive vulnerability. Official San Jose moneyline and puck-line selections both receive CAUTION research verdicts.\nVERDICT: SUPPORT - Vegas has the stronger overall matchup profile, although unresolved goalie assignments limit confidence.\nVegas enters with advantages in scoring, defensive suppression and special teams. San Jose generates enough shots to remain competitive, but its defensive profile creates concern. The Syndicate supports the outright Vegas prediction while maintaining caution on both official San Jose value selections. Sources reported: Daily Faceoff, DraftKings Network, Sheng Peng, SinBin Vegas, SportsbookGuys and KOOGA."
   }
  ]
 }
