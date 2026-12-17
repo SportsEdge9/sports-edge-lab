@@ -382,6 +382,9 @@
         const calls = [g.ats_pick ? 'ATS ' + g.ats_pick + ' ' + pct(g.ats_cover_prob) + ' ' + (g.ats_tier || '') : '', g.ml_pick ? 'ML ' + g.ml_pick + ' ' + pct(g.ml_prob) + ' ' + (g.ml_tier || '') : '',
           g.total_lean ? 'Total (research only) ' + g.total_lean : ''].filter(Boolean).join(' · ');
         if (calls) c.append(el('p', 'sel-muted', calls));
+        /* win % each price needs (need.mjs), against the card's own chance for that side */
+        if (g.ats_pick) { const n = needTag({ price: g.ats_price }, g.ats_cover_prob, false); if (n) { n.prepend('ATS ' + g.ats_pick + ' · '); c.append(n); } }
+        if (g.ml_pick) { const n = needTag({ price: g.ml_price }, g.ml_prob, false); if (n) { n.prepend('ML ' + g.ml_pick + ' · '); c.append(n); } }
       }
       c.append(el('p', '', d.cfg.spread + ': engine ' + g.home + ' ' + sgn(g.engine_home_spread) + ' · market ' + g.home + ' ' + sgn(g.market_home_spread) +
         ' · Total: engine ' + (g.engine_total ?? '—') + ' · market ' + (g.market_total ?? '—')));
