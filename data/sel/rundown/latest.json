@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-17T04:35:41+00:00",
+ "generated_utc": "2026-12-17T14:36:25+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -17,7 +17,7 @@
      "hit_rate": 0.3333
     },
     {
-     "group": "MATRIX every game - ML (55%+)",
+     "group": "MATRIX every game - ML",
      "bets": 3,
      "wins": 2,
      "losses": 1,
@@ -145,24 +145,44 @@
    "engine": "NFL-G1 + Prop Machine",
    "summary": [
     {
-     "group": "Plays (55%+)",
-     "bets": 168,
+     "group": "Plays (games + 55%+ props)",
+     "bets": 169,
      "wins": 89,
-     "losses": 79,
+     "losses": 80,
      "pushes": 0,
-     "units": -2.13,
-     "roi": -0.0127,
-     "hit_rate": 0.5298
+     "units": -3.13,
+     "roi": -0.0185,
+     "hit_rate": 0.5266
+    },
+    {
+     "group": "Every game - winner (engine)",
+     "bets": 15,
+     "wins": 11,
+     "losses": 4,
+     "pushes": 0,
+     "units": null,
+     "roi": null,
+     "hit_rate": 0.7333
+    },
+    {
+     "group": "Every game - ATS (engine)",
+     "bets": 15,
+     "wins": 10,
+     "losses": 5,
+     "pushes": 0,
+     "units": null,
+     "roi": null,
+     "hit_rate": 0.6667
     },
     {
      "group": "WAGER",
-     "bets": 44,
+     "bets": 45,
      "wins": 23,
-     "losses": 21,
+     "losses": 22,
      "pushes": 0,
-     "units": -1.83,
-     "roi": -0.0416,
-     "hit_rate": 0.5227
+     "units": -2.83,
+     "roi": -0.0629,
+     "hit_rate": 0.5111
     },
     {
      "group": "LEAN",
@@ -175,7 +195,17 @@
      "hit_rate": 0.5323
     },
     {
-     "group": "Props",
+     "group": "Moneyline",
+     "bets": 1,
+     "wins": 0,
+     "losses": 1,
+     "pushes": 0,
+     "units": -1.0,
+     "roi": -1.0,
+     "hit_rate": 0.0
+    },
+    {
+     "group": "Props (55%+)",
      "bets": 168,
      "wins": 89,
      "losses": 79,
@@ -186,6 +216,42 @@
     }
    ],
    "results": [
+    {
+     "sport": "nfl",
+     "date": "2026-12-14",
+     "matchup": "PIT @ JAX",
+     "away": "PIT",
+     "home": "JAX",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "JAX to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "9-27 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-14",
+     "matchup": "PIT @ JAX",
+     "away": "PIT",
+     "home": "JAX",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "JAX -5.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "9-27 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
     {
      "sport": "nfl",
      "date": "2026-12-14",
@@ -377,6 +443,474 @@
      "actual": 26.0,
      "clv_pts": null,
      "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "ATL @ CLE",
+     "away": "ATL",
+     "home": "CLE",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "CLE to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "13-27 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "ATL @ CLE",
+     "away": "ATL",
+     "home": "CLE",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "CLE -3.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "13-27 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "CHI @ MIA",
+     "away": "CHI",
+     "home": "MIA",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "CHI to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "29-23 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "CHI @ MIA",
+     "away": "CHI",
+     "home": "MIA",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "MIA +16.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "29-23 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "DEN @ NYJ",
+     "away": "DEN",
+     "home": "NYJ",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "DEN to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "24-22 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "DEN @ NYJ",
+     "away": "DEN",
+     "home": "NYJ",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "NYJ +3",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "24-22 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "HOU @ WAS",
+     "away": "HOU",
+     "home": "WAS",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "HOU to win",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "actual": "19-22 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "HOU @ WAS",
+     "away": "HOU",
+     "home": "WAS",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "WAS +3",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "19-22 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "IND @ PHI",
+     "away": "IND",
+     "home": "PHI",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "PHI to win",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "actual": "27-0 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "IND @ PHI",
+     "away": "IND",
+     "home": "PHI",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "IND +2.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "27-0 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "KC @ CIN",
+     "away": "KC",
+     "home": "CIN",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "KC to win",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "actual": "20-30 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "KC @ CIN",
+     "away": "KC",
+     "home": "CIN",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "CIN +2.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "20-30 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "NO @ CAR",
+     "away": "NO",
+     "home": "CAR",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "CAR to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "35-52 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "NO @ CAR",
+     "away": "NO",
+     "home": "CAR",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "CAR -6",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "35-52 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "TB @ BAL",
+     "away": "TB",
+     "home": "BAL",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "TB to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "33-32 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "TB @ BAL",
+     "away": "TB",
+     "home": "BAL",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "TB +2.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "33-32 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "TEN @ DET",
+     "away": "TEN",
+     "home": "DET",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "DET to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "24-31 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "TEN @ DET",
+     "away": "TEN",
+     "home": "DET",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "DET -9.5",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "actual": "24-31 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "LAC @ LV",
+     "away": "LAC",
+     "home": "LV",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "LV to win",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "actual": "41-18 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "LAC @ LV",
+     "away": "LAC",
+     "home": "LV",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "LV -3",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "actual": "41-18 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "LA @ SF",
+     "away": "LA",
+     "home": "SF",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "SF to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "12-27 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "LA @ SF",
+     "away": "LA",
+     "home": "SF",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "LA +5.5",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "actual": "12-27 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "NYG @ SEA",
+     "away": "NYG",
+     "home": "SEA",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "SEA to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "10-38 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "NYG @ SEA",
+     "away": "NYG",
+     "home": "SEA",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "NYG +8.5",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "actual": "10-38 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "BUF @ GB",
+     "away": "BUF",
+     "home": "GB",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "BUF to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "40-37 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-13",
+     "matchup": "BUF @ GB",
+     "away": "BUF",
+     "home": "GB",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "GB +2.5",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "actual": "40-37 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
     },
     {
      "sport": "nfl",
@@ -1208,6 +1742,22 @@
      "kind": "prop",
      "actual": 3.0,
      "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-12",
+     "matchup": "CHI @ MIA",
+     "away": "CHI",
+     "home": "MIA",
+     "market": "ml",
+     "tier": "WAGER",
+     "pick": "MIA ML +1200",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "29-23 (away-home)",
+     "clv_pts": -0.1,
      "baseline": null
     },
     {
@@ -2653,6 +3203,42 @@
     {
      "sport": "nfl",
      "date": "2026-12-10",
+     "matchup": "MIN @ NE",
+     "away": "MIN",
+     "home": "NE",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "MIN to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "10-9 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-10",
+     "matchup": "MIN @ NE",
+     "away": "MIN",
+     "home": "NE",
+     "market": "spread",
+     "tier": "TRACK",
+     "pick": "NE +4.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "10-9 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-10",
      "matchup": null,
      "away": null,
      "home": null,
@@ -2881,47 +3467,67 @@
    "engine": "S1-R + Prop Machine",
    "summary": [
     {
-     "group": "Plays (55%+)",
-     "bets": 33,
-     "wins": 19,
-     "losses": 14,
+     "group": "Plays (games + 55%+ props)",
+     "bets": 41,
+     "wins": 21,
+     "losses": 20,
      "pushes": 0,
-     "units": -2.75,
-     "roi": -0.0833,
-     "hit_rate": 0.5758
+     "units": -5.85,
+     "roi": -0.1427,
+     "hit_rate": 0.5122
     },
     {
-     "group": "Every game - ML (engine's winner, 55%+)",
-     "bets": 30,
-     "wins": 18,
-     "losses": 12,
+     "group": "Every game - ML (engine's winner)",
+     "bets": 46,
+     "wins": 23,
+     "losses": 23,
      "pushes": 0,
-     "units": -3.1,
-     "roi": -0.1033,
-     "hit_rate": 0.6
+     "units": -9.98,
+     "roi": -0.217,
+     "hit_rate": 0.5
     },
     {
-     "group": "LEAN",
-     "bets": 33,
-     "wins": 19,
-     "losses": 14,
-     "pushes": 0,
-     "units": -2.75,
-     "roi": -0.0833,
-     "hit_rate": 0.5758
-    },
-    {
-     "group": "Puck line",
-     "bets": 3,
+     "group": "WAGER",
+     "bets": 2,
      "wins": 0,
-     "losses": 3,
+     "losses": 2,
      "pushes": 0,
-     "units": -3.0,
+     "units": -2.0,
      "roi": -1.0,
      "hit_rate": 0.0
     },
     {
-     "group": "Props",
+     "group": "LEAN",
+     "bets": 39,
+     "wins": 21,
+     "losses": 18,
+     "pushes": 0,
+     "units": -3.85,
+     "roi": -0.0987,
+     "hit_rate": 0.5385
+    },
+    {
+     "group": "ML plays (WAGER/LEAN)",
+     "bets": 6,
+     "wins": 1,
+     "losses": 5,
+     "pushes": 0,
+     "units": -3.5,
+     "roi": -0.5833,
+     "hit_rate": 0.1667
+    },
+    {
+     "group": "Puck line",
+     "bets": 5,
+     "wins": 1,
+     "losses": 4,
+     "pushes": 0,
+     "units": -2.6,
+     "roi": -0.52,
+     "hit_rate": 0.2
+    },
+    {
+     "group": "Props (55%+)",
      "bets": 30,
      "wins": 19,
      "losses": 11,
@@ -2932,6 +3538,24 @@
     }
    ],
    "results": [
+    {
+     "sport": "nhl",
+     "date": "2026-12-15",
+     "matchup": "FLA @ BOS",
+     "away": "FLA",
+     "home": "BOS",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "FLA ML -115",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "3-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
     {
      "sport": "nhl",
      "date": "2026-12-15",
@@ -2971,6 +3595,24 @@
     {
      "sport": "nhl",
      "date": "2026-12-15",
+     "matchup": "TBL @ PIT",
+     "away": "TBL",
+     "home": "PIT",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "TBL ML -126",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "2-6 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-15",
      "matchup": "CAR @ CBJ",
      "away": "CAR",
      "home": "CBJ",
@@ -2981,6 +3623,42 @@
      "units": 0.38,
      "kind": "game",
      "actual": "8-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-15",
+     "matchup": "LAK @ DET",
+     "away": "LAK",
+     "home": "DET",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "LAK ML -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "0-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-15",
+     "matchup": "WPG @ STL",
+     "away": "WPG",
+     "home": "STL",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "STL ML -130",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "2-1 (away-home)",
      "cohort": "all",
      "flags": [
       "every game"
@@ -3017,6 +3695,42 @@
      "units": 0.52,
      "kind": "game",
      "actual": "2-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-15",
+     "matchup": "NYI @ UTA",
+     "away": "NYI",
+     "home": "UTA",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "UTA ML -120",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "3-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-15",
+     "matchup": "WSH @ DAL",
+     "away": "WSH",
+     "home": "DAL",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "WSH ML +108",
+     "result": "WIN",
+     "units": 1.08,
+     "kind": "game",
+     "actual": "3-1 (away-home)",
      "cohort": "all",
      "flags": [
       "every game"
@@ -3141,6 +3855,42 @@
     {
      "sport": "nhl",
      "date": "2026-12-14",
+     "matchup": "FLA @ PHI",
+     "away": "FLA",
+     "home": "PHI",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "FLA ML -134",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "3-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-14",
+     "matchup": "EDM @ MTL",
+     "away": "EDM",
+     "home": "MTL",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "EDM ML -104",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "1-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-14",
      "matchup": "UTA @ COL",
      "away": "UTA",
      "home": "COL",
@@ -3223,6 +3973,60 @@
     {
      "sport": "nhl",
      "date": "2026-12-13",
+     "matchup": "CBJ @ NYR",
+     "away": "CBJ",
+     "home": "NYR",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "NYR ML -142",
+     "result": "WIN",
+     "units": 0.7,
+     "kind": "game",
+     "actual": "1-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-13",
+     "matchup": "ANA @ TOR",
+     "away": "ANA",
+     "home": "TOR",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "TOR ML -130",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "4-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-13",
+     "matchup": "TBL @ STL",
+     "away": "TBL",
+     "home": "STL",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "TBL ML -122",
+     "result": "WIN",
+     "units": 0.82,
+     "kind": "game",
+     "actual": "7-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-13",
      "matchup": null,
      "away": null,
      "home": null,
@@ -3264,6 +4068,34 @@
     },
     {
      "sport": "nhl",
+     "date": "2026-12-13",
+     "matchup": "BOS @ CAR",
+     "away": "BOS",
+     "home": "CAR",
+     "market": "ml",
+     "tier": "WAGER",
+     "pick": "BOS ML +320",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "1-4 (away-home)"
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-13",
+     "matchup": "BOS @ CAR",
+     "away": "BOS",
+     "home": "CAR",
+     "market": "puckline",
+     "tier": "WAGER",
+     "pick": "BOS +1.5 +130 (puck line)",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "1-4 (away-home)"
+    },
+    {
+     "sport": "nhl",
      "date": "2026-12-12",
      "matchup": "PIT @ TBL",
      "away": "PIT",
@@ -3293,6 +4125,24 @@
      "units": 0.58,
      "kind": "game",
      "actual": "1-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-12",
+     "matchup": "ANA @ BUF",
+     "away": "ANA",
+     "home": "BUF",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "BUF ML -130",
+     "result": "WIN",
+     "units": 0.77,
+     "kind": "game",
+     "actual": "2-3 (away-home)",
      "cohort": "all",
      "flags": [
       "every game"
@@ -3543,6 +4393,24 @@
     {
      "sport": "nhl",
      "date": "2026-12-11",
+     "matchup": "NYR @ DET",
+     "away": "NYR",
+     "home": "DET",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "DET ML -130",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "5-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-11",
      "matchup": "CGY @ PHI",
      "away": "CGY",
      "home": "PHI",
@@ -3571,6 +4439,24 @@
      "units": 0.25,
      "kind": "game",
      "actual": "2-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-11",
+     "matchup": "LAK @ SJS",
+     "away": "LAK",
+     "home": "SJS",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "LAK ML -134",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "2-5 (away-home)",
      "cohort": "all",
      "flags": [
       "every game"
@@ -3617,6 +4503,52 @@
      "units": 0.59,
      "kind": "prop",
      "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-11",
+     "matchup": "CGY @ PHI",
+     "away": "CGY",
+     "home": "PHI",
+     "market": "ml",
+     "tier": "LEAN",
+     "pick": "CGY ML +180",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "0-4 (away-home)"
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-11",
+     "matchup": "NYI @ CAR",
+     "away": "NYI",
+     "home": "CAR",
+     "market": "puckline",
+     "tier": "LEAN",
+     "pick": "NYI +1.5 +140 (puck line)",
+     "result": "WIN",
+     "units": 1.4,
+     "kind": "game",
+     "actual": "2-3 (away-home)"
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-10",
+     "matchup": "EDM @ BUF",
+     "away": "EDM",
+     "home": "BUF",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "EDM ML -134",
+     "result": "WIN",
+     "units": 0.75,
+     "kind": "game",
+     "actual": "3-1 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
     },
     {
      "sport": "nhl",
@@ -3703,6 +4635,24 @@
      "units": -1.0,
      "kind": "game",
      "actual": "3-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-10",
+     "matchup": "MIN @ CBJ",
+     "away": "MIN",
+     "home": "CBJ",
+     "market": "ml",
+     "tier": "TRACK",
+     "pick": "MIN ML -135",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "4-7 (away-home)",
      "cohort": "all",
      "flags": [
       "every game"
@@ -3898,6 +4848,20 @@
      "matchup": "PIT @ FLA",
      "away": "PIT",
      "home": "FLA",
+     "market": "ml",
+     "tier": "LEAN",
+     "pick": "PIT ML +164",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "0-2 (away-home)"
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-10",
+     "matchup": "PIT @ FLA",
+     "away": "PIT",
+     "home": "FLA",
      "market": "puckline",
      "tier": "LEAN",
      "pick": "PIT +1.5 -142 (puck line)",
@@ -3912,6 +4876,20 @@
      "matchup": "CHI @ WPG",
      "away": "CHI",
      "home": "WPG",
+     "market": "ml",
+     "tier": "LEAN",
+     "pick": "CHI ML +185",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "2-5 (away-home)"
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-10",
+     "matchup": "CHI @ WPG",
+     "away": "CHI",
+     "home": "WPG",
      "market": "puckline",
      "tier": "LEAN",
      "pick": "CHI +1.5 -140 (puck line)",
@@ -3919,6 +4897,34 @@
      "units": -1.0,
      "kind": "game",
      "actual": "2-5 (away-home)"
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-10",
+     "matchup": "CGY @ NYI",
+     "away": "CGY",
+     "home": "NYI",
+     "market": "ml",
+     "tier": "LEAN",
+     "pick": "CGY ML +150",
+     "result": "WIN",
+     "units": 1.5,
+     "kind": "game",
+     "actual": "3-2 (away-home)"
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-10",
+     "matchup": "NSH @ VAN",
+     "away": "NSH",
+     "home": "VAN",
+     "market": "ml",
+     "tier": "LEAN",
+     "pick": "VAN ML +230",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "5-1 (away-home)"
     },
     {
      "sport": "nhl",

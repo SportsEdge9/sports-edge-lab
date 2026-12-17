@@ -1,0 +1,1146 @@
+{
+ "schema": "SEL_SITE_NHL_V1",
+ "sport": "NHL",
+ "date": "2026-12-17",
+ "generated_utc": "2026-12-17T14:33:49+00:00",
+ "engines": {
+  "games": "S1-R v1.2 (data through 20261216)",
+  "props": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated)"
+ },
+ "odds_source": "SportsGameOdds (DK/FD)",
+ "games": [
+  {
+   "game_id": "2026020557",
+   "away": "DAL",
+   "home": "EDM",
+   "matchup": "DAL @ EDM",
+   "puck_drop_utc": "2026-12-18T01:00:00Z",
+   "engine_pick": "EDM",
+   "rating": "Coin Flip",
+   "stars": 0,
+   "projected_total": 6.21,
+   "ml_win_prob": {
+    "away": 0.4846,
+    "home": 0.5154
+   },
+   "puckline": {
+    "away": {
+     "line": 1.5,
+     "cover_prob": 0.7001
+    },
+    "home": {
+     "line": -1.5,
+     "cover_prob": 0.2999
+    }
+   },
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -110,
+      "line": null,
+      "open_odds": -122,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": null,
+      "open_odds": -110,
+      "open_line": null
+     }
+    ],
+    "home_pl": [
+     {
+      "book": "draftkings",
+      "odds": 235,
+      "line": -1.5,
+      "open_odds": 190,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 235,
+      "line": -1.5,
+      "open_odds": 225,
+      "open_line": -1.5
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -110,
+      "line": null,
+      "open_odds": 102,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": null,
+      "open_odds": -110,
+      "open_line": null
+     }
+    ],
+    "away_pl": [
+     {
+      "book": "draftkings",
+      "odds": -290,
+      "line": 1.5,
+      "open_odds": -230,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -300,
+      "line": 1.5,
+      "open_odds": -290,
+      "open_line": 1.5
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -112,
+      "line": 5.5,
+      "open_odds": -105,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 5.5,
+      "open_odds": -112,
+      "open_line": 5.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -108,
+      "line": 5.5,
+      "open_odds": -115,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 5.5,
+      "open_odds": -108,
+      "open_line": 5.5
+     }
+    ]
+   },
+   "probable_goalies": {
+    "away": "J. Oettinger",
+    "home": "D. Levi",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020558",
+   "away": "CAR",
+   "home": "UTA",
+   "matchup": "CAR @ UTA",
+   "puck_drop_utc": "2026-12-18T02:00:00Z",
+   "engine_pick": "CAR",
+   "rating": "Mismatch",
+   "stars": 3,
+   "projected_total": 6.41,
+   "ml_win_prob": {
+    "away": 0.6411,
+    "home": 0.3589
+   },
+   "puckline": {
+    "away": {
+     "line": -1.5,
+     "cover_prob": 0.4245
+    },
+    "home": {
+     "line": 1.5,
+     "cover_prob": 0.5755
+    }
+   },
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": 164,
+      "line": null,
+      "open_odds": 164,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 164,
+      "line": null,
+      "open_odds": 160,
+      "open_line": null
+     }
+    ],
+    "home_pl": [
+     {
+      "book": "draftkings",
+      "odds": -148,
+      "line": 1.5,
+      "open_odds": -142,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -150,
+      "line": 1.5,
+      "open_odds": -158,
+      "open_line": 1.5
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -198,
+      "line": null,
+      "open_odds": -198,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -200,
+      "line": null,
+      "open_odds": -194,
+      "open_line": null
+     }
+    ],
+    "away_pl": [
+     {
+      "book": "draftkings",
+      "odds": 124,
+      "line": -1.5,
+      "open_odds": 120,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 122,
+      "line": -1.5,
+      "open_odds": 128,
+      "open_line": -1.5
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -112,
+      "line": 6.5,
+      "open_odds": -112,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 6.5,
+      "open_odds": -105,
+      "open_line": 6.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -108,
+      "line": 6.5,
+      "open_odds": -108,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 6.5,
+      "open_odds": -115,
+      "open_line": 6.5
+     }
+    ]
+   },
+   "probable_goalies": {
+    "away": "B. Bussi",
+    "home": "K. Vejmelka",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020556",
+   "away": "SEA",
+   "home": "CBJ",
+   "matchup": "SEA @ CBJ",
+   "puck_drop_utc": "2026-12-18T00:00:00Z",
+   "engine_pick": "CBJ",
+   "rating": "Strong Favourite",
+   "stars": 2,
+   "projected_total": 6.75,
+   "ml_win_prob": {
+    "away": 0.4289,
+    "home": 0.5711
+   },
+   "puckline": {
+    "away": {
+     "line": 1.5,
+     "cover_prob": 0.6398
+    },
+    "home": {
+     "line": -1.5,
+     "cover_prob": 0.3602
+    }
+   },
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -180,
+      "line": null,
+      "open_odds": -170,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -172,
+      "line": null,
+      "open_odds": -172,
+      "open_line": null
+     }
+    ],
+    "home_pl": [
+     {
+      "book": "draftkings",
+      "odds": 142,
+      "line": -1.5,
+      "open_odds": 145,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 142,
+      "line": -1.5,
+      "open_odds": 142,
+      "open_line": -1.5
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 150,
+      "line": null,
+      "open_odds": 142,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 142,
+      "line": null,
+      "open_odds": 142,
+      "open_line": null
+     }
+    ],
+    "away_pl": [
+     {
+      "book": "draftkings",
+      "odds": -170,
+      "line": 1.5,
+      "open_odds": -175,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -176,
+      "line": 1.5,
+      "open_odds": -176,
+      "open_line": 1.5
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": 100,
+      "line": 6.5,
+      "open_odds": 105,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -102,
+      "line": 6.5,
+      "open_odds": 100,
+      "open_line": 6.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -120,
+      "line": 6.5,
+      "open_odds": -125,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -120,
+      "line": 6.5,
+      "open_odds": -122,
+      "open_line": 6.5
+     }
+    ]
+   },
+   "probable_goalies": {
+    "away": "J. Daccord",
+    "home": "J. Greaves",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020553",
+   "away": "TOR",
+   "home": "NJD",
+   "matchup": "TOR @ NJD",
+   "puck_drop_utc": "2026-12-18T00:30:00Z",
+   "engine_pick": "NJD",
+   "rating": "Strong Favourite",
+   "stars": 2,
+   "projected_total": 6.56,
+   "ml_win_prob": {
+    "away": 0.397,
+    "home": 0.603
+   },
+   "puckline": {
+    "away": {
+     "line": 1.5,
+     "cover_prob": 0.6118
+    },
+    "home": {
+     "line": -1.5,
+     "cover_prob": 0.3882
+    }
+   },
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -230,
+      "line": null,
+      "open_odds": -230,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -225,
+      "line": null,
+      "open_odds": -235,
+      "open_line": null
+     }
+    ],
+    "home_pl": [
+     {
+      "book": "draftkings",
+      "odds": 110,
+      "line": -1.5,
+      "open_odds": -102,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 110,
+      "line": -1.5,
+      "open_odds": 110,
+      "open_line": -1.5
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 190,
+      "line": null,
+      "open_odds": 190,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 184,
+      "line": null,
+      "open_odds": 190,
+      "open_line": null
+     }
+    ],
+    "away_pl": [
+     {
+      "book": "draftkings",
+      "odds": -130,
+      "line": 1.5,
+      "open_odds": -118,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -134,
+      "line": 1.5,
+      "open_odds": -134,
+      "open_line": 1.5
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -102,
+      "line": 6.5,
+      "open_odds": -112,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 100,
+      "line": 6.5,
+      "open_odds": -104,
+      "open_line": 6.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -118,
+      "line": 6.5,
+      "open_odds": -108,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -122,
+      "line": 6.5,
+      "open_odds": -118,
+      "open_line": 6.5
+     }
+    ]
+   },
+   "probable_goalies": {
+    "away": "A. Stolarz",
+    "home": "C. Hellebuyck",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020551",
+   "away": "STL",
+   "home": "BOS",
+   "matchup": "STL @ BOS",
+   "puck_drop_utc": "2026-12-18T00:00:00Z",
+   "engine_pick": "BOS",
+   "rating": "Clear Favourite",
+   "stars": 1,
+   "projected_total": 6.71,
+   "ml_win_prob": {
+    "away": 0.4612,
+    "home": 0.5388
+   },
+   "puckline": {
+    "away": {
+     "line": 1.5,
+     "cover_prob": 0.6709
+    },
+    "home": {
+     "line": -1.5,
+     "cover_prob": 0.3291
+    }
+   },
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -130,
+      "line": null,
+      "open_odds": -135,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -130,
+      "line": null,
+      "open_odds": -130,
+      "open_line": null
+     }
+    ],
+    "home_pl": [
+     {
+      "book": "draftkings",
+      "odds": 185,
+      "line": -1.5,
+      "open_odds": 180,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 186,
+      "line": -1.5,
+      "open_odds": 184,
+      "open_line": -1.5
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 110,
+      "line": null,
+      "open_odds": 114,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 108,
+      "line": null,
+      "open_odds": 108,
+      "open_line": null
+     }
+    ],
+    "away_pl": [
+     {
+      "book": "draftkings",
+      "odds": -225,
+      "line": 1.5,
+      "open_odds": -218,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -235,
+      "line": 1.5,
+      "open_odds": -230,
+      "open_line": 1.5
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -105,
+      "line": 6.5,
+      "open_odds": -115,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -102,
+      "line": 6.5,
+      "open_odds": 100,
+      "open_line": 6.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -115,
+      "line": 6.5,
+      "open_odds": -105,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -120,
+      "line": 6.5,
+      "open_odds": -122,
+      "open_line": 6.5
+     }
+    ]
+   },
+   "probable_goalies": {
+    "away": "J. Hofer",
+    "home": "J. Swayman",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020555",
+   "away": "DET",
+   "home": "WSH",
+   "matchup": "DET @ WSH",
+   "puck_drop_utc": "2026-12-18T00:00:00Z",
+   "engine_pick": "WSH",
+   "rating": "Mismatch",
+   "stars": 3,
+   "projected_total": 6.53,
+   "ml_win_prob": {
+    "away": 0.3627,
+    "home": 0.6373
+   },
+   "puckline": {
+    "away": {
+     "line": 1.5,
+     "cover_prob": 0.5773
+    },
+    "home": {
+     "line": -1.5,
+     "cover_prob": 0.4227
+    }
+   },
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -198,
+      "line": null,
+      "open_odds": -218,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -194,
+      "line": null,
+      "open_odds": -182,
+      "open_line": null
+     }
+    ],
+    "home_pl": [
+     {
+      "book": "draftkings",
+      "odds": 136,
+      "line": -1.5,
+      "open_odds": 110,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 132,
+      "line": -1.5,
+      "open_odds": 138,
+      "open_line": -1.5
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 164,
+      "line": null,
+      "open_odds": 180,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 160,
+      "line": null,
+      "open_odds": 150,
+      "open_line": null
+     }
+    ],
+    "away_pl": [
+     {
+      "book": "draftkings",
+      "odds": -162,
+      "line": 1.5,
+      "open_odds": -130,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -162,
+      "line": 1.5,
+      "open_odds": -170,
+      "open_line": 1.5
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -102,
+      "line": 6.5,
+      "open_odds": -102,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 104,
+      "line": 6.5,
+      "open_odds": 106,
+      "open_line": 6.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -118,
+      "line": 6.5,
+      "open_odds": -118,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -128,
+      "line": 6.5,
+      "open_odds": -130,
+      "open_line": 6.5
+     }
+    ]
+   },
+   "probable_goalies": {
+    "away": "D. Tarasov",
+    "home": "L. Thompson",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020552",
+   "away": "CGY",
+   "home": "TBL",
+   "matchup": "CGY @ TBL",
+   "puck_drop_utc": "2026-12-18T00:00:00Z",
+   "engine_pick": "TBL",
+   "rating": "Mismatch",
+   "stars": 3,
+   "projected_total": 6.63,
+   "ml_win_prob": {
+    "away": 0.3629,
+    "home": 0.6371
+   },
+   "puckline": {
+    "away": {
+     "line": 1.5,
+     "cover_prob": 0.5757
+    },
+    "home": {
+     "line": -1.5,
+     "cover_prob": 0.4243
+    }
+   },
+   "market": {
+    "home_ml": [
+     {
+      "book": "fanduel",
+      "odds": -245,
+      "line": null,
+      "open_odds": -230,
+      "open_line": null
+     },
+     {
+      "book": "draftkings",
+      "odds": -238,
+      "line": null,
+      "open_odds": -225,
+      "open_line": null
+     }
+    ],
+    "home_pl": [
+     {
+      "book": "fanduel",
+      "odds": 108,
+      "line": -1.5,
+      "open_odds": 114,
+      "open_line": -1.5
+     },
+     {
+      "book": "draftkings",
+      "odds": 110,
+      "line": -1.5,
+      "open_odds": 114,
+      "open_line": -1.5
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "fanduel",
+      "odds": 198,
+      "line": null,
+      "open_odds": 188,
+      "open_line": null
+     },
+     {
+      "book": "draftkings",
+      "odds": 195,
+      "line": null,
+      "open_odds": 185,
+      "open_line": null
+     }
+    ],
+    "away_pl": [
+     {
+      "book": "fanduel",
+      "odds": -132,
+      "line": 1.5,
+      "open_odds": -140,
+      "open_line": 1.5
+     },
+     {
+      "book": "draftkings",
+      "odds": -130,
+      "line": 1.5,
+      "open_odds": -135,
+      "open_line": 1.5
+     }
+    ],
+    "total_over": [
+     {
+      "book": "fanduel",
+      "odds": 104,
+      "line": 6.5,
+      "open_odds": 106,
+      "open_line": 6.5
+     },
+     {
+      "book": "draftkings",
+      "odds": 110,
+      "line": 6.5,
+      "open_odds": 114,
+      "open_line": 6.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "fanduel",
+      "odds": -128,
+      "line": 6.5,
+      "open_odds": -130,
+      "open_line": 6.5
+     },
+     {
+      "book": "draftkings",
+      "odds": -130,
+      "line": 6.5,
+      "open_odds": -135,
+      "open_line": 6.5
+     }
+    ]
+   },
+   "probable_goalies": {
+    "away": "D. Wolf",
+    "home": "A. Vasilevskiy",
+    "confirmed": false
+   }
+  },
+  {
+   "game_id": "2026020554",
+   "away": "LAK",
+   "home": "PIT",
+   "matchup": "LAK @ PIT",
+   "puck_drop_utc": "2026-12-18T00:00:00Z",
+   "engine_pick": "PIT",
+   "rating": "Coin Flip",
+   "stars": 0,
+   "projected_total": 6.44,
+   "ml_win_prob": {
+    "away": 0.4825,
+    "home": 0.5175
+   },
+   "puckline": {
+    "away": {
+     "line": 1.5,
+     "cover_prob": 0.6943
+    },
+    "home": {
+     "line": -1.5,
+     "cover_prob": 0.3057
+    }
+   },
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -122,
+      "line": null,
+      "open_odds": -115,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -122,
+      "line": null,
+      "open_odds": -118,
+      "open_line": null
+     }
+    ],
+    "home_pl": [
+     {
+      "book": "draftkings",
+      "odds": 200,
+      "line": -1.5,
+      "open_odds": 200,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 198,
+      "line": -1.5,
+      "open_odds": 205,
+      "open_line": -1.5
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 102,
+      "line": null,
+      "open_odds": -105,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 102,
+      "line": null,
+      "open_odds": -102,
+      "open_line": null
+     }
+    ],
+    "away_pl": [
+     {
+      "book": "draftkings",
+      "odds": -245,
+      "line": 1.5,
+      "open_odds": -245,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -250,
+      "line": 1.5,
+      "open_odds": -260,
+      "open_line": 1.5
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": 102,
+      "line": 6.5,
+      "open_odds": 110,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 100,
+      "line": 6.5,
+      "open_odds": 100,
+      "open_line": 6.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -122,
+      "line": 6.5,
+      "open_odds": -130,
+      "open_line": 6.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -122,
+      "line": 6.5,
+      "open_odds": -122,
+      "open_line": 6.5
+     }
+    ]
+   },
+   "probable_goalies": {
+    "away": "D. Kuemper",
+    "home": "S. Murashov",
+    "confirmed": false
+   }
+  }
+ ],
+ "plays": [],
+ "props": [
+  {
+   "game_id": "2026020557",
+   "player": "L. Draisaitl",
+   "player_id": "8477934",
+   "team": "EDM",
+   "market": "points",
+   "line": 1.5,
+   "side": "under",
+   "price": -150,
+   "book": "draftkings",
+   "projection": 0.96,
+   "model_prob": 0.6328,
+   "market_prob": 0.5643,
+   "ev": 0.0547,
+   "fair_odds": -172,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 76% vs market 56%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-18T01:00:00Z"
+  },
+  {
+   "game_id": "2026020558",
+   "player": "D. Guenther",
+   "player_id": "8482699",
+   "team": "UTA",
+   "market": "sog",
+   "line": 2.5,
+   "side": "under",
+   "price": -132,
+   "book": "fanduel",
+   "projection": 2.0,
+   "model_prob": 0.5982,
+   "market_prob": 0.5561,
+   "ev": 0.0514,
+   "fair_odds": -149,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-18T02:00:00Z"
+  },
+  {
+   "game_id": "2026020551",
+   "player": "F. Minten",
+   "player_id": "8483489",
+   "team": "BOS",
+   "market": "sog",
+   "line": 1.5,
+   "side": "over",
+   "price": -114,
+   "book": "fanduel",
+   "projection": 2.0,
+   "model_prob": 0.5549,
+   "market_prob": 0.5387,
+   "ev": 0.0417,
+   "fair_odds": -125,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-18T00:00:00Z"
+  },
+  {
+   "game_id": "2026020552",
+   "player": "V. Hedman",
+   "player_id": "8475167",
+   "team": "TBL",
+   "market": "points",
+   "line": 0.5,
+   "side": "under",
+   "price": -165,
+   "book": "draftkings",
+   "projection": 0.28,
+   "model_prob": 0.6425,
+   "market_prob": 0.5922,
+   "ev": 0.0318,
+   "fair_odds": -180,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-18T00:00:00Z"
+  },
+  {
+   "game_id": "2026020556",
+   "player": "Z. Werenski",
+   "player_id": "8478460",
+   "team": "CBJ",
+   "market": "points",
+   "line": 1.5,
+   "side": "under",
+   "price": -220,
+   "book": "draftkings",
+   "projection": 0.83,
+   "model_prob": 0.7048,
+   "market_prob": 0.6572,
+   "ev": 0.0252,
+   "fair_odds": -239,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "puck_drop_utc": "2026-12-18T00:00:00Z"
+  }
+ ]
+}
