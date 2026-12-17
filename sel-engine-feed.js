@@ -399,7 +399,7 @@
   function playRow(p) {
     const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
     r.append(el('strong', '', playLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
-      el('span', '', p.matchup + ' · engine ' + pct(p.model_prob) + (p.market_prob != null ? ' / market ' + pct(p.market_prob) : '') + (p.ev != null ? ' · EV ' + evs(p.ev) : '') + (p.fair_odds != null ? ' · fair ' + odds(p.fair_odds) : '')), needTag(p, p.blended_prob, false),
+      el('span', '', p.matchup + ' · engine ' + pct(p.model_prob) + (p.market_prob != null ? ' / market ' + pct(p.market_prob) : '') + (p.ev != null ? ' · EV ' + evs(p.ev) : '') + (p.fair_odds != null ? ' · fair ' + odds(p.fair_odds) : '')), needTag(p, p.blended_prob ?? p.market_prob, false)   /* NFL-G1 prices games at the books' fair chance, published as market_prob */,
       el('em', 'sel-tier', p.tier));
     if (p.reason) r.append(el('span', 'sel-muted', p.reason));
     return r;

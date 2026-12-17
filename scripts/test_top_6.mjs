@@ -27,4 +27,8 @@ const r = (x = {}) => ({player:'M. Michkov', player_id:'1', team:'PHI', market:'
 let got = lookUp(m, {board:{props:[r()]}}); assert.deepEqual([got.prob.toFixed(2), got.second.toFixed(2), got.tier], ['0.64', '0.70', null]);   // the LEAN was on the other side
 assert.equal(lookUp(m, {board:{props:[r({line:3.5})]}}).prob, undefined);
 assert.equal(lookUp(m, {board:{props:[r(), r({player_id:'2'})]}}).prob, undefined);
+// an NFL play's final chance is the books' fair chance it was priced at; an NHL play's is the blended one
+const [nfl] = picks(w('HIT LIST: MIN @ NE Moneyline NE -150: CAUTION. Rank 1.'), D, 'nfl'), play = {matchup:'MIN @ NE', market:'ml', team:'NE', price:-150, tier:'LEAN', model_prob:.7, market_prob:.62};
+const card = x => ({games:[{away:'MIN', home:'NE', matchup:'MIN @ NE', home_win_prob:.7}], plays:[{...play, ...x}]});
+assert.equal(lookUp(nfl, {card:card()}).final, .62); assert.equal(lookUp(nfl, {card:card({blended_prob:.66})}).final, .66);
 console.log('top 6 and Hit List tests passed');
