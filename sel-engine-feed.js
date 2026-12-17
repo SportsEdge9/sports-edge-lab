@@ -172,34 +172,18 @@
     }
     return box;
   }
-  function homeTop5(d) {
-    const board = document.getElementById('sel-top-' + d.sport + '-board');
-    if (!board) return;
-    const box = el('div', 'sel-native-board'); box.id = 'sel-engine-' + d.sport + '-board';
-    board.style.display = 'none'; board.after(box);
-    if (!d.feed) { box.append(el('p', 'sel-board-note', d.cfg.label + ' engine card not posted yet' + (d.cfg.daily ? ' (after 2:00 pm ET).' : ' for this week.'))); return; }
-    const used = new Set(), rows = [];
+  /* Top 5 Line Predictions order: the card's plays first (tier, then EV), then the strongest remaining games.
+     Returns [{ g, play }]; top-5.mjs draws them. */
+  function top5(d) {
+    if (!d.feed) return [];
+    const used = new Set(), rows = [], byId = new Map(d.feed.games.map(g => [String(g.game_id), g]));
     for (const p of sortPlays([...(d.feed.plays || []), ...(d.sport === 'nfl' ? [] : d.feed.early || [])])) {
-      if (used.has(p.game_id)) continue; used.add(p.game_id);
-      const g = d.sport === 'nfl' && d.feed.games.find(g => g.game_id === p.game_id);
-      rows.push({ match: p.matchup, gid: p.game_id, proj: (g ? nflSummary(g, d.feed) : playLabel(p)) + ' ' + odds(p.price) + (p.ev != null ? ' · EV ' + evs(p.ev) : ''), tier: p.tier });
+      const g = byId.get(String(p.game_id)); if (!g || used.has(g)) continue; used.add(g); rows.push({ g, play: p });
     }
     let upcoming = d.feed.games.filter(g => !start(g) || Date.parse(start(g)) > Date.now() - 4 * 3600000);
     if (d.sport === 'nfl' && !upcoming.length) upcoming = d.feed.games;
-    for (const g of upcoming.slice().sort((a, b) => gameStrength(b) - gameStrength(a))) {
-      if (rows.length >= 5) break; if (used.has(g.game_id)) continue; used.add(g.game_id);
-      rows.push({ match: g.matchup, gid: g.game_id, proj: d.sport === 'nfl' ? nflSummary(g, d.feed) : gameLine(g), tier: d.sport === 'nfl' ? nflSelections(g, d.feed).classification : d.sport === 'ncaaf' ? (g.stars ? stars(g.stars) + ' ' : '') + 'PICK ' + (g.engine_pick || '') : g.rating ? g.rating + ' ' + stars(g.stars) : 'PICK ' + (g.engine_pick || '') });
-    }
-    rows.slice(0, 5).forEach((r, i) => {
-      const a = el('a', 'sel-native-row'); a.href = d.sport === 'nfl' ? nflCenter(r.match) : d.sport === 'ncaaf' && r.gid ? './nfl-schedule.html?sport=CFB&selgame=' + encodeURIComponent(r.gid) + '#games' : d.sport === 'nhl' && r.gid ? './nhl-pregame.html?game=' + encodeURIComponent(r.gid) : pageOf(d.sport) + '#' + gameAnchor(r.match);
-      const w = d.writeupFor(r.match);
-      a.append(el('span', 'game-rank', i + 1 + '.'), matchupLogos(r.match, d.sport), el('span', 'game-match', r.match),
-        el('span', 'game-projection', r.proj + (w && w.verdict ? ' · research ' + w.verdict : '')), el('span', 'game-tier', r.tier));
-      box.append(a);
-    });
-    const more = el('a', 'sel-board-note', 'FULL ' + d.cfg.label.toUpperCase() + ' ENGINE CARD · ALL ' + d.feed.games.length + ' GAMES ›');
-    more.href = pageOf(d.sport); more.style.cssText = 'display:block;color:#74d9dd;font-weight:800;margin:6px 8px';
-    box.append(more);
+    for (const g of upcoming.slice().sort((a, b) => gameStrength(b) - gameStrength(a))) if (!used.has(g)) { used.add(g); rows.push({ g, play: null }); }
+    return rows.slice(0, 5);
   }
 
   function homeProps(all) {
@@ -303,8 +287,8 @@
     const act = document.getElementById('sel-feature-cfb-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = cfbCenter(g); act.removeAttribute('aria-disabled'); }
   }
   async function home(sports) {
-    const all = await Promise.all((sports || ['nhl', 'nfl', 'ncaaf', 'ncaab']).map(load));
-    all.forEach(homeTop5); homeProps(all);
+    const all = await (window.SEL_ENGINE.homeData = Promise.all((sports || ['nhl', 'nfl', 'ncaaf', 'ncaab']).map(load)));
+    homeProps(all);
     /* The older homepage script redraws these spots as its own files load. Re-apply ours only when one of
        them has actually been overwritten (no loop on our own changes). */
     const nhl = all.find(d => d.sport === 'nhl');
@@ -610,5 +594,5 @@
     const t = el('div', 'sel-list'); sortPlays(e).forEach(p => t.append(playRow(p))); root.append(t);
   }
 
-  window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, cfbSchedule, sniper, SPORTS, logoUrl, teamLogo, nflSelections, nflPickBlock, nflCardFor, nflResearchText, nflResearchNote };
+  window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, cfbSchedule, sniper, SPORTS, logoUrl, teamLogo, top5, playLabel, nflSelections, nflPickBlock, nflCardFor, nflResearchText, nflResearchNote };
 })();
