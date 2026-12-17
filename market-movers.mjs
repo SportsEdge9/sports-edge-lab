@@ -2,6 +2,7 @@
    Display only. Lines are shown as the books posted them; no engine is run and no pick is made here.
    NOW  = the DraftKings line ESPN is showing (engine feed's line when ESPN has none).
    FROM = NFL: SNIPER's Monday baseline line (same book). Other sports: the book's opening line. */
+import { ICONS } from './board-icons.mjs?v=20261217';
 export const CODES = { nfl: { WSH: 'WAS', LAR: 'LA', JAC: 'JAX' }, nhl: { TB: 'TBL', NJ: 'NJD', SJ: 'SJS', LA: 'LAK', UTAH: 'UTA', MON: 'MTL' } };
 const code = (sport, c) => { c = String(c || '').toUpperCase(); return (CODES[sport] || {})[c] || c; };
 const num = v => { if (v == null || v === '') return null; const s = String(v).trim().replace(/^[ou]/i, '');
@@ -89,15 +90,6 @@ export function sportMoves(sport, events, feed, now = Date.now()) {
 /* ---------- page ---------- */
 const SPORTS = { nfl: ['NFL', 'football/nfl'], nhl: ['NHL', 'hockey/nhl'], ncaaf: ['NCAAF', 'football/college-football'], ncaab: ['NCAAB', 'basketball/mens-college-basketball'] };
 const TABS = [['all', 'ALL MOVERS'], ['nfl', 'NFL'], ['nhl', 'NHL'], ['ncaaf', 'NCAAF'], ['ncaab', 'NCAAB'], ['full', 'FULL REPORT']];
-const svg = (d, extra = '') => '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' + d + extra + '</svg>';
-const ICONS = {
-  all: svg('<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/><path d="M16 1v7M16 24v7M1 16h7M24 16h7"/>'),
-  nfl: svg('<path d="M5 27C2 14 14 2 27 5c3 13-9 25-22 22z"/><path d="M11 21 21 11M12.5 16.5l3 3M15 14l3 3M17.5 11.5l3 3"/>'),
-  nhl: svg('<ellipse cx="16" cy="11" rx="13" ry="5.5"/><path d="M3 11v10c0 3 6 5.5 13 5.5S29 24 29 21V11"/>'),
-  ncaaf: svg('<path d="M4 18C4 9 10 4 17 4c7 0 11 5 11 11l-9 2 1 5-6 3H8c-2.5-1.5-4-4-4-7z"/><path d="M19 17l10 3v7h-5l-4-5M21 23h8"/><circle cx="13" cy="18" r="1.5"/>'),
-  ncaab: svg('<circle cx="16" cy="16" r="13"/><path d="M3 16h26M16 3v26M7 6.5c5 5 5 14 0 19M25 6.5c-5 5-5 14 0 19"/>'),
-  full: svg('<path d="M4 29h24"/><path d="M6 24v-4M11.5 24v-8M17 24V12M22.5 24V8M28 24V4" stroke-width="3.5" stroke-linecap="butt"/>'),
-};
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const when = (t, o) => new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York', ...o });
 const linkFor = m => (m.sport === 'nfl' ? './nfl-schedule.html?sport=NFL&selgame=' + encodeURIComponent(m.away + '-' + m.home) + '#games'

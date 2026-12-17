@@ -10,7 +10,7 @@ Effective 2026-12-10. Engine results and ChatGPT write-ups reach the site as dat
 - Probabilities are 0–1 decimals (0.5758 means 57.6%). EV is a decimal (0.0721 means +7.2%). Odds are American.
 
 ## Where it shows today
-- `sel-engine-feed.js` reads the files and fills the homepage spots: NHL Top 5 (`#sel-engine-nhl-board`), NFL Top 5 (`#sel-engine-nfl-board`), and the Prop Finder rows (`#sel-engine-props`). Market Movers is its own file, `market-movers.mjs`: NFL moves run from SNIPER's Monday DraftKings line (`sniper_baselines.monday.market_lines`) to the live DraftKings line on ESPN; other sports run from the opening line. Display only. `sel-engine-feed.js` also builds the full cards on `sel-sport.html?sport=nhl` and `?sport=nfl`.
+- `sel-engine-feed.js` reads the files and fills the homepage spots: the Top 5 Line Predictions order (`top5`, drawn by `top-5.mjs` in `#sel-top5`) and the Prop Finder rows (`#sel-engine-props`). Market Movers is its own file, `market-movers.mjs`: NFL moves run from SNIPER's Monday DraftKings line (`sniper_baselines.monday.market_lines`) to the live DraftKings line on ESPN; other sports run from the opening line. Display only. `sel-engine-feed.js` also builds the full cards on `sel-sport.html?sport=nhl` and `?sport=nfl`.
 - The old NHL and NFL Top 5 boards are hidden, not deleted. Other NFL sections (SNIPER, BIG VERN, Featured Game) are unchanged.
 - Restyle freely, by editing the CSS in `sel-sport.html` or adding CSS for the ids above. Keep the `<script>` tags that load `sel-engine-feed.js`.
 - New sports use the same page: `sel-sport.html?sport=nfl`, `ncaaf`, `nba`, `mlb` or `ncaab`, once their feed exists.
@@ -36,7 +36,7 @@ Same football fields as NFL (`engine_home_spread`, `market_home_spread` from ESP
 NCAA write-ups (issue form Sport: NCAA) are saved to `data/sel/ncaaf/writeups/`.
 
 ## 1d. NCAA basketball engine results: `data/sel/ncaab/latest.json`
-Schema `SEL_SITE_NCAAB_V1` (SEL NCAAB ENGINE). Updated after each NCAAB card run, which the owner starts by hand. It's a daily sport, so `sel-sport.html?sport=ncaab` and the homepage NCAA BASKETBALL TOP 5 board (`#sel-top-ncaab-board`) show only today's card.
+Schema `SEL_SITE_NCAAB_V1` (SEL NCAAB ENGINE). Updated after each NCAAB card run, which the owner starts by hand. It's a daily sport, so `sel-sport.html?sport=ncaab` and the homepage Top 5 board's NCAAB tab show only today's card.
 `games[]` has the same football-style fields: `engine_home_spread` (the engine's fair line), `market_home_spread` (ESPN), `home_win_prob`, `engine_total`, `market_total`, `rating` (WAGER/LEAN/PASS) and `stars` (3 = WAGER, 2 = LEAN, 1 = 3+ points off the line). It also has `tipoff_utc` (also as `kickoff_utc`), `projected_score.away/.home`, `ats_pick`/`ats_cover_prob`/`ats_tier`, `ml_pick`/`ml_prob`/`ml_tier`, `total_lean` (research only, never a play), `low_data`, `neutral`, and ESPN team ids for logos.
 `plays[]` holds the best 3 (`market` spread/ml), never filled with PASS. `props` is empty. NCAAB write-ups (issue form Sport: NCAAB, simple GAME REPORTS format) are saved to `data/sel/ncaab/writeups/`. THE RUN DOWN has an `ncaab` section.
 

@@ -1,60 +1,74 @@
-/* Market Movers board (homepage). Wide rows on desktop, compact rows on phones; sized by the panel, not the window. */
-#sel-market-panel{container-type:inline-size;margin:14px 0;padding:0 0 10px;border:0;border-radius:12px;overflow:hidden;background:#020b16;box-shadow:0 0 0 1px #1b4a74;color:#fff}
-#sel-market-panel .mm-banner{margin:0;line-height:0}
-#sel-market-panel .mm-banner img{display:block;width:100%;height:auto;max-width:none}
-#sel-market-panel .mm-list{list-style:none;margin:8px 6px 0;padding:0;display:grid;gap:6px}
-#sel-market-panel .mm-item{border:1.5px solid #2a86b8;border-radius:10px;background:linear-gradient(180deg,#071a2b,#030d18);overflow:hidden}
-#sel-market-panel .mm-item.top{border-color:#ff3b4e;box-shadow:0 0 10px #ff2a40a6,inset 0 0 8px #ff2a4033}
-#sel-market-panel .mm-row{width:100%;display:grid;grid-template-columns:24px 62px minmax(0,1fr) auto 12px;grid-template-areas:"rank logos game pill chev" "rank league tag pill chev";align-items:center;gap:3px 7px;margin:0;padding:8px 7px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-#sel-market-panel .mm-row:focus-visible,#sel-market-panel .mm-tab:focus-visible,#sel-market-panel .mm-link:focus-visible{outline:3px solid #ffd84a;outline-offset:-3px}
-#sel-market-panel .mm-rank{grid-area:rank;display:grid;place-items:center;height:30px;border:1.5px solid #9db4c4;border-radius:6px;background:linear-gradient(#1c3042,#08131d);font:italic 900 16px/1 Arial,sans-serif}
-#sel-market-panel .top .mm-rank{border-color:#ffcf4a;background:linear-gradient(#7a560e,#2b1d04);color:#ffe27a}
-#sel-market-panel .mm-league{grid-area:league;justify-self:center;border:1px solid #54758d;border-radius:4px;padding:2px 6px;background:#0b1d2d;font:italic 800 10px/1.2 Arial,sans-serif}
-#sel-market-panel .mm-logos{grid-area:logos;display:flex;align-items:center;justify-content:center;gap:3px}
-#sel-market-panel .mm-logos img{position:static;display:block;width:25px;height:25px;object-fit:contain;flex:none}
-#sel-market-panel .mm-logos i{font:700 8px/1 Arial,sans-serif;color:#c3d3de}
-#sel-market-panel .mm-logos .sel-logo-code{font-size:10px}
-#sel-market-panel .mm-game{grid-area:game;min-width:0;display:grid;gap:2px}
-#sel-market-panel .mm-match{font:800 14px/1.15 Arial,sans-serif}
-#sel-market-panel .mm-line{font:700 12.5px/1.2 Arial,sans-serif;color:#e8f1f7}
-#sel-market-panel .mm-line>span:first-child,#sel-market-panel .mm-line b{white-space:nowrap}
-#sel-market-panel .mm-line b{color:#ffe73d}
-#sel-market-panel .mm-tag{grid-area:tag;justify-self:start;border:1px solid #c98f1f;border-radius:5px;padding:2px 6px;background:#2a1c04;color:#ffe9b8;font:700 9.5px/1.25 Arial,sans-serif;white-space:nowrap}
-#sel-market-panel .mm-tag.hot{border-color:#b3202f;background:#3a0710;color:#ffc9ce}
-#sel-market-panel .mm-tag.hot::before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#ff3347;box-shadow:0 0 0 2px #ffb3ba}
-#sel-market-panel .mm-pill{grid-area:pill;display:flex;align-items:center;justify-content:center;gap:4px;min-width:74px;padding:8px 6px;border:1.5px solid #2fd159;border-radius:7px;background:linear-gradient(#0a4a1c,#042a0f);color:#8dffa4;font:italic 900 15px/1 Arial,sans-serif;white-space:nowrap}
-#sel-market-panel .mm-pill.down{border-color:#e8404c;background:linear-gradient(#5c0d15,#300509);color:#ff9aa0}
-#sel-market-panel .mm-pill small{font-size:.68em}
-#sel-market-panel .mm-dir{width:11px;height:13px;background:#34e664;clip-path:polygon(50% 0,100% 50%,72% 50%,72% 100%,28% 100%,28% 50%,0 50%)}
-#sel-market-panel .down .mm-dir{background:#ff4450;transform:rotate(180deg)}
-#sel-market-panel .mm-chev{grid-area:chev;width:9px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
-#sel-market-panel [aria-expanded=true] .mm-chev{transform:translateY(2px) rotate(225deg)}
-#sel-market-panel .mm-detail{padding:10px;border-top:1px solid #1f4d6e;background:#04111d}
-#sel-market-panel .mm-detail[hidden]{display:none}
-#sel-market-panel .mm-detail p{margin:8px 0 0;color:#c4d6e2;font:500 13px/1.45 Arial,sans-serif;overflow-wrap:anywhere}
-#sel-market-panel .mm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-#sel-market-panel .mm-grid>div{padding:7px;border:1px solid #21485f;border-radius:6px;background:#071a29}
-#sel-market-panel .mm-grid small{display:block;color:#a9c0cf;font:600 11px/1.2 Arial,sans-serif}
-#sel-market-panel .mm-grid strong{display:block;margin-top:3px;font:800 14px/1.2 Arial,sans-serif}
-#sel-market-panel .mm-link{display:block;margin-top:10px;padding:11px;border:1px solid #d0a032;border-radius:7px;color:#ffe27a;text-align:center;text-decoration:none;font:800 13px/1 Arial,sans-serif}
-#sel-market-panel .mm-status,#sel-market-panel .mm-key{margin:9px 10px 0;color:#a9c0cf;font:500 12px/1.4 Arial,sans-serif;text-align:center}
-#sel-market-panel .mm-key b{color:#6df08a}#sel-market-panel .mm-key b+b,#sel-market-panel .mm-key .dn{color:#ff8d94}
-#sel-market-panel .mm-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 6px 0;border:1.5px solid #2a86b8;border-radius:12px;background:linear-gradient(#071a2b,#030d18);overflow:hidden}
-#sel-market-panel .mm-tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;min-height:62px;margin:0;padding:9px 1px 7px;border:0;border-left:1px solid #17384f;border-bottom:3px solid transparent;background:none;color:#fff;font:700 10px/1.15 Arial,sans-serif;cursor:pointer}
-#sel-market-panel .mm-tab:first-child{border-left:0}
-#sel-market-panel .mm-tab svg{width:25px;height:25px}
-#sel-market-panel .mm-tab[aria-pressed=true]{color:#ffe04a;border-bottom-color:#ffc21f;background:radial-gradient(ellipse at 50% 110%,#ffb3004d,transparent 65%)}
-@container (max-width:345px){#sel-market-panel .mm-row{grid-template-columns:20px 56px minmax(0,1fr) auto 10px;gap:3px 5px;padding:7px 5px}#sel-market-panel .mm-pill{min-width:62px;font-size:13px;padding:7px 4px}#sel-market-panel .mm-line{font-size:11.5px}}
+/* Homepage boards: Market Movers and Top 5 Line Predictions. Wide rows on desktop, compact rows on phones; sized by the panel, not the window. */
+:is(#sel-market-panel,#sel-top5){container-type:inline-size;margin:14px 0;padding:0 0 10px;border:0;border-radius:12px;overflow:hidden;background:#020b16;box-shadow:0 0 0 1px #1b4a74;color:#fff}
+:is(#sel-market-panel,#sel-top5) .mm-banner{margin:0;line-height:0}
+:is(#sel-market-panel,#sel-top5) .mm-banner img{display:block;width:100%;height:auto;max-width:none}
+:is(#sel-market-panel,#sel-top5) .mm-list{list-style:none;margin:8px 6px 0;padding:0;display:grid;gap:6px}
+:is(#sel-market-panel,#sel-top5) .mm-item{border:1.5px solid #2a86b8;border-radius:10px;background:linear-gradient(180deg,#071a2b,#030d18);overflow:hidden}
+:is(#sel-market-panel,#sel-top5) .mm-item.top{border-color:#ff3b4e;box-shadow:0 0 10px #ff2a40a6,inset 0 0 8px #ff2a4033}
+:is(#sel-market-panel,#sel-top5) .mm-row{width:100%;display:grid;grid-template-columns:24px 62px minmax(0,1fr) auto 12px;grid-template-areas:"rank logos game pill chev" "rank league tag pill chev";align-items:center;gap:3px 7px;margin:0;padding:8px 7px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:is(#sel-market-panel,#sel-top5) .mm-row:focus-visible,:is(#sel-market-panel,#sel-top5) .mm-tab:focus-visible,:is(#sel-market-panel,#sel-top5) .mm-link:focus-visible{outline:3px solid #ffd84a;outline-offset:-3px}
+:is(#sel-market-panel,#sel-top5) .mm-rank{grid-area:rank;display:grid;place-items:center;height:30px;border:1.5px solid #9db4c4;border-radius:6px;background:linear-gradient(#1c3042,#08131d);font:italic 900 16px/1 Arial,sans-serif}
+:is(#sel-market-panel,#sel-top5) .top .mm-rank{border-color:#ffcf4a;background:linear-gradient(#7a560e,#2b1d04);color:#ffe27a}
+:is(#sel-market-panel,#sel-top5) .mm-league{grid-area:league;justify-self:center;border:1px solid #54758d;border-radius:4px;padding:2px 6px;background:#0b1d2d;font:italic 800 10px/1.2 Arial,sans-serif}
+:is(#sel-market-panel,#sel-top5) .mm-logos{grid-area:logos;display:flex;align-items:center;justify-content:center;gap:3px}
+:is(#sel-market-panel,#sel-top5) .mm-logos img{position:static;display:block;width:25px;height:25px;object-fit:contain;flex:none}
+:is(#sel-market-panel,#sel-top5) .mm-logos i{font:700 8px/1 Arial,sans-serif;color:#c3d3de}
+:is(#sel-market-panel,#sel-top5) .mm-logos .sel-logo-code{font-size:10px}
+:is(#sel-market-panel,#sel-top5) .mm-game{grid-area:game;min-width:0;display:grid;gap:2px}
+:is(#sel-market-panel,#sel-top5) .mm-match{font:800 14px/1.15 Arial,sans-serif}
+:is(#sel-market-panel,#sel-top5) .mm-line{font:700 12.5px/1.2 Arial,sans-serif;color:#e8f1f7}
+:is(#sel-market-panel,#sel-top5) .mm-line>span:first-child,:is(#sel-market-panel,#sel-top5) .mm-line b{white-space:nowrap}
+:is(#sel-market-panel,#sel-top5) .mm-line b{color:#ffe73d}
+:is(#sel-market-panel,#sel-top5) .mm-tag{grid-area:tag;justify-self:start;border:1px solid #c98f1f;border-radius:5px;padding:2px 6px;background:#2a1c04;color:#ffe9b8;font:700 9.5px/1.25 Arial,sans-serif;white-space:nowrap}
+:is(#sel-market-panel,#sel-top5) .mm-tag.hot{border-color:#b3202f;background:#3a0710;color:#ffc9ce}
+:is(#sel-market-panel,#sel-top5) .mm-tag.hot::before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#ff3347;box-shadow:0 0 0 2px #ffb3ba}
+:is(#sel-market-panel,#sel-top5) .mm-pill{grid-area:pill;display:flex;align-items:center;justify-content:center;gap:4px;min-width:74px;padding:8px 6px;border:1.5px solid #2fd159;border-radius:7px;background:linear-gradient(#0a4a1c,#042a0f);color:#8dffa4;font:italic 900 15px/1 Arial,sans-serif;white-space:nowrap}
+:is(#sel-market-panel,#sel-top5) .mm-pill.down{border-color:#e8404c;background:linear-gradient(#5c0d15,#300509);color:#ff9aa0}
+:is(#sel-market-panel,#sel-top5) .mm-pill small{font-size:.68em}
+:is(#sel-market-panel,#sel-top5) .mm-dir{width:11px;height:13px;background:#34e664;clip-path:polygon(50% 0,100% 50%,72% 50%,72% 100%,28% 100%,28% 50%,0 50%)}
+:is(#sel-market-panel,#sel-top5) .down .mm-dir{background:#ff4450;transform:rotate(180deg)}
+:is(#sel-market-panel,#sel-top5) .mm-chev{grid-area:chev;width:9px;height:9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+:is(#sel-market-panel,#sel-top5) [aria-expanded=true] .mm-chev{transform:translateY(2px) rotate(225deg)}
+:is(#sel-market-panel,#sel-top5) .mm-detail{padding:10px;border-top:1px solid #1f4d6e;background:#04111d}
+:is(#sel-market-panel,#sel-top5) .mm-detail[hidden]{display:none}
+:is(#sel-market-panel,#sel-top5) .mm-detail p{margin:8px 0 0;color:#c4d6e2;font:500 13px/1.45 Arial,sans-serif;overflow-wrap:anywhere}
+:is(#sel-market-panel,#sel-top5) .mm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+:is(#sel-market-panel,#sel-top5) .mm-grid>div{padding:7px;border:1px solid #21485f;border-radius:6px;background:#071a29}
+:is(#sel-market-panel,#sel-top5) .mm-grid small{display:block;color:#a9c0cf;font:600 11px/1.2 Arial,sans-serif}
+:is(#sel-market-panel,#sel-top5) .mm-grid strong{display:block;margin-top:3px;font:800 14px/1.2 Arial,sans-serif}
+:is(#sel-market-panel,#sel-top5) .mm-link{display:block;margin-top:10px;padding:11px;border:1px solid #d0a032;border-radius:7px;color:#ffe27a;text-align:center;text-decoration:none;font:800 13px/1 Arial,sans-serif}
+:is(#sel-market-panel,#sel-top5) .mm-status,:is(#sel-market-panel,#sel-top5) .mm-key{margin:9px 10px 0;color:#a9c0cf;font:500 12px/1.4 Arial,sans-serif;text-align:center}
+:is(#sel-market-panel,#sel-top5) .mm-key b{color:#6df08a}:is(#sel-market-panel,#sel-top5) .mm-key b+b,:is(#sel-market-panel,#sel-top5) .mm-key .dn{color:#ff8d94}
+:is(#sel-market-panel,#sel-top5) .mm-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:10px 6px 0;border:1.5px solid #2a86b8;border-radius:12px;background:linear-gradient(#071a2b,#030d18);overflow:hidden}
+:is(#sel-market-panel,#sel-top5) .mm-tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;min-height:62px;margin:0;padding:9px 1px 7px;border:0;border-left:1px solid #17384f;border-bottom:3px solid transparent;background:none;color:#fff;font:700 10px/1.15 Arial,sans-serif;cursor:pointer}
+:is(#sel-market-panel,#sel-top5) .mm-tab:first-child{border-left:0}
+:is(#sel-market-panel,#sel-top5) .mm-tab svg{width:25px;height:25px}
+:is(#sel-market-panel,#sel-top5) .mm-tab[aria-pressed=true]{color:#ffe04a;border-bottom-color:#ffc21f;background:radial-gradient(ellipse at 50% 110%,#ffb3004d,transparent 65%)}
+@container (max-width:345px){:is(#sel-market-panel,#sel-top5) .mm-row{grid-template-columns:20px 56px minmax(0,1fr) auto 10px;gap:3px 5px;padding:7px 5px}:is(#sel-market-panel,#sel-top5) .mm-pill{min-width:62px;font-size:13px;padding:7px 4px}:is(#sel-market-panel,#sel-top5) .mm-line{font-size:11.5px}}
 @container (min-width:640px){
-#sel-market-panel .mm-list{margin:12px 12px 0;gap:8px}
-#sel-market-panel .mm-row{grid-template-columns:50px 64px 160px minmax(0,1fr) auto 130px 18px;grid-template-areas:"rank league logos game tag pill chev";gap:14px;padding:9px 14px}
-#sel-market-panel .mm-rank{height:40px;font-size:23px}
-#sel-market-panel .mm-league{justify-self:stretch;text-align:center;font-size:15px;padding:8px 2px}
-#sel-market-panel .mm-logos{gap:10px}#sel-market-panel .mm-logos img{width:54px;height:48px}#sel-market-panel .mm-logos i{font-size:14px}
-#sel-market-panel .mm-match{font-size:20px}#sel-market-panel .mm-line{font-size:18px}
-#sel-market-panel .mm-tag{font-size:13px;padding:4px 10px}
-#sel-market-panel .mm-pill{font-size:24px;gap:9px;padding:9px 8px}#sel-market-panel .mm-dir{width:18px;height:21px}
-#sel-market-panel .mm-chev{width:13px;height:13px}
-#sel-market-panel .mm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-#sel-market-panel .mm-tabs{margin:14px 12px 0}#sel-market-panel .mm-tab{min-height:92px;font-size:16px;gap:8px;padding-top:13px}#sel-market-panel .mm-tab svg{width:42px;height:42px}
+:is(#sel-market-panel,#sel-top5) .mm-list{margin:12px 12px 0;gap:8px}
+:is(#sel-market-panel,#sel-top5) .mm-row{grid-template-columns:50px 64px 160px minmax(0,1fr) auto 130px 18px;grid-template-areas:"rank league logos game tag pill chev";gap:14px;padding:9px 14px}
+:is(#sel-market-panel,#sel-top5) .mm-rank{height:40px;font-size:23px}
+:is(#sel-market-panel,#sel-top5) .mm-league{justify-self:stretch;text-align:center;font-size:15px;padding:8px 2px}
+:is(#sel-market-panel,#sel-top5) .mm-logos{gap:10px}:is(#sel-market-panel,#sel-top5) .mm-logos img{width:54px;height:48px}:is(#sel-market-panel,#sel-top5) .mm-logos i{font-size:14px}
+:is(#sel-market-panel,#sel-top5) .mm-match{font-size:20px}:is(#sel-market-panel,#sel-top5) .mm-line{font-size:18px}
+:is(#sel-market-panel,#sel-top5) .mm-tag{font-size:13px;padding:4px 10px}
+:is(#sel-market-panel,#sel-top5) .mm-pill{font-size:24px;gap:9px;padding:9px 8px}:is(#sel-market-panel,#sel-top5) .mm-dir{width:18px;height:21px}
+:is(#sel-market-panel,#sel-top5) .mm-chev{width:13px;height:13px}
+:is(#sel-market-panel,#sel-top5) .mm-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+:is(#sel-market-panel,#sel-top5) .mm-tabs{margin:14px 12px 0}:is(#sel-market-panel,#sel-top5) .mm-tab{min-height:92px;font-size:16px;gap:8px;padding-top:13px}:is(#sel-market-panel,#sel-top5) .mm-tab svg{width:42px;height:42px}
 }
+/* Top 5 Line Predictions: same board, gold lead row, pills colored by the engine's call */
+#sel-top5 .mm-banner img{aspect-ratio:1200/193}
+#sel-top5 .mm-item.top{border-color:#ffc94a;box-shadow:0 0 10px #ffb92e99,inset 0 0 8px #ffb92e2e}
+#sel-top5 .mm-line b{display:block;font-size:1.12em}
+#sel-top5 .mm-arrow{display:none}
+#sel-top5 .mm-pill.lean{border-color:#e3b23c;background:linear-gradient(#4d3707,#241802);color:#ffe08a}
+#sel-top5 .mm-pill.pass{border-color:#6b8ba1;background:linear-gradient(#12293a,#081521);color:#d8e8f3}
+#sel-top5 .mm-tag.wager{border-color:#2fd159;background:#06300f;color:#b4ffc2}
+#sel-top5 .mm-tag.pass{border-color:#54758d;background:#0b1d2d;color:#cfe0ec}
+#sel-top5 .mm-key b{color:#ffe73d}
+#sel-top5 .mm-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+#sel-top5 .mm-tab{text-decoration:none;text-align:center}
+#sel-top5 .mm-empty{padding:20px 12px;border:1.5px solid #2a86b8;border-radius:10px;background:#04111d;text-align:center;color:#d5e5ef;font:600 14px/1.4 Arial,sans-serif}
+@container (min-width:640px){#sel-top5 .mm-line b{display:inline;font-size:1em}#sel-top5 .mm-arrow{display:inline}}
