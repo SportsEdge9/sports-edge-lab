@@ -1,0 +1,1373 @@
+{
+  "schema_version": 1,
+  "sport": "NHL",
+  "date": "2026-12-16",
+  "engine": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated)",
+  "official_daily_card": false,
+  "grading": "excluded; independent targeted research",
+  "engine_source_sha256": {
+    "engines/prop_machine/propmachine/__init__.py": "86454712670a98caea6423d066720d5f7e67735ee541a9312a286a0654d0dcd0",
+    "engines/prop_machine/propmachine/config.py": "0e89e16f2c174a1e24fc92a65fc482cac36ad55db33ab5bfd04c44dfee933ab7",
+    "engines/prop_machine/propmachine/core.py": "b0807b3686be9ad2b266cbe130b62b572ed88befa19d55d76daa5673d4a48931",
+    "engines/prop_machine/propmachine/grade.py": "c8609ce459feaf66958e558bb8e209f240a330e1eb80faab469ab6f54ff53a9d",
+    "engines/prop_machine/propmachine/nfl.py": "5fd5c77347b3f0fa7a9c813a09fea4df121e682dd8494b8713adc60730ce895e",
+    "engines/prop_machine/propmachine/nhl.py": "bed011bc29e34ec83f8bcdff1e7c3f602b9961e10ac068ba5ff1334a0b855e51",
+    "engines/prop_machine/propmachine/runner.py": "b26d64cb5067d6acb1e092d9bb71faf91cf983e11349a45b4398e9d32a73f7e7",
+    "engines/prop_machine/backtest/locked_nfl.json": "da7cbe5f090a750b65e869fc10e35ee3da5537e08823fde8543f0de4b7da82bd",
+    "engines/prop_machine/backtest/locked_nhl.json": "1ba1c9f37046b2eabfc8a6978be11664192b93e595fe1239b91f127d1cf2dec8"
+  },
+  "slate_sha256": "f4319137226983f0d9cc79b182448ae64899677db0bd01074f619d375f752096",
+  "data_through": "2026-12-15",
+  "odds_source": "SportsGameOdds (DK/FD)",
+  "probability_basis": "requested side, conditional on no push; EV refunds pushes",
+  "calibration_basis": "calibrated_probability includes the original full-slate centering; final_probability also blends the market",
+  "quote_basis": "submitted quote plus real same-line slate quotes; two-sided consensus preferred by the native engine",
+  "selections_requested": 18,
+  "selections_evaluated": 16,
+  "parity": {
+    "status": "PASS",
+    "native_rows_compared": 364,
+    "published_rows_compared": 0,
+    "centering": {
+      "goals": {
+        "gap_logit": -0.073,
+        "n": 134,
+        "shift": 0.073
+      },
+      "sog": {
+        "gap_logit": -0.088,
+        "n": 72,
+        "shift": 0.088
+      },
+      "points": {
+        "gap_logit": -0.172,
+        "n": 76,
+        "shift": 0.172
+      },
+      "assists": {
+        "gap_logit": -0.17,
+        "n": 76,
+        "shift": 0.17
+      }
+    },
+    "failures": []
+  },
+  "results": [
+    {
+      "selection_number": 1,
+      "requested": {
+        "player": "Mikael Granlund",
+        "market": "points",
+        "side": "over",
+        "threshold": 0.5,
+        "sportsbook": "draftkings",
+        "odds": -230,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 1.09,
+      "raw_probability": 0.6593,
+      "calibration_only_probability": 0.7134,
+      "calibrated_probability": 0.7472,
+      "market_probability": 0.669,
+      "break_even_probability": 0.697,
+      "final_probability": 0.6964,
+      "push_probability": 0.0,
+      "fair_odds": -229,
+      "ev": -0.0008,
+      "edge_points": -0.0006,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "M. Granlund",
+        "team": "ANA",
+        "market": "points",
+        "line": 0.5,
+        "side": "over",
+        "best_book": "draftkings",
+        "best_price": -230,
+        "model_p": 0.7472,
+        "market_fair_p": 0.669,
+        "final_p": 0.6964,
+        "push_p": 0.0,
+        "ev": -0.0008,
+        "edge_pts": -0.0006,
+        "projection": 1.09,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -229,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.7472,
+          "1": 0.5217,
+          "1.5": 0.3051,
+          "2": 0.1011,
+          "2.5": 0.076,
+          "3": 0.0151,
+          "3.5": 0.0136
+        }
+      },
+      "player_id": "8475798",
+      "engine_player": "M. Granlund",
+      "team": "ANA",
+      "game_id": "2026020549",
+      "commence_time": "2026-12-17T02:00:00Z"
+    },
+    {
+      "selection_number": 2,
+      "requested": {
+        "player": "Adam Fox",
+        "market": "sog",
+        "side": "under",
+        "threshold": 1.5,
+        "sportsbook": "draftkings",
+        "odds": -120,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 1.0,
+      "raw_probability": 0.6069,
+      "calibration_only_probability": 0.6108,
+      "calibrated_probability": 0.5897,
+      "market_probability": 0.5055,
+      "break_even_probability": 0.5455,
+      "final_probability": 0.535,
+      "push_probability": 0.0,
+      "fair_odds": -115,
+      "ev": -0.0192,
+      "edge_points": -0.0105,
+      "tier": "PASS",
+      "votes": {
+        "blend": "under",
+        "season": "under",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "A. Fox",
+        "team": "NYR",
+        "market": "sog",
+        "line": 1.5,
+        "side": "under",
+        "best_book": "draftkings",
+        "best_price": -120,
+        "model_p": 0.5897,
+        "market_fair_p": 0.5055,
+        "final_p": 0.535,
+        "push_p": 0.0,
+        "ev": -0.0192,
+        "edge_pts": -0.0105,
+        "projection": 1.0,
+        "votes": {
+          "blend": "under",
+          "season": "under",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -115,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.7163,
+          "1": 0.5918,
+          "1.5": 0.4103,
+          "2": 0.2359,
+          "2.5": 0.1947,
+          "3": 0.0869,
+          "3.5": 0.0843,
+          "4": 0.0306,
+          "4.5": 0.0319
+        }
+      },
+      "player_id": "8479323",
+      "engine_player": "A. Fox",
+      "team": "NYR",
+      "game_id": "2026020547",
+      "commence_time": "2026-12-17T00:30:00Z"
+    },
+    {
+      "selection_number": 3,
+      "requested": {
+        "player": "Travis Sanheim",
+        "market": "assists",
+        "side": "under",
+        "threshold": 0.5,
+        "sportsbook": "draftkings",
+        "odds": -245,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 0.26,
+      "raw_probability": 0.7752,
+      "calibration_only_probability": 0.7752,
+      "calibrated_probability": 0.7441,
+      "market_probability": 0.6827,
+      "break_even_probability": 0.7101,
+      "final_probability": 0.7042,
+      "push_probability": 0.0,
+      "fair_odds": -238,
+      "ev": -0.0083,
+      "edge_points": -0.0059,
+      "tier": "PASS",
+      "votes": {
+        "blend": "under",
+        "season": "under",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "T. Sanheim",
+        "team": "PHI",
+        "market": "assists",
+        "line": 0.5,
+        "side": "under",
+        "best_book": "draftkings",
+        "best_price": -245,
+        "model_p": 0.7441,
+        "market_fair_p": 0.6827,
+        "final_p": 0.7042,
+        "push_p": 0.0,
+        "ev": -0.0083,
+        "edge_pts": -0.0059,
+        "projection": 0.26,
+        "votes": {
+          "blend": "under",
+          "season": "under",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -238,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.2559,
+          "1": 0.0402,
+          "1.5": 0.0323,
+          "2": 0.0031,
+          "2.5": 0.003,
+          "3": 0.0002,
+          "3.5": 0.0002
+        }
+      },
+      "player_id": "8477948",
+      "engine_player": "T. Sanheim",
+      "team": "PHI",
+      "game_id": "2026020547",
+      "commence_time": "2026-12-17T00:30:00Z"
+    },
+    {
+      "selection_number": 4,
+      "requested": {
+        "player": "Dmitry Orlov",
+        "market": "sog",
+        "side": "under",
+        "threshold": 1.5,
+        "sportsbook": "DK/FD",
+        "odds": null,
+        "note": "UNPRICED: no DK/FD price on this side and line in the live feed, 12-16 2:13 PM ET"
+      },
+      "status": "INVALID",
+      "projection": null,
+      "raw_probability": null,
+      "calibration_only_probability": null,
+      "calibrated_probability": null,
+      "market_probability": null,
+      "break_even_probability": null,
+      "final_probability": null,
+      "push_probability": null,
+      "fair_odds": null,
+      "ev": null,
+      "edge_points": null,
+      "tier": null,
+      "cautions": [
+        "threshold and odds must be numeric"
+      ]
+    },
+    {
+      "selection_number": 5,
+      "requested": {
+        "player": "Mikael Granlund",
+        "market": "sog",
+        "side": "over",
+        "threshold": 1.5,
+        "sportsbook": "draftkings",
+        "odds": -150,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 2.0,
+      "raw_probability": 0.6517,
+      "calibration_only_probability": 0.6459,
+      "calibrated_probability": 0.6658,
+      "market_probability": 0.5787,
+      "break_even_probability": 0.6,
+      "final_probability": 0.6092,
+      "push_probability": 0.0,
+      "fair_odds": -156,
+      "ev": 0.0153,
+      "edge_points": 0.0092,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "M. Granlund",
+        "team": "ANA",
+        "market": "sog",
+        "line": 1.5,
+        "side": "over",
+        "best_book": "draftkings",
+        "best_price": -150,
+        "model_p": 0.6658,
+        "market_fair_p": 0.5787,
+        "final_p": 0.6092,
+        "push_p": 0.0,
+        "ev": 0.0153,
+        "edge_pts": 0.0092,
+        "projection": 2.0,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -156,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.8768,
+          "1": 0.8499,
+          "1.5": 0.6658,
+          "2": 0.5708,
+          "2.5": 0.4535,
+          "3": 0.3227,
+          "3.5": 0.2804,
+          "4": 0.1699,
+          "4.5": 0.1628
+        }
+      },
+      "player_id": "8475798",
+      "engine_player": "M. Granlund",
+      "team": "ANA",
+      "game_id": "2026020549",
+      "commence_time": "2026-12-17T02:00:00Z"
+    },
+    {
+      "selection_number": 6,
+      "requested": {
+        "player": "Simon Holmstrom",
+        "market": "points",
+        "side": "under",
+        "threshold": 0.5,
+        "sportsbook": "draftkings",
+        "odds": -140,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 0.47,
+      "raw_probability": 0.6251,
+      "calibration_only_probability": 0.6377,
+      "calibrated_probability": 0.5971,
+      "market_probability": 0.5495,
+      "break_even_probability": 0.5833,
+      "final_probability": 0.5661,
+      "push_probability": 0.0,
+      "fair_odds": -130,
+      "ev": -0.0295,
+      "edge_points": -0.0172,
+      "tier": "PASS",
+      "votes": {
+        "blend": "under",
+        "season": "under",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "S. Holmstrom",
+        "team": "NYI",
+        "market": "points",
+        "line": 0.5,
+        "side": "under",
+        "best_book": "draftkings",
+        "best_price": -140,
+        "model_p": 0.5971,
+        "market_fair_p": 0.5495,
+        "final_p": 0.5661,
+        "push_p": 0.0,
+        "ev": -0.0295,
+        "edge_pts": -0.0172,
+        "projection": 0.47,
+        "votes": {
+          "blend": "under",
+          "season": "under",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -130,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.4029,
+          "1": 0.0905,
+          "1.5": 0.0578,
+          "2": 0.0054,
+          "2.5": 0.005,
+          "3": 0.0003,
+          "3.5": 0.0003
+        }
+      },
+      "player_id": "8481601",
+      "engine_player": "S. Holmstrom",
+      "team": "NYI",
+      "game_id": "2026020548",
+      "commence_time": "2026-12-17T02:00:00Z"
+    },
+    {
+      "selection_number": 7,
+      "requested": {
+        "player": "Cutter Gauthier",
+        "market": "sog",
+        "side": "under",
+        "threshold": 3.5,
+        "sportsbook": "DK/FD",
+        "odds": null,
+        "note": "UNPRICED: no DK/FD price on this side and line in the live feed, 12-16 2:13 PM ET"
+      },
+      "status": "INVALID",
+      "projection": null,
+      "raw_probability": null,
+      "calibration_only_probability": null,
+      "calibrated_probability": null,
+      "market_probability": null,
+      "break_even_probability": null,
+      "final_probability": null,
+      "push_probability": null,
+      "fair_odds": null,
+      "ev": null,
+      "edge_points": null,
+      "tier": null,
+      "cautions": [
+        "threshold and odds must be numeric"
+      ]
+    },
+    {
+      "selection_number": 8,
+      "requested": {
+        "player": "Noah Cates",
+        "market": "sog",
+        "side": "under",
+        "threshold": 1.5,
+        "sportsbook": "draftkings",
+        "odds": -165,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 1.0,
+      "raw_probability": 0.6316,
+      "calibration_only_probability": 0.6556,
+      "calibrated_probability": 0.6355,
+      "market_probability": 0.5874,
+      "break_even_probability": 0.6226,
+      "final_probability": 0.6042,
+      "push_probability": 0.0,
+      "fair_odds": -153,
+      "ev": -0.0295,
+      "edge_points": -0.0184,
+      "tier": "PASS",
+      "votes": {
+        "blend": "under",
+        "season": "under",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "N. Cates",
+        "team": "PHI",
+        "market": "sog",
+        "line": 1.5,
+        "side": "under",
+        "best_book": "draftkings",
+        "best_price": -165,
+        "model_p": 0.6355,
+        "market_fair_p": 0.5874,
+        "final_p": 0.6042,
+        "push_p": 0.0,
+        "ev": -0.0295,
+        "edge_pts": -0.0184,
+        "projection": 1.0,
+        "votes": {
+          "blend": "under",
+          "season": "under",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -153,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.6778,
+          "1": 0.5372,
+          "1.5": 0.3645,
+          "2": 0.1955,
+          "2.5": 0.1627,
+          "3": 0.0682,
+          "3.5": 0.0668,
+          "4": 0.0228,
+          "4.5": 0.0239
+        }
+      },
+      "player_id": "8480220",
+      "engine_player": "N. Cates",
+      "team": "PHI",
+      "game_id": "2026020547",
+      "commence_time": "2026-12-17T00:30:00Z"
+    },
+    {
+      "selection_number": 9,
+      "requested": {
+        "player": "Martin Necas",
+        "market": "points",
+        "side": "over",
+        "threshold": 0.5,
+        "sportsbook": "draftkings",
+        "odds": -240,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 0.99,
+      "raw_probability": 0.6248,
+      "calibration_only_probability": 0.6732,
+      "calibrated_probability": 0.7098,
+      "market_probability": 0.6774,
+      "break_even_probability": 0.7059,
+      "final_probability": 0.6887,
+      "push_probability": 0.0,
+      "fair_odds": -221,
+      "ev": -0.0243,
+      "edge_points": -0.0171,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "votes split 2/3",
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "M. Necas",
+        "team": "COL",
+        "market": "points",
+        "line": 0.5,
+        "side": "over",
+        "best_book": "draftkings",
+        "best_price": -240,
+        "model_p": 0.7098,
+        "market_fair_p": 0.6774,
+        "final_p": 0.6887,
+        "push_p": 0.0,
+        "ev": -0.0243,
+        "edge_pts": -0.0171,
+        "projection": 0.99,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "votes split 2/3",
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -221,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.7098,
+          "1": 0.4479,
+          "1.5": 0.2564,
+          "2": 0.072,
+          "2.5": 0.0557,
+          "3": 0.0097,
+          "3.5": 0.009
+        }
+      },
+      "player_id": "8480039",
+      "engine_player": "M. Necas",
+      "team": "COL",
+      "game_id": "2026020548",
+      "commence_time": "2026-12-17T02:00:00Z"
+    },
+    {
+      "selection_number": 10,
+      "requested": {
+        "player": "Nazem Kadri",
+        "market": "points",
+        "side": "over",
+        "threshold": 0.5,
+        "sportsbook": "draftkings",
+        "odds": -165,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 0.83,
+      "raw_probability": 0.5615,
+      "calibration_only_probability": 0.5966,
+      "calibrated_probability": 0.6372,
+      "market_probability": 0.5874,
+      "break_even_probability": 0.6226,
+      "final_probability": 0.6048,
+      "push_probability": 0.0,
+      "fair_odds": -153,
+      "ev": -0.0286,
+      "edge_points": -0.0178,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "N. Kadri",
+        "team": "COL",
+        "market": "points",
+        "line": 0.5,
+        "side": "over",
+        "best_book": "draftkings",
+        "best_price": -165,
+        "model_p": 0.6372,
+        "market_fair_p": 0.5874,
+        "final_p": 0.6048,
+        "push_p": 0.0,
+        "ev": -0.0286,
+        "edge_pts": -0.0178,
+        "projection": 0.83,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -153,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.6372,
+          "1": 0.3259,
+          "1.5": 0.1851,
+          "2": 0.0406,
+          "2.5": 0.033,
+          "3": 0.0041,
+          "3.5": 0.0038
+        }
+      },
+      "player_id": "8475172",
+      "engine_player": "N. Kadri",
+      "team": "COL",
+      "game_id": "2026020548",
+      "commence_time": "2026-12-17T02:00:00Z"
+    },
+    {
+      "selection_number": 11,
+      "requested": {
+        "player": "William Karlsson",
+        "market": "points",
+        "side": "over",
+        "threshold": 0.5,
+        "sportsbook": "draftkings",
+        "odds": -115,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 0.64,
+      "raw_probability": 0.4732,
+      "calibration_only_probability": 0.4861,
+      "calibrated_probability": 0.529,
+      "market_probability": 0.4945,
+      "break_even_probability": 0.5349,
+      "final_probability": 0.5066,
+      "push_probability": 0.0,
+      "fair_odds": -103,
+      "ev": -0.0529,
+      "edge_points": -0.0283,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "W. Karlsson",
+        "team": "VGK",
+        "market": "points",
+        "line": 0.5,
+        "side": "over",
+        "best_book": "draftkings",
+        "best_price": -115,
+        "model_p": 0.529,
+        "market_fair_p": 0.4945,
+        "final_p": 0.5066,
+        "push_p": 0.0,
+        "ev": -0.0529,
+        "edge_pts": -0.0283,
+        "projection": 0.64,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -103,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.529,
+          "1": 0.192,
+          "1.5": 0.1133,
+          "2": 0.0162,
+          "2.5": 0.0139,
+          "3": 0.0012,
+          "3.5": 0.0012
+        }
+      },
+      "player_id": "8476448",
+      "engine_player": "W. Karlsson",
+      "team": "VGK",
+      "game_id": "2026020550",
+      "commence_time": "2026-12-17T03:00:00Z"
+    },
+    {
+      "selection_number": 12,
+      "requested": {
+        "player": "Michael Bunting",
+        "market": "sog",
+        "side": "over",
+        "threshold": 1.5,
+        "sportsbook": "draftkings",
+        "odds": 125,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 1.0,
+      "raw_probability": 0.426,
+      "calibration_only_probability": 0.4046,
+      "calibrated_probability": 0.426,
+      "market_probability": 0.4078,
+      "break_even_probability": 0.4444,
+      "final_probability": 0.4142,
+      "push_probability": 0.0,
+      "fair_odds": 141,
+      "ev": -0.0681,
+      "edge_points": -0.0303,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "M. Bunting",
+        "team": "PHI",
+        "market": "sog",
+        "line": 1.5,
+        "side": "over",
+        "best_book": "draftkings",
+        "best_price": 125,
+        "model_p": 0.426,
+        "market_fair_p": 0.4078,
+        "final_p": 0.4142,
+        "push_p": 0.0,
+        "ev": -0.0681,
+        "edge_pts": -0.0303,
+        "projection": 1.0,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": 141,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.7272,
+          "1": 0.6167,
+          "1.5": 0.426,
+          "2": 0.2626,
+          "2.5": 0.2141,
+          "3": 0.0964,
+          "3.5": 0.0914,
+          "4": 0.035,
+          "4.5": 0.0362
+        }
+      },
+      "player_id": "8478047",
+      "engine_player": "M. Bunting",
+      "team": "PHI",
+      "game_id": "2026020547",
+      "commence_time": "2026-12-17T00:30:00Z"
+    },
+    {
+      "selection_number": 13,
+      "requested": {
+        "player": "Kiefer Sherwood",
+        "market": "assists",
+        "side": "under",
+        "threshold": 0.5,
+        "sportsbook": "draftkings",
+        "odds": -390,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 0.18,
+      "raw_probability": 0.8392,
+      "calibration_only_probability": 0.8392,
+      "calibrated_probability": 0.8149,
+      "market_probability": 0.7737,
+      "break_even_probability": 0.7959,
+      "final_probability": 0.7881,
+      "push_probability": 0.0,
+      "fair_odds": -372,
+      "ev": -0.0098,
+      "edge_points": -0.0078,
+      "tier": "PASS",
+      "votes": {
+        "blend": "under",
+        "season": "under",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "K. Sherwood",
+        "team": "SJS",
+        "market": "assists",
+        "line": 0.5,
+        "side": "under",
+        "best_book": "draftkings",
+        "best_price": -390,
+        "model_p": 0.8149,
+        "market_fair_p": 0.7737,
+        "final_p": 0.7881,
+        "push_p": 0.0,
+        "ev": -0.0098,
+        "edge_pts": -0.0078,
+        "projection": 0.18,
+        "votes": {
+          "blend": "under",
+          "season": "under",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -372,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.1851,
+          "1": 0.0193,
+          "1.5": 0.0164,
+          "2": 0.001,
+          "2.5": 0.0009,
+          "3": 0.0001,
+          "3.5": 0.0001
+        }
+      },
+      "player_id": "8480748",
+      "engine_player": "K. Sherwood",
+      "team": "SJS",
+      "game_id": "2026020550",
+      "commence_time": "2026-12-17T03:00:00Z"
+    },
+    {
+      "selection_number": 14,
+      "requested": {
+        "player": "Ryan Poehling",
+        "market": "assists",
+        "side": "over",
+        "threshold": 0.5,
+        "sportsbook": "draftkings",
+        "odds": 285,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 0.29,
+      "raw_probability": 0.2497,
+      "calibration_only_probability": 0.2497,
+      "calibrated_probability": 0.2829,
+      "market_probability": 0.2211,
+      "break_even_probability": 0.2597,
+      "final_probability": 0.2427,
+      "push_probability": 0.0,
+      "fair_odds": 312,
+      "ev": -0.0656,
+      "edge_points": -0.017,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "R. Poehling",
+        "team": "ANA",
+        "market": "assists",
+        "line": 0.5,
+        "side": "over",
+        "best_book": "draftkings",
+        "best_price": 285,
+        "model_p": 0.2829,
+        "market_fair_p": 0.2211,
+        "final_p": 0.2427,
+        "push_p": 0.0,
+        "ev": -0.0656,
+        "edge_pts": -0.017,
+        "projection": 0.29,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": 312,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.2829,
+          "1": 0.0531,
+          "1.5": 0.0418,
+          "2": 0.0043,
+          "2.5": 0.0042,
+          "3": 0.0001,
+          "3.5": 0.0001
+        }
+      },
+      "player_id": "8480068",
+      "engine_player": "R. Poehling",
+      "team": "ANA",
+      "game_id": "2026020549",
+      "commence_time": "2026-12-17T02:00:00Z"
+    },
+    {
+      "selection_number": 15,
+      "requested": {
+        "player": "Mika Zibanejad",
+        "market": "sog",
+        "side": "under",
+        "threshold": 2.5,
+        "sportsbook": "draftkings",
+        "odds": -190,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 2.0,
+      "raw_probability": 0.7016,
+      "calibration_only_probability": 0.6895,
+      "calibrated_probability": 0.6704,
+      "market_probability": 0.6237,
+      "break_even_probability": 0.6552,
+      "final_probability": 0.64,
+      "push_probability": 0.0,
+      "fair_odds": -178,
+      "ev": -0.0231,
+      "edge_points": -0.0151,
+      "tier": "PASS",
+      "votes": {
+        "blend": "under",
+        "season": "under",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "M. Zibanejad",
+        "team": "NYR",
+        "market": "sog",
+        "line": 2.5,
+        "side": "under",
+        "best_book": "draftkings",
+        "best_price": -190,
+        "model_p": 0.6704,
+        "market_fair_p": 0.6237,
+        "final_p": 0.64,
+        "push_p": 0.0,
+        "ev": -0.0231,
+        "edge_pts": -0.0151,
+        "projection": 2.0,
+        "votes": {
+          "blend": "under",
+          "season": "under",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -178,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.8145,
+          "1": 0.7558,
+          "1.5": 0.5524,
+          "2": 0.4157,
+          "2.5": 0.3296,
+          "3": 0.1977,
+          "3.5": 0.1792,
+          "4": 0.0848,
+          "4.5": 0.0841,
+          "5": 0.0313,
+          "5.5": 0.03
+        }
+      },
+      "player_id": "8476459",
+      "engine_player": "M. Zibanejad",
+      "team": "NYR",
+      "game_id": "2026020547",
+      "commence_time": "2026-12-17T00:30:00Z"
+    },
+    {
+      "selection_number": 16,
+      "requested": {
+        "player": "Matvei Michkov",
+        "market": "sog",
+        "side": "under",
+        "threshold": 2.5,
+        "sportsbook": "fanduel",
+        "odds": -196,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 2.0,
+      "raw_probability": 0.7337,
+      "calibration_only_probability": 0.7245,
+      "calibrated_probability": 0.7066,
+      "market_probability": 0.6338,
+      "break_even_probability": 0.6622,
+      "final_probability": 0.6593,
+      "push_probability": 0.0,
+      "fair_odds": -193,
+      "ev": -0.0043,
+      "edge_points": -0.0029,
+      "tier": "PASS",
+      "votes": {
+        "blend": "under",
+        "season": "under",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "M. Michkov",
+        "team": "PHI",
+        "market": "sog",
+        "line": 2.5,
+        "side": "under",
+        "best_book": "fanduel",
+        "best_price": -196,
+        "model_p": 0.7066,
+        "market_fair_p": 0.6338,
+        "final_p": 0.6593,
+        "push_p": 0.0,
+        "ev": -0.0043,
+        "edge_pts": -0.0029,
+        "projection": 2.0,
+        "votes": {
+          "blend": "under",
+          "season": "under",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -193,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.7929,
+          "1": 0.7217,
+          "1.5": 0.518,
+          "2": 0.3694,
+          "2.5": 0.2934,
+          "3": 0.1592,
+          "3.5": 0.1455,
+          "4": 0.0665,
+          "4.5": 0.0672,
+          "5": 0.0237,
+          "5.5": 0.023
+        }
+      },
+      "player_id": "8484387",
+      "engine_player": "M. Michkov",
+      "team": "PHI",
+      "game_id": "2026020547",
+      "commence_time": "2026-12-17T00:30:00Z"
+    },
+    {
+      "selection_number": 17,
+      "requested": {
+        "player": "Jackson LaCombe",
+        "market": "sog",
+        "side": "under",
+        "threshold": 1.5,
+        "sportsbook": "draftkings",
+        "odds": -145,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 1.0,
+      "raw_probability": 0.6211,
+      "calibration_only_probability": 0.6259,
+      "calibrated_probability": 0.6051,
+      "market_probability": 0.5598,
+      "break_even_probability": 0.5918,
+      "final_probability": 0.5757,
+      "push_probability": 0.0,
+      "fair_odds": -136,
+      "ev": -0.0273,
+      "edge_points": -0.0162,
+      "tier": "PASS",
+      "votes": {
+        "blend": "under",
+        "season": "under",
+        "recent": "over"
+      },
+      "movement": "",
+      "cautions": [
+        "votes split 2/3",
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "J. LaCombe",
+        "team": "ANA",
+        "market": "sog",
+        "line": 1.5,
+        "side": "under",
+        "best_book": "draftkings",
+        "best_price": -145,
+        "model_p": 0.6051,
+        "market_fair_p": 0.5598,
+        "final_p": 0.5757,
+        "push_p": 0.0,
+        "ev": -0.0273,
+        "edge_pts": -0.0162,
+        "projection": 1.0,
+        "votes": {
+          "blend": "under",
+          "season": "under",
+          "recent": "over"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "votes split 2/3",
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": -136,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.712,
+          "1": 0.5786,
+          "1.5": 0.3949,
+          "2": 0.2288,
+          "2.5": 0.1919,
+          "3": 0.0822,
+          "3.5": 0.0796,
+          "4": 0.0291,
+          "4.5": 0.0305
+        }
+      },
+      "player_id": "8481605",
+      "engine_player": "J. LaCombe",
+      "team": "ANA",
+      "game_id": "2026020549",
+      "commence_time": "2026-12-17T02:00:00Z"
+    },
+    {
+      "selection_number": 18,
+      "requested": {
+        "player": "Macklin Celebrini",
+        "market": "assists",
+        "side": "over",
+        "threshold": 0.5,
+        "sportsbook": "draftkings",
+        "odds": -110,
+        "note": "Best DK/FD price, live feed 12-16 2:13 PM ET"
+      },
+      "status": "EVALUATED",
+      "projection": 0.61,
+      "raw_probability": 0.4596,
+      "calibration_only_probability": 0.4596,
+      "calibrated_probability": 0.502,
+      "market_probability": 0.4888,
+      "break_even_probability": 0.5238,
+      "final_probability": 0.4934,
+      "push_probability": 0.0,
+      "fair_odds": 103,
+      "ev": -0.058,
+      "edge_points": -0.0304,
+      "tier": "PASS",
+      "votes": {
+        "blend": "over",
+        "season": "over",
+        "recent": "under"
+      },
+      "movement": "",
+      "cautions": [
+        "votes split 2/3",
+        "opposing goalie not confirmed",
+        "user-submitted quote; not independently verified"
+      ],
+      "engine_evaluation": {
+        "player": "M. Celebrini",
+        "team": "SJS",
+        "market": "assists",
+        "line": 0.5,
+        "side": "over",
+        "best_book": "draftkings",
+        "best_price": -110,
+        "model_p": 0.502,
+        "market_fair_p": 0.4888,
+        "final_p": 0.4934,
+        "push_p": 0.0,
+        "ev": -0.058,
+        "edge_pts": -0.0304,
+        "projection": 0.61,
+        "votes": {
+          "blend": "over",
+          "season": "over",
+          "recent": "under"
+        },
+        "tier": "PASS",
+        "cautions": [
+          "votes split 2/3",
+          "opposing goalie not confirmed"
+        ],
+        "movement": "",
+        "fair_odds": 103,
+        "ladder": {
+          "0": 0.9999,
+          "0.5": 0.502,
+          "1": 0.2113,
+          "1.5": 0.1416,
+          "2": 0.0292,
+          "2.5": 0.0263,
+          "3": 0.0034,
+          "3.5": 0.0033
+        }
+      },
+      "player_id": "8484801",
+      "engine_player": "M. Celebrini",
+      "team": "SJS",
+      "game_id": "2026020550",
+      "commence_time": "2026-12-17T03:00:00Z"
+    }
+  ],
+  "input_source": "existing sel.build_nhl (SportsDataverse + SportsGameOdds DK/FD)",
+  "run_id": "49882244887-1",
+  "source_commit": "caca50551e4009c77a400e515e43a08bcf49d9e9",
+  "run_url": "https://github.com/SportsEdge9/sel-daily/actions/runs/49882244887"
+}
