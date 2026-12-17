@@ -37,9 +37,17 @@
 
   /* Daily sports show today's card only. Weekly sports (football) show the latest run while the week's games
      are still upcoming. Write-ups attach when they are for the same slate. */
+  /* win % each price needs (need.mjs, the site's one rule); without it the pages show everything else as before */
+  let NEED = null;
+  const needReady = (async () => { try { NEED = await import('./need.mjs?v=20261217'); } catch (e) { NEED = null; } })();
+  function needTag(p, prob, prop, cls) {
+    const n = NEED && NEED.need(p.price, { prob, prop }); if (!n) return '';
+    const t = el('span', cls || 'sel-need', n.label); t.style.cssText = 'display:block;font-weight:900;color:' + (NEED.COLOR[n.state] || '#d6e2ef'); return t;
+  }
+
   async function load(sport) {
     const cfg = SPORTS[sport] || SPORTS.nhl;
-    const [feed, writeups] = await Promise.all([getJSON('./data/sel/' + sport + '/latest.json'), getJSON('./data/sel/' + sport + '/writeups/latest.json'), logosReady]);
+    const [feed, writeups] = await Promise.all([getJSON('./data/sel/' + sport + '/latest.json'), getJSON('./data/sel/' + sport + '/writeups/latest.json'), logosReady, needReady]);
     (feed?.games || []).forEach(g => { const m = LOGO_IDS[sport] = LOGO_IDS[sport] || {};
       if (g.home_team_id) m[g.home] = g.home_team_id; if (g.away_team_id) m[g.away] = g.away_team_id; });
     const now = Date.now(), today = ymd(new Date());
@@ -211,7 +219,7 @@
       const name = el('span', 'pf-name');
       const pl = el('span', 'pf-player', p.player + ' (' + p.team + ') · ' + d.cfg.label), sel = el('span', 'pf-selection', propLabel(p) + ' ' + odds(p.price));
       pl.style.cssText = 'display:block;color:#f4f7fb;font-size:15px;font-weight:850'; sel.style.cssText = 'display:block;color:#ffdb69;font-size:13px;font-weight:800;margin-top:3px';
-      name.append(pl, sel, el('span', 'pf-detail', 'Proj ' + p.projection + ' · Engine ' + pct(p.model_prob) + ' vs market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + (note ? ' · ' + note : '')));
+      name.append(pl, sel, el('span', 'pf-detail', 'Proj ' + p.projection + ' · Engine ' + pct(p.model_prob) + ' vs market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + (note ? ' · ' + note : '')), needTag(p, p.model_prob, true, 'pf-need'));
       a.append(el('span', 'pf-rank', String(i + 1)), name, el('span', 'pf-tier', p.tier));
       box.append(a);
     });
@@ -377,7 +385,7 @@
       sortPlays(d.feed.props).forEach(p => { const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
         const note = noteFor(notes, p);
         r.append(el('strong', '', propLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
-          el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)),
+          el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)), needTag(p, p.model_prob, true),
           el('em', 'sel-tier', p.tier));
         if (p.cautions && p.cautions.length) r.append(el('span', 'sel-muted', 'Cautions: ' + p.cautions.join('; ')));
         if (note) r.append(el('span', 'sel-note', 'Research: ' + note));
@@ -391,7 +399,7 @@
   function playRow(p) {
     const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
     r.append(el('strong', '', playLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
-      el('span', '', p.matchup + ' · engine ' + pct(p.model_prob) + (p.market_prob != null ? ' / market ' + pct(p.market_prob) : '') + (p.ev != null ? ' · EV ' + evs(p.ev) : '') + (p.fair_odds != null ? ' · fair ' + odds(p.fair_odds) : '')),
+      el('span', '', p.matchup + ' · engine ' + pct(p.model_prob) + (p.market_prob != null ? ' / market ' + pct(p.market_prob) : '') + (p.ev != null ? ' · EV ' + evs(p.ev) : '') + (p.fair_odds != null ? ' · fair ' + odds(p.fair_odds) : '')), needTag(p, p.blended_prob, false),
       el('em', 'sel-tier', p.tier));
     if (p.reason) r.append(el('span', 'sel-muted', p.reason));
     return r;
@@ -456,7 +464,7 @@
       sortPlays(f.props).forEach(p => { const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
         const note = noteFor(notes, p);
         r.append(el('strong', '', propLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
-          el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)),
+          el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)), needTag(p, p.model_prob, true),
           el('em', 'sel-tier', p.tier));
         if (p.cautions && p.cautions.length) r.append(el('span', 'sel-muted', 'Cautions: ' + p.cautions.join('; ')));
         if (note) r.append(el('span', 'sel-note', 'Research: ' + note));

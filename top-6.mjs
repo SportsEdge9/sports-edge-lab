@@ -2,7 +2,8 @@
    Read-only. No number is recalculated.
    Hit List: the owner's picks from the research chat, in the owner's order, whatever the engine graded them (my-hit-list.mjs).
    Prop Machine: plus-EV official props, highest engine probability first (same as the homepage Prop Finder top 3). */
-import {load, row as myRow} from './my-hit-list.mjs?v=20261216';
+import {load, row as myRow} from './my-hit-list.mjs?v=20261217';
+import {KIND, need} from './need.mjs?v=20261217';
 
 const LABEL = {sog:'Shots on goal',points:'Points',goals:'Goals',assists:'Assists',saves:'Saves',anytime_td:'Anytime TD',pass_yds:'Pass yards',
   pass_att:'Pass attempts',pass_comp:'Completions',rush_yds:'Rush yards',rush_att:'Rush attempts',rec_yds:'Receiving yards',receptions:'Receptions'};
@@ -44,6 +45,7 @@ function row(p, n, day) {
   const info = node('span', undefined, 'hl-info'), tags = node('span', undefined, 'hl-badges');
   tags.append(badge(p.tier || '—', String(p.tier || '').toLowerCase()));
   tags.append(p.verdict ? badge('RESEARCH ' + p.verdict, /AGAINST/.test(p.verdict) ? 'against' : /SUPPORT/.test(p.verdict) ? 'support' : 'caution') : badge('NO RESEARCH YET'));
+  const want = need(p.price, {prob:p.prob, prop:true}); if (want) tags.append(badge(want.label, KIND[want.state]));
   info.append(node('span', p.player + (p.team ? ' (' + p.team + ')' : ''), 'hl-player'),
     node('span', p.side.toUpperCase() + ' ' + p.line + ' ' + (LABEL[p.market] || p.market) + ' · ' + odds(p.price) + ' ' + ({fanduel:'FanDuel',draftkings:'DraftKings'}[p.book] || p.book || ''), 'hl-selection'),
     node('span', [p.matchup, 'Engine ' + pct(p.prob), 'EV ' + ev(p.ev)].filter(Boolean).join(' · '), 'hl-matchup'), tags);

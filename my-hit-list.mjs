@@ -5,6 +5,7 @@
      HIT LIST: M. Michkov (PHI) Shots on Goal UNDER 2.5 -196: CAUTION. Rank 1. Reason.
      HIT LIST: NYI @ COL Moneyline COL -260: CAUTION. Rank 2. Reason.
    and the older "DD1 — Matvei Michkov U2.5 shots, DraftKings -175. CAUTION. Original Hit List rank 1. ..." notes. */
+import {KIND, need} from './need.mjs?v=20261217';
 const MARKETS = [['sog', 'Shots on goal', 'shots on goal|shots|sog'], ['points', 'Points', 'points?'], ['assists', 'Assists', 'assists?'], ['goals', 'Goals', 'goals?'], ['saves', 'Saves', 'saves?'],
   ['pass_yds', 'Pass yards', 'pass(?:ing)? (?:yds|yards)'], ['pass_att', 'Pass attempts', 'pass(?:ing)? att(?:empts)?'], ['pass_comp', 'Completions', '(?:pass )?completions'], ['pass_td', 'Pass TD', 'pass(?:ing)? tds?'],
   ['rush_yds', 'Rush yards', 'rush(?:ing)? (?:yds|yards)'], ['rush_att', 'Rush attempts', 'rush(?:ing)? att(?:empts)?'], ['rec_yds', 'Receiving yards', 'rec(?:eiving)? (?:yds|yards)'], ['receptions', 'Receptions', 'receptions'], ['anytime_td', 'Anytime TD', 'anytime td']];
@@ -52,14 +53,14 @@ export function lookUp(p, {board, card} = {}) {
     const r = found.length === 1 ? found[0] : null; if (!r) return p;          // two players with one name: show no number rather than a wrong one
     const same = r.side === p.side, flip = v => num(v) ? (same ? v : 1 - v) : null;
     return {...p, team:r.team, id:String(r.player_id || ''), matchup:r.matchup, start:r.start_utc, prob:flip(r.final_prob), second:flip(r.second_opinion?.prob),
-      tier:same ? r.tier : null, at:same ? r.price : null};
+      tier:same ? r.tier : null, at:same ? r.price : null, final:flip(r.final_prob)};
   }
   if (p.kind === 'game') {
     const g = (card?.games || []).find(x => x.away === p.away && x.home === p.home); if (!g) return {...p, matchup:p.away + ' @ ' + p.home};
     const side = p.team === p.home ? 'home' : p.team === p.away ? 'away' : null, pl = g.puckline?.[side];
     const play = (card.plays || []).find(x => x.matchup === g.matchup && x.market === p.market && x.team === p.team && (p.market === 'ml' || Number(x.line) === p.line));
     const prob = p.market === 'ml' ? g.ml_win_prob?.[side] ?? (num(g.home_win_prob) ? (side === 'home' ? g.home_win_prob : 1 - g.home_win_prob) : null) : pl && Number(pl.line) === p.line ? pl.cover_prob : null;
-    return {...p, matchup:g.matchup, start:g.puck_drop_utc || g.kickoff_utc, prob:num(prob) ? prob : null, tier:play?.tier || (num(prob) ? 'PASS' : null), at:play?.price ?? null};
+    return {...p, matchup:g.matchup, start:g.puck_drop_utc || g.kickoff_utc, prob:num(prob) ? prob : null, tier:play?.tier || (num(prob) ? 'PASS' : null), at:play?.price ?? null, final:play?.blended_prob};
   }
   return p;
 }
@@ -84,6 +85,8 @@ export function row(p, n, day, showReason = true) {
   const info = node('span', null, 'hl-info'), tags = node('span', null, 'hl-badges');
   if (p.verdict) tags.append(badge('RESEARCH ' + p.verdict, {SUPPORT:'support', AGAINST:'against', CAUTION:'caution'}[p.verdict]));
   if (p.tier) tags.append(badge('ENGINE ' + p.tier + (num(p.at) && p.at !== p.price ? ' AT ' + odds(p.at) : ''), p.tier.toLowerCase()));
+  const price = num(p.price) ? p.price : p.at, want = need(price, {prob:p.final, prop:p.kind === 'prop'});      // your price first, then the card's
+  if (want) tags.append(badge(want.label, KIND[want.state]));
   info.append(node('span', name, 'hl-player'), node('span', selection(p), 'hl-selection'),
     node('span', [p.matchup, clock(p.start), num(p.prob) ? 'Engine ' + pct(p.prob) : 'No engine number', num(p.second) ? 'New engine ' + pct(p.second) : null].filter(Boolean).join(' · '), 'hl-matchup'), tags);
   r.append(node('span', String(n), 'hl-number'), pic, info); li.append(r);

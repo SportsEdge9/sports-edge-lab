@@ -61,6 +61,9 @@ Created when the owner pastes ChatGPT's WEBSITE COPY into a **"SEL write-up"** G
 ## Retired
 ChatGPT's IMPORT NHL / IMPORT PROPS are no longer needed for the new engines (S1-R and Prop Machine v1.2.1). The older files (`nhl-public-reports.json`, `prop-machine-public.json`) are left as they are for the existing pages until the layout is moved to `data/sel/`.
 
+## Need % (every priced bet)
+`need.mjs` is the one place that sets the win % a price calls for: break-even + 3 points (`CUSHION`), and at least 55% for NHL/NFL props (`MIN_PROP`). Prop Finder, the Hit List, the Top 6, the homepage props and the engine cards all show its result: CLEARS / THIN / SHORT when the feed has the card's final chance, or just the need % when it doesn't (NFL and NCAA games). `cheat-sheet.html` is the bet checklist and calculator. Display only: it never changes an engine number, tier, pick or grade. Use `need()` rather than copying the math.
+
 ## Team logos (ChatGPT may edit)
 Every engine block on the site gets its logos from one function in `sel-engine-feed.js`, which uses:
 1. `team-logos.json` (site root) first. It holds per-sport overrides keyed by the team code exactly as the feed writes it, for example `{"ncaaf": {"NAVY": "./assets/logos/ncaaf/navy.png"}}`. **ChatGPT may edit this file and add image files under `assets/logos/<sport>/`.**
