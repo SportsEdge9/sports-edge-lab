@@ -28,7 +28,7 @@ Updated every 30 minutes from 1:25 to 6:55 pm ET. The engines run at 2:00 pm and
 
 ## 1b. NFL engine results: `data/sel/nfl/latest.json`
 Schema `SEL_SITE_NFL_V1`. It is updated on each NFL run (Tue, Thu, Sat, Sun, Mon) and shown while that week's games are upcoming.
-`games[]` has: `matchup`, `kickoff_utc`, `engine_pick`, `home_win_prob`, `engine_home_spread` and `market_home_spread` (both from the home team's side, e.g. +3.7 = home team getting 3.7), `engine_total`, `market_total`, `qb`, `qb_flags[]`, `wind_mph`, `dome`. Also `plays[]` (WAGER/LEAN), `early[]` (the week's frozen EARLY/SNIPER picks), `totals_audit[]` (not picks) and `props[]` (same fields as NHL, with `kickoff_utc`).
+`games[]` has: `matchup`, `kickoff_utc`, `engine_pick`, `home_win_prob`, `engine_home_spread` and `market_home_spread` (both from the home team's side, e.g. +3.7 = home team getting 3.7), `engine_total`, `market_total`, `qb`, `qb_flags[]`, `wind_mph`, `dome`. Also `plays[]` (WAGER/LEAN), `early[]` (the week's frozen EARLY/SNIPER picks; shown with `gap` and `caution`, never with a cover % or EV), `totals_audit[]` (not picks) and `props[]` (same fields as NHL, with `kickoff_utc`).
 
 ## 1c. NCAA football engine results: `data/sel/ncaaf/latest.json`
 Schema `SEL_SITE_NCAAF_V1` (THE MATRIX). Updated after the 10:31 am and 5:01 pm ET runs, August to January; shown on `sel-sport.html?sport=ncaaf` while the games are upcoming.
