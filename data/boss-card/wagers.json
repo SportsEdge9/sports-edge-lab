@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-17T04:56:07+00:00",
+  "updated_utc": "2026-12-17T05:01:40+00:00",
   "wagers": [
     {
       "id": "ticket-96",
@@ -121,6 +121,52 @@
       "legs": [],
       "recorded_utc": "2026-12-16T21:20:17+00:00",
       "updated_utc": "2026-12-17T04:56:07+00:00"
+    },
+    {
+      "id": "ticket-101",
+      "issue_number": 101,
+      "date": "2026-12-16",
+      "sport": "nhl",
+      "pick": "Parlay 3 Leg",
+      "odds": 154,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "Draftkings",
+      "matchup": "",
+      "actual": "",
+      "notes": "",
+      "bet_type": "parlay",
+      "teams": [],
+      "player": "",
+      "player_image": "",
+      "legs": [
+        {
+          "pick": "Anaheim Ducks ML",
+          "sport": "nhl",
+          "odds": null,
+          "teams": [],
+          "result": "OPEN",
+          "matchup": ""
+        },
+        {
+          "pick": "Colorado Avalanche ML",
+          "sport": "nhl",
+          "odds": null,
+          "teams": [],
+          "result": "OPEN",
+          "matchup": ""
+        },
+        {
+          "pick": "William Karlsson Under .5 assists",
+          "sport": "nhl",
+          "odds": null,
+          "teams": [],
+          "result": "OPEN",
+          "matchup": ""
+        }
+      ],
+      "recorded_utc": "2026-12-17T05:01:40+00:00",
+      "updated_utc": "2026-12-17T05:01:40+00:00"
     },
     {
       "id": "ticket-100",
