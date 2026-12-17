@@ -1,7 +1,7 @@
 name: Prop Finder board checks
 on:
   pull_request:
-    paths: ['prop-board.*', 'prop-finder.html', 'scripts/test_prop_board*', 'scripts/import_sel_daily.py', '.github/workflows/prop-board-check.yml']
+    paths: ['need.mjs', 'cheat-sheet.html', 'prop-board.*', 'prop-finder.html', 'scripts/test_prop_board*', 'scripts/import_sel_daily.py', '.github/workflows/prop-board-check.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,5 +12,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
-      - run: node --test scripts/test_prop_board.mjs
+      - run: node --test scripts/test_prop_board.mjs scripts/test_need.mjs
       - run: python3 -m unittest discover -s scripts -p test_prop_board_import.py -v

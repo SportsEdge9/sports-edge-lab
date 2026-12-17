@@ -3,6 +3,7 @@
    Display only. Numbers are shown exactly as the engine published them; only filtering and ordering happen here.
    A listed prop is not an official pick. Official picks and grading come from the WAGER/LEAN feeds, which this file never reads.
    To add a sport, add its line to SPORTS once sel-daily publishes site/board/<sport>.json. */
+import {need} from './need.mjs?v=20261217';
 export const SPORTS = [['nhl', 'NHL'], ['nfl', 'NFL']];
 export const PAGE_SIZE = 30, LIST_MAX = 50;
 const TIERS = ['WAGER', 'LEAN', 'PASS', 'UNPRICED'];
@@ -78,13 +79,13 @@ function propRow(r, now, rank) {
   line.append(el('span', r.sport + ' · ' + clock(r.start_utc), 'pb-when'));
   txt.append(title, el('div', selection(r), 'pb-sel'), line); who.append(portrait(r), txt);
   const other = Object.entries(r.other_prices || {}).map(([b, o]) => (SHORT[b] || b) + ' ' + odds(o)).join(', ');
-  const s = r.second_opinion;
+  const s = r.second_opinion, n = r.tier === 'UNPRICED' ? null : need(r.price, {prob:r.final_prob, prop:true});
   li.append(who,
     cell('Projection', num(r.projection) ? String(r.projection) : '—'),
     cell('Probability', pct(r.final_prob), 'pb-prob', r.prob_basis === 'engine only' ? 'engine only' : ''),
     cell('EV', ev(r.ev), num(r.ev) ? (r.ev > 0 ? 'pb-up' : 'pb-down') : ''),
     cell('Odds', r.tier === 'UNPRICED' ? 'No price' : odds(r.price), '', r.tier === 'UNPRICED' ? '' : book(r.book) + (other ? ' (' + other + ')' : '')),
-    cell('Implied', pct(r.implied_prob)), cell('Fair odds', odds(r.fair_odds)),
+    cell('Need', n ? n.needText : '—', n?.state ? 'pb-need-' + n.state : '', n?.state ? n.state.toUpperCase() : ''), cell('Fair odds', odds(r.fair_odds)),
     cell('Min LEAN', odds(r.min_lean)), cell('Min WAGER', odds(r.min_wager)),
     cell('New engine', s ? pct(s.prob) : '—', s ? 'pb-op-' + s.verdict.toLowerCase() : '', s ? s.verdict.toLowerCase() : 'no number'));
   const notes = (r.cautions || []).filter(c => !/goalie not confirmed/.test(c));
@@ -92,7 +93,7 @@ function propRow(r, now, rank) {
   return li;
 }
 
-const HEAD = ['Player / prop', 'Projection', 'Probability', 'EV', 'Odds', 'Implied', 'Fair odds', 'Min LEAN', 'Min WAGER', 'New engine'];
+const HEAD = ['Player / prop', 'Projection', 'Probability', 'EV', 'Odds', 'Need', 'Fair odds', 'Min LEAN', 'Min WAGER', 'New engine'];
 function header() { const h = el('div', undefined, 'pb-row pb-head'); h.setAttribute('role', 'row'); HEAD.forEach(t => { const c = el('div', t); c.setAttribute('role', 'columnheader'); h.append(c); }); return h; }
 
 function choose(select, first, entries) {

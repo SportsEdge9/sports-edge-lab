@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'; import {readFileSync} from 'node:fs';
 import {lookUp, picks, selection, title} from '../my-hit-list.mjs';
 const url = s => 'data:text/javascript;base64,' + Buffer.from(s).toString('base64'), at = f => readFileSync(new URL('../' + f, import.meta.url), 'utf8');
-const {topMachine, verdictFor} = await import(url(at('top-6.mjs').replace(/'\.\/my-hit-list\.mjs[^']*'/, JSON.stringify(url(at('my-hit-list.mjs'))))));
+const inline = (s, f) => s.replace(new RegExp("'\\./" + f + "[^']*'"), () => JSON.stringify(url(f === 'need.mjs' ? at(f) : inline(at(f), 'need.mjs'))));
+const {topMachine, verdictFor} = await import(url(inline(inline(at('top-6.mjs'), 'my-hit-list.mjs'), 'need.mjs')));
 const D = '2026-12-15', P = (id, prob, ev) => ({player_id:id, player:'A. P' + id, team:'BUF', market:'points', side:'over', line:0.5, price:100, book:'fanduel', model_prob:prob, ev, tier:'LEAN'});
 const feed = props => [{sport:'nhl', feed:{date:D, props, games:[]}, notes:[]}];
 assert.equal(topMachine(feed([P('1', .9, -.01), P('2', .6, .02), P('3', .7, .01), P('4', .5, .3), P('5', .4, .4)]), D).map(p => p.id).join(), '3,2,4');   // plus EV only, highest probability first
