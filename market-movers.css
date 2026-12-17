@@ -71,4 +71,5 @@
 #sel-top5 .mm-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
 #sel-top5 .mm-tab{text-decoration:none;text-align:center}
 #sel-top5 .mm-empty{padding:20px 12px;border:1.5px solid #2a86b8;border-radius:10px;background:#04111d;text-align:center;color:#d5e5ef;font:600 14px/1.4 Arial,sans-serif}
+@container (min-width:346px) and (max-width:639.98px){#sel-top5 .mm-row{grid-template-columns:24px 80px minmax(0,1fr) auto 12px}#sel-top5 .mm-logos img{width:34px;height:34px}}
 @container (min-width:640px){#sel-top5 .mm-line b{display:inline;font-size:1em}#sel-top5 .mm-arrow{display:inline}}
