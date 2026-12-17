@@ -49867,7 +49867,7 @@
    "away": "DAL",
    "home": "EDM",
    "kickoff": "2026-12-18T01:00:00Z",
-   "as_of": "2026-12-17T14:33:49+00:00",
+   "as_of": "2026-12-17T22:42:06+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -49906,7 +49906,7 @@
      },
      "fairMoneyline": "EDM -106",
      "frozen": {
-      "asOf": "2026-12-17T14:33:49+00:00",
+      "asOf": "2026-12-17T22:42:06+00:00",
       "awayWinProbability": 0.4846,
       "winner": "EDM",
       "projectedTotal": 6.21,
@@ -49936,25 +49936,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "DAL ML -110 (fanduel) / EDM ML -110 (fanduel)",
-     "puckLine": "DAL +1.5 -300 (fanduel) / EDM -1.5 +235 (fanduel)",
-     "total": "Over 5.5 -110 (fanduel) / Under 5.5 -110 (fanduel)",
+     "moneyline": "DAL ML -104 (fanduel) / EDM ML -115 (fanduel)",
+     "puckLine": "DAL +1.5 -280 (fanduel) / EDM -1.5 +220 (fanduel)",
+     "total": "Over 5.5 -122 (fanduel) / Under 5.5 +100 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -122 → -110",
-       "fanduel: -110 → -110"
+       "draftkings: -122 → -118",
+       "fanduel: -110 → -115"
       ],
       "home_pl": [
-       "draftkings: +190 → +235 (-1.5)",
-       "fanduel: +225 → +235 (-1.5)"
+       "draftkings: +190 → +215 (-1.5)",
+       "fanduel: +225 → +220 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +102 → -110",
-       "fanduel: -110 → -110"
+       "draftkings: +102 → -102",
+       "fanduel: -110 → -104"
       ],
       "away_pl": [
-       "draftkings: -230 → -290 (1.5)",
-       "fanduel: -290 → -300 (1.5)"
+       "draftkings: -230 → -265 (1.5)",
+       "fanduel: -290 → -280 (1.5)"
       ]
      }
     },
@@ -49988,7 +49988,7 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: L. Draisaitl (EDM) UNDER 1.5 Points -150 · EV +5.5%"
+      "LEAN: L. Draisaitl (EDM) UNDER 1.5 Points -155 · EV +5.2%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -49999,13 +49999,13 @@
        "team": "EDM",
        "market": "Points",
        "selection": "UNDER 1.5",
-       "price": "-150 (draftkings)",
-       "projection": 0.96,
-       "engineProbability": "63.3%",
-       "marketProbability": "56.4%",
-       "ev": "+5.5%",
+       "price": "-155 (draftkings)",
+       "projection": 0.99,
+       "engineProbability": "63.9%",
+       "marketProbability": "57.4%",
+       "ev": "+5.2%",
        "tier": "LEAN",
-       "cautions": "engine 76% vs market 56%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 76% vs market 57%: check news/role; opposing goalie not confirmed",
        "research": "L. Draisaitl (EDM) Points UNDER 1.5 -150 draftkings | proj 0.96 | engine 63% / mkt 56% | EV +5.5%: AGAINST. DeSmith replacing Oettinger invalidates the original goalie assumption. Second-opinion standalone probability 60%, Prop Machine comparison 76%, market 56% and blended probability 57%. Required probability 60%. Significant offensive and power-play responsibilities create additional risk. Exact last-ten hit rate not found."
       }
      ]
@@ -50024,7 +50024,7 @@
    "away": "CAR",
    "home": "UTA",
    "kickoff": "2026-12-18T02:00:00Z",
-   "as_of": "2026-12-17T14:33:49+00:00",
+   "as_of": "2026-12-17T22:42:06+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -50063,7 +50063,7 @@
      },
      "fairMoneyline": "CAR -179",
      "frozen": {
-      "asOf": "2026-12-17T14:33:49+00:00",
+      "asOf": "2026-12-17T22:42:06+00:00",
       "awayWinProbability": 0.6411,
       "winner": "CAR",
       "projectedTotal": 6.41,
@@ -50093,25 +50093,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "CAR ML -200 (fanduel) / UTA ML +164 (fanduel)",
-     "puckLine": "CAR -1.5 +122 (fanduel) / UTA +1.5 -150 (fanduel)",
-     "total": "Over 6.5 -110 (fanduel) / Under 6.5 -110 (fanduel)",
+     "moneyline": "CAR ML -188 (fanduel) / UTA ML +155 (fanduel)",
+     "puckLine": "CAR -1.5 +130 (fanduel) / UTA +1.5 -160 (fanduel)",
+     "total": "Over 6.5 -108 (fanduel) / Under 6.5 -112 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: +164 → +164",
-       "fanduel: +160 → +164"
+       "draftkings: +164 → +160",
+       "fanduel: +160 → +155"
       ],
       "home_pl": [
-       "draftkings: -142 → -148 (1.5)",
-       "fanduel: -158 → -150 (1.5)"
+       "draftkings: -142 → -155 (1.5)",
+       "fanduel: -158 → -160 (1.5)"
       ],
       "away_ml": [
-       "draftkings: -198 → -198",
-       "fanduel: -194 → -200"
+       "draftkings: -198 → -192",
+       "fanduel: -194 → -188"
       ],
       "away_pl": [
-       "draftkings: +120 → +124 (-1.5)",
-       "fanduel: +128 → +122 (-1.5)"
+       "draftkings: +120 → +130 (-1.5)",
+       "fanduel: +128 → +130 (-1.5)"
       ]
      }
     },
@@ -50145,7 +50145,7 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: D. Guenther (UTA) UNDER 2.5 Shots on goal -132 · EV +5.1%"
+      "LEAN: D. Guenther (UTA) UNDER 2.5 Shots on goal -140 · EV +2.5%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -50156,11 +50156,11 @@
        "team": "UTA",
        "market": "Shots on goal",
        "selection": "UNDER 2.5",
-       "price": "-132 (fanduel)",
+       "price": "-140 (fanduel)",
        "projection": 2.0,
        "engineProbability": "59.8%",
-       "marketProbability": "55.6%",
-       "ev": "+5.1%",
+       "marketProbability": "55.4%",
+       "ev": "+2.5%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
        "research": "D. Guenther (UTA) Shots on Goal UNDER 2.5 -132 fanduel | proj 2 | engine 60% / mkt 56% | EV +5.1%: CAUTION. Carolina reportedly allows 22.4 shots per game. New Shots Engine DISAGREES, with probability 53%, Prop Machine comparison 68%, market 56% and expected shots 2.6. Exact last-ten hit rate not found."
@@ -50181,7 +50181,7 @@
    "away": "SEA",
    "home": "CBJ",
    "kickoff": "2026-12-18T00:00:00Z",
-   "as_of": "2026-12-17T14:33:49+00:00",
+   "as_of": "2026-12-17T22:42:06+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -50220,7 +50220,7 @@
      },
      "fairMoneyline": "CBJ -133",
      "frozen": {
-      "asOf": "2026-12-17T14:33:49+00:00",
+      "asOf": "2026-12-17T22:42:06+00:00",
       "awayWinProbability": 0.4289,
       "winner": "CBJ",
       "projectedTotal": 6.75,
@@ -50250,25 +50250,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "SEA ML +142 (fanduel) / CBJ ML -172 (fanduel)",
-     "puckLine": "SEA +1.5 -176 (fanduel) / CBJ -1.5 +142 (fanduel)",
-     "total": "Over 6.5 -102 (fanduel) / Under 6.5 -120 (fanduel)",
+     "moneyline": "SEA ML +160 (fanduel) / CBJ ML -194 (fanduel)",
+     "puckLine": "SEA +1.5 -168 (fanduel) / CBJ -1.5 +134 (fanduel)",
+     "total": "Over 6.5 -105 (fanduel) / Under 6.5 -115 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -170 → -180",
-       "fanduel: -172 → -172"
+       "draftkings: -170 → -192",
+       "fanduel: -172 → -194"
       ],
       "home_pl": [
-       "draftkings: +145 → +142 (-1.5)",
-       "fanduel: +142 → +142 (-1.5)"
+       "draftkings: +145 → +130 (-1.5)",
+       "fanduel: +142 → +134 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +142 → +150",
-       "fanduel: +142 → +142"
+       "draftkings: +142 → +160",
+       "fanduel: +142 → +160"
       ],
       "away_pl": [
-       "draftkings: -175 → -170 (1.5)",
-       "fanduel: -176 → -176 (1.5)"
+       "draftkings: -175 → -155 (1.5)",
+       "fanduel: -176 → -168 (1.5)"
       ]
      }
     },
@@ -50299,30 +50299,6 @@
      "recommendation": "CAUTION - Columbus has a favorable offensive matchup, but goalie and personnel changes weaken confidence in the original projection.",
      "verdict": "CAUTION",
      "matchup": "Columbus has a favorable offensive matchup against Seattle. Werenski and Coyle provide significant offensive involvement, while both teams have reported power-play changes. Talbot replacing Greaves invalidates the original Columbus goaltending assumption. The engine favors Columbus without qualifying an official game selection."
-    },
-    "ice": {
-     "topProps": [
-      "LEAN: Z. Werenski (CBJ) UNDER 1.5 Points -220 · EV +2.5%"
-     ],
-     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
-     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
-     "players": [
-      {
-       "playerName": "Z. Werenski",
-       "playerId": "8478460",
-       "team": "CBJ",
-       "market": "Points",
-       "selection": "UNDER 1.5",
-       "price": "-220 (draftkings)",
-       "projection": 0.83,
-       "engineProbability": "70.5%",
-       "marketProbability": "65.7%",
-       "ev": "+2.5%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": "Z. Werenski (CBJ) Points UNDER 1.5 -220 draftkings | proj 0.83 | engine 70% / mkt 66% | EV +2.5%: CAUTION. Favorable Seattle matchup, substantial ice time and PP1 deployment create multi-point risk. Required probability 68.75%. New Points and Assists Engine NEUTRAL, with standalone probability 66%, Prop Machine comparison 79%, market 66% and blended probability 66%. Exact last-ten hit rate not found."
-      }
-     ]
     }
    },
    "report": "SEA at CBJ — S1-R pick CBJ · Strong Favourite ★★ · win SEA 42.9% / CBJ 57.1% · projected total 6.75.\n\nResearch (CAUTION):\nENGINE: CBJ | Strong Favourite ** | Total 6.75 | ML SEA 43% / CBJ 57%. No official game selection.\nFIVE-ON-FIVE: Seattle presents a favorable shot-generation matchup for Columbus. Werenski's substantial offensive involvement provides additional production from the blue line.\nSPECIAL TEAMS: Del Bel Belluz moved onto projected Columbus PP1 while Fantilli dropped off. Gaudreau and Firkus moved onto projected Seattle PP1 while Stephenson and Eberle dropped off. Dunn's PP1/PP2 assignment remains disputed.\nGOALTENDING: P. Grubauer UNCONFIRMED. C. Talbot reported CONFIRMED. Talbot replaces Greaves, making the original engine goalie input stale.\nPERSONNEL: Coyle maintains a substantial offensive role and approximately 20 minutes of ice time. Final power-play combinations require confirmation. Jenner reportedly unavailable with an upper-body injury.\nRECENT FORM: Coyle reportedly averages 0.82 points per game at home compared with 0.53 away. Werenski reportedly averages 3.24 shots per game this season.\nREST AND TRAVEL: Not independently verified.\nTACTICAL BATTLE: Columbus can exploit Seattle's defensive environment through sustained offensive pressure and production from its defensemen. Seattle's revised power-play deployment creates additional uncertainty in the projected scoring environment.\nPLAYERS TO WATCH: Werenski, Coyle, Dunn, Del Bel Belluz, Fantilli and Kent Johnson.\nRISKS: Stale Columbus goalie input, unconfirmed Seattle starter and multiple projected power-play changes.\nVERDICT: CAUTION - Columbus has a favorable offensive matchup, but goalie and personnel changes weaken confidence in the original projection.\nColumbus has a favorable offensive matchup against Seattle. Werenski and Coyle provide significant offensive involvement, while both teams have reported power-play changes. Talbot replacing Greaves invalidates the original Columbus goaltending assumption. The engine favors Columbus without qualifying an official game selection."
@@ -50338,7 +50314,7 @@
    "away": "TOR",
    "home": "NJD",
    "kickoff": "2026-12-18T00:30:00Z",
-   "as_of": "2026-12-17T14:33:49+00:00",
+   "as_of": "2026-12-17T22:42:06+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -50377,7 +50353,7 @@
      },
      "fairMoneyline": "NJD -152",
      "frozen": {
-      "asOf": "2026-12-17T14:33:49+00:00",
+      "asOf": "2026-12-17T22:42:06+00:00",
       "awayWinProbability": 0.397,
       "winner": "NJD",
       "projectedTotal": 6.56,
@@ -50407,25 +50383,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "TOR ML +184 (fanduel) / NJD ML -225 (fanduel)",
-     "puckLine": "TOR +1.5 -134 (fanduel) / NJD -1.5 +110 (fanduel)",
-     "total": "Over 6.5 +100 (fanduel) / Under 6.5 -122 (fanduel)",
+     "moneyline": "TOR ML +172 (fanduel) / NJD ML -210 (fanduel)",
+     "puckLine": "TOR +1.5 -144 (fanduel) / NJD -1.5 +118 (fanduel)",
+     "total": "Over 6.5 +106 (fanduel) / Under 6.5 -130 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -230 → -230",
-       "fanduel: -235 → -225"
+       "draftkings: -230 → -205",
+       "fanduel: -235 → -210"
       ],
       "home_pl": [
-       "draftkings: -102 → +110 (-1.5)",
-       "fanduel: +110 → +110 (-1.5)"
+       "draftkings: -102 → +120 (-1.5)",
+       "fanduel: +110 → +118 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +190 → +190",
-       "fanduel: +190 → +184"
+       "draftkings: +190 → +170",
+       "fanduel: +190 → +172"
       ],
       "away_pl": [
-       "draftkings: -118 → -130 (1.5)",
-       "fanduel: -134 → -134 (1.5)"
+       "draftkings: -118 → -142 (1.5)",
+       "fanduel: -134 → -144 (1.5)"
       ]
      }
     },
@@ -50471,7 +50447,7 @@
    "away": "STL",
    "home": "BOS",
    "kickoff": "2026-12-18T00:00:00Z",
-   "as_of": "2026-12-17T14:33:49+00:00",
+   "as_of": "2026-12-17T22:42:06+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -50510,7 +50486,7 @@
      },
      "fairMoneyline": "BOS -117",
      "frozen": {
-      "asOf": "2026-12-17T14:33:49+00:00",
+      "asOf": "2026-12-17T22:42:06+00:00",
       "awayWinProbability": 0.4612,
       "winner": "BOS",
       "projectedTotal": 6.71,
@@ -50540,25 +50516,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "STL ML +108 (fanduel) / BOS ML -130 (fanduel)",
-     "puckLine": "STL +1.5 -235 (fanduel) / BOS -1.5 +186 (fanduel)",
-     "total": "Over 6.5 -102 (fanduel) / Under 6.5 -120 (fanduel)",
+     "moneyline": "STL ML +130 (fanduel) / BOS ML -156 (fanduel)",
+     "puckLine": "STL +1.5 -194 (fanduel) / BOS -1.5 +156 (fanduel)",
+     "total": "Over 6.5 -110 (fanduel) / Under 6.5 -110 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -135 → -130",
-       "fanduel: -130 → -130"
+       "draftkings: -135 → -155",
+       "fanduel: -130 → -156"
       ],
       "home_pl": [
-       "draftkings: +180 → +185 (-1.5)",
-       "fanduel: +184 → +186 (-1.5)"
+       "draftkings: +180 → +164 (-1.5)",
+       "fanduel: +184 → +156 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +114 → +110",
-       "fanduel: +108 → +108"
+       "draftkings: +114 → +130",
+       "fanduel: +108 → +130"
       ],
       "away_pl": [
-       "draftkings: -218 → -225 (1.5)",
-       "fanduel: -230 → -235 (1.5)"
+       "draftkings: -218 → -198 (1.5)",
+       "fanduel: -230 → -194 (1.5)"
       ]
      }
     },
@@ -50592,7 +50568,8 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: F. Minten (BOS) OVER 1.5 Shots on goal -114 · EV +4.2%"
+      "LEAN: F. Minten (BOS) OVER 1.5 Shots on goal -115 · EV +3.9%",
+      "LEAN: M. Geekie (BOS) OVER 0.5 Points -142 · EV +2.8%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -50603,14 +50580,29 @@
        "team": "BOS",
        "market": "Shots on goal",
        "selection": "OVER 1.5",
-       "price": "-114 (fanduel)",
+       "price": "-115 (fanduel)",
        "projection": 2.0,
-       "engineProbability": "55.5%",
+       "engineProbability": "55.6%",
        "marketProbability": "53.9%",
-       "ev": "+4.2%",
+       "ev": "+3.9%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
        "research": "F. Minten (BOS) Shots on Goal OVER 1.5 -114 fanduel | proj 2 | engine 55% / mkt 54% | EV +4.2%: CAUTION. Upgraded from AGAINST following projected second-line deployment. New Shots Engine DISAGREES, with probability 51%, Prop Machine comparison 59%, market 54% and expected shots 1.8. Pastrnak's projected return changes Boston's offensive distribution. Exact last-ten hit rate not found."
+      },
+      {
+       "playerName": "M. Geekie",
+       "playerId": "8479987",
+       "team": "BOS",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "-142 (fanduel)",
+       "projection": 0.87,
+       "engineProbability": "60.3%",
+       "marketProbability": "58.3%",
+       "ev": "+2.8%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
       }
      ]
     }
@@ -50628,7 +50620,7 @@
    "away": "DET",
    "home": "WSH",
    "kickoff": "2026-12-18T00:00:00Z",
-   "as_of": "2026-12-17T14:33:49+00:00",
+   "as_of": "2026-12-17T22:42:06+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -50667,7 +50659,7 @@
      },
      "fairMoneyline": "WSH -176",
      "frozen": {
-      "asOf": "2026-12-17T14:33:49+00:00",
+      "asOf": "2026-12-17T22:42:06+00:00",
       "awayWinProbability": 0.3627,
       "winner": "WSH",
       "projectedTotal": 6.53,
@@ -50697,25 +50689,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "DET ML +160 (fanduel) / WSH ML -194 (fanduel)",
-     "puckLine": "DET +1.5 -162 (fanduel) / WSH -1.5 +132 (fanduel)",
-     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
+     "moneyline": "DET ML +142 (fanduel) / WSH ML -172 (fanduel)",
+     "puckLine": "DET +1.5 -172 (fanduel) / WSH -1.5 +140 (fanduel)",
+     "total": "Over 6.5 +110 (fanduel) / Under 6.5 -134 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -218 → -198",
-       "fanduel: -182 → -194"
+       "draftkings: -218 → -175",
+       "fanduel: -182 → -172"
       ],
       "home_pl": [
-       "draftkings: +110 → +136 (-1.5)",
-       "fanduel: +138 → +132 (-1.5)"
+       "draftkings: +110 → +140 (-1.5)",
+       "fanduel: +138 → +140 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +180 → +164",
-       "fanduel: +150 → +160"
+       "draftkings: +180 → +145",
+       "fanduel: +150 → +142"
       ],
       "away_pl": [
-       "draftkings: -130 → -162 (1.5)",
-       "fanduel: -170 → -162 (1.5)"
+       "draftkings: -130 → -166 (1.5)",
+       "fanduel: -170 → -172 (1.5)"
       ]
      }
     },
@@ -50761,7 +50753,7 @@
    "away": "CGY",
    "home": "TBL",
    "kickoff": "2026-12-18T00:00:00Z",
-   "as_of": "2026-12-17T14:33:49+00:00",
+   "as_of": "2026-12-17T22:42:06+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -50800,7 +50792,7 @@
      },
      "fairMoneyline": "TBL -176",
      "frozen": {
-      "asOf": "2026-12-17T14:33:49+00:00",
+      "asOf": "2026-12-17T22:42:06+00:00",
       "awayWinProbability": 0.3629,
       "winner": "TBL",
       "projectedTotal": 6.63,
@@ -50831,24 +50823,24 @@
     "market": {
      "markets": [],
      "moneyline": "CGY ML +198 (fanduel) / TBL ML -245 (fanduel)",
-     "puckLine": "CGY +1.5 -132 (fanduel) / TBL -1.5 +108 (fanduel)",
-     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
+     "puckLine": "CGY +1.5 -124 (fanduel) / TBL -1.5 +102 (fanduel)",
+     "total": "Over 6.5 -110 (fanduel) / Under 6.5 -110 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "fanduel: -230 → -245",
        "draftkings: -225 → -238"
       ],
       "home_pl": [
-       "fanduel: +114 → +108 (-1.5)",
-       "draftkings: +114 → +110 (-1.5)"
+       "fanduel: +114 → +102 (-1.5)",
+       "draftkings: +114 → +105 (-1.5)"
       ],
       "away_ml": [
        "fanduel: +188 → +198",
        "draftkings: +185 → +195"
       ],
       "away_pl": [
-       "fanduel: -140 → -132 (1.5)",
-       "draftkings: -135 → -130 (1.5)"
+       "fanduel: -140 → -124 (1.5)",
+       "draftkings: -135 → -125 (1.5)"
       ]
      }
     },
@@ -50882,25 +50874,25 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: V. Hedman (TBL) UNDER 0.5 Points -165 · EV +3.2%"
+      "LEAN: M. Frost (CGY) UNDER 0.5 Points -125 · EV +2.7%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
      "players": [
       {
-       "playerName": "V. Hedman",
-       "playerId": "8475167",
-       "team": "TBL",
+       "playerName": "M. Frost",
+       "playerId": "8480028",
+       "team": "CGY",
        "market": "Points",
        "selection": "UNDER 0.5",
-       "price": "-165 (draftkings)",
-       "projection": 0.28,
-       "engineProbability": "64.2%",
-       "marketProbability": "59.2%",
-       "ev": "+3.2%",
+       "price": "-125 (draftkings)",
+       "projection": 0.42,
+       "engineProbability": "57.0%",
+       "marketProbability": "52.2%",
+       "ev": "+2.7%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": "V. Hedman (TBL) Points UNDER 0.5 -165 draftkings | proj 0.28 | engine 64% / mkt 59% | EV +3.2%: SUPPORT. Reduced offensive responsibilities and projected PP2 deployment support the under. Required probability 62.26%. New Points and Assists Engine AGREES, with standalone probability 72%, Prop Machine comparison 74%, market 59%, blended probability 62%, expected points 0.33, expected TOI 14.7 minutes and expected PP time 1.0 minute. Displayed blended probability does not establish price qualification. Exact last-ten hit rate not found."
+       "research": null
       }
      ]
     }
@@ -50918,7 +50910,7 @@
    "away": "LAK",
    "home": "PIT",
    "kickoff": "2026-12-18T00:00:00Z",
-   "as_of": "2026-12-17T14:33:49+00:00",
+   "as_of": "2026-12-17T22:42:06+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -50957,7 +50949,7 @@
      },
      "fairMoneyline": "PIT -107",
      "frozen": {
-      "asOf": "2026-12-17T14:33:49+00:00",
+      "asOf": "2026-12-17T22:42:06+00:00",
       "awayWinProbability": 0.4825,
       "winner": "PIT",
       "projectedTotal": 6.44,
@@ -50987,13 +50979,13 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "LAK ML +102 (fanduel) / PIT ML -122 (fanduel)",
+     "moneyline": "LAK ML -102 (fanduel) / PIT ML -118 (fanduel)",
      "puckLine": "LAK +1.5 -250 (fanduel) / PIT -1.5 +198 (fanduel)",
      "total": "Over 6.5 +100 (fanduel) / Under 6.5 -122 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -115 → -122",
-       "fanduel: -118 → -122"
+       "fanduel: -118 → -118"
       ],
       "home_pl": [
        "draftkings: +200 → +200 (-1.5)",
@@ -51001,7 +50993,7 @@
       ],
       "away_ml": [
        "draftkings: -105 → +102",
-       "fanduel: -102 → +102"
+       "fanduel: -102 → -102"
       ],
       "away_pl": [
        "draftkings: -245 → -245 (1.5)",
