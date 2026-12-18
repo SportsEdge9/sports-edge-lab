@@ -1,7 +1,7 @@
 {
  "schema": "SEL_SITE_NCAAB_V1",
  "date": "2026-12-18",
- "generated_utc": "2026-12-18T12:38:40+00:00",
+ "generated_utc": "2026-12-18T14:04:02+00:00",
  "engines": {
   "games": "SEL NCAAB v0.5",
   "props": null
@@ -49,7 +49,150 @@
    "stars": 0,
    "low_data": true,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 41.5,
+   "fair_home_ml": -153267,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "6-6",
+   "away_conf_record": null,
+   "home_conf_record": "2-0",
+   "away_color": null,
+   "home_color": "E51935",
+   "venue": "Zidian Family Arena at Beeghly Center, Youngstown OH",
+   "book": null,
+   "away_school": "Penn State Shenango",
+   "home_school": "Youngstown State",
+   "away_mascot": "Nittany Lions",
+   "home_mascot": "Penguins",
+   "center": {
+    "proj_poss": 76.2,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 99.5,
+      "adj_def": 108.1,
+      "net": -8.7,
+      "rank_off": 265,
+      "rank_def": 222,
+      "rank_net": 247,
+      "games": 12,
+      "adj_tempo": 72.5,
+      "rank_tempo": 101
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.2879,
+       "tov": 0.1902,
+       "orb": 0.1042,
+       "ftr": 0.2273,
+       "three_rate": 0.3182
+      },
+      "def": {
+       "efg": 0.5342,
+       "tov": 0.1814,
+       "orb": 0.3548,
+       "ftr": 0.1644,
+       "three_rate": 0.3836
+      },
+      "games": 1,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5022,
+       "tov": 0.1909,
+       "orb": 0.2742,
+       "ftr": 0.4506,
+       "three_rate": 0.4491
+      },
+      "def": {
+       "efg": 0.4986,
+       "tov": 0.1678,
+       "orb": 0.3254,
+       "ftr": 0.4076,
+       "three_rate": 0.3484
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 255,
+       "tov": 287,
+       "orb": 324,
+       "ftr": 31
+      },
+      "def_rank": {
+       "efg": 197,
+       "tov": 258,
+       "orb": 259,
+       "ftr": 317
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-1",
+      "last5_margin": -39.0,
+      "last5_results": [
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-1",
+      "neutral": "0-0",
+      "season": "0-1",
+      "avg_margin": -39.0,
+      "games": 1
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": 2.6,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "3-1",
+      "away": "3-5",
+      "neutral": "0-0",
+      "season": "6-6",
+      "avg_margin": -4.8,
+      "games": 12
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Free throws",
+      "text": "YSU free-throw rate 45.1% on offense vs PSSH allowing 16.4%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "PSSH offensive rebound rate 10.4% on offense vs YSU allowing 32.5%."
+     },
+     {
+      "key": "Shooting",
+      "text": "PSSH eFG% 28.8% on offense vs YSU allowing 49.9%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401928401",
@@ -92,7 +235,153 @@
    "stars": 0,
    "low_data": true,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 20.3,
+   "fair_home_ml": -1632,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "1-12",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": null,
+   "home_color": "e0aa0f",
+   "venue": "H.O. Clemmons Arena, Pine Bluff AR",
+   "book": null,
+   "away_school": "Champion Christian",
+   "home_school": "Arkansas-Pine Bluff",
+   "away_mascot": "Tigers",
+   "home_mascot": "Golden Lions",
+   "center": {
+    "proj_poss": 77.6,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 85.5,
+      "adj_def": 122.4,
+      "net": -36.9,
+      "rank_off": 363,
+      "rank_def": 365,
+      "rank_net": 365,
+      "games": 13,
+      "adj_tempo": 75.2,
+      "rank_tempo": 58
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4172,
+       "tov": 0.2328,
+       "orb": 0.2381,
+       "ftr": 0.1306,
+       "three_rate": 0.5605
+      },
+      "def": {
+       "efg": 0.6485,
+       "tov": 0.1679,
+       "orb": 0.4684,
+       "ftr": 0.2559,
+       "three_rate": 0.4912
+      },
+      "games": 5,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4245,
+       "tov": 0.2801,
+       "orb": 0.3231,
+       "ftr": 0.3585,
+       "three_rate": 0.3599
+      },
+      "def": {
+       "efg": 0.5966,
+       "tov": 0.1546,
+       "orb": 0.4322,
+       "ftr": 0.4505,
+       "three_rate": 0.3744
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 362,
+       "tov": 365,
+       "orb": 211,
+       "ftr": 164
+      },
+      "def_rank": {
+       "efg": 362,
+       "tov": 319,
+       "orb": 364,
+       "ftr": 342
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-4",
+      "last5_margin": -36.8,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-4",
+      "neutral": "0-0",
+      "season": "0-4",
+      "avg_margin": -36.8,
+      "games": 4
+     },
+     "home": {
+      "last5": "1-4",
+      "last5_margin": -24.4,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "L",
+       "W"
+      ],
+      "home": "1-0",
+      "away": "0-12",
+      "neutral": "0-0",
+      "season": "1-12",
+      "avg_margin": -37.3,
+      "games": 13
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Free throws",
+      "text": "CHCC free-throw rate 13.1% on offense vs UAPB allowing 45.1%."
+     },
+     {
+      "key": "Shooting",
+      "text": "UAPB eFG% 42.4% on offense vs CHCC allowing 64.8%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "CHCC offensive rebound rate 23.8% on offense vs UAPB allowing 43.2%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401925825",
@@ -135,7 +424,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 0.1,
+   "fair_home_ml": -101,
+   "ats_value": -0.041,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "10-2",
+   "home_record": "9-3",
+   "away_conf_record": "0-0",
+   "home_conf_record": "2-0",
+   "away_color": "005035",
+   "home_color": "001e62",
+   "venue": "Credit Union 1 Arena, Chicago IL",
+   "book": "DraftKings",
+   "away_school": "Charlotte",
+   "home_school": "UIC",
+   "away_mascot": "49ers",
+   "home_mascot": "Flames",
+   "center": {
+    "proj_poss": 65.8,
+    "tape": {
+     "away": {
+      "adj_off": 111.5,
+      "adj_def": 104.5,
+      "net": 7.1,
+      "rank_off": 97,
+      "rank_def": 154,
+      "rank_net": 107,
+      "games": 12,
+      "adj_tempo": 65.4,
+      "rank_tempo": 289
+     },
+     "home": {
+      "adj_off": 105.3,
+      "adj_def": 102.1,
+      "net": 3.1,
+      "rank_off": 171,
+      "rank_def": 108,
+      "rank_net": 129,
+      "games": 12,
+      "adj_tempo": 66.2,
+      "rank_tempo": 273
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5697,
+       "tov": 0.1844,
+       "orb": 0.362,
+       "ftr": 0.3739,
+       "three_rate": 0.4228
+      },
+      "def": {
+       "efg": 0.4742,
+       "tov": 0.1552,
+       "orb": 0.2598,
+       "ftr": 0.3004,
+       "three_rate": 0.3934
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 43,
+       "tov": 256,
+       "orb": 90,
+       "ftr": 131
+      },
+      "def_rank": {
+       "efg": 101,
+       "tov": 316,
+       "orb": 39,
+       "ftr": 88
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.554,
+       "tov": 0.1694,
+       "orb": 0.3681,
+       "ftr": 0.3551,
+       "three_rate": 0.3523
+      },
+      "def": {
+       "efg": 0.4687,
+       "tov": 0.2593,
+       "orb": 0.3776,
+       "ftr": 0.2595,
+       "three_rate": 0.4577
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 78,
+       "tov": 153,
+       "orb": 73,
+       "ftr": 171
+      },
+      "def_rank": {
+       "efg": 78,
+       "tov": 6,
+       "orb": 350,
+       "ftr": 29
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "5-0",
+      "last5_margin": 18.4,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "6-1",
+      "away": "2-0",
+      "neutral": "2-1",
+      "season": "10-2",
+      "avg_margin": 10.9,
+      "games": 12
+     },
+     "home": {
+      "last5": "5-0",
+      "last5_margin": 26.2,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "8-0",
+      "away": "1-1",
+      "neutral": "0-2",
+      "season": "9-3",
+      "avg_margin": 15.5,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -1.5,
+      "total": 141.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -1.5,
+      "total": 141.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 65.8 possessions. Both teams play at a similar pace (65.4-66.2)."
+     },
+     {
+      "key": "Free throws",
+      "text": "CLT free-throw rate 37.4% on offense vs UIC allowing 25.9%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "UIC offensive rebound rate 36.8% on offense vs CLT allowing 26.0%."
+     },
+     {
+      "key": "Shooting",
+      "text": "CLT eFG% 57.0% on offense vs UIC allowing 46.9%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401911386",
@@ -178,7 +643,150 @@
    "stars": 0,
    "low_data": true,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 41.9,
+   "fair_home_ml": -170240,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "6-7",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": null,
+   "home_color": "2e3192",
+   "venue": "Buccaneer Fieldhouse, Charleston SC",
+   "book": null,
+   "away_school": "Piedmont",
+   "home_school": "Charleston Southern",
+   "away_mascot": "Lions",
+   "home_mascot": "Buccaneers",
+   "center": {
+    "proj_poss": 75.4,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 102.5,
+      "adj_def": 110.0,
+      "net": -7.5,
+      "rank_off": 225,
+      "rank_def": 261,
+      "rank_net": 238,
+      "games": 13,
+      "adj_tempo": 70.7,
+      "rank_tempo": 138
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.3333,
+       "tov": 0.2545,
+       "orb": 0.2444,
+       "ftr": 0.2333,
+       "three_rate": 0.55
+      },
+      "def": {
+       "efg": 0.6579,
+       "tov": 0.1328,
+       "orb": 0.5854,
+       "ftr": 0.3684,
+       "three_rate": 0.4605
+      },
+      "games": 1,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5246,
+       "tov": 0.2027,
+       "orb": 0.37,
+       "ftr": 0.3228,
+       "three_rate": 0.517
+      },
+      "def": {
+       "efg": 0.4569,
+       "tov": 0.1252,
+       "orb": 0.3517,
+       "ftr": 0.2872,
+       "three_rate": 0.311
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 181,
+       "tov": 322,
+       "orb": 69,
+       "ftr": 238
+      },
+      "def_rank": {
+       "efg": 49,
+       "tov": 363,
+       "orb": 324,
+       "ftr": 58
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-1",
+      "last5_margin": -68.0,
+      "last5_results": [
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-1",
+      "neutral": "0-0",
+      "season": "0-1",
+      "avg_margin": -68.0,
+      "games": 1
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": 7.2,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "4-1",
+      "away": "1-6",
+      "neutral": "1-0",
+      "season": "6-7",
+      "avg_margin": 2.3,
+      "games": 13
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Rebounding",
+      "text": "CHSO offensive rebound rate 37.0% on offense vs PDMT allowing 58.5%."
+     },
+     {
+      "key": "Shooting",
+      "text": "CHSO eFG% 52.5% on offense vs PDMT allowing 65.8%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "PDMT turnover rate 25.4% on offense vs CHSO allowing 12.5%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401911235",
@@ -221,7 +829,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 3.9,
+   "fair_home_ml": -163,
+   "ats_value": -0.04,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "7-4",
+   "home_record": "7-4",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "003366",
+   "home_color": "9d1244",
+   "venue": "Fifth Third Arena (TX), Frisco TX",
+   "book": "DraftKings",
+   "away_school": "Florida Atlantic",
+   "home_school": "Loyola Chicago",
+   "away_mascot": "Owls",
+   "home_mascot": "Ramblers",
+   "center": {
+    "proj_poss": 68.4,
+    "tape": {
+     "away": {
+      "adj_off": 107.6,
+      "adj_def": 111.6,
+      "net": -4.0,
+      "rank_off": 140,
+      "rank_def": 292,
+      "rank_net": 196,
+      "games": 11,
+      "adj_tempo": 70.6,
+      "rank_tempo": 141
+     },
+     "home": {
+      "adj_off": 100.5,
+      "adj_def": 98.8,
+      "net": 1.8,
+      "rank_off": 249,
+      "rank_def": 72,
+      "rank_net": 143,
+      "games": 11,
+      "adj_tempo": 66.3,
+      "rank_tempo": 272
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5124,
+       "tov": 0.1787,
+       "orb": 0.3961,
+       "ftr": 0.3732,
+       "three_rate": 0.3382
+      },
+      "def": {
+       "efg": 0.4993,
+       "tov": 0.1298,
+       "orb": 0.2864,
+       "ftr": 0.3252,
+       "three_rate": 0.394
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 227,
+       "tov": 218,
+       "orb": 33,
+       "ftr": 134
+      },
+      "def_rank": {
+       "efg": 200,
+       "tov": 362,
+       "orb": 121,
+       "ftr": 144
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5273,
+       "tov": 0.2002,
+       "orb": 0.3505,
+       "ftr": 0.3224,
+       "three_rate": 0.4128
+      },
+      "def": {
+       "efg": 0.451,
+       "tov": 0.2414,
+       "orb": 0.3211,
+       "ftr": 0.4656,
+       "three_rate": 0.4588
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 169,
+       "tov": 311,
+       "orb": 132,
+       "ftr": 239
+      },
+      "def_rank": {
+       "efg": 30,
+       "tov": 15,
+       "orb": 248,
+       "ftr": 348
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": 3.8,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "6-1",
+      "away": "1-2",
+      "neutral": "0-1",
+      "season": "7-4",
+      "avg_margin": 4.4,
+      "games": 11
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": 7.2,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "4-1",
+      "away": "2-2",
+      "neutral": "1-1",
+      "season": "7-4",
+      "avg_margin": 8.2,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -2.5,
+      "total": 149.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -2.5,
+      "total": 149.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 68.4 possessions. FAU plays faster (70.6) than LUC (66.3)."
+     },
+     {
+      "key": "Free throws",
+      "text": "FAU free-throw rate 37.3% on offense vs LUC allowing 46.6%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "FAU offensive rebound rate 39.6% on offense vs LUC allowing 32.1%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "LUC turnover rate 20.0% on offense vs FAU allowing 13.0%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401911463",
@@ -244,7 +1028,7 @@
    "engine_home_spread": -3.5,
    "market_home_spread": -4.5,
    "engine_total": 151.8,
-   "market_total": 149.5,
+   "market_total": 148.5,
    "spread_edge": 1.0,
    "ats_pick": "CSU +4.5",
    "ats_cover_prob": 0.509,
@@ -258,13 +1042,189 @@
    "ml_market_prob": null,
    "ats_price": -110,
    "ml_price": null,
-   "total_lean": "OVER 149.5",
-   "total_prob": 0.552,
+   "total_lean": "OVER 148.5",
+   "total_prob": 0.574,
    "rating": "PASS",
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 3.5,
+   "fair_home_ml": -155,
+   "ats_value": -0.045,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "8-4",
+   "home_record": "9-2",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "004c23",
+   "home_color": "041e42",
+   "venue": "Fifth Third Arena (TX), Frisco TX",
+   "book": "DraftKings",
+   "away_school": "Colorado State",
+   "home_school": "Nevada",
+   "away_mascot": "Rams",
+   "home_mascot": "Wolf Pack",
+   "center": {
+    "proj_poss": 71.5,
+    "tape": {
+     "away": {
+      "adj_off": 110.8,
+      "adj_def": 103.9,
+      "net": 6.9,
+      "rank_off": 107,
+      "rank_def": 141,
+      "rank_net": 112,
+      "games": 12,
+      "adj_tempo": 71.6,
+      "rank_tempo": 118
+     },
+     "home": {
+      "adj_off": 110.0,
+      "adj_def": 98.2,
+      "net": 11.8,
+      "rank_off": 110,
+      "rank_def": 66,
+      "rank_net": 87,
+      "games": 11,
+      "adj_tempo": 71.4,
+      "rank_tempo": 123
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5553,
+       "tov": 0.1665,
+       "orb": 0.2173,
+       "ftr": 0.4657,
+       "three_rate": 0.472
+      },
+      "def": {
+       "efg": 0.5243,
+       "tov": 0.1575,
+       "orb": 0.2698,
+       "ftr": 0.3292,
+       "three_rate": 0.4431
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 74,
+       "tov": 130,
+       "orb": 363,
+       "ftr": 19
+      },
+      "def_rank": {
+       "efg": 288,
+       "tov": 308,
+       "orb": 65,
+       "ftr": 155
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5111,
+       "tov": 0.1345,
+       "orb": 0.3505,
+       "ftr": 0.4281,
+       "three_rate": 0.3319
+      },
+      "def": {
+       "efg": 0.4696,
+       "tov": 0.2151,
+       "orb": 0.2739,
+       "ftr": 0.3296,
+       "three_rate": 0.4208
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 228,
+       "tov": 11,
+       "orb": 131,
+       "ftr": 56
+      },
+      "def_rank": {
+       "efg": 83,
+       "tov": 44,
+       "orb": 79,
+       "ftr": 157
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 3.0,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "7-1",
+      "away": "0-1",
+      "neutral": "1-2",
+      "season": "8-4",
+      "avg_margin": 2.3,
+      "games": 12
+     },
+     "home": {
+      "last5": "5-0",
+      "last5_margin": 19.0,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "6-1",
+      "away": "0-1",
+      "neutral": "3-0",
+      "season": "9-2",
+      "avg_margin": 13.1,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -4.5,
+      "total": 148.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -4.5,
+      "total": 148.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 71.5 possessions. Both teams play at a similar pace (71.4-71.6)."
+     },
+     {
+      "key": "Free throws",
+      "text": "CSU free-throw rate 46.6% on offense vs NEV allowing 33.0%."
+     },
+     {
+      "key": "Shooting",
+      "text": "CSU eFG% 55.5% on offense vs NEV allowing 47.0%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "NEV offensive rebound rate 35.0% on offense vs CSU allowing 27.0%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401921828",
@@ -307,7 +1267,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 40.5,
+   "fair_home_ml": -117459,
+   "ats_value": -0.036,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": 8.0,
+   "away_record": "4-8",
+   "home_record": "11-0",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": null,
+   "home_color": "000000",
+   "venue": "Memorial Gymnasium (TN), Nashville TN",
+   "book": "DraftKings",
+   "away_school": "Southern Indiana",
+   "home_school": "Vanderbilt",
+   "away_mascot": "Screaming Eagles",
+   "home_mascot": "Commodores",
+   "center": {
+    "proj_poss": 70.4,
+    "tape": {
+     "away": {
+      "adj_off": 96.3,
+      "adj_def": 110.9,
+      "net": -14.6,
+      "rank_off": 301,
+      "rank_def": 281,
+      "rank_net": 312,
+      "games": 12,
+      "adj_tempo": 69.8,
+      "rank_tempo": 154
+     },
+     "home": {
+      "adj_off": 124.6,
+      "adj_def": 85.8,
+      "net": 38.8,
+      "rank_off": 5,
+      "rank_def": 5,
+      "rank_net": 3,
+      "games": 11,
+      "adj_tempo": 70.9,
+      "rank_tempo": 132
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4801,
+       "tov": 0.1692,
+       "orb": 0.329,
+       "ftr": 0.3714,
+       "three_rate": 0.3686
+      },
+      "def": {
+       "efg": 0.5042,
+       "tov": 0.1849,
+       "orb": 0.3198,
+       "ftr": 0.3398,
+       "three_rate": 0.4192
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 312,
+       "tov": 152,
+       "orb": 193,
+       "ftr": 139
+      },
+      "def_rank": {
+       "efg": 224,
+       "tov": 167,
+       "orb": 244,
+       "ftr": 179
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.6121,
+       "tov": 0.1512,
+       "orb": 0.3944,
+       "ftr": 0.3687,
+       "three_rate": 0.4041
+      },
+      "def": {
+       "efg": 0.4199,
+       "tov": 0.1928,
+       "orb": 0.2733,
+       "ftr": 0.3082,
+       "three_rate": 0.3945
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 4,
+       "tov": 50,
+       "orb": 35,
+       "ftr": 142
+      },
+      "def_rank": {
+       "efg": 3,
+       "tov": 123,
+       "orb": 76,
+       "ftr": 108
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": -2.8,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "3-2",
+      "away": "1-6",
+      "neutral": "0-0",
+      "season": "4-8",
+      "avg_margin": -1.6,
+      "games": 12
+     },
+     "home": {
+      "last5": "5-0",
+      "last5_margin": 28.6,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "8-0",
+      "away": "3-0",
+      "neutral": "0-0",
+      "season": "11-0",
+      "avg_margin": 28.8,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -38.5,
+      "total": 150.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -38.5,
+      "total": 150.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 70.4 possessions. VAN plays faster (70.9) than USI (69.8)."
+     },
+     {
+      "key": "Shooting",
+      "text": "VAN eFG% 61.2% on offense vs USI allowing 50.4%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "VAN offensive rebound rate 39.4% on offense vs USI allowing 32.0%."
+     },
+     {
+      "key": "Free throws",
+      "text": "USI free-throw rate 37.1% on offense vs VAN allowing 30.8%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401916294",
@@ -350,7 +1486,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 9.2,
+   "fair_home_ml": -319,
+   "ats_value": -0.051,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": 13.0,
+   "away_record": "7-4",
+   "home_record": "12-0",
+   "away_conf_record": "0-0",
+   "home_conf_record": "2-0",
+   "away_color": "f1b82d",
+   "home_color": "970310",
+   "venue": "Simon Skjodt Assembly Hall, Bloomington IN",
+   "book": "DraftKings",
+   "away_school": "Missouri",
+   "home_school": "Indiana",
+   "away_mascot": "Tigers",
+   "home_mascot": "Hoosiers",
+   "center": {
+    "proj_poss": 68.6,
+    "tape": {
+     "away": {
+      "adj_off": 117.4,
+      "adj_def": 98.1,
+      "net": 19.3,
+      "rank_off": 48,
+      "rank_def": 64,
+      "rank_net": 48,
+      "games": 11,
+      "adj_tempo": 69.3,
+      "rank_tempo": 174
+     },
+     "home": {
+      "adj_off": 123.9,
+      "adj_def": 95.3,
+      "net": 28.6,
+      "rank_off": 7,
+      "rank_def": 43,
+      "rank_net": 20,
+      "games": 12,
+      "adj_tempo": 68.0,
+      "rank_tempo": 212
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5775,
+       "tov": 0.1709,
+       "orb": 0.3507,
+       "ftr": 0.4304,
+       "three_rate": 0.3987
+      },
+      "def": {
+       "efg": 0.4762,
+       "tov": 0.1952,
+       "orb": 0.2976,
+       "ftr": 0.2991,
+       "three_rate": 0.362
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 25,
+       "tov": 164,
+       "orb": 127,
+       "ftr": 51
+      },
+      "def_rank": {
+       "efg": 108,
+       "tov": 114,
+       "orb": 163,
+       "ftr": 86
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5644,
+       "tov": 0.1557,
+       "orb": 0.4304,
+       "ftr": 0.4635,
+       "three_rate": 0.4034
+      },
+      "def": {
+       "efg": 0.4933,
+       "tov": 0.1764,
+       "orb": 0.2556,
+       "ftr": 0.3165,
+       "three_rate": 0.3581
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 54,
+       "tov": 74,
+       "orb": 5,
+       "ftr": 23
+      },
+      "def_rank": {
+       "efg": 176,
+       "tov": 210,
+       "orb": 33,
+       "ftr": 123
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": -1.4,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "6-1",
+      "away": "0-0",
+      "neutral": "1-3",
+      "season": "7-4",
+      "avg_margin": 16.3,
+      "games": 11
+     },
+     "home": {
+      "last5": "5-0",
+      "last5_margin": 21.0,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "8-0",
+      "away": "1-0",
+      "neutral": "3-0",
+      "season": "12-0",
+      "avg_margin": 18.8,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -9.5,
+      "total": 149.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -9.5,
+      "total": 149.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 68.6 possessions. MIZ plays faster (69.3) than IU (68.0)."
+     },
+     {
+      "key": "Free throws",
+      "text": "IU free-throw rate 46.4% on offense vs MIZ allowing 29.9%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "IU offensive rebound rate 43.0% on offense vs MIZ allowing 29.8%."
+     },
+     {
+      "key": "Shooting",
+      "text": "IU eFG% 56.4% on offense vs MIZ allowing 47.6%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401911353",
@@ -393,7 +1705,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 9.9,
+   "fair_home_ml": -350,
+   "ats_value": -0.048,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": 7.0,
+   "away_record": "10-1",
+   "home_record": "9-2",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "522398",
+   "home_color": "0021a5",
+   "venue": "VyStar Veterans Memorial Arena, Jacksonville FL",
+   "book": "DraftKings",
+   "away_school": "Grand Canyon",
+   "home_school": "Florida",
+   "away_mascot": "Lopes",
+   "home_mascot": "Gators",
+   "center": {
+    "proj_poss": 70.3,
+    "tape": {
+     "away": {
+      "adj_off": 111.7,
+      "adj_def": 95.7,
+      "net": 16.1,
+      "rank_off": 94,
+      "rank_def": 45,
+      "rank_net": 66,
+      "games": 11,
+      "adj_tempo": 75.4,
+      "rank_tempo": 53
+     },
+     "home": {
+      "adj_off": 125.3,
+      "adj_def": 95.2,
+      "net": 30.1,
+      "rank_off": 3,
+      "rank_def": 41,
+      "rank_net": 18,
+      "games": 11,
+      "adj_tempo": 65.3,
+      "rank_tempo": 296
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5334,
+       "tov": 0.1558,
+       "orb": 0.3177,
+       "ftr": 0.4636,
+       "three_rate": 0.4086
+      },
+      "def": {
+       "efg": 0.4722,
+       "tov": 0.1807,
+       "orb": 0.2798,
+       "ftr": 0.4374,
+       "three_rate": 0.3725
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 148,
+       "tov": 75,
+       "orb": 235,
+       "ftr": 22
+      },
+      "def_rank": {
+       "efg": 94,
+       "tov": 190,
+       "orb": 98,
+       "ftr": 335
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5917,
+       "tov": 0.1961,
+       "orb": 0.4227,
+       "ftr": 0.4248,
+       "three_rate": 0.4248
+      },
+      "def": {
+       "efg": 0.4847,
+       "tov": 0.1482,
+       "orb": 0.2375,
+       "ftr": 0.3043,
+       "three_rate": 0.3671
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 12,
+       "tov": 300,
+       "orb": 9,
+       "ftr": 58
+      },
+      "def_rank": {
+       "efg": 135,
+       "tov": 341,
+       "orb": 12,
+       "ftr": 97
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 5.6,
+      "last5_results": [
+       "W",
+       "L",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "7-0",
+      "away": "1-1",
+      "neutral": "2-0",
+      "season": "10-1",
+      "avg_margin": 13.0,
+      "games": 11
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 13.2,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "4-1",
+      "away": "1-0",
+      "neutral": "4-1",
+      "season": "9-2",
+      "avg_margin": 13.0,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -10.5,
+      "total": 149.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -10.5,
+      "total": 149.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 70.3 possessions. GCU plays faster (75.4) than FLA (65.3)."
+     },
+     {
+      "key": "Free throws",
+      "text": "GCU free-throw rate 46.4% on offense vs FLA allowing 30.4%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "FLA offensive rebound rate 42.3% on offense vs GCU allowing 28.0%."
+     },
+     {
+      "key": "Shooting",
+      "text": "FLA eFG% 59.2% on offense vs GCU allowing 47.2%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401911399",
@@ -436,7 +1924,152 @@
    "stars": 0,
    "low_data": true,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 31.1,
+   "fair_home_ml": -12450,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "3-9",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": "000000",
+   "home_color": "c12535",
+   "venue": "Paul Porter Arena, Boiling Springs NC",
+   "book": null,
+   "away_school": "Toccoa Falls",
+   "home_school": "Gardner-Webb",
+   "away_mascot": "Eagles",
+   "home_mascot": "Runnin' Bulldogs",
+   "center": {
+    "proj_poss": 73.2,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 97.2,
+      "adj_def": 117.8,
+      "net": -20.6,
+      "rank_off": 292,
+      "rank_def": 357,
+      "rank_net": 351,
+      "games": 12,
+      "adj_tempo": 66.5,
+      "rank_tempo": 262
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.36,
+       "tov": 0.1809,
+       "orb": 0.1969,
+       "ftr": 0.2114,
+       "three_rate": 0.4857
+      },
+      "def": {
+       "efg": 0.593,
+       "tov": 0.1562,
+       "orb": 0.4433,
+       "ftr": 0.2362,
+       "three_rate": 0.3317
+      },
+      "games": 3,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4918,
+       "tov": 0.2053,
+       "orb": 0.3457,
+       "ftr": 0.3988,
+       "three_rate": 0.4018
+      },
+      "def": {
+       "efg": 0.59,
+       "tov": 0.1893,
+       "orb": 0.2938,
+       "ftr": 0.4904,
+       "three_rate": 0.3971
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 287,
+       "tov": 326,
+       "orb": 149,
+       "ftr": 84
+      },
+      "def_rank": {
+       "efg": 357,
+       "tov": 144,
+       "orb": 150,
+       "ftr": 356
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-3",
+      "last5_margin": -40.0,
+      "last5_results": [
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-3",
+      "neutral": "0-0",
+      "season": "0-3",
+      "avg_margin": -40.0,
+      "games": 3
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": -1.0,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "3-3",
+      "away": "0-6",
+      "neutral": "0-0",
+      "season": "3-9",
+      "avg_margin": -10.2,
+      "games": 12
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Free throws",
+      "text": "TOCC free-throw rate 21.1% on offense vs GWEB allowing 49.0%."
+     },
+     {
+      "key": "Shooting",
+      "text": "TOCC eFG% 36.0% on offense vs GWEB allowing 59.0%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "GWEB offensive rebound rate 34.6% on offense vs TOCC allowing 44.3%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401926837",
@@ -479,7 +2112,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 13.4,
+   "fair_home_ml": -569,
+   "ats_value": -0.034,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "6-6",
+   "home_record": "9-3",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "041e42",
+   "home_color": "990000",
+   "venue": "Stony Brook Arena, Stony Brook NY",
+   "book": "DraftKings",
+   "away_school": "New Haven",
+   "home_school": "Stony Brook",
+   "away_mascot": "Chargers",
+   "home_mascot": "Seawolves",
+   "center": {
+    "proj_poss": 62.6,
+    "tape": {
+     "away": {
+      "adj_off": 89.6,
+      "adj_def": 103.0,
+      "net": -13.4,
+      "rank_off": 353,
+      "rank_def": 121,
+      "rank_net": 301,
+      "games": 12,
+      "adj_tempo": 63.5,
+      "rank_tempo": 326
+     },
+     "home": {
+      "adj_off": 106.2,
+      "adj_def": 102.2,
+      "net": 4.0,
+      "rank_off": 151,
+      "rank_def": 110,
+      "rank_net": 123,
+      "games": 12,
+      "adj_tempo": 61.6,
+      "rank_tempo": 348
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.48,
+       "tov": 0.1997,
+       "orb": 0.3047,
+       "ftr": 0.2625,
+       "three_rate": 0.4066
+      },
+      "def": {
+       "efg": 0.4227,
+       "tov": 0.1631,
+       "orb": 0.2901,
+       "ftr": 0.2524,
+       "three_rate": 0.3826
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 314,
+       "tov": 310,
+       "orb": 274,
+       "ftr": 341
+      },
+      "def_rank": {
+       "efg": 4,
+       "tov": 278,
+       "orb": 140,
+       "ftr": 21
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5355,
+       "tov": 0.1288,
+       "orb": 0.3075,
+       "ftr": 0.3135,
+       "three_rate": 0.4284
+      },
+      "def": {
+       "efg": 0.4834,
+       "tov": 0.211,
+       "orb": 0.2275,
+       "ftr": 0.2461,
+       "three_rate": 0.47
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 140,
+       "tov": 4,
+       "orb": 264,
+       "ftr": 258
+      },
+      "def_rank": {
+       "efg": 130,
+       "tov": 58,
+       "orb": 4,
+       "ftr": 18
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": 11.2,
+      "last5_results": [
+       "W",
+       "L",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "5-2",
+      "away": "0-4",
+      "neutral": "1-0",
+      "season": "6-6",
+      "avg_margin": 3.2,
+      "games": 12
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 16.6,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "L"
+      ],
+      "home": "7-0",
+      "away": "2-3",
+      "neutral": "0-0",
+      "season": "9-3",
+      "avg_margin": 16.1,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -15.5,
+      "total": 126.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -15.5,
+      "total": 126.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 62.6 possessions. NHVN plays faster (63.5) than STBK (61.6)."
+     },
+     {
+      "key": "Shooting",
+      "text": "STBK eFG% 53.5% on offense vs NHVN allowing 42.3%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "NHVN offensive rebound rate 30.5% on offense vs STBK allowing 22.8%."
+     },
+     {
+      "key": "Free throws",
+      "text": "STBK free-throw rate 31.4% on offense vs NHVN allowing 25.2%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401911284",
@@ -522,7 +2331,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 1.2,
+   "fair_home_ml": -116,
+   "ats_value": -0.051,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "7-5",
+   "home_record": "5-6",
+   "away_conf_record": "0-0",
+   "home_conf_record": "2-0",
+   "away_color": "00614A",
+   "home_color": "69207E",
+   "venue": "Gallagher Center, Niagara Falls NY",
+   "book": "DraftKings",
+   "away_school": "Binghamton",
+   "home_school": "Niagara",
+   "away_mascot": "Bearcats",
+   "home_mascot": "Purple Eagles",
+   "center": {
+    "proj_poss": 69.1,
+    "tape": {
+     "away": {
+      "adj_off": 95.3,
+      "adj_def": 113.0,
+      "net": -17.7,
+      "rank_off": 312,
+      "rank_def": 319,
+      "rank_net": 341,
+      "games": 12,
+      "adj_tempo": 64.2,
+      "rank_tempo": 317
+     },
+     "home": {
+      "adj_off": 95.0,
+      "adj_def": 115.1,
+      "net": -20.1,
+      "rank_off": 314,
+      "rank_def": 343,
+      "rank_net": 349,
+      "games": 11,
+      "adj_tempo": 74.0,
+      "rank_tempo": 78
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4992,
+       "tov": 0.1833,
+       "orb": 0.3058,
+       "ftr": 0.3484,
+       "three_rate": 0.3198
+      },
+      "def": {
+       "efg": 0.497,
+       "tov": 0.1565,
+       "orb": 0.2819,
+       "ftr": 0.3852,
+       "three_rate": 0.4139
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 268,
+       "tov": 247,
+       "orb": 271,
+       "ftr": 185
+      },
+      "def_rank": {
+       "efg": 191,
+       "tov": 313,
+       "orb": 104,
+       "ftr": 286
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5193,
+       "tov": 0.177,
+       "orb": 0.1919,
+       "ftr": 0.3499,
+       "three_rate": 0.4623
+      },
+      "def": {
+       "efg": 0.5219,
+       "tov": 0.1783,
+       "orb": 0.3223,
+       "ftr": 0.3212,
+       "three_rate": 0.4321
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 205,
+       "tov": 208,
+       "orb": 365,
+       "ftr": 182
+      },
+      "def_rank": {
+       "efg": 281,
+       "tov": 202,
+       "orb": 249,
+       "ftr": 136
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "3-2",
+      "last5_margin": -2.0,
+      "last5_results": [
+       "W",
+       "L",
+       "W",
+       "W",
+       "L"
+      ],
+      "home": "3-0",
+      "away": "4-5",
+      "neutral": "0-0",
+      "season": "7-5",
+      "avg_margin": -0.2,
+      "games": 12
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 7.8,
+      "last5_results": [
+       "L",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "3-1",
+      "away": "1-4",
+      "neutral": "1-1",
+      "season": "5-6",
+      "avg_margin": -6.5,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -1.5,
+      "total": 140.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -1.5,
+      "total": 140.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 69.1 possessions. NIA plays faster (74.0) than BING (64.2)."
+     },
+     {
+      "key": "Rebounding",
+      "text": "NIA offensive rebound rate 19.2% on offense vs BING allowing 28.2%."
+     },
+     {
+      "key": "Free throws",
+      "text": "NIA free-throw rate 35.0% on offense vs BING allowing 38.5%."
+     },
+     {
+      "key": "Shooting",
+      "text": "BING eFG% 49.9% on offense vs NIA allowing 52.2%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401929388",
@@ -565,7 +2550,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": -3.4,
+   "fair_home_ml": 153,
+   "ats_value": -0.053,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "9-4",
+   "home_record": "6-6",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "0033a0",
+   "home_color": "660819",
+   "venue": "Baptist Health Arena, Richmond KY",
+   "book": "DraftKings",
+   "away_school": "South Dakota State",
+   "home_school": "Eastern Kentucky",
+   "away_mascot": "Jackrabbits",
+   "home_mascot": "Colonels",
+   "center": {
+    "proj_poss": 71.6,
+    "tape": {
+     "away": {
+      "adj_off": 106.4,
+      "adj_def": 109.8,
+      "net": -3.4,
+      "rank_off": 148,
+      "rank_def": 258,
+      "rank_net": 192,
+      "games": 13,
+      "adj_tempo": 66.1,
+      "rank_tempo": 274
+     },
+     "home": {
+      "adj_off": 99.4,
+      "adj_def": 111.6,
+      "net": -12.3,
+      "rank_off": 267,
+      "rank_def": 294,
+      "rank_net": 286,
+      "games": 12,
+      "adj_tempo": 77.0,
+      "rank_tempo": 29
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5372,
+       "tov": 0.1512,
+       "orb": 0.3571,
+       "ftr": 0.3748,
+       "three_rate": 0.3851
+      },
+      "def": {
+       "efg": 0.5014,
+       "tov": 0.1931,
+       "orb": 0.2564,
+       "ftr": 0.377,
+       "three_rate": 0.4836
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 134,
+       "tov": 49,
+       "orb": 105,
+       "ftr": 130
+      },
+      "def_rank": {
+       "efg": 212,
+       "tov": 122,
+       "orb": 34,
+       "ftr": 267
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5283,
+       "tov": 0.1682,
+       "orb": 0.3418,
+       "ftr": 0.2373,
+       "three_rate": 0.4325
+      },
+      "def": {
+       "efg": 0.5007,
+       "tov": 0.2011,
+       "orb": 0.3089,
+       "ftr": 0.3355,
+       "three_rate": 0.3899
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 165,
+       "tov": 144,
+       "orb": 164,
+       "ftr": 356
+      },
+      "def_rank": {
+       "efg": 208,
+       "tov": 89,
+       "orb": 209,
+       "ftr": 164
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 16.8,
+      "last5_results": [
+       "L",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "6-1",
+      "away": "2-1",
+      "neutral": "1-2",
+      "season": "9-4",
+      "avg_margin": 11.8,
+      "games": 13
+     },
+     "home": {
+      "last5": "1-4",
+      "last5_margin": -15.2,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "L",
+       "W"
+      ],
+      "home": "5-3",
+      "away": "1-3",
+      "neutral": "0-0",
+      "season": "6-6",
+      "avg_margin": 7.3,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 3.5,
+      "total": 150.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": 3.5,
+      "total": 150.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 71.6 possessions. EKU plays faster (77.0) than SDST (66.1)."
+     },
+     {
+      "key": "Free throws",
+      "text": "EKU free-throw rate 23.7% on offense vs SDST allowing 37.7%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "EKU offensive rebound rate 34.2% on offense vs SDST allowing 25.6%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "SDST turnover rate 15.1% on offense vs EKU allowing 20.1%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401928851",
@@ -608,7 +2769,150 @@
    "stars": 0,
    "low_data": true,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 47.4,
+   "fair_home_ml": -841463,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "8-3",
+   "away_conf_record": null,
+   "home_conf_record": "2-2",
+   "away_color": null,
+   "home_color": "532e1f",
+   "venue": "University Arena (MI), Kalamazoo MI",
+   "book": null,
+   "away_school": "Great Lakes Christian",
+   "home_school": "Western Michigan",
+   "away_mascot": "Crusaders",
+   "home_mascot": "Broncos",
+   "center": {
+    "proj_poss": 73.4,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 104.9,
+      "adj_def": 103.4,
+      "net": 1.5,
+      "rank_off": 180,
+      "rank_def": 132,
+      "rank_net": 147,
+      "games": 11,
+      "adj_tempo": 66.9,
+      "rank_tempo": 248
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.3279,
+       "tov": 0.2089,
+       "orb": 0.186,
+       "ftr": 0.1311,
+       "three_rate": 0.4754
+      },
+      "def": {
+       "efg": 0.6458,
+       "tov": 0.1497,
+       "orb": 0.6129,
+       "ftr": 0.2778,
+       "three_rate": 0.375
+      },
+      "games": 1,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5625,
+       "tov": 0.19,
+       "orb": 0.3306,
+       "ftr": 0.3125,
+       "three_rate": 0.4844
+      },
+      "def": {
+       "efg": 0.4614,
+       "tov": 0.1576,
+       "orb": 0.2245,
+       "ftr": 0.3612,
+       "three_rate": 0.3908
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 57,
+       "tov": 282,
+       "orb": 185,
+       "ftr": 261
+      },
+      "def_rank": {
+       "efg": 60,
+       "tov": 307,
+       "orb": 1,
+       "ftr": 233
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-1",
+      "last5_margin": -64.0,
+      "last5_results": [
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-1",
+      "neutral": "0-0",
+      "season": "0-1",
+      "avg_margin": -64.0,
+      "games": 1
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": 9.8,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "L",
+       "W"
+      ],
+      "home": "5-0",
+      "away": "3-3",
+      "neutral": "0-0",
+      "season": "8-3",
+      "avg_margin": 13.5,
+      "games": 11
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Rebounding",
+      "text": "WMU offensive rebound rate 33.1% on offense vs GLCC allowing 61.3%."
+     },
+     {
+      "key": "Free throws",
+      "text": "GLCC free-throw rate 13.1% on offense vs WMU allowing 36.1%."
+     },
+     {
+      "key": "Shooting",
+      "text": "GLCC eFG% 32.8% on offense vs WMU allowing 46.1%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401926150",
@@ -651,7 +2955,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 10.0,
+   "fair_home_ml": -358,
+   "ats_value": -0.031,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "7-6",
+   "home_record": "7-4",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-1",
+   "away_color": "eb1c23",
+   "home_color": "794500",
+   "venue": "Athletics-Recreation Center, Valparaiso IN",
+   "book": "DraftKings",
+   "away_school": "SIU Edwardsville",
+   "home_school": "Valparaiso",
+   "away_mascot": "Cougars",
+   "home_mascot": "Beacons",
+   "center": {
+    "proj_poss": 68.5,
+    "tape": {
+     "away": {
+      "adj_off": 95.1,
+      "adj_def": 103.0,
+      "net": -7.9,
+      "rank_off": 313,
+      "rank_def": 123,
+      "rank_net": 241,
+      "games": 13,
+      "adj_tempo": 63.7,
+      "rank_tempo": 324
+     },
+     "home": {
+      "adj_off": 105.6,
+      "adj_def": 102.9,
+      "net": 2.7,
+      "rank_off": 165,
+      "rank_def": 119,
+      "rank_net": 136,
+      "games": 11,
+      "adj_tempo": 73.3,
+      "rank_tempo": 87
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5131,
+       "tov": 0.1898,
+       "orb": 0.3319,
+       "ftr": 0.3049,
+       "three_rate": 0.3535
+      },
+      "def": {
+       "efg": 0.4719,
+       "tov": 0.2123,
+       "orb": 0.2838,
+       "ftr": 0.3502,
+       "three_rate": 0.3868
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 224,
+       "tov": 279,
+       "orb": 181,
+       "ftr": 276
+      },
+      "def_rank": {
+       "efg": 92,
+       "tov": 52,
+       "orb": 113,
+       "ftr": 203
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4993,
+       "tov": 0.1383,
+       "orb": 0.3525,
+       "ftr": 0.4608,
+       "three_rate": 0.3634
+      },
+      "def": {
+       "efg": 0.4798,
+       "tov": 0.1957,
+       "orb": 0.2494,
+       "ftr": 0.391,
+       "three_rate": 0.3166
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 266,
+       "tov": 17,
+       "orb": 123,
+       "ftr": 24
+      },
+      "def_rank": {
+       "efg": 120,
+       "tov": 113,
+       "orb": 25,
+       "ftr": 295
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 17.0,
+      "last5_results": [
+       "W",
+       "L",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "7-1",
+      "away": "0-5",
+      "neutral": "0-0",
+      "season": "7-6",
+      "avg_margin": 6.9,
+      "games": 13
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": 12.8,
+      "last5_results": [
+       "W",
+       "L",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "5-0",
+      "away": "1-3",
+      "neutral": "1-1",
+      "season": "7-4",
+      "avg_margin": 13.0,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -12.5,
+      "total": 139.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -12.5,
+      "total": 139.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 68.5 possessions. VAL plays faster (73.3) than SIUE (63.7)."
+     },
+     {
+      "key": "Free throws",
+      "text": "VAL free-throw rate 46.1% on offense vs SIUE allowing 35.0%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "SIUE offensive rebound rate 33.2% on offense vs VAL allowing 24.9%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "VAL turnover rate 13.8% on offense vs SIUE allowing 21.2%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401925902",
@@ -694,7 +3174,154 @@
    "stars": 0,
    "low_data": true,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 29.2,
+   "fair_home_ml": -8450,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "4-11",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": null,
+   "home_color": "0c8968",
+   "venue": "Joseph G. Echols Hall, Norfolk VA",
+   "book": null,
+   "away_school": "Virginia Lynchburg",
+   "home_school": "Norfolk State",
+   "away_mascot": "Dragons",
+   "home_mascot": "Spartans",
+   "center": {
+    "proj_poss": 73.7,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 91.8,
+      "adj_def": 115.1,
+      "net": -23.4,
+      "rank_off": 344,
+      "rank_def": 345,
+      "rank_net": 354,
+      "games": 15,
+      "adj_tempo": 67.3,
+      "rank_tempo": 232
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.3697,
+       "tov": 0.1681,
+       "orb": 0.1532,
+       "ftr": 0.2483,
+       "three_rate": 0.331
+      },
+      "def": {
+       "efg": 0.669,
+       "tov": 0.116,
+       "orb": 0.4859,
+       "ftr": 0.1352,
+       "three_rate": 0.4818
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4672,
+       "tov": 0.1915,
+       "orb": 0.3109,
+       "ftr": 0.3798,
+       "three_rate": 0.4127
+      },
+      "def": {
+       "efg": 0.5501,
+       "tov": 0.1923,
+       "orb": 0.3347,
+       "ftr": 0.3508,
+       "three_rate": 0.4406
+      },
+      "games": 15,
+      "off_rank": {
+       "efg": 333,
+       "tov": 288,
+       "orb": 253,
+       "ftr": 118
+      },
+      "def_rank": {
+       "efg": 345,
+       "tov": 126,
+       "orb": 283,
+       "ftr": 207
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-5",
+      "last5_margin": -70.8,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-11",
+      "neutral": "0-0",
+      "season": "0-11",
+      "avg_margin": -61.4,
+      "games": 11
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": 3.8,
+      "last5_results": [
+       "L",
+       "W",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "3-2",
+      "away": "0-9",
+      "neutral": "1-0",
+      "season": "4-11",
+      "avg_margin": -8.8,
+      "games": 15
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Free throws",
+      "text": "NORF free-throw rate 38.0% on offense vs VUL allowing 13.5%."
+     },
+     {
+      "key": "Shooting",
+      "text": "NORF eFG% 46.7% on offense vs VUL allowing 66.9%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "VUL offensive rebound rate 15.3% on offense vs NORF allowing 33.5%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401925817",
@@ -737,7 +3364,97 @@
    "stars": 0,
    "low_data": true,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 42.7,
+   "fair_home_ml": -216207,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "7-5",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": "004c23",
+   "home_color": "003356",
+   "venue": "John Glaser Arena, Philadelphia PA",
+   "book": null,
+   "away_school": "Delaware Valley",
+   "home_school": "La Salle",
+   "away_mascot": "Aggies",
+   "home_mascot": "Explorers",
+   "center": {
+    "proj_poss": 74.9,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 104.5,
+      "adj_def": 110.5,
+      "net": -6.0,
+      "rank_off": 186,
+      "rank_def": 267,
+      "rank_net": 214,
+      "games": 12,
+      "adj_tempo": 69.7,
+      "rank_tempo": 160
+     }
+    },
+    "four_factors": {
+     "away": {},
+     "home": {
+      "off": {
+       "efg": 0.4857,
+       "tov": 0.1702,
+       "orb": 0.3552,
+       "ftr": 0.3696,
+       "three_rate": 0.4864
+      },
+      "def": {
+       "efg": 0.5055,
+       "tov": 0.1731,
+       "orb": 0.3379,
+       "ftr": 0.3255,
+       "three_rate": 0.4276
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 304,
+       "tov": 160,
+       "orb": 111,
+       "ftr": 141
+      },
+      "def_rank": {
+       "efg": 230,
+       "tov": 226,
+       "orb": 298,
+       "ftr": 145
+      }
+     }
+    },
+    "form": {
+     "away": {},
+     "home": {
+      "last5": "4-1",
+      "last5_margin": -0.2,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "L"
+      ],
+      "home": "4-2",
+      "away": "2-3",
+      "neutral": "1-0",
+      "season": "7-5",
+      "avg_margin": -0.1,
+      "games": 12
+     }
+    },
+    "lines": {},
+    "notes": [],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401925777",
@@ -780,7 +3497,183 @@
    "stars": 1,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 7.3,
+   "fair_home_ml": -249,
+   "ats_value": -0.019,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "7-5",
+   "home_record": "10-2",
+   "away_conf_record": "1-0",
+   "home_conf_record": "0-0",
+   "away_color": "005596",
+   "home_color": "000000",
+   "venue": "T-Mobile Center, Kansas City MO",
+   "book": "DraftKings",
+   "away_school": "Drake",
+   "home_school": "Davidson",
+   "away_mascot": "Bulldogs",
+   "home_mascot": "Wildcats",
+   "center": {
+    "proj_poss": 63.7,
+    "tape": {
+     "away": {
+      "adj_off": 107.6,
+      "adj_def": 108.4,
+      "net": -0.8,
+      "rank_off": 141,
+      "rank_def": 229,
+      "rank_net": 164,
+      "games": 12,
+      "adj_tempo": 64.2,
+      "rank_tempo": 318
+     },
+     "home": {
+      "adj_off": 106.9,
+      "adj_def": 96.3,
+      "net": 10.6,
+      "rank_off": 145,
+      "rank_def": 51,
+      "rank_net": 93,
+      "games": 12,
+      "adj_tempo": 63.2,
+      "rank_tempo": 331
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5308,
+       "tov": 0.1744,
+       "orb": 0.356,
+       "ftr": 0.3811,
+       "three_rate": 0.4083
+      },
+      "def": {
+       "efg": 0.5316,
+       "tov": 0.2088,
+       "orb": 0.2809,
+       "ftr": 0.3908,
+       "three_rate": 0.4494
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 160,
+       "tov": 187,
+       "orb": 109,
+       "ftr": 112
+      },
+      "def_rank": {
+       "efg": 308,
+       "tov": 65,
+       "orb": 100,
+       "ftr": 294
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5426,
+       "tov": 0.1524,
+       "orb": 0.3172,
+       "ftr": 0.295,
+       "three_rate": 0.3915
+      },
+      "def": {
+       "efg": 0.4511,
+       "tov": 0.1671,
+       "orb": 0.2662,
+       "ftr": 0.2567,
+       "three_rate": 0.3674
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 109,
+       "tov": 57,
+       "orb": 237,
+       "ftr": 295
+      },
+      "def_rank": {
+       "efg": 31,
+       "tov": 260,
+       "orb": 56,
+       "ftr": 26
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "3-2",
+      "last5_margin": 2.0,
+      "last5_results": [
+       "W",
+       "L",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "5-1",
+      "away": "1-2",
+      "neutral": "1-2",
+      "season": "7-5",
+      "avg_margin": 6.0,
+      "games": 12
+     },
+     "home": {
+      "last5": "5-0",
+      "last5_margin": 11.4,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "5-2",
+      "away": "3-0",
+      "neutral": "2-0",
+      "season": "10-2",
+      "avg_margin": 12.2,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -3.5,
+      "total": 137.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -3.5,
+      "total": 137.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 63.7 possessions. DRKE plays faster (64.2) than DAV (63.2)."
+     },
+     {
+      "key": "Free throws",
+      "text": "DRKE free-throw rate 38.1% on offense vs DAV allowing 25.7%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "DRKE offensive rebound rate 35.6% on offense vs DAV allowing 26.6%."
+     },
+     {
+      "key": "Shooting",
+      "text": "DRKE eFG% 53.1% on offense vs DAV allowing 45.1%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401924942",
@@ -823,7 +3716,97 @@
    "stars": 0,
    "low_data": true,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 35.6,
+   "fair_home_ml": -34689,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "3-9",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": null,
+   "home_color": "000060",
+   "venue": "Sojka Pavilion, Lewisburg PA",
+   "book": null,
+   "away_school": "Immaculata",
+   "home_school": "Bucknell",
+   "away_mascot": "Mighty Macs",
+   "home_mascot": "Bison",
+   "center": {
+    "proj_poss": 73.6,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 95.0,
+      "adj_def": 109.6,
+      "net": -14.6,
+      "rank_off": 315,
+      "rank_def": 253,
+      "rank_net": 313,
+      "games": 12,
+      "adj_tempo": 67.2,
+      "rank_tempo": 236
+     }
+    },
+    "four_factors": {
+     "away": {},
+     "home": {
+      "off": {
+       "efg": 0.5015,
+       "tov": 0.2003,
+       "orb": 0.2476,
+       "ftr": 0.2566,
+       "three_rate": 0.5221
+      },
+      "def": {
+       "efg": 0.5467,
+       "tov": 0.1973,
+       "orb": 0.411,
+       "ftr": 0.3579,
+       "three_rate": 0.4639
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 259,
+       "tov": 313,
+       "orb": 355,
+       "ftr": 345
+      },
+      "def_rank": {
+       "efg": 340,
+       "tov": 102,
+       "orb": 360,
+       "ftr": 222
+      }
+     }
+    },
+    "form": {
+     "away": {},
+     "home": {
+      "last5": "2-3",
+      "last5_margin": -6.2,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "2-3",
+      "away": "1-5",
+      "neutral": "0-1",
+      "season": "3-9",
+      "avg_margin": -12.9,
+      "games": 12
+     }
+    },
+    "lines": {},
+    "notes": [],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401920562",
@@ -866,7 +3849,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 12.5,
+   "fair_home_ml": -500,
+   "ats_value": -0.054,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "6-6",
+   "home_record": "7-5",
+   "away_conf_record": "2-0",
+   "home_conf_record": "0-0",
+   "away_color": "13558D",
+   "home_color": "7a2531",
+   "venue": "TD Arena, Charleston SC",
+   "book": "DraftKings",
+   "away_school": "Northern Colorado",
+   "home_school": "Charleston",
+   "away_mascot": "Bears",
+   "home_mascot": "Cougars",
+   "center": {
+    "proj_poss": 75.9,
+    "tape": {
+     "away": {
+      "adj_off": 99.2,
+      "adj_def": 112.1,
+      "net": -12.9,
+      "rank_off": 270,
+      "rank_def": 302,
+      "rank_net": 292,
+      "games": 12,
+      "adj_tempo": 73.1,
+      "rank_tempo": 93
+     },
+     "home": {
+      "adj_off": 108.6,
+      "adj_def": 109.2,
+      "net": -0.5,
+      "rank_off": 125,
+      "rank_def": 246,
+      "rank_net": 162,
+      "games": 12,
+      "adj_tempo": 78.6,
+      "rank_tempo": 21
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5536,
+       "tov": 0.2146,
+       "orb": 0.2972,
+       "ftr": 0.3642,
+       "three_rate": 0.4435
+      },
+      "def": {
+       "efg": 0.4871,
+       "tov": 0.1639,
+       "orb": 0.3144,
+       "ftr": 0.3791,
+       "three_rate": 0.3859
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 79,
+       "tov": 346,
+       "orb": 296,
+       "ftr": 147
+      },
+      "def_rank": {
+       "efg": 151,
+       "tov": 272,
+       "orb": 227,
+       "ftr": 274
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5727,
+       "tov": 0.1606,
+       "orb": 0.3139,
+       "ftr": 0.3565,
+       "three_rate": 0.4089
+      },
+      "def": {
+       "efg": 0.479,
+       "tov": 0.1912,
+       "orb": 0.3374,
+       "ftr": 0.2917,
+       "three_rate": 0.3503
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 36,
+       "tov": 99,
+       "orb": 245,
+       "ftr": 167
+      },
+      "def_rank": {
+       "efg": 117,
+       "tov": 135,
+       "orb": 294,
+       "ftr": 68
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "3-2",
+      "last5_margin": -0.6,
+      "last5_results": [
+       "W",
+       "L",
+       "W",
+       "W",
+       "L"
+      ],
+      "home": "5-0",
+      "away": "0-4",
+      "neutral": "1-2",
+      "season": "6-6",
+      "avg_margin": 1.4,
+      "games": 12
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": 6.6,
+      "last5_results": [
+       "W",
+       "L",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "5-1",
+      "away": "1-3",
+      "neutral": "1-1",
+      "season": "7-5",
+      "avg_margin": 13.0,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -12.5,
+      "total": 162.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -12.5,
+      "total": 162.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 75.9 possessions. COFC plays faster (78.6) than UNCO (73.1)."
+     },
+     {
+      "key": "Shooting",
+      "text": "COFC eFG% 57.3% on offense vs UNCO allowing 48.7%."
+     },
+     {
+      "key": "Free throws",
+      "text": "UNCO free-throw rate 36.4% on offense vs COFC allowing 29.2%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "UNCO offensive rebound rate 29.7% on offense vs COFC allowing 33.7%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401919790",
@@ -887,14 +4046,14 @@
     "home": 63.7
    },
    "engine_home_spread": -4.0,
-   "market_home_spread": -4.5,
+   "market_home_spread": -5.5,
    "engine_total": 123.5,
-   "market_total": 131.5,
-   "spread_edge": 0.5,
-   "ats_pick": "LEM +4.5",
-   "ats_cover_prob": 0.505,
+   "market_total": 130.5,
+   "spread_edge": 1.5,
+   "ats_pick": "LEM +5.5",
+   "ats_cover_prob": 0.514,
    "ats_tier": "PASS",
-   "ats_engine_prob": 0.516,
+   "ats_engine_prob": 0.546,
    "ats_market_prob": 0.5,
    "ml_pick": null,
    "ml_prob": null,
@@ -903,13 +4062,189 @@
    "ml_market_prob": null,
    "ats_price": -110,
    "ml_price": null,
-   "total_lean": "UNDER 131.5",
-   "total_prob": 0.672,
+   "total_lean": "UNDER 130.5",
+   "total_prob": 0.652,
    "rating": "PASS",
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 4.0,
+   "fair_home_ml": -164,
+   "ats_value": -0.04,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "4-9",
+   "home_record": "2-8",
+   "away_conf_record": "0-0",
+   "home_conf_record": "2-0",
+   "away_color": null,
+   "home_color": "004CC2",
+   "venue": "Yanitelli Center, Jersey City NJ",
+   "book": "DraftKings",
+   "away_school": "Le Moyne",
+   "home_school": "Saint Peter's",
+   "away_mascot": "Dolphins",
+   "home_mascot": "Peacocks",
+   "center": {
+    "proj_poss": 64.8,
+    "tape": {
+     "away": {
+      "adj_off": 92.9,
+      "adj_def": 108.9,
+      "net": -16.1,
+      "rank_off": 337,
+      "rank_def": 241,
+      "rank_net": 327,
+      "games": 13,
+      "adj_tempo": 69.5,
+      "rank_tempo": 168
+     },
+     "home": {
+      "adj_off": 90.7,
+      "adj_def": 104.6,
+      "net": -13.9,
+      "rank_off": 350,
+      "rank_def": 158,
+      "rank_net": 306,
+      "games": 10,
+      "adj_tempo": 60.1,
+      "rank_tempo": 358
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4967,
+       "tov": 0.221,
+       "orb": 0.2978,
+       "ftr": 0.263,
+       "three_rate": 0.49
+      },
+      "def": {
+       "efg": 0.4861,
+       "tov": 0.1749,
+       "orb": 0.3354,
+       "ftr": 0.327,
+       "three_rate": 0.4545
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 280,
+       "tov": 353,
+       "orb": 294,
+       "ftr": 340
+      },
+      "def_rank": {
+       "efg": 144,
+       "tov": 218,
+       "orb": 288,
+       "ftr": 150
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.403,
+       "tov": 0.2248,
+       "orb": 0.3657,
+       "ftr": 0.3209,
+       "three_rate": 0.4366
+      },
+      "def": {
+       "efg": 0.4856,
+       "tov": 0.1772,
+       "orb": 0.3179,
+       "ftr": 0.5585,
+       "three_rate": 0.3696
+      },
+      "games": 10,
+      "off_rank": {
+       "efg": 363,
+       "tov": 357,
+       "orb": 81,
+       "ftr": 243
+      },
+      "def_rank": {
+       "efg": 140,
+       "tov": 206,
+       "orb": 237,
+       "ftr": 363
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "1-4",
+      "last5_margin": -8.0,
+      "last5_results": [
+       "W",
+       "L",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "3-1",
+      "away": "0-7",
+      "neutral": "1-1",
+      "season": "4-9",
+      "avg_margin": -4.7,
+      "games": 13
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": -6.4,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "W",
+       "L"
+      ],
+      "home": "1-2",
+      "away": "1-6",
+      "neutral": "0-0",
+      "season": "2-8",
+      "avg_margin": -11.2,
+      "games": 10
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -5.5,
+      "total": 130.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -5.5,
+      "total": 130.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 64.8 possessions. LEM plays faster (69.5) than SPU (60.1)."
+     },
+     {
+      "key": "Free throws",
+      "text": "LEM free-throw rate 26.3% on offense vs SPU allowing 55.9%."
+     },
+     {
+      "key": "Shooting",
+      "text": "SPU eFG% 40.3% on offense vs LEM allowing 48.6%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "SPU turnover rate 22.5% on offense vs LEM allowing 17.5%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401919765",
@@ -930,14 +4265,14 @@
     "home": 64.8
    },
    "engine_home_spread": 8.5,
-   "market_home_spread": 3.5,
+   "market_home_spread": 2.5,
    "engine_total": 138.1,
-   "market_total": 138.5,
-   "spread_edge": 5.0,
-   "ats_pick": "FDU -3.5",
-   "ats_cover_prob": 0.545,
-   "ats_tier": "LEAN",
-   "ats_engine_prob": 0.651,
+   "market_total": 137.5,
+   "spread_edge": 6.0,
+   "ats_pick": "FDU -2.5",
+   "ats_cover_prob": 0.554,
+   "ats_tier": "WAGER",
+   "ats_engine_prob": 0.68,
    "ats_market_prob": 0.5,
    "ml_pick": null,
    "ml_prob": null,
@@ -946,13 +4281,189 @@
    "ml_market_prob": null,
    "ats_price": -110,
    "ml_price": null,
-   "total_lean": "UNDER 138.5",
-   "total_prob": 0.508,
-   "rating": "LEAN",
-   "stars": 2,
+   "total_lean": "OVER 137.5",
+   "total_prob": 0.514,
+   "rating": "WAGER",
+   "stars": 3,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": -8.5,
+   "fair_home_ml": 293,
+   "ats_value": 0.0,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "7-4",
+   "home_record": "4-7",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "72293c",
+   "home_color": "76a7a0",
+   "venue": "Reitz Arena, Baltimore MD",
+   "book": "DraftKings",
+   "away_school": "Fairleigh Dickinson",
+   "home_school": "Loyola Maryland",
+   "away_mascot": "Knights",
+   "home_mascot": "Greyhounds",
+   "center": {
+    "proj_poss": 65.4,
+    "tape": {
+     "away": {
+      "adj_off": 104.2,
+      "adj_def": 110.7,
+      "net": -6.5,
+      "rank_off": 192,
+      "rank_def": 275,
+      "rank_net": 220,
+      "games": 11,
+      "adj_tempo": 65.8,
+      "rank_tempo": 282
+     },
+     "home": {
+      "adj_off": 89.6,
+      "adj_def": 113.1,
+      "net": -23.6,
+      "rank_off": 354,
+      "rank_def": 321,
+      "rank_net": 356,
+      "games": 11,
+      "adj_tempo": 65.1,
+      "rank_tempo": 304
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5373,
+       "tov": 0.1669,
+       "orb": 0.2593,
+       "ftr": 0.3718,
+       "three_rate": 0.4107
+      },
+      "def": {
+       "efg": 0.5117,
+       "tov": 0.1672,
+       "orb": 0.3245,
+       "ftr": 0.2673,
+       "three_rate": 0.5477
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 133,
+       "tov": 135,
+       "orb": 341,
+       "ftr": 138
+      },
+      "def_rank": {
+       "efg": 253,
+       "tov": 259,
+       "orb": 255,
+       "ftr": 39
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4602,
+       "tov": 0.1909,
+       "orb": 0.3191,
+       "ftr": 0.1797,
+       "three_rate": 0.4742
+      },
+      "def": {
+       "efg": 0.5089,
+       "tov": 0.1426,
+       "orb": 0.2847,
+       "ftr": 0.2481,
+       "three_rate": 0.3952
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 340,
+       "tov": 286,
+       "orb": 233,
+       "ftr": 365
+      },
+      "def_rank": {
+       "efg": 243,
+       "tov": 355,
+       "orb": 117,
+       "ftr": 19
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 17.4,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "L"
+      ],
+      "home": "5-0",
+      "away": "2-4",
+      "neutral": "0-0",
+      "season": "7-4",
+      "avg_margin": 1.4,
+      "games": 11
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": -2.8,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "L",
+       "W"
+      ],
+      "home": "4-0",
+      "away": "0-6",
+      "neutral": "0-1",
+      "season": "4-7",
+      "avg_margin": -7.2,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 2.5,
+      "total": 137.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": 2.5,
+      "total": 137.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 65.4 possessions. Both teams play at a similar pace (65.1-65.8)."
+     },
+     {
+      "key": "Free throws",
+      "text": "FDU free-throw rate 37.2% on offense vs L-MD allowing 24.8%."
+     },
+     {
+      "key": "Shooting",
+      "text": "L-MD eFG% 46.0% on offense vs FDU allowing 51.2%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "FDU offensive rebound rate 25.9% on offense vs L-MD allowing 28.5%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401918984",
@@ -973,14 +4484,14 @@
     "home": 75.5
    },
    "engine_home_spread": 2.0,
-   "market_home_spread": -1.5,
+   "market_home_spread": 1.5,
    "engine_total": 152.9,
-   "market_total": 148.5,
-   "spread_edge": 3.4,
-   "ats_pick": "CAM +1.5",
-   "ats_cover_prob": 0.531,
+   "market_total": 149.5,
+   "spread_edge": 0.4,
+   "ats_pick": "CAM -1.5",
+   "ats_cover_prob": 0.504,
    "ats_tier": "PASS",
-   "ats_engine_prob": 0.604,
+   "ats_engine_prob": 0.512,
    "ats_market_prob": 0.5,
    "ml_pick": null,
    "ml_prob": null,
@@ -989,13 +4500,189 @@
    "ml_market_prob": null,
    "ats_price": -110,
    "ml_price": null,
-   "total_lean": "OVER 148.5",
-   "total_prob": 0.596,
+   "total_lean": "OVER 149.5",
+   "total_prob": 0.575,
    "rating": "PASS",
-   "stars": 1,
+   "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": -1.9,
+   "fair_home_ml": 127,
+   "ats_value": -0.05,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "5-7",
+   "home_record": "5-7",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "000000",
+   "home_color": "582c83",
+   "venue": "Williams Arena at Minges Coliseum, Greenville NC",
+   "book": "DraftKings",
+   "away_school": "Campbell",
+   "home_school": "East Carolina",
+   "away_mascot": "Fighting Camels",
+   "home_mascot": "Pirates",
+   "center": {
+    "proj_poss": 68.8,
+    "tape": {
+     "away": {
+      "adj_off": 110.9,
+      "adj_def": 112.0,
+      "net": -1.1,
+      "rank_off": 105,
+      "rank_def": 299,
+      "rank_net": 167,
+      "games": 12,
+      "adj_tempo": 65.3,
+      "rank_tempo": 293
+     },
+     "home": {
+      "adj_off": 98.9,
+      "adj_def": 106.8,
+      "net": -7.9,
+      "rank_off": 275,
+      "rank_def": 198,
+      "rank_net": 240,
+      "games": 12,
+      "adj_tempo": 72.3,
+      "rank_tempo": 104
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5252,
+       "tov": 0.1478,
+       "orb": 0.2983,
+       "ftr": 0.2074,
+       "three_rate": 0.4461
+      },
+      "def": {
+       "efg": 0.5464,
+       "tov": 0.172,
+       "orb": 0.3561,
+       "ftr": 0.3171,
+       "three_rate": 0.4486
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 178,
+       "tov": 35,
+       "orb": 291,
+       "ftr": 363
+      },
+      "def_rank": {
+       "efg": 339,
+       "tov": 233,
+       "orb": 333,
+       "ftr": 126
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5079,
+       "tov": 0.1701,
+       "orb": 0.2729,
+       "ftr": 0.3571,
+       "three_rate": 0.47
+      },
+      "def": {
+       "efg": 0.5014,
+       "tov": 0.2051,
+       "orb": 0.3183,
+       "ftr": 0.3899,
+       "three_rate": 0.3439
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 241,
+       "tov": 158,
+       "orb": 328,
+       "ftr": 165
+      },
+      "def_rank": {
+       "efg": 211,
+       "tov": 72,
+       "orb": 238,
+       "ftr": 291
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": -1.6,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "2-0",
+      "away": "3-7",
+      "neutral": "0-0",
+      "season": "5-7",
+      "avg_margin": -3.1,
+      "games": 12
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": 2.8,
+      "last5_results": [
+       "W",
+       "L",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "5-3",
+      "away": "0-1",
+      "neutral": "0-3",
+      "season": "5-7",
+      "avg_margin": 2.1,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 1.5,
+      "total": 149.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": 1.5,
+      "total": 149.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 68.8 possessions. ECU plays faster (72.3) than CAM (65.3)."
+     },
+     {
+      "key": "Free throws",
+      "text": "CAM free-throw rate 20.7% on offense vs ECU allowing 39.0%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "ECU offensive rebound rate 27.3% on offense vs CAM allowing 35.6%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "CAM turnover rate 14.8% on offense vs ECU allowing 20.5%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401911246",
@@ -1038,7 +4725,183 @@
    "stars": 2,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 11.4,
+   "fair_home_ml": -429,
+   "ats_value": -0.01,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "7-5",
+   "home_record": "8-4",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "115740",
+   "home_color": "9e0712",
+   "venue": "Robins Center, Richmond VA",
+   "book": "DraftKings",
+   "away_school": "William & Mary",
+   "home_school": "Richmond",
+   "away_mascot": "Tribe",
+   "home_mascot": "Spiders",
+   "center": {
+    "proj_poss": 72.8,
+    "tape": {
+     "away": {
+      "adj_off": 104.2,
+      "adj_def": 110.5,
+      "net": -6.2,
+      "rank_off": 191,
+      "rank_def": 269,
+      "rank_net": 216,
+      "games": 12,
+      "adj_tempo": 75.2,
+      "rank_tempo": 57
+     },
+     "home": {
+      "adj_off": 112.1,
+      "adj_def": 106.7,
+      "net": 5.3,
+      "rank_off": 90,
+      "rank_def": 194,
+      "rank_net": 116,
+      "games": 12,
+      "adj_tempo": 70.5,
+      "rank_tempo": 144
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5416,
+       "tov": 0.1876,
+       "orb": 0.3235,
+       "ftr": 0.4216,
+       "three_rate": 0.4397
+      },
+      "def": {
+       "efg": 0.5104,
+       "tov": 0.1794,
+       "orb": 0.3194,
+       "ftr": 0.3042,
+       "three_rate": 0.4295
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 114,
+       "tov": 268,
+       "orb": 210,
+       "ftr": 64
+      },
+      "def_rank": {
+       "efg": 249,
+       "tov": 194,
+       "orb": 243,
+       "ftr": 96
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5732,
+       "tov": 0.15,
+       "orb": 0.2842,
+       "ftr": 0.2914,
+       "three_rate": 0.3494
+      },
+      "def": {
+       "efg": 0.5191,
+       "tov": 0.2127,
+       "orb": 0.3251,
+       "ftr": 0.2752,
+       "three_rate": 0.4298
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 35,
+       "tov": 43,
+       "orb": 313,
+       "ftr": 299
+      },
+      "def_rank": {
+       "efg": 273,
+       "tov": 51,
+       "orb": 257,
+       "ftr": 44
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": -2.6,
+      "last5_results": [
+       "W",
+       "L",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "5-0",
+      "away": "1-5",
+      "neutral": "1-0",
+      "season": "7-5",
+      "avg_margin": 3.8,
+      "games": 12
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 5.8,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "L",
+       "W"
+      ],
+      "home": "5-0",
+      "away": "1-3",
+      "neutral": "2-1",
+      "season": "8-4",
+      "avg_margin": 8.5,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -6.5,
+      "total": 163.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -6.5,
+      "total": 163.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 72.8 possessions. W&M plays faster (75.2) than RICH (70.5)."
+     },
+     {
+      "key": "Free throws",
+      "text": "W&M free-throw rate 42.2% on offense vs RICH allowing 27.5%."
+     },
+     {
+      "key": "Shooting",
+      "text": "RICH eFG% 57.3% on offense vs W&M allowing 51.0%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "RICH offensive rebound rate 28.4% on offense vs W&M allowing 31.9%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401909714",
@@ -1059,14 +4922,14 @@
     "home": 86.1
    },
    "engine_home_spread": -19.5,
-   "market_home_spread": -19.5,
+   "market_home_spread": -20.5,
    "engine_total": 152.6,
    "market_total": 148.5,
-   "spread_edge": 0.0,
-   "ats_pick": "PITT -19.5",
-   "ats_cover_prob": 0.5,
+   "spread_edge": 1.0,
+   "ats_pick": "GAST +20.5",
+   "ats_cover_prob": 0.509,
    "ats_tier": "PASS",
-   "ats_engine_prob": 0.501,
+   "ats_engine_prob": 0.53,
    "ats_market_prob": 0.5,
    "ml_pick": null,
    "ml_prob": null,
@@ -1081,7 +4944,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 19.5,
+   "fair_home_ml": -1441,
+   "ats_value": -0.045,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "5-8",
+   "home_record": "11-1",
+   "away_conf_record": "1-1",
+   "home_conf_record": "0-0",
+   "away_color": "0039a6",
+   "home_color": "003594",
+   "venue": "Petersen Events Center, Pittsburgh PA",
+   "book": "DraftKings",
+   "away_school": "Georgia State",
+   "home_school": "Pittsburgh",
+   "away_mascot": "Panthers",
+   "home_mascot": "Panthers",
+   "center": {
+    "proj_poss": 69.1,
+    "tape": {
+     "away": {
+      "adj_off": 106.4,
+      "adj_def": 111.0,
+      "net": -4.6,
+      "rank_off": 149,
+      "rank_def": 282,
+      "rank_net": 203,
+      "games": 13,
+      "adj_tempo": 67.2,
+      "rank_tempo": 237
+     },
+     "home": {
+      "adj_off": 114.7,
+      "adj_def": 95.1,
+      "net": 19.6,
+      "rank_off": 65,
+      "rank_def": 39,
+      "rank_net": 45,
+      "games": 12,
+      "adj_tempo": 71.1,
+      "rank_tempo": 128
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5491,
+       "tov": 0.1432,
+       "orb": 0.3094,
+       "ftr": 0.2845,
+       "three_rate": 0.4248
+      },
+      "def": {
+       "efg": 0.5205,
+       "tov": 0.1572,
+       "orb": 0.2876,
+       "ftr": 0.3589,
+       "three_rate": 0.3775
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 90,
+       "tov": 22,
+       "orb": 257,
+       "ftr": 308
+      },
+      "def_rank": {
+       "efg": 278,
+       "tov": 310,
+       "orb": 126,
+       "ftr": 226
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5558,
+       "tov": 0.1593,
+       "orb": 0.2941,
+       "ftr": 0.3705,
+       "three_rate": 0.3891
+      },
+      "def": {
+       "efg": 0.4702,
+       "tov": 0.2049,
+       "orb": 0.2854,
+       "ftr": 0.3198,
+       "three_rate": 0.4578
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 71,
+       "tov": 87,
+       "orb": 303,
+       "ftr": 140
+      },
+      "def_rank": {
+       "efg": 85,
+       "tov": 73,
+       "orb": 119,
+       "ftr": 131
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": 0.4,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "3-3",
+      "away": "1-4",
+      "neutral": "1-1",
+      "season": "5-8",
+      "avg_margin": 4.7,
+      "games": 13
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 6.4,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "L",
+       "W"
+      ],
+      "home": "6-0",
+      "away": "2-0",
+      "neutral": "3-1",
+      "season": "11-1",
+      "avg_margin": 13.3,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -20.5,
+      "total": 148.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -20.5,
+      "total": 148.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 69.1 possessions. PITT plays faster (71.1) than GAST (67.2)."
+     },
+     {
+      "key": "Shooting",
+      "text": "GAST eFG% 54.9% on offense vs PITT allowing 47.0%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "GAST turnover rate 14.3% on offense vs PITT allowing 20.5%."
+     },
+     {
+      "key": "Free throws",
+      "text": "GAST free-throw rate 28.4% on offense vs PITT allowing 32.0%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401919037",
@@ -1124,7 +5163,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 25.5,
+   "fair_home_ml": -4093,
+   "ats_value": -0.045,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "4-8",
+   "home_record": "10-2",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "7d1315",
+   "home_color": "ffcd00",
+   "venue": "Charles Koch Arena, Wichita KS",
+   "book": "DraftKings",
+   "away_school": "South Carolina State",
+   "home_school": "Wichita State",
+   "away_mascot": "Bulldogs",
+   "home_mascot": "Shockers",
+   "center": {
+    "proj_poss": 71.5,
+    "tape": {
+     "away": {
+      "adj_off": 87.2,
+      "adj_def": 104.3,
+      "net": -17.1,
+      "rank_off": 362,
+      "rank_def": 147,
+      "rank_net": 335,
+      "games": 12,
+      "adj_tempo": 75.1,
+      "rank_tempo": 60
+     },
+     "home": {
+      "adj_off": 117.5,
+      "adj_def": 102.9,
+      "net": 14.6,
+      "rank_off": 44,
+      "rank_def": 118,
+      "rank_net": 76,
+      "games": 12,
+      "adj_tempo": 67.9,
+      "rank_tempo": 218
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4358,
+       "tov": 0.1741,
+       "orb": 0.3492,
+       "ftr": 0.2642,
+       "three_rate": 0.3233
+      },
+      "def": {
+       "efg": 0.5316,
+       "tov": 0.239,
+       "orb": 0.3245,
+       "ftr": 0.463,
+       "three_rate": 0.4244
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 354,
+       "tov": 184,
+       "orb": 135,
+       "ftr": 338
+      },
+      "def_rank": {
+       "efg": 309,
+       "tov": 18,
+       "orb": 256,
+       "ftr": 347
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5725,
+       "tov": 0.159,
+       "orb": 0.3675,
+       "ftr": 0.3477,
+       "three_rate": 0.4094
+      },
+      "def": {
+       "efg": 0.4545,
+       "tov": 0.1348,
+       "orb": 0.2306,
+       "ftr": 0.327,
+       "three_rate": 0.3528
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 37,
+       "tov": 86,
+       "orb": 77,
+       "ftr": 187
+      },
+      "def_rank": {
+       "efg": 43,
+       "tov": 360,
+       "orb": 5,
+       "ftr": 151
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "1-4",
+      "last5_margin": -7.8,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "2-2",
+      "away": "2-6",
+      "neutral": "0-0",
+      "season": "4-8",
+      "avg_margin": -4.9,
+      "games": 12
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 15.6,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "L",
+       "W"
+      ],
+      "home": "8-0",
+      "away": "2-0",
+      "neutral": "0-2",
+      "season": "10-2",
+      "avg_margin": 16.6,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -26.5,
+      "total": 147.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -26.5,
+      "total": 147.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 71.5 possessions. SCST plays faster (75.1) than WICH (67.9)."
+     },
+     {
+      "key": "Rebounding",
+      "text": "SCST offensive rebound rate 34.9% on offense vs WICH allowing 23.1%."
+     },
+     {
+      "key": "Free throws",
+      "text": "WICH free-throw rate 34.8% on offense vs SCST allowing 46.3%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "WICH turnover rate 15.9% on offense vs SCST allowing 23.9%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401919012",
@@ -1145,14 +5360,14 @@
     "home": 78.6
    },
    "engine_home_spread": -12.0,
-   "market_home_spread": -13.5,
+   "market_home_spread": -12.5,
    "engine_total": 145.4,
    "market_total": 146.5,
-   "spread_edge": 1.6,
-   "ats_pick": "MVSU +13.5",
-   "ats_cover_prob": 0.515,
+   "spread_edge": 0.6,
+   "ats_pick": "MVSU +12.5",
+   "ats_cover_prob": 0.506,
    "ats_tier": "PASS",
-   "ats_engine_prob": 0.55,
+   "ats_engine_prob": 0.52,
    "ats_market_prob": 0.5,
    "ml_pick": null,
    "ml_prob": null,
@@ -1167,7 +5382,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 11.9,
+   "fair_home_ml": -459,
+   "ats_value": -0.048,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "0-10",
+   "home_record": "6-6",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "005328",
+   "home_color": "006747",
+   "venue": "Avron B. Fogelman Arena in the Devlin Fieldhouse, New Orleans LA",
+   "book": "DraftKings",
+   "away_school": "Mississippi Valley State",
+   "home_school": "Tulane",
+   "away_mascot": "Delta Devils",
+   "home_mascot": "Green Wave",
+   "center": {
+    "proj_poss": 69.5,
+    "tape": {
+     "away": {
+      "adj_off": 93.5,
+      "adj_def": 113.1,
+      "net": -19.6,
+      "rank_off": 330,
+      "rank_def": 320,
+      "rank_net": 347,
+      "games": 10,
+      "adj_tempo": 66.7,
+      "rank_tempo": 252
+     },
+     "home": {
+      "adj_off": 101.3,
+      "adj_def": 107.8,
+      "net": -6.6,
+      "rank_off": 236,
+      "rank_def": 214,
+      "rank_net": 224,
+      "games": 12,
+      "adj_tempo": 72.3,
+      "rank_tempo": 106
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4332,
+       "tov": 0.1889,
+       "orb": 0.2462,
+       "ftr": 0.2988,
+       "three_rate": 0.3673
+      },
+      "def": {
+       "efg": 0.6157,
+       "tov": 0.1905,
+       "orb": 0.4249,
+       "ftr": 0.1669,
+       "three_rate": 0.548
+      },
+      "games": 10,
+      "off_rank": {
+       "efg": 357,
+       "tov": 272,
+       "orb": 357,
+       "ftr": 287
+      },
+      "def_rank": {
+       "efg": 365,
+       "tov": 138,
+       "orb": 362,
+       "ftr": 1
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4941,
+       "tov": 0.15,
+       "orb": 0.2454,
+       "ftr": 0.4874,
+       "three_rate": 0.4133
+      },
+      "def": {
+       "efg": 0.5056,
+       "tov": 0.1936,
+       "orb": 0.3103,
+       "ftr": 0.3143,
+       "three_rate": 0.4451
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 285,
+       "tov": 44,
+       "orb": 358,
+       "ftr": 12
+      },
+      "def_rank": {
+       "efg": 232,
+       "tov": 119,
+       "orb": 213,
+       "ftr": 118
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-5",
+      "last5_margin": -25.4,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-10",
+      "neutral": "0-0",
+      "season": "0-10",
+      "avg_margin": -26.1,
+      "games": 10
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 14.2,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "5-2",
+      "away": "1-2",
+      "neutral": "0-2",
+      "season": "6-6",
+      "avg_margin": 3.2,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -12.5,
+      "total": 146.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -12.5,
+      "total": 146.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 69.5 possessions. TULN plays faster (72.3) than MVSU (66.7)."
+     },
+     {
+      "key": "Free throws",
+      "text": "TULN free-throw rate 48.7% on offense vs MVSU allowing 16.7%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "TULN offensive rebound rate 24.5% on offense vs MVSU allowing 42.5%."
+     },
+     {
+      "key": "Shooting",
+      "text": "TULN eFG% 49.4% on offense vs MVSU allowing 61.6%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401920419",
@@ -1210,7 +5601,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 9.2,
+   "fair_home_ml": -320,
+   "ats_value": -0.038,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": 5.0,
+   "away_record": "13-0",
+   "home_record": "10-0",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "330072",
+   "home_color": "461d76",
+   "venue": "Pete Maravich Assembly Center, Baton Rouge LA",
+   "book": "DraftKings",
+   "away_school": "High Point",
+   "home_school": "LSU",
+   "away_mascot": "Panthers",
+   "home_mascot": "Tigers",
+   "center": {
+    "proj_poss": 74.1,
+    "tape": {
+     "away": {
+      "adj_off": 112.2,
+      "adj_def": 93.2,
+      "net": 19.1,
+      "rank_off": 88,
+      "rank_def": 28,
+      "rank_net": 53,
+      "games": 13,
+      "adj_tempo": 73.2,
+      "rank_tempo": 90
+     },
+     "home": {
+      "adj_off": 121.1,
+      "adj_def": 93.7,
+      "net": 27.4,
+      "rank_off": 19,
+      "rank_def": 30,
+      "rank_net": 23,
+      "games": 11,
+      "adj_tempo": 75.0,
+      "rank_tempo": 62
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5504,
+       "tov": 0.1742,
+       "orb": 0.3795,
+       "ftr": 0.4228,
+       "three_rate": 0.3613
+      },
+      "def": {
+       "efg": 0.455,
+       "tov": 0.2401,
+       "orb": 0.2918,
+       "ftr": 0.3057,
+       "three_rate": 0.4578
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 88,
+       "tov": 185,
+       "orb": 53,
+       "ftr": 61
+      },
+      "def_rank": {
+       "efg": 44,
+       "tov": 17,
+       "orb": 144,
+       "ftr": 99
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5835,
+       "tov": 0.1608,
+       "orb": 0.3229,
+       "ftr": 0.4529,
+       "three_rate": 0.3632
+      },
+      "def": {
+       "efg": 0.4525,
+       "tov": 0.1992,
+       "orb": 0.3173,
+       "ftr": 0.3328,
+       "three_rate": 0.3536
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 20,
+       "tov": 101,
+       "orb": 214,
+       "ftr": 28
+      },
+      "def_rank": {
+       "efg": 36,
+       "tov": 98,
+       "orb": 235,
+       "ftr": 158
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "5-0",
+      "last5_margin": 34.6,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "9-0",
+      "away": "1-0",
+      "neutral": "3-0",
+      "season": "13-0",
+      "avg_margin": 21.2,
+      "games": 13
+     },
+     "home": {
+      "last5": "5-0",
+      "last5_margin": 10.2,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "7-0",
+      "away": "1-0",
+      "neutral": "3-0",
+      "season": "11-0",
+      "avg_margin": 19.9,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -7.5,
+      "total": 154.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -7.5,
+      "total": 154.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 74.1 possessions. LSU plays faster (75.0) than HPU (73.2)."
+     },
+     {
+      "key": "Free throws",
+      "text": "LSU free-throw rate 45.3% on offense vs HPU allowing 30.6%."
+     },
+     {
+      "key": "Shooting",
+      "text": "LSU eFG% 58.4% on offense vs HPU allowing 45.5%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "LSU turnover rate 16.1% on offense vs HPU allowing 24.0%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401925946",
@@ -1253,7 +5820,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 2.6,
+   "fair_home_ml": -138,
+   "ats_value": -0.036,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "6-6",
+   "home_record": "4-6",
+   "away_conf_record": "2-0",
+   "home_conf_record": "0-2",
+   "away_color": "000000",
+   "home_color": "14234F",
+   "venue": "SRC Arena, Riverside CA",
+   "book": "DraftKings",
+   "away_school": "Utah Tech",
+   "home_school": "UC Riverside",
+   "away_mascot": "Trailblazers",
+   "home_mascot": "Highlanders",
+   "center": {
+    "proj_poss": 74.1,
+    "tape": {
+     "away": {
+      "adj_off": 106.0,
+      "adj_def": 112.3,
+      "net": -6.3,
+      "rank_off": 156,
+      "rank_def": 305,
+      "rank_net": 218,
+      "games": 12,
+      "adj_tempo": 72.6,
+      "rank_tempo": 97
+     },
+     "home": {
+      "adj_off": 95.9,
+      "adj_def": 102.7,
+      "net": -6.9,
+      "rank_off": 310,
+      "rank_def": 115,
+      "rank_net": 228,
+      "games": 10,
+      "adj_tempo": 75.6,
+      "rank_tempo": 48
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5359,
+       "tov": 0.1488,
+       "orb": 0.3477,
+       "ftr": 0.2958,
+       "three_rate": 0.3752
+      },
+      "def": {
+       "efg": 0.4873,
+       "tov": 0.153,
+       "orb": 0.3535,
+       "ftr": 0.2339,
+       "three_rate": 0.383
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 137,
+       "tov": 42,
+       "orb": 142,
+       "ftr": 292
+      },
+      "def_rank": {
+       "efg": 152,
+       "tov": 326,
+       "orb": 330,
+       "ftr": 14
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4685,
+       "tov": 0.1584,
+       "orb": 0.3418,
+       "ftr": 0.3238,
+       "three_rate": 0.4423
+      },
+      "def": {
+       "efg": 0.4735,
+       "tov": 0.2143,
+       "orb": 0.2684,
+       "ftr": 0.4708,
+       "three_rate": 0.3394
+      },
+      "games": 10,
+      "off_rank": {
+       "efg": 331,
+       "tov": 84,
+       "orb": 163,
+       "ftr": 233
+      },
+      "def_rank": {
+       "efg": 99,
+       "tov": 47,
+       "orb": 61,
+       "ftr": 350
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 6.0,
+      "last5_results": [
+       "L",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "6-0",
+      "away": "0-5",
+      "neutral": "0-1",
+      "season": "6-6",
+      "avg_margin": 4.9,
+      "games": 12
+     },
+     "home": {
+      "last5": "1-4",
+      "last5_margin": 1.0,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "3-2",
+      "away": "1-4",
+      "neutral": "0-0",
+      "season": "4-6",
+      "avg_margin": 5.9,
+      "games": 10
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -4.5,
+      "total": 154.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -4.5,
+      "total": 154.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 74.1 possessions. UCR plays faster (75.6) than UTU (72.6)."
+     },
+     {
+      "key": "Free throws",
+      "text": "UTU free-throw rate 29.6% on offense vs UCR allowing 47.1%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "UTU offensive rebound rate 34.8% on offense vs UCR allowing 26.8%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "UTU turnover rate 14.9% on offense vs UCR allowing 21.4%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401922515",
@@ -1296,7 +6039,183 @@
    "stars": 1,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 11.5,
+   "fair_home_ml": -439,
+   "ats_value": -0.026,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "5-7",
+   "home_record": "6-5",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "473282",
+   "home_color": "85283D",
+   "venue": "Banterra Center, Carbondale IL",
+   "book": "DraftKings",
+   "away_school": "Northern Iowa",
+   "home_school": "Southern Illinois",
+   "away_mascot": "Panthers",
+   "home_mascot": "Salukis",
+   "center": {
+    "proj_poss": 69.3,
+    "tape": {
+     "away": {
+      "adj_off": 103.8,
+      "adj_def": 113.6,
+      "net": -9.8,
+      "rank_off": 200,
+      "rank_def": 327,
+      "rank_net": 259,
+      "games": 12,
+      "adj_tempo": 69.0,
+      "rank_tempo": 182
+     },
+     "home": {
+      "adj_off": 110.2,
+      "adj_def": 107.4,
+      "net": 2.8,
+      "rank_off": 108,
+      "rank_def": 209,
+      "rank_net": 134,
+      "games": 11,
+      "adj_tempo": 69.5,
+      "rank_tempo": 165
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5028,
+       "tov": 0.1766,
+       "orb": 0.3212,
+       "ftr": 0.4288,
+       "three_rate": 0.3832
+      },
+      "def": {
+       "efg": 0.5429,
+       "tov": 0.209,
+       "orb": 0.3995,
+       "ftr": 0.4057,
+       "three_rate": 0.4286
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 253,
+       "tov": 201,
+       "orb": 225,
+       "ftr": 53
+      },
+      "def_rank": {
+       "efg": 337,
+       "tov": 64,
+       "orb": 358,
+       "ftr": 316
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5505,
+       "tov": 0.1638,
+       "orb": 0.3505,
+       "ftr": 0.3807,
+       "three_rate": 0.4281
+      },
+      "def": {
+       "efg": 0.4874,
+       "tov": 0.1664,
+       "orb": 0.3489,
+       "ftr": 0.3402,
+       "three_rate": 0.3994
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 86,
+       "tov": 119,
+       "orb": 130,
+       "ftr": 115
+      },
+      "def_rank": {
+       "efg": 153,
+       "tov": 264,
+       "orb": 319,
+       "ftr": 180
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": -3.0,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "5-0",
+      "away": "0-5",
+      "neutral": "0-2",
+      "season": "5-7",
+      "avg_margin": -3.6,
+      "games": 12
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": 7.4,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "4-1",
+      "away": "1-1",
+      "neutral": "1-3",
+      "season": "6-5",
+      "avg_margin": 7.8,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -8.5,
+      "total": 155.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -8.5,
+      "total": 155.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 69.3 possessions. Both teams play at a similar pace (69.0-69.5)."
+     },
+     {
+      "key": "Free throws",
+      "text": "UNI free-throw rate 42.9% on offense vs SIU allowing 34.0%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "SIU offensive rebound rate 35.0% on offense vs UNI allowing 40.0%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "SIU turnover rate 16.4% on offense vs UNI allowing 20.9%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401922514",
@@ -1339,7 +6258,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": -3.3,
+   "fair_home_ml": 151,
+   "ats_value": -0.046,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "8-4",
+   "home_record": "4-7",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "182142",
+   "home_color": "b70002",
+   "venue": "Carver Arena, Peoria IL",
+   "book": "DraftKings",
+   "away_school": "Belmont",
+   "home_school": "Bradley",
+   "away_mascot": "Bruins",
+   "home_mascot": "Braves",
+   "center": {
+    "proj_poss": 63.2,
+    "tape": {
+     "away": {
+      "adj_off": 100.8,
+      "adj_def": 102.2,
+      "net": -1.4,
+      "rank_off": 243,
+      "rank_def": 109,
+      "rank_net": 169,
+      "games": 12,
+      "adj_tempo": 63.8,
+      "rank_tempo": 322
+     },
+     "home": {
+      "adj_off": 92.4,
+      "adj_def": 103.1,
+      "net": -10.7,
+      "rank_off": 340,
+      "rank_def": 124,
+      "rank_net": 269,
+      "games": 11,
+      "adj_tempo": 62.5,
+      "rank_tempo": 339
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5535,
+       "tov": 0.217,
+       "orb": 0.327,
+       "ftr": 0.3504,
+       "three_rate": 0.3922
+      },
+      "def": {
+       "efg": 0.4651,
+       "tov": 0.1784,
+       "orb": 0.2901,
+       "ftr": 0.276,
+       "three_rate": 0.4467
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 81,
+       "tov": 350,
+       "orb": 200,
+       "ftr": 181
+      },
+      "def_rank": {
+       "efg": 71,
+       "tov": 200,
+       "orb": 138,
+       "ftr": 46
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4645,
+       "tov": 0.211,
+       "orb": 0.3316,
+       "ftr": 0.2822,
+       "three_rate": 0.495
+      },
+      "def": {
+       "efg": 0.4663,
+       "tov": 0.2078,
+       "orb": 0.2819,
+       "ftr": 0.3218,
+       "three_rate": 0.372
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 335,
+       "tov": 338,
+       "orb": 183,
+       "ftr": 316
+      },
+      "def_rank": {
+       "efg": 74,
+       "tov": 67,
+       "orb": 105,
+       "ftr": 139
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "3-2",
+      "last5_margin": 0.8,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "6-0",
+      "away": "1-2",
+      "neutral": "1-2",
+      "season": "8-4",
+      "avg_margin": 6.3,
+      "games": 12
+     },
+     "home": {
+      "last5": "1-4",
+      "last5_margin": 0.8,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "2-4",
+      "away": "0-3",
+      "neutral": "2-0",
+      "season": "4-7",
+      "avg_margin": 1.6,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 2.5,
+      "total": 130.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": 2.5,
+      "total": 130.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 63.2 possessions. BEL plays faster (63.8) than BRAD (62.5)."
+     },
+     {
+      "key": "Shooting",
+      "text": "BEL eFG% 55.4% on offense vs BRAD allowing 46.6%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "BEL offensive rebound rate 32.7% on offense vs BRAD allowing 28.2%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "BRAD turnover rate 21.1% on offense vs BEL allowing 17.8%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401909804",
@@ -1382,7 +6477,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 12.9,
+   "fair_home_ml": -534,
+   "ats_value": -0.049,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "5-7",
+   "home_record": "5-6",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "AD0000",
+   "home_color": "330a57",
+   "venue": "Bramlage Coliseum, Manhattan KS",
+   "book": "DraftKings",
+   "away_school": "Little Rock",
+   "home_school": "Kansas State",
+   "away_mascot": "Trojans",
+   "home_mascot": "Wildcats",
+   "center": {
+    "proj_poss": 71.3,
+    "tape": {
+     "away": {
+      "adj_off": 104.5,
+      "adj_def": 114.7,
+      "net": -10.2,
+      "rank_off": 187,
+      "rank_def": 339,
+      "rank_net": 265,
+      "games": 12,
+      "adj_tempo": 68.4,
+      "rank_tempo": 199
+     },
+     "home": {
+      "adj_off": 105.2,
+      "adj_def": 101.3,
+      "net": 3.8,
+      "rank_off": 176,
+      "rank_def": 100,
+      "rank_net": 124,
+      "games": 11,
+      "adj_tempo": 74.3,
+      "rank_tempo": 70
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4907,
+       "tov": 0.1575,
+       "orb": 0.3777,
+       "ftr": 0.3888,
+       "three_rate": 0.3542
+      },
+      "def": {
+       "efg": 0.5259,
+       "tov": 0.1787,
+       "orb": 0.3568,
+       "ftr": 0.3874,
+       "three_rate": 0.393
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 292,
+       "tov": 80,
+       "orb": 56,
+       "ftr": 98
+      },
+      "def_rank": {
+       "efg": 294,
+       "tov": 197,
+       "orb": 336,
+       "ftr": 288
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5058,
+       "tov": 0.1841,
+       "orb": 0.2902,
+       "ftr": 0.2824,
+       "three_rate": 0.5255
+      },
+      "def": {
+       "efg": 0.5238,
+       "tov": 0.1712,
+       "orb": 0.2793,
+       "ftr": 0.3264,
+       "three_rate": 0.4739
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 245,
+       "tov": 253,
+       "orb": 308,
+       "ftr": 315
+      },
+      "def_rank": {
+       "efg": 287,
+       "tov": 236,
+       "orb": 96,
+       "ftr": 149
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": 2.8,
+      "last5_results": [
+       "W",
+       "L",
+       "L",
+       "L",
+       "W"
+      ],
+      "home": "4-2",
+      "away": "1-5",
+      "neutral": "0-0",
+      "season": "5-7",
+      "avg_margin": 0.4,
+      "games": 12
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": -7.2,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "4-2",
+      "away": "0-1",
+      "neutral": "1-3",
+      "season": "5-6",
+      "avg_margin": -2.1,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -13.5,
+      "total": 156.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -13.5,
+      "total": 156.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 71.3 possessions. KSU plays faster (74.3) than LR (68.4)."
+     },
+     {
+      "key": "Free throws",
+      "text": "KSU free-throw rate 28.2% on offense vs LR allowing 38.7%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "LR offensive rebound rate 37.8% on offense vs KSU allowing 27.9%."
+     },
+     {
+      "key": "Shooting",
+      "text": "LR eFG% 49.1% on offense vs KSU allowing 52.4%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401911342",
@@ -1403,14 +6674,14 @@
     "home": 82.7
    },
    "engine_home_spread": -12.0,
-   "market_home_spread": -9.5,
+   "market_home_spread": -8.5,
    "engine_total": 153.3,
    "market_total": 156.5,
-   "spread_edge": 2.5,
-   "ats_pick": "AF -9.5",
-   "ats_cover_prob": 0.523,
+   "spread_edge": 3.5,
+   "ats_pick": "AF -8.5",
+   "ats_cover_prob": 0.532,
    "ats_tier": "PASS",
-   "ats_engine_prob": 0.577,
+   "ats_engine_prob": 0.607,
    "ats_market_prob": 0.5,
    "ml_pick": null,
    "ml_prob": null,
@@ -1422,10 +6693,186 @@
    "total_lean": "UNDER 156.5",
    "total_prob": 0.57,
    "rating": "PASS",
-   "stars": 0,
+   "stars": 1,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 12.0,
+   "fair_home_ml": -468,
+   "ats_value": -0.022,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "4-8",
+   "home_record": "6-5",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "e9a900",
+   "home_color": "003594",
+   "venue": "Clune Arena, Colorado Springs CO",
+   "book": "DraftKings",
+   "away_school": "Alabama State",
+   "home_school": "Air Force",
+   "away_mascot": "Hornets",
+   "home_mascot": "Falcons",
+   "center": {
+    "proj_poss": 73.0,
+    "tape": {
+     "away": {
+      "adj_off": 87.6,
+      "adj_def": 114.6,
+      "net": -27.0,
+      "rank_off": 361,
+      "rank_def": 337,
+      "rank_net": 360,
+      "games": 12,
+      "adj_tempo": 63.8,
+      "rank_tempo": 323
+     },
+     "home": {
+      "adj_off": 99.8,
+      "adj_def": 114.5,
+      "net": -14.6,
+      "rank_off": 262,
+      "rank_def": 336,
+      "rank_net": 311,
+      "games": 11,
+      "adj_tempo": 82.3,
+      "rank_tempo": 7
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4463,
+       "tov": 0.2064,
+       "orb": 0.2995,
+       "ftr": 0.2743,
+       "three_rate": 0.3759
+      },
+      "def": {
+       "efg": 0.562,
+       "tov": 0.2038,
+       "orb": 0.3641,
+       "ftr": 0.5475,
+       "three_rate": 0.3784
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 352,
+       "tov": 330,
+       "orb": 283,
+       "ftr": 328
+      },
+      "def_rank": {
+       "efg": 354,
+       "tov": 80,
+       "orb": 343,
+       "ftr": 362
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4722,
+       "tov": 0.1605,
+       "orb": 0.3542,
+       "ftr": 0.4886,
+       "three_rate": 0.4088
+      },
+      "def": {
+       "efg": 0.5397,
+       "tov": 0.2119,
+       "orb": 0.3425,
+       "ftr": 0.3218,
+       "three_rate": 0.4603
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 325,
+       "tov": 96,
+       "orb": 115,
+       "ftr": 11
+      },
+      "def_rank": {
+       "efg": 328,
+       "tov": 54,
+       "orb": 309,
+       "ftr": 138
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": -21.8,
+      "last5_results": [
+       "W",
+       "L",
+       "L",
+       "L",
+       "W"
+      ],
+      "home": "2-1",
+      "away": "2-7",
+      "neutral": "0-0",
+      "season": "4-8",
+      "avg_margin": -16.2,
+      "games": 12
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": 2.8,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "5-1",
+      "away": "0-4",
+      "neutral": "1-0",
+      "season": "6-5",
+      "avg_margin": 0.6,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -8.5,
+      "total": 156.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -8.5,
+      "total": 156.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 73.0 possessions. AF plays faster (82.3) than ALST (63.8)."
+     },
+     {
+      "key": "Shooting",
+      "text": "ALST eFG% 44.6% on offense vs AF allowing 54.0%."
+     },
+     {
+      "key": "Free throws",
+      "text": "AF free-throw rate 48.9% on offense vs ALST allowing 54.8%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "AF turnover rate 16.1% on offense vs ALST allowing 20.4%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401925952",
@@ -1468,7 +6915,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 21.3,
+   "fair_home_ml": -1923,
+   "ats_value": -0.037,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "4-8",
+   "home_record": "9-1",
+   "away_conf_record": "1-1",
+   "home_conf_record": "1-1",
+   "away_color": "18005a",
+   "home_color": "1e1840",
+   "venue": "The Thunderdome, Santa Barbara CA",
+   "book": "DraftKings",
+   "away_school": "Weber State",
+   "home_school": "UC Santa Barbara",
+   "away_mascot": "Wildcats",
+   "home_mascot": "Gauchos",
+   "center": {
+    "proj_poss": 69.2,
+    "tape": {
+     "away": {
+      "adj_off": 96.9,
+      "adj_def": 113.6,
+      "net": -16.7,
+      "rank_off": 294,
+      "rank_def": 326,
+      "rank_net": 332,
+      "games": 12,
+      "adj_tempo": 76.7,
+      "rank_tempo": 35
+     },
+     "home": {
+      "adj_off": 108.1,
+      "adj_def": 98.1,
+      "net": 10.0,
+      "rank_off": 132,
+      "rank_def": 65,
+      "rank_net": 94,
+      "games": 10,
+      "adj_tempo": 61.8,
+      "rank_tempo": 345
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4936,
+       "tov": 0.1722,
+       "orb": 0.2593,
+       "ftr": 0.2376,
+       "three_rate": 0.413
+      },
+      "def": {
+       "efg": 0.5472,
+       "tov": 0.1496,
+       "orb": 0.3242,
+       "ftr": 0.3333,
+       "three_rate": 0.3748
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 286,
+       "tov": 175,
+       "orb": 340,
+       "ftr": 355
+      },
+      "def_rank": {
+       "efg": 341,
+       "tov": 337,
+       "orb": 252,
+       "ftr": 161
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5697,
+       "tov": 0.168,
+       "orb": 0.327,
+       "ftr": 0.4721,
+       "three_rate": 0.4405
+      },
+      "def": {
+       "efg": 0.4439,
+       "tov": 0.1978,
+       "orb": 0.2382,
+       "ftr": 0.3196,
+       "three_rate": 0.3738
+      },
+      "games": 10,
+      "off_rank": {
+       "efg": 42,
+       "tov": 143,
+       "orb": 199,
+       "ftr": 17
+      },
+      "def_rank": {
+       "efg": 21,
+       "tov": 100,
+       "orb": 14,
+       "ftr": 130
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": -12.4,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "W",
+       "L"
+      ],
+      "home": "3-2",
+      "away": "1-6",
+      "neutral": "0-0",
+      "season": "4-8",
+      "avg_margin": -13.2,
+      "games": 12
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 14.4,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "6-0",
+      "away": "1-1",
+      "neutral": "2-0",
+      "season": "9-1",
+      "avg_margin": 19.6,
+      "games": 10
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -19.5,
+      "total": 149.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -19.5,
+      "total": 149.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 69.2 possessions. WEB plays faster (76.7) than UCSB (61.8)."
+     },
+     {
+      "key": "Free throws",
+      "text": "UCSB free-throw rate 47.2% on offense vs WEB allowing 33.3%."
+     },
+     {
+      "key": "Shooting",
+      "text": "WEB eFG% 49.4% on offense vs UCSB allowing 44.4%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "WEB turnover rate 17.2% on offense vs UCSB allowing 19.8%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401922267",
@@ -1511,7 +7134,151 @@
    "stars": 0,
    "low_data": true,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 42.1,
+   "fair_home_ml": -181707,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "5-7",
+   "away_conf_record": null,
+   "home_conf_record": "0-2",
+   "away_color": null,
+   "home_color": "000000",
+   "venue": "ICCU Arena, Moscow ID",
+   "book": null,
+   "away_school": "Northwest Indian",
+   "home_school": "Idaho",
+   "away_mascot": "RedHawks",
+   "home_mascot": "Vandals",
+   "center": {
+    "proj_poss": 73.2,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 106.1,
+      "adj_def": 111.6,
+      "net": -5.5,
+      "rank_off": 154,
+      "rank_def": 293,
+      "rank_net": 213,
+      "games": 12,
+      "adj_tempo": 66.4,
+      "rank_tempo": 268
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.3304,
+       "tov": 0.2614,
+       "orb": 0.119,
+       "ftr": 0.0957,
+       "three_rate": 0.3478
+      },
+      "def": {
+       "efg": 0.7248,
+       "tov": 0.1621,
+       "orb": 0.6269,
+       "ftr": 0.2416,
+       "three_rate": 0.4832
+      },
+      "games": 2,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5658,
+       "tov": 0.1488,
+       "orb": 0.306,
+       "ftr": 0.3265,
+       "three_rate": 0.4609
+      },
+      "def": {
+       "efg": 0.5,
+       "tov": 0.1329,
+       "orb": 0.2545,
+       "ftr": 0.3287,
+       "three_rate": 0.3508
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 51,
+       "tov": 39,
+       "orb": 269,
+       "ftr": 226
+      },
+      "def_rank": {
+       "efg": 206,
+       "tov": 361,
+       "orb": 31,
+       "ftr": 154
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-2",
+      "last5_margin": -79.0,
+      "last5_results": [
+       "L",
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-2",
+      "neutral": "0-0",
+      "season": "0-2",
+      "avg_margin": -79.0,
+      "games": 2
+     },
+     "home": {
+      "last5": "1-4",
+      "last5_margin": 0.2,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "5-1",
+      "away": "0-6",
+      "neutral": "0-0",
+      "season": "5-7",
+      "avg_margin": 7.3,
+      "games": 12
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Rebounding",
+      "text": "IDHO offensive rebound rate 30.6% on offense vs NWIC allowing 62.7%."
+     },
+     {
+      "key": "Free throws",
+      "text": "NWIC free-throw rate 9.6% on offense vs IDHO allowing 32.9%."
+     },
+     {
+      "key": "Shooting",
+      "text": "NWIC eFG% 33.0% on offense vs IDHO allowing 50.0%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401922035",
@@ -1554,7 +7321,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": -4.9,
+   "fair_home_ml": 183,
+   "ats_value": -0.041,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "9-4",
+   "home_record": "5-6",
+   "away_conf_record": "0-0",
+   "home_conf_record": "1-0",
+   "away_color": "003A72",
+   "home_color": "751D4A",
+   "venue": "Dahlberg Arena, Missoula MT",
+   "book": "DraftKings",
+   "away_school": "Pepperdine",
+   "home_school": "Montana",
+   "away_mascot": "Waves",
+   "home_mascot": "Grizzlies",
+   "center": {
+    "proj_poss": 64.8,
+    "tape": {
+     "away": {
+      "adj_off": 111.3,
+      "adj_def": 108.7,
+      "net": 2.6,
+      "rank_off": 102,
+      "rank_def": 234,
+      "rank_net": 138,
+      "games": 13,
+      "adj_tempo": 68.1,
+      "rank_tempo": 207
+     },
+     "home": {
+      "adj_off": 96.3,
+      "adj_def": 105.3,
+      "net": -9.0,
+      "rank_off": 299,
+      "rank_def": 168,
+      "rank_net": 249,
+      "games": 11,
+      "adj_tempo": 61.5,
+      "rank_tempo": 349
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.6053,
+       "tov": 0.1685,
+       "orb": 0.3498,
+       "ftr": 0.4925,
+       "three_rate": 0.4747
+      },
+      "def": {
+       "efg": 0.4712,
+       "tov": 0.1692,
+       "orb": 0.2331,
+       "ftr": 0.3641,
+       "three_rate": 0.419
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 5,
+       "tov": 146,
+       "orb": 134,
+       "ftr": 7
+      },
+      "def_rank": {
+       "efg": 89,
+       "tov": 250,
+       "orb": 8,
+       "ftr": 237
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4984,
+       "tov": 0.1636,
+       "orb": 0.259,
+       "ftr": 0.2543,
+       "three_rate": 0.4708
+      },
+      "def": {
+       "efg": 0.4976,
+       "tov": 0.1869,
+       "orb": 0.3404,
+       "ftr": 0.3073,
+       "three_rate": 0.3662
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 273,
+       "tov": 113,
+       "orb": 343,
+       "ftr": 347
+      },
+      "def_rank": {
+       "efg": 193,
+       "tov": 157,
+       "orb": 305,
+       "ftr": 105
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 5.0,
+      "last5_results": [
+       "W",
+       "L",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "7-1",
+      "away": "1-3",
+      "neutral": "1-0",
+      "season": "9-4",
+      "avg_margin": 18.2,
+      "games": 13
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": -10.6,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "L",
+       "W"
+      ],
+      "home": "2-1",
+      "away": "3-5",
+      "neutral": "0-0",
+      "season": "5-6",
+      "avg_margin": -1.4,
+      "games": 11
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 3.5,
+      "total": 139.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": 3.5,
+      "total": 139.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 64.8 possessions. PEPP plays faster (68.1) than MONT (61.5)."
+     },
+     {
+      "key": "Free throws",
+      "text": "PEPP free-throw rate 49.2% on offense vs MONT allowing 30.7%."
+     },
+     {
+      "key": "Shooting",
+      "text": "PEPP eFG% 60.5% on offense vs MONT allowing 49.8%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "MONT offensive rebound rate 25.9% on offense vs PEPP allowing 23.3%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401909780",
@@ -1575,14 +7518,14 @@
     "home": 47.2
    },
    "engine_home_spread": 30.5,
-   "market_home_spread": 30.5,
+   "market_home_spread": 29.5,
    "engine_total": 124.9,
    "market_total": 133.5,
-   "spread_edge": 0.1,
-   "ats_pick": "MOST +30.5",
-   "ats_cover_prob": 0.501,
+   "spread_edge": 0.9,
+   "ats_pick": "ISU -29.5",
+   "ats_cover_prob": 0.509,
    "ats_tier": "PASS",
-   "ats_engine_prob": 0.502,
+   "ats_engine_prob": 0.529,
    "ats_market_prob": 0.5,
    "ml_pick": null,
    "ml_prob": null,
@@ -1597,7 +7540,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": -30.4,
+   "fair_home_ml": 10846,
+   "ats_value": -0.045,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "8-3",
+   "home_record": "5-5",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "ae192d",
+   "home_color": "5e0009",
+   "venue": "T-Mobile Center, Kansas City MO",
+   "book": "DraftKings",
+   "away_school": "Iowa State",
+   "home_school": "Missouri State",
+   "away_mascot": "Cyclones",
+   "home_mascot": "Bears",
+   "center": {
+    "proj_poss": 65.5,
+    "tape": {
+     "away": {
+      "adj_off": 114.2,
+      "adj_def": 83.8,
+      "net": 30.5,
+      "rank_off": 69,
+      "rank_def": 2,
+      "rank_net": 15,
+      "games": 11,
+      "adj_tempo": 67.2,
+      "rank_tempo": 238
+     },
+     "home": {
+      "adj_off": 93.6,
+      "adj_def": 109.6,
+      "net": -16.0,
+      "rank_off": 328,
+      "rank_def": 249,
+      "rank_net": 326,
+      "games": 9,
+      "adj_tempo": 63.9,
+      "rank_tempo": 321
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5188,
+       "tov": 0.18,
+       "orb": 0.396,
+       "ftr": 0.3664,
+       "three_rate": 0.3514
+      },
+      "def": {
+       "efg": 0.4468,
+       "tov": 0.2726,
+       "orb": 0.3056,
+       "ftr": 0.3723,
+       "three_rate": 0.4486
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 208,
+       "tov": 224,
+       "orb": 34,
+       "ftr": 144
+      },
+      "def_rank": {
+       "efg": 24,
+       "tov": 3,
+       "orb": 196,
+       "ftr": 252
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5162,
+       "tov": 0.1855,
+       "orb": 0.3429,
+       "ftr": 0.3314,
+       "three_rate": 0.3467
+      },
+      "def": {
+       "efg": 0.445,
+       "tov": 0.164,
+       "orb": 0.3333,
+       "ftr": 0.3468,
+       "three_rate": 0.422
+      },
+      "games": 9,
+      "off_rank": {
+       "efg": 213,
+       "tov": 261,
+       "orb": 161,
+       "ftr": 218
+      },
+      "def_rank": {
+       "efg": 22,
+       "tov": 271,
+       "orb": 280,
+       "ftr": 196
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 26.0,
+      "last5_results": [
+       "L",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "6-0",
+      "away": "1-0",
+      "neutral": "1-3",
+      "season": "8-3",
+      "avg_margin": 19.3,
+      "games": 11
+     },
+     "home": {
+      "last5": "0-5",
+      "last5_margin": -16.4,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "5-2",
+      "away": "0-3",
+      "neutral": "0-0",
+      "season": "5-5",
+      "avg_margin": 0.1,
+      "games": 10
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 29.5,
+      "total": 133.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": 29.5,
+      "total": 133.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 65.5 possessions. ISU plays faster (67.2) than MOST (63.9)."
+     },
+     {
+      "key": "Turnovers",
+      "text": "MOST turnover rate 18.6% on offense vs ISU allowing 27.3%."
+     },
+     {
+      "key": "Shooting",
+      "text": "ISU eFG% 51.9% on offense vs MOST allowing 44.5%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "ISU offensive rebound rate 39.6% on offense vs MOST allowing 33.3%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401929626",
@@ -1640,7 +7759,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": -6.6,
+   "fair_home_ml": 229,
+   "ats_value": -0.034,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "8-2",
+   "home_record": "7-3",
+   "away_conf_record": "0-0",
+   "home_conf_record": "2-0",
+   "away_color": "ba0c2f",
+   "home_color": "002B5C",
+   "venue": "Bren Events Center, Irvine CA",
+   "book": "DraftKings",
+   "away_school": "New Mexico",
+   "home_school": "UC Irvine",
+   "away_mascot": "Lobos",
+   "home_mascot": "Anteaters",
+   "center": {
+    "proj_poss": 73.7,
+    "tape": {
+     "away": {
+      "adj_off": 114.2,
+      "adj_def": 99.5,
+      "net": 14.7,
+      "rank_off": 68,
+      "rank_def": 82,
+      "rank_net": 75,
+      "games": 10,
+      "adj_tempo": 74.1,
+      "rank_tempo": 73
+     },
+     "home": {
+      "adj_off": 102.6,
+      "adj_def": 100.9,
+      "net": 1.7,
+      "rank_off": 223,
+      "rank_def": 95,
+      "rank_net": 144,
+      "games": 10,
+      "adj_tempo": 73.2,
+      "rank_tempo": 89
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5554,
+       "tov": 0.1452,
+       "orb": 0.3229,
+       "ftr": 0.4397,
+       "three_rate": 0.4347
+      },
+      "def": {
+       "efg": 0.5109,
+       "tov": 0.1911,
+       "orb": 0.2865,
+       "ftr": 0.3333,
+       "three_rate": 0.436
+      },
+      "games": 10,
+      "off_rank": {
+       "efg": 73,
+       "tov": 27,
+       "orb": 213,
+       "ftr": 41
+      },
+      "def_rank": {
+       "efg": 250,
+       "tov": 136,
+       "orb": 122,
+       "ftr": 160
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.508,
+       "tov": 0.1786,
+       "orb": 0.3968,
+       "ftr": 0.4144,
+       "three_rate": 0.288
+      },
+      "def": {
+       "efg": 0.435,
+       "tov": 0.1657,
+       "orb": 0.2877,
+       "ftr": 0.3074,
+       "three_rate": 0.4501
+      },
+      "games": 10,
+      "off_rank": {
+       "efg": 239,
+       "tov": 217,
+       "orb": 30,
+       "ftr": 69
+      },
+      "def_rank": {
+       "efg": 16,
+       "tov": 267,
+       "orb": 127,
+       "ftr": 107
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "5-0",
+      "last5_margin": 10.6,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "8-0",
+      "away": "0-2",
+      "neutral": "0-0",
+      "season": "8-2",
+      "avg_margin": 11.7,
+      "games": 10
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 7.6,
+      "last5_results": [
+       "L",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "6-0",
+      "away": "1-1",
+      "neutral": "0-2",
+      "season": "7-3",
+      "avg_margin": 11.9,
+      "games": 10
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 4.5,
+      "total": 150.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": 4.5,
+      "total": 150.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 73.7 possessions. Both teams play at a similar pace (73.2-74.1)."
+     },
+     {
+      "key": "Free throws",
+      "text": "UNM free-throw rate 44.0% on offense vs UCI allowing 30.7%."
+     },
+     {
+      "key": "Shooting",
+      "text": "UNM eFG% 55.5% on offense vs UCI allowing 43.5%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "UCI offensive rebound rate 39.7% on offense vs UNM allowing 28.6%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401917577",
@@ -1683,7 +7978,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 19.3,
+   "fair_home_ml": -1379,
+   "ats_value": -0.033,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "6-7",
+   "home_record": "9-4",
+   "away_conf_record": "2-0",
+   "home_conf_record": "0-0",
+   "away_color": "6f2c3e",
+   "home_color": "d80024",
+   "venue": "University Credit Union Pavilion, Moraga CA",
+   "book": "DraftKings",
+   "away_school": "Iona",
+   "home_school": "Saint Mary's",
+   "away_mascot": "Gaels",
+   "home_mascot": "Gaels",
+   "center": {
+    "proj_poss": 68.8,
+    "tape": {
+     "away": {
+      "adj_off": 96.3,
+      "adj_def": 104.5,
+      "net": -8.1,
+      "rank_off": 298,
+      "rank_def": 153,
+      "rank_net": 243,
+      "games": 13,
+      "adj_tempo": 67.0,
+      "rank_tempo": 244
+     },
+     "home": {
+      "adj_off": 120.4,
+      "adj_def": 104.6,
+      "net": 15.8,
+      "rank_off": 24,
+      "rank_def": 157,
+      "rank_net": 68,
+      "games": 13,
+      "adj_tempo": 70.5,
+      "rank_tempo": 142
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4686,
+       "tov": 0.2067,
+       "orb": 0.3214,
+       "ftr": 0.307,
+       "three_rate": 0.4707
+      },
+      "def": {
+       "efg": 0.4809,
+       "tov": 0.1605,
+       "orb": 0.3002,
+       "ftr": 0.2925,
+       "three_rate": 0.4848
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 330,
+       "tov": 331,
+       "orb": 222,
+       "ftr": 271
+      },
+      "def_rank": {
+       "efg": 127,
+       "tov": 294,
+       "orb": 172,
+       "ftr": 73
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5836,
+       "tov": 0.1665,
+       "orb": 0.3473,
+       "ftr": 0.3121,
+       "three_rate": 0.4257
+      },
+      "def": {
+       "efg": 0.5263,
+       "tov": 0.18,
+       "orb": 0.3149,
+       "ftr": 0.3697,
+       "three_rate": 0.3447
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 19,
+       "tov": 131,
+       "orb": 145,
+       "ftr": 264
+      },
+      "def_rank": {
+       "efg": 296,
+       "tov": 191,
+       "orb": 228,
+       "ftr": 246
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "3-2",
+      "last5_margin": 0.6,
+      "last5_results": [
+       "L",
+       "W",
+       "W",
+       "W",
+       "L"
+      ],
+      "home": "6-1",
+      "away": "0-6",
+      "neutral": "0-0",
+      "season": "6-7",
+      "avg_margin": -2.4,
+      "games": 13
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": -2.4,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "8-0",
+      "away": "0-2",
+      "neutral": "1-2",
+      "season": "9-4",
+      "avg_margin": 9.2,
+      "games": 13
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -21.5,
+      "total": 144.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -21.5,
+      "total": 144.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 68.8 possessions. SMC plays faster (70.5) than IONA (67.0)."
+     },
+     {
+      "key": "Shooting",
+      "text": "SMC eFG% 58.4% on offense vs IONA allowing 48.1%."
+     },
+     {
+      "key": "Free throws",
+      "text": "IONA free-throw rate 30.7% on offense vs SMC allowing 37.0%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "SMC offensive rebound rate 34.7% on offense vs IONA allowing 30.0%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401911477",
@@ -1706,7 +8177,7 @@
    "engine_home_spread": -11.0,
    "market_home_spread": -11.5,
    "engine_total": 145.6,
-   "market_total": 144.5,
+   "market_total": 143.5,
    "spread_edge": 0.4,
    "ats_pick": "SJSU +11.5",
    "ats_cover_prob": 0.504,
@@ -1720,13 +8191,189 @@
    "ml_market_prob": null,
    "ats_price": -110,
    "ml_price": null,
-   "total_lean": "OVER 144.5",
-   "total_prob": 0.523,
+   "total_lean": "OVER 143.5",
+   "total_prob": 0.546,
    "rating": "PASS",
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 11.1,
+   "fair_home_ml": -414,
+   "ats_value": -0.05,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "7-4",
+   "home_record": "8-4",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "0038a8",
+   "home_color": "8c1515",
+   "venue": "Maples Pavilion, Stanford CA",
+   "book": "DraftKings",
+   "away_school": "San Jos\u00e9 State",
+   "home_school": "Stanford",
+   "away_mascot": "Spartans",
+   "home_mascot": "Cardinal",
+   "center": {
+    "proj_poss": 65.9,
+    "tape": {
+     "away": {
+      "adj_off": 108.8,
+      "adj_def": 112.2,
+      "net": -3.4,
+      "rank_off": 121,
+      "rank_def": 303,
+      "rank_net": 191,
+      "games": 11,
+      "adj_tempo": 69.1,
+      "rank_tempo": 179
+     },
+     "home": {
+      "adj_off": 107.9,
+      "adj_def": 98.4,
+      "net": 9.5,
+      "rank_off": 134,
+      "rank_def": 67,
+      "rank_net": 95,
+      "games": 12,
+      "adj_tempo": 62.8,
+      "rank_tempo": 336
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5743,
+       "tov": 0.2113,
+       "orb": 0.3374,
+       "ftr": 0.4358,
+       "three_rate": 0.3885
+      },
+      "def": {
+       "efg": 0.5487,
+       "tov": 0.2042,
+       "orb": 0.3184,
+       "ftr": 0.3355,
+       "three_rate": 0.4409
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 31,
+       "tov": 340,
+       "orb": 171,
+       "ftr": 45
+      },
+      "def_rank": {
+       "efg": 343,
+       "tov": 76,
+       "orb": 239,
+       "ftr": 166
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.52,
+       "tov": 0.1651,
+       "orb": 0.3125,
+       "ftr": 0.3086,
+       "three_rate": 0.4057
+      },
+      "def": {
+       "efg": 0.4783,
+       "tov": 0.1863,
+       "orb": 0.284,
+       "ftr": 0.3463,
+       "three_rate": 0.3463
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 201,
+       "tov": 125,
+       "orb": 249,
+       "ftr": 269
+      },
+      "def_rank": {
+       "efg": 115,
+       "tov": 158,
+       "orb": 114,
+       "ftr": 194
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 6.6,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "5-2",
+      "away": "1-1",
+      "neutral": "1-1",
+      "season": "7-4",
+      "avg_margin": 4.2,
+      "games": 11
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": 8.2,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "8-0",
+      "away": "0-2",
+      "neutral": "0-2",
+      "season": "8-4",
+      "avg_margin": 7.5,
+      "games": 12
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -11.5,
+      "total": 143.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -11.5,
+      "total": 143.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 65.9 possessions. SJSU plays faster (69.1) than STAN (62.8)."
+     },
+     {
+      "key": "Shooting",
+      "text": "SJSU eFG% 57.4% on offense vs STAN allowing 47.8%."
+     },
+     {
+      "key": "Free throws",
+      "text": "SJSU free-throw rate 43.6% on offense vs STAN allowing 34.6%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "SJSU offensive rebound rate 33.7% on offense vs STAN allowing 28.4%."
+     }
+    ],
+    "d1_teams": 365
+   }
   },
   {
    "game_id": "401917578",
@@ -1769,7 +8416,183 @@
    "stars": 0,
    "low_data": false,
    "home_ml": null,
-   "away_ml": null
+   "away_ml": null,
+   "proj_margin": 12.8,
+   "fair_home_ml": -520,
+   "ats_value": -0.038,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "2-9",
+   "home_record": "8-5",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "004B97",
+   "home_color": "F47820",
+   "venue": "Alex G. Spanos Center, Stockton CA",
+   "book": "DraftKings",
+   "away_school": "Southern",
+   "home_school": "Pacific",
+   "away_mascot": "Jaguars",
+   "home_mascot": "Tigers",
+   "center": {
+    "proj_poss": 68.0,
+    "tape": {
+     "away": {
+      "adj_off": 100.3,
+      "adj_def": 112.7,
+      "net": -12.4,
+      "rank_off": 254,
+      "rank_def": 316,
+      "rank_net": 289,
+      "games": 11,
+      "adj_tempo": 75.1,
+      "rank_tempo": 59
+     },
+     "home": {
+      "adj_off": 104.0,
+      "adj_def": 101.7,
+      "net": 2.3,
+      "rank_off": 195,
+      "rank_def": 104,
+      "rank_net": 140,
+      "games": 13,
+      "adj_tempo": 60.9,
+      "rank_tempo": 352
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5071,
+       "tov": 0.2156,
+       "orb": 0.2715,
+       "ftr": 0.3365,
+       "three_rate": 0.3128
+      },
+      "def": {
+       "efg": 0.5915,
+       "tov": 0.2028,
+       "orb": 0.3672,
+       "ftr": 0.4543,
+       "three_rate": 0.4574
+      },
+      "games": 11,
+      "off_rank": {
+       "efg": 242,
+       "tov": 348,
+       "orb": 332,
+       "ftr": 209
+      },
+      "def_rank": {
+       "efg": 359,
+       "tov": 83,
+       "orb": 345,
+       "ftr": 344
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5214,
+       "tov": 0.1801,
+       "orb": 0.3676,
+       "ftr": 0.2555,
+       "three_rate": 0.3956
+      },
+      "def": {
+       "efg": 0.4244,
+       "tov": 0.167,
+       "orb": 0.2784,
+       "ftr": 0.3338,
+       "three_rate": 0.436
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 193,
+       "tov": 225,
+       "orb": 76,
+       "ftr": 346
+      },
+      "def_rank": {
+       "efg": 5,
+       "tov": 262,
+       "orb": 91,
+       "ftr": 162
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "1-4",
+      "last5_margin": -13.0,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "2-0",
+      "away": "0-9",
+      "neutral": "0-0",
+      "season": "2-9",
+      "avg_margin": -14.7,
+      "games": 11
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": 1.2,
+      "last5_results": [
+       "W",
+       "L",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "5-0",
+      "away": "1-4",
+      "neutral": "2-1",
+      "season": "8-5",
+      "avg_margin": 11.6,
+      "games": 13
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -14.5,
+      "total": 145.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     },
+     "current": {
+      "spread": -14.5,
+      "total": 145.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2026-12-18T14:04:02+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 68.0 possessions. SOU plays faster (75.1) than PAC (60.9)."
+     },
+     {
+      "key": "Free throws",
+      "text": "PAC free-throw rate 25.6% on offense vs SOU allowing 45.4%."
+     },
+     {
+      "key": "Shooting",
+      "text": "SOU eFG% 50.7% on offense vs PAC allowing 42.4%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "SOU turnover rate 21.6% on offense vs PAC allowing 16.7%."
+     }
+    ],
+    "d1_teams": 365
+   }
   }
  ],
  "plays": [
@@ -1778,14 +8601,14 @@
    "matchup": "FDU @ L-MD",
    "market": "spread",
    "team": "FDU",
-   "line": -3.5,
+   "line": -2.5,
    "price": -110,
-   "model_prob": 0.651,
+   "model_prob": 0.68,
    "market_prob": 0.5,
-   "blended_prob": 0.545,
+   "blended_prob": 0.554,
    "ev": null,
-   "edge": -0.008,
-   "tier": "LEAN",
+   "edge": 0.0,
+   "tier": "WAGER",
    "book": "ESPN"
   },
   {
