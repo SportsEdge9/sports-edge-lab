@@ -410,7 +410,8 @@
     } else if (g.ml_win_prob) {   // hockey-style
       c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · ' + (g.rating || '') + ' ' + stars(g.stars) + (g.projected_total != null ? ' · total ' + g.projected_total : '')));
       const pl = Object.entries(g.puckline || {}).map(([s, x]) => (s === 'away' ? g.away : g.home) + ' ' + sgn(x.line) + ' ' + pct(x.cover_prob)).join(' / ');
-      c.append(el('p', '', 'Win: ' + g.away + ' ' + pct(g.ml_win_prob.away) + ' / ' + g.home + ' ' + pct(g.ml_win_prob.home) + (pl ? ' · ' + d.cfg.spread + ': ' + pl : '')));
+      c.append(el('p', '', 'Win: ' + g.away + ' ' + pct(g.ml_win_prob.away) + ' / ' + g.home + ' ' + pct(g.ml_win_prob.home) +
+        (g.engine_win_prob && g.engine_win_prob.away != null ? " (engine's own " + pct(g.engine_win_prob.away) + ' / ' + pct(g.engine_win_prob.home) + ')' : '') + (pl ? ' · ' + d.cfg.spread + ': ' + pl : '')));
       if (g.probable_goalies && (g.probable_goalies.away || g.probable_goalies.home)) c.append(el('p', 'sel-muted', 'Probable goalies (unconfirmed): ' + (g.probable_goalies.away || '?') + ' vs ' + (g.probable_goalies.home || '?')));
     } else {                // football-style
       c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · ' + winText(g) + (g.rating ? ' · ' + g.rating + ' ' + stars(g.stars) : '')));
