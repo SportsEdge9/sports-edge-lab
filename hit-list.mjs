@@ -1,5 +1,5 @@
 /* Read-only presentation of published targeted evaluations. No engine calculations. */
-import {KIND, need} from './need.mjs?v=20261218';
+import {KIND, need} from './need.mjs?v=20261218b';
 const DATA = './data/sel/targeted-props/nhl/latest.json';
 const markets = {sog:'Shots on goal',points:'Points',assists:'Assists',goals:'Goals',saves:'Saves'};
 const books = {fanduel:'FanDuel',draftkings:'DraftKings',betmgm:'BetMGM'};

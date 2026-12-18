@@ -3,7 +3,7 @@
    Display only. Numbers are shown exactly as the engine published them; only filtering and ordering happen here.
    A listed prop is not an official pick. Official picks and grading come from the WAGER/LEAN feeds, which this file never reads.
    To add a sport, add its line to SPORTS once sel-daily publishes site/board/<sport>.json. */
-import {need} from './need.mjs?v=20261218';
+import {need} from './need.mjs?v=20261218b';
 export const SPORTS = [['nhl', 'NHL'], ['nfl', 'NFL']];
 export const PAGE_SIZE = 30, LIST_MAX = 50;
 const TIERS = ['WAGER', 'LEAN', 'PASS', 'UNPRICED'];

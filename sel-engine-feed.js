@@ -39,7 +39,7 @@
      are still upcoming. Write-ups attach when they are for the same slate. */
   /* win % each price needs (need.mjs, the site's one rule); without it the pages show everything else as before */
   let NEED = null;
-  const needReady = (async () => { try { NEED = await import('./need.mjs?v=20261218'); } catch (e) { NEED = null; } })();
+  const needReady = (async () => { try { NEED = await import('./need.mjs?v=20261218b'); } catch (e) { NEED = null; } })();
   function needTag(p, prob, cls) {
     const n = NEED && NEED.need(p.price, { prob }); if (!n) return '';
     const t = el('span', cls || 'sel-need', n.label); t.style.cssText = 'display:block;font-weight:900;color:' + (NEED.COLOR[n.state] || '#d6e2ef'); return t;
@@ -410,7 +410,8 @@
     } else if (g.ml_win_prob) {   // hockey-style
       c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · ' + (g.rating || '') + ' ' + stars(g.stars) + (g.projected_total != null ? ' · total ' + g.projected_total : '')));
       const pl = Object.entries(g.puckline || {}).map(([s, x]) => (s === 'away' ? g.away : g.home) + ' ' + sgn(x.line) + ' ' + pct(x.cover_prob)).join(' / ');
-      c.append(el('p', '', 'Win: ' + g.away + ' ' + pct(g.ml_win_prob.away) + ' / ' + g.home + ' ' + pct(g.ml_win_prob.home) + (pl ? ' · ' + d.cfg.spread + ': ' + pl : '')));
+      c.append(el('p', '', 'Win: ' + g.away + ' ' + pct(g.ml_win_prob.away) + ' / ' + g.home + ' ' + pct(g.ml_win_prob.home) +
+        (g.engine_win_prob && g.engine_win_prob.away != null ? " (engine's own " + pct(g.engine_win_prob.away) + ' / ' + pct(g.engine_win_prob.home) + ')' : '') + (pl ? ' · ' + d.cfg.spread + ': ' + pl : '')));
       if (g.probable_goalies && (g.probable_goalies.away || g.probable_goalies.home)) c.append(el('p', 'sel-muted', 'Probable goalies (unconfirmed): ' + (g.probable_goalies.away || '?') + ' vs ' + (g.probable_goalies.home || '?')));
     } else {                // football-style
       c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · ' + winText(g) + (g.rating ? ' · ' + g.rating + ' ' + stars(g.stars) : '')));

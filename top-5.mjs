@@ -1,7 +1,7 @@
 /* Top 5 Line Predictions (homepage): one board, a tab per sport, same look as Market Movers.
    Display only. The order comes from SEL_ENGINE.top5 and every number from the engine's published card. */
 import { ICONS } from './board-icons.mjs?v=20261217';
-import { need } from './need.mjs?v=20261218';
+import { need } from './need.mjs?v=20261218b';
 const SPORTS = [['nfl', 'NFL'], ['nhl', 'NHL'], ['ncaaf', 'NCAAF'], ['ncaab', 'NCAAB']];
 const ok = Number.isFinite, pct = p => (ok(p) ? (p * 100).toFixed(1) + '%' : '—'), signed = n => (n === 0 ? 'PK' : (n > 0 ? '+' : '') + n);
 const spread = n => (n === 0 ? 'PK' : (n > 0 ? '+' : '-') + Math.abs(n).toFixed(1));
@@ -16,7 +16,7 @@ export function rowOf(d, { g, play }, E) {
     const best = Object.keys(pl).sort((a, b) => (pl[b].cover_prob || 0) - (pl[a].cover_prob || 0))[0], ml = g.engine_pick + ' ML ' + pct(g.ml_win_prob[side]);
     out.pick = play ? E.playLabel(play) + ' ' + signed(play.price) : ml;
     out.also = play ? 'Engine winner ' + g.engine_pick + ' ' + pct(g.ml_win_prob[side]) : best ? g[best] + ' ' + spread(pl[best].line) + ' ' + pct(pl[best].cover_prob) : '';
-    out.big = pct(play ? play.model_prob : g.ml_win_prob[side]); out.unit = play && play.market !== 'ml' ? 'COVER' : 'WIN'; if (out.big === '—') out.unit = '';
+    out.big = pct(play ? play.blended_prob ?? play.model_prob : g.ml_win_prob[side]); out.unit = play && play.market !== 'ml' ? 'COVER' : 'WIN'; if (out.big === '—') out.unit = '';
     for (const s of ['away', 'home']) fact(g[s] + ' win', pct(g.ml_win_prob[s]));
     for (const s of ['away', 'home']) if (pl[s]) fact(g[s] + ' ' + spread(pl[s].line), pct(pl[s].cover_prob));
     fact('Projected total', g.projected_total);

@@ -5,7 +5,7 @@
      HIT LIST: M. Michkov (PHI) Shots on Goal UNDER 2.5 -196: CAUTION. Rank 1. Reason.
      HIT LIST: NYI @ COL Moneyline COL -260: CAUTION. Rank 2. Reason.
    and the older "DD1 — Matvei Michkov U2.5 shots, DraftKings -175. CAUTION. Original Hit List rank 1. ..." notes. */
-import {KIND, need} from './need.mjs?v=20261218';
+import {KIND, need} from './need.mjs?v=20261218b';
 const MARKETS = [['sog', 'Shots on goal', 'shots on goal|shots|sog'], ['points', 'Points', 'points?'], ['assists', 'Assists', 'assists?'], ['goals', 'Goals', 'goals?'], ['saves', 'Saves', 'saves?'],
   ['pass_yds', 'Pass yards', 'pass(?:ing)? (?:yds|yards)'], ['pass_att', 'Pass attempts', 'pass(?:ing)? att(?:empts)?'], ['pass_comp', 'Completions', '(?:pass )?completions'], ['pass_td', 'Pass TD', 'pass(?:ing)? tds?'],
   ['rush_yds', 'Rush yards', 'rush(?:ing)? (?:yds|yards)'], ['rush_att', 'Rush attempts', 'rush(?:ing)? att(?:empts)?'], ['rec_yds', 'Receiving yards', 'rec(?:eiving)? (?:yds|yards)'], ['receptions', 'Receptions', 'receptions'], ['anytime_td', 'Anytime TD', 'anytime td']];
