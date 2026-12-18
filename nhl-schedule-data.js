@@ -7,15 +7,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
   ],
   "games": [
     {
-      "id": "2026020560",
-      "time": "2026-12-18T18:00:00.000Z",
-      "away": "CHI",
-      "home": "OTT",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020564",
       "time": "2026-12-19T01:00:00.000Z",
       "away": "ANA",
