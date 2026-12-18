@@ -34,5 +34,5 @@ test('NCAA football shows the final %, with MATRIX\'s own beside it; other sport
   const uconn = g(1, 'CONN', 'FAU', 7.7, 1.5, { home_win_prob: .312, final_home_win_prob: .4675 });
   const c = await load('ncaaf', uconn), x = (c.feed || c.stale).games[0]; assert.deepEqual([x.home_win_prob, x.matrix_home_win_prob], [.4675, .312]);
   const old = await load('ncaaf', g(1, 'A', 'B', -3, -4)); assert.equal((old.feed || old.stale).games[0].home_win_prob, .7);
-  const nfl = await load('nfl', uconn); assert.equal(nfl.feed.games[0].home_win_prob, .312);
+  const nfl = (await load('nfl', uconn)).feed.games[0]; assert.deepEqual([nfl.home_win_prob, nfl.matrix_home_win_prob], [.4675, .312]);
 });

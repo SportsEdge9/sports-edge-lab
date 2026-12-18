@@ -45,19 +45,19 @@
     const t = el('span', cls || 'sel-need', n.label); t.style.cssText = 'display:block;font-weight:900;color:' + (NEED.COLOR[n.state] || '#d6e2ef'); return t;
   }
 
-  /* NCAA football: the win % shown is the card's final % (the books' fair %). MATRIX's own % stays beside it as matrix_home_win_prob. */
+  /* NFL and NCAA football: the win % shown is the card's final % (the books' fair %). The engine's own % stays beside it as matrix_home_win_prob. */
   function finalChance(feed) {
-    (feed?.games || []).forEach(g => { if (g.final_home_win_prob != null && g.matrix_home_win_prob == null) { g.matrix_home_win_prob = g.home_win_prob; g.home_win_prob = g.final_home_win_prob; } });
+    (feed?.games || []).forEach(g => { if (g.final_home_win_prob != null && g.matrix_home_win_prob == null) { g.engine_own = feed.sport === 'NFL' ? "engine's" : "MATRIX's"; g.matrix_home_win_prob = g.home_win_prob; g.home_win_prob = g.final_home_win_prob; } });
     return feed;
   }
   const pickSide = (g, home) => g.engine_pick === g.home ? home : 1 - home;
   const winText = g => g.matrix_home_win_prob == null ? 'win ' + g.home + ' ' + pct(g.home_win_prob)
-    : pct(pickSide(g, g.home_win_prob)) + " to win (MATRIX's own " + pct(pickSide(g, g.matrix_home_win_prob)) + ')';
+    : pct(pickSide(g, g.home_win_prob)) + " to win (" + (g.engine_own || "MATRIX's") + ' own ' + pct(pickSide(g, g.matrix_home_win_prob)) + ')';
 
   async function load(sport) {
     const cfg = SPORTS[sport] || SPORTS.nhl;
     const [feed, writeups] = await Promise.all([getJSON('./data/sel/' + sport + '/latest.json'), getJSON('./data/sel/' + sport + '/writeups/latest.json'), logosReady, needReady]);
-    if (sport === 'ncaaf') finalChance(feed);
+    if (sport === 'ncaaf' || sport === 'nfl') finalChance(feed);
     (feed?.games || []).forEach(g => { const m = LOGO_IDS[sport] = LOGO_IDS[sport] || {};
       if (g.home_team_id) m[g.home] = g.home_team_id; if (g.away_team_id) m[g.away] = g.away_team_id; });
     const now = Date.now(), today = ymd(new Date());
@@ -120,7 +120,7 @@
     box.style.cssText = 'display:grid;gap:10px;margin:10px 0;padding:12px;border:1px solid #577780;border-radius:8px;overflow-wrap:anywhere';
     const field = (label, value, detail) => { const row = el('div'); const h = el('div', 'sel-nfl-label', label); h.style.cssText = 'font-size:11px;font-weight:800;color:#bfcdd2';
       const pick = el('div', 'sel-pick', value); pick.style.cssText = 'font-size:20px;font-weight:900;color:#ffdb69'; row.append(h, pick); if (detail) row.append(el('p', 'sel-note', detail)); box.append(row); };
-    field('SEL ENGINE — ML PICK', nflCity(p.ml), 'Win probability: ' + pct(p.winProb));
+    field('SEL ENGINE — ML PICK', nflCity(p.ml), 'Win probability: ' + pct(p.winProb) + (g.matrix_home_win_prob == null ? '' : " (engine's own " + pct(pickSide(g, g.matrix_home_win_prob)) + ')'));
     field('SEL ENGINE — ATS PICK', p.atsLabel, 'Projected margin: ' + (p.margin ?? '—') + ' | Edge: ' + sgn(p.edge) + ' points');
     field('Wager classification', p.classification);
     return box;
