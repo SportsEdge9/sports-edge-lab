@@ -32,3 +32,6 @@ const [nfl] = picks(w('HIT LIST: MIN @ NE Moneyline NE -150: CAUTION. Rank 1.'),
 const card = x => ({games:[{away:'MIN', home:'NE', matchup:'MIN @ NE', home_win_prob:.7}], plays:[{...play, ...x}]});
 assert.equal(lookUp(nfl, {card:card()}).final, .62); assert.equal(lookUp(nfl, {card:card({blended_prob:.66})}).final, .66);
 console.log('top 6 and Hit List tests passed');
+/* NCAA football: a moneyline on the Hit List shows the card's final %, not MATRIX's own */
+{ const p = {kind:'game', market:'ml', sport:'ncaaf', away:'CONN', home:'FAU', team:'CONN'}, games = [{away:'CONN', home:'FAU', matchup:'CONN @ FAU', home_win_prob:.312, final_home_win_prob:.4675}];
+  assert.equal(lookUp(p, {card:{games, plays:[]}}).prob.toFixed(4), '0.5325'); }

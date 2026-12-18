@@ -28,3 +28,10 @@ test('hockey row', () => {
   const b = d('nhl', [h], [{ game_id: 9, market: 'puckline', team: 'SJS', line: 1.5, price: -122, tier: 'LEAN', model_prob: .6507, ev: .07 }]), p = rowOf(b, E.top5(b)[0], E);
   assert.deepEqual([p.pick, p.big, p.unit, p.tone], ['SJS +1.5 puck line -122', '65.1%', 'COVER', 'lean']);
 });
+test('NCAA football shows the final %, with MATRIX\'s own beside it; other sports and old cards are unchanged', async () => {
+  const load = async (sport, game) => { ctx.fetch = async p => ({ ok: p.includes('/' + sport + '/latest.json'), json: async () => ({ date: soon.slice(0, 10), games: [structuredClone(game)], plays: [] }) }); const r = await E.load(sport); ctx.fetch = async () => ({ ok: false }); return r; };
+  const uconn = g(1, 'CONN', 'FAU', 7.7, 1.5, { home_win_prob: .312, final_home_win_prob: .4675 });
+  const c = await load('ncaaf', uconn), x = (c.feed || c.stale).games[0]; assert.deepEqual([x.home_win_prob, x.matrix_home_win_prob], [.4675, .312]);
+  const old = await load('ncaaf', g(1, 'A', 'B', -3, -4)); assert.equal((old.feed || old.stale).games[0].home_win_prob, .7);
+  const nfl = await load('nfl', uconn); assert.equal(nfl.feed.games[0].home_win_prob, .312);
+});

@@ -45,9 +45,19 @@
     const t = el('span', cls || 'sel-need', n.label); t.style.cssText = 'display:block;font-weight:900;color:' + (NEED.COLOR[n.state] || '#d6e2ef'); return t;
   }
 
+  /* NCAA football: the win % shown is the card's final % (the books' fair %). MATRIX's own % stays beside it as matrix_home_win_prob. */
+  function finalChance(feed) {
+    (feed?.games || []).forEach(g => { if (g.final_home_win_prob != null && g.matrix_home_win_prob == null) { g.matrix_home_win_prob = g.home_win_prob; g.home_win_prob = g.final_home_win_prob; } });
+    return feed;
+  }
+  const pickSide = (g, home) => g.engine_pick === g.home ? home : 1 - home;
+  const winText = g => g.matrix_home_win_prob == null ? 'win ' + g.home + ' ' + pct(g.home_win_prob)
+    : pct(pickSide(g, g.home_win_prob)) + " to win (MATRIX's own " + pct(pickSide(g, g.matrix_home_win_prob)) + ')';
+
   async function load(sport) {
     const cfg = SPORTS[sport] || SPORTS.nhl;
     const [feed, writeups] = await Promise.all([getJSON('./data/sel/' + sport + '/latest.json'), getJSON('./data/sel/' + sport + '/writeups/latest.json'), logosReady, needReady]);
+    if (sport === 'ncaaf') finalChance(feed);
     (feed?.games || []).forEach(g => { const m = LOGO_IDS[sport] = LOGO_IDS[sport] || {};
       if (g.home_team_id) m[g.home] = g.home_team_id; if (g.away_team_id) m[g.away] = g.away_team_id; });
     const now = Date.now(), today = ymd(new Date());
@@ -403,7 +413,7 @@
       c.append(el('p', '', 'Win: ' + g.away + ' ' + pct(g.ml_win_prob.away) + ' / ' + g.home + ' ' + pct(g.ml_win_prob.home) + (pl ? ' · ' + d.cfg.spread + ': ' + pl : '')));
       if (g.probable_goalies && (g.probable_goalies.away || g.probable_goalies.home)) c.append(el('p', 'sel-muted', 'Probable goalies (unconfirmed): ' + (g.probable_goalies.away || '?') + ' vs ' + (g.probable_goalies.home || '?')));
     } else {                // football-style
-      c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · win ' + g.home + ' ' + pct(g.home_win_prob) + (g.rating ? ' · ' + g.rating + ' ' + stars(g.stars) : '')));
+      c.append(el('p', 'sel-pick', 'Engine pick: ' + (g.engine_pick || '—') + ' · ' + winText(g) + (g.rating ? ' · ' + g.rating + ' ' + stars(g.stars) : '')));
       if (g.bowl) c.append(el('p', 'sel-muted', g.bowl));
       if (d.sport === 'ncaab') {   // basketball: projected score and the engine's ATS/ML calls, exactly as published
         const ps = g.projected_score || {};
