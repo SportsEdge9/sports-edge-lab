@@ -204,7 +204,8 @@ const icon = (id, cls) => { const s = document.createElementNS('http://www.w3.or
 const pct = p => p == null ? '—' : (p * 100).toFixed(1) + '%';
 const sgn = x => x == null ? '—' : (x > 0 ? '+' : '') + x;
 const odds = x => x == null ? '—' : (x > 0 ? '+' : '') + x;
-const get = async u => { try { const r = await fetch(u + '?v=' + Date.now()); return r.ok ? r.json() : null; } catch { return null; } };
+/* A missing file on the live site can come back as an HTML page with status 200; anything that isn't JSON counts as "no file". */
+const get = async u => { try { const r = await fetch(u + '?v=' + Date.now()); if (!r.ok) return null; const t = await r.text(); return /^\s*[{[]/.test(t) ? JSON.parse(t) : null; } catch { return null; } };
 const q = new URLSearchParams(location.search);
 const fail = msg => { const e = $('err'); e.style.display = 'block'; e.textContent = msg; };
 const NOTE_ICON = {Tempo: 'i-ball', Shooting: 'i-target', Rebounding: 'i-layers', Turnovers: 'i-people', 'Free throws': 'i-whistle'};
