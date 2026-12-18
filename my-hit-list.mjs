@@ -59,7 +59,8 @@ export function lookUp(p, {board, card} = {}) {
     const g = (card?.games || []).find(x => x.away === p.away && x.home === p.home); if (!g) return {...p, matchup:p.away + ' @ ' + p.home};
     const side = p.team === p.home ? 'home' : p.team === p.away ? 'away' : null, pl = g.puckline?.[side];
     const play = (card.plays || []).find(x => x.matchup === g.matchup && x.market === p.market && x.team === p.team && (p.market === 'ml' || Number(x.line) === p.line));
-    const prob = p.market === 'ml' ? g.ml_win_prob?.[side] ?? (num(g.home_win_prob) ? (side === 'home' ? g.home_win_prob : 1 - g.home_win_prob) : null) : pl && Number(pl.line) === p.line ? pl.cover_prob : null;
+    const hp = g.final_home_win_prob ?? g.home_win_prob;          // NCAA football: the card's final %, not MATRIX's own
+    const prob = p.market === 'ml' ? g.ml_win_prob?.[side] ?? (num(hp) ? (side === 'home' ? hp : 1 - hp) : null) : pl && Number(pl.line) === p.line ? pl.cover_prob : null;
     return {...p, matchup:g.matchup, start:g.puck_drop_utc || g.kickoff_utc, prob:num(prob) ? prob : null, tier:play?.tier || (num(prob) ? 'PASS' : null), at:play?.price ?? null, final:play?.blended_prob ?? play?.market_prob};
   }
   return p;

@@ -2,7 +2,7 @@
    Read-only. No number is recalculated.
    Hit List: the owner's picks from the research chat, in the owner's order, whatever the engine graded them (my-hit-list.mjs).
    Prop Machine: plus-EV official props, highest engine probability first (same as the homepage Prop Finder top 3). */
-import {load, row as myRow} from './my-hit-list.mjs?v=20261217b';
+import {load, row as myRow} from './my-hit-list.mjs?v=20261217c';
 import {KIND, need} from './need.mjs?v=20261217';
 
 const LABEL = {sog:'Shots on goal',points:'Points',goals:'Goals',assists:'Assists',saves:'Saves',anytime_td:'Anytime TD',pass_yds:'Pass yards',
