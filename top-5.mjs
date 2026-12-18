@@ -1,7 +1,7 @@
 /* Top 5 Line Predictions (homepage): one board, a tab per sport, same look as Market Movers.
    Display only. The order comes from SEL_ENGINE.top5 and every number from the engine's published card. */
 import { ICONS } from './board-icons.mjs?v=20261217';
-import { need } from './need.mjs?v=20261217';
+import { need } from './need.mjs?v=20261218b';
 const SPORTS = [['nfl', 'NFL'], ['nhl', 'NHL'], ['ncaaf', 'NCAAF'], ['ncaab', 'NCAAB']];
 const ok = Number.isFinite, pct = p => (ok(p) ? (p * 100).toFixed(1) + '%' : '—'), signed = n => (n === 0 ? 'PK' : (n > 0 ? '+' : '') + n);
 const spread = n => (n === 0 ? 'PK' : (n > 0 ? '+' : '-') + Math.abs(n).toFixed(1));

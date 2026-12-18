@@ -2278,7 +2278,7 @@ function nativeRender(g,target){
 }
 const originalPregame=renderPregame;renderPregame=function(){originalPregame();nativeRender(state.selected,$('#pregameContent'));const g=state.selected;if(!demo&&g?.sport==='NFL')window.SEL_PUBLIC_RESEARCH.renderProps($('#pregameContent'),'NFL',g.id,g.date,g.away?.abbr,g.home?.abbr);};
 const originalRoute=routeNFLGame;routeNFLGame=function(g){originalRoute(g);if(g.state==='pre'&&selReportFor(g).length)$('#pregameMode').textContent='NFL PREGAME GAME CENTER · IMPORTED RESEARCH';};
-// NFL schedule cards are decorated exclusively from the NFL-G1 feed by sel-engine-feed.js?v=20261217-early.
+// NFL schedule cards are decorated exclusively from the NFL-G1 feed by sel-engine-feed.js?v=20261218b.
 const originalLive=renderNFLLive;renderNFLLive=function(g){originalLive(g);if(state.view==='nfl-live')nativeRender(g,$('#nflLiveContent'));};
 const originalFinal=renderNFLFinal;renderNFLFinal=function(g){originalFinal(g);if(state.view==='nfl-final')nativeRender(g,$('#nflFinalContent'));};
 selReportSetup();
@@ -2409,4 +2409,4 @@ init();
  new MutationObserver(()=>{if(f.getAttribute('srcdoc'))setTimeout(resize,100)}).observe(f,{attributes:true,attributeFilter:['srcdoc']});
  let attempts=0;const ticker=setInterval(()=>{attempts++;if(resize()||attempts>40)clearInterval(ticker)},250);
 })();</script>
-<script src="sel-engine-feed.js?v=20261217-early"></script><script>SEL_ENGINE.nflSchedule();</script></body></html>
+<script src="sel-engine-feed.js?v=20261218b"></script><script>SEL_ENGINE.nflSchedule();</script></body></html>

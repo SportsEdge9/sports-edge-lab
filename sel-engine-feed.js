@@ -39,9 +39,9 @@
      are still upcoming. Write-ups attach when they are for the same slate. */
   /* win % each price needs (need.mjs, the site's one rule); without it the pages show everything else as before */
   let NEED = null;
-  const needReady = (async () => { try { NEED = await import('./need.mjs?v=20261217'); } catch (e) { NEED = null; } })();
-  function needTag(p, prob, prop, cls) {
-    const n = NEED && NEED.need(p.price, { prob, prop }); if (!n) return '';
+  const needReady = (async () => { try { NEED = await import('./need.mjs?v=20261218b'); } catch (e) { NEED = null; } })();
+  function needTag(p, prob, cls) {
+    const n = NEED && NEED.need(p.price, { prob }); if (!n) return '';
     const t = el('span', cls || 'sel-need', n.label); t.style.cssText = 'display:block;font-weight:900;color:' + (NEED.COLOR[n.state] || '#d6e2ef'); return t;
   }
 
@@ -213,7 +213,7 @@
       const name = el('span', 'pf-name');
       const pl = el('span', 'pf-player', p.player + ' (' + p.team + ') · ' + d.cfg.label), sel = el('span', 'pf-selection', propLabel(p) + ' ' + odds(p.price));
       pl.style.cssText = 'display:block;color:#f4f7fb;font-size:15px;font-weight:850'; sel.style.cssText = 'display:block;color:#ffdb69;font-size:13px;font-weight:800;margin-top:3px';
-      name.append(pl, sel, el('span', 'pf-detail', 'Proj ' + p.projection + ' · Engine ' + pct(p.model_prob) + ' vs market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + (note ? ' · ' + note : '')), needTag(p, p.model_prob, true, 'pf-need'));
+      name.append(pl, sel, el('span', 'pf-detail', 'Proj ' + p.projection + ' · Engine ' + pct(p.model_prob) + ' vs market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + (note ? ' · ' + note : '')), needTag(p, p.model_prob, 'pf-need'));
       a.append(el('span', 'pf-rank', String(i + 1)), name, el('span', 'pf-tier', p.tier));
       box.append(a);
     });
@@ -366,7 +366,7 @@
       sortPlays(d.feed.props).forEach(p => { const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
         const note = noteFor(notes, p);
         r.append(el('strong', '', propLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
-          el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)), needTag(p, p.model_prob, true),
+          el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)), needTag(p, p.model_prob),
           el('em', 'sel-tier', p.tier));
         if (p.cautions && p.cautions.length) r.append(el('span', 'sel-muted', 'Cautions: ' + p.cautions.join('; ')));
         if (note) r.append(el('span', 'sel-note', 'Research: ' + note));
@@ -392,7 +392,7 @@
       return r;
     }
     r.append(el('strong', '', playLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
-      el('span', '', p.matchup + ' · engine ' + pct(p.model_prob) + (p.market_prob != null ? ' / market ' + pct(p.market_prob) : '') + (p.ev != null ? ' · EV ' + evs(p.ev) : '') + (p.fair_odds != null ? ' · fair ' + odds(p.fair_odds) : '')), needTag(p, p.blended_prob ?? p.market_prob, false)   /* NFL-G1 prices games at the books' fair chance, published as market_prob */,
+      el('span', '', p.matchup + ' · engine ' + pct(p.model_prob) + (p.market_prob != null ? ' / market ' + pct(p.market_prob) : '') + (p.ev != null ? ' · EV ' + evs(p.ev) : '') + (p.fair_odds != null ? ' · fair ' + odds(p.fair_odds) : '')), needTag(p, p.blended_prob ?? p.market_prob)   /* NFL-G1 prices games at the books' fair chance, published as market_prob */,
       el('em', 'sel-tier', p.tier));
     if (p.reason) r.append(el('span', 'sel-muted', p.reason));
     return r;
@@ -423,8 +423,8 @@
           g.total_lean ? 'Total (research only) ' + g.total_lean : ''].filter(Boolean).join(' · ');
         if (calls) c.append(el('p', 'sel-muted', calls));
         /* win % each price needs (need.mjs), against the card's own chance for that side */
-        if (g.ats_pick) { const n = needTag({ price: g.ats_price }, g.ats_cover_prob, false); if (n) { n.prepend('ATS ' + g.ats_pick + ' · '); c.append(n); } }
-        if (g.ml_pick) { const n = needTag({ price: g.ml_price }, g.ml_prob, false); if (n) { n.prepend('ML ' + g.ml_pick + ' · '); c.append(n); } }
+        if (g.ats_pick) { const n = needTag({ price: g.ats_price }, g.ats_cover_prob); if (n) { n.prepend('ATS ' + g.ats_pick + ' · '); c.append(n); } }
+        if (g.ml_pick) { const n = needTag({ price: g.ml_price }, g.ml_prob); if (n) { n.prepend('ML ' + g.ml_pick + ' · '); c.append(n); } }
       }
       c.append(el('p', '', d.cfg.spread + ': engine ' + g.home + ' ' + sgn(g.engine_home_spread) + ' · market ' + g.home + ' ' + sgn(g.market_home_spread) +
         ' · Total: engine ' + (g.engine_total ?? '—') + ' · market ' + (g.market_total ?? '—')));
@@ -461,7 +461,7 @@
       sortPlays(f.props).forEach(p => { const r = el('div', 'sel-row tier-' + p.tier.toLowerCase());
         const note = noteFor(notes, p);
         r.append(el('strong', '', propLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
-          el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)), needTag(p, p.model_prob, true),
+          el('span', '', p.team + ' · proj ' + p.projection + ' · engine ' + pct(p.model_prob) + ' / market ' + pct(p.market_prob) + ' · EV ' + evs(p.ev) + ' · fair ' + odds(p.fair_odds)), needTag(p, p.model_prob),
           el('em', 'sel-tier', p.tier));
         if (p.cautions && p.cautions.length) r.append(el('span', 'sel-muted', 'Cautions: ' + p.cautions.join('; ')));
         if (note) r.append(el('span', 'sel-note', 'Research: ' + note));
