@@ -1,5 +1,5 @@
 /* Read-only presentation of published targeted evaluations. No engine calculations. */
-import {KIND, need} from './need.mjs?v=20261217';
+import {KIND, need} from './need.mjs?v=20261218';
 const DATA = './data/sel/targeted-props/nhl/latest.json';
 const markets = {sog:'Shots on goal',points:'Points',assists:'Assists',goals:'Goals',saves:'Saves'};
 const books = {fanduel:'FanDuel',draftkings:'DraftKings',betmgm:'BetMGM'};
@@ -78,7 +78,7 @@ function entry(result,index,feed,card,writeup,ranked=false) {
   tags.append(badge('ENGINE '+tier,tier.toLowerCase().replace(/[^a-z]/g,'')));
   if(result.status && result.status!=='EVALUATED')tags.append(badge(result.status,'rejected'));
   if(research?.verdict)tags.append(badge('RESEARCH '+research.verdict,/AGAINST/.test(research.verdict)?'against':/SUPPORT/.test(research.verdict)?'support':'caution'));
-  const want=need(q.odds,{prob:result.final_probability,prop:true}); if(want)tags.append(badge(want.label,KIND[want.state]));
+  const want=need(q.odds,{prob:result.final_probability}); if(want)tags.append(badge(want.label,KIND[want.state]));
   info.append(tags); summary.append(info);
   const metrics=node('span',undefined,'hl-summary-metrics');
   metrics.append(metric('Projection',number(result.projection)),metric('Final probability',pct(result.final_probability)),metric('EV',signedPct(result.ev),finite(result.ev)?result.ev>=0?'hl-positive':'hl-negative':''),node('span','Expand evaluation','hl-toggle'));

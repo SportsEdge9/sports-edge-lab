@@ -34,8 +34,7 @@
     <section class="cs"><h1>BET CHECKLIST</h1>
       <p>Type the odds and the card's final %. If anything on the list below fails, pass.</p>
       <div class="cs-calc"><label>Odds<input id="cs-odds" type="text" inputmode="text" placeholder="-150" autocomplete="off"></label><label>Card's final %<input id="cs-prob" type="text" inputmode="decimal" placeholder="64" autocomplete="off"></label></div>
-      <label class="cs-tick"><input id="cs-prop" type="checkbox" checked><span>NHL or NFL player prop (needs at least 55%)</span></label>
-      <output id="cs-out" for="cs-odds cs-prob cs-prop">Enter the odds to see what you need.</output>
+      <output id="cs-out" for="cs-odds cs-prob">Enter the odds to see what you need.</output>
     </section>
     <section class="cs"><h2>BEFORE YOU BET</h2><div data-ticks>
       <label class="cs-tick"><input type="checkbox"><span>I used the card's final %, not the engine's own %</span></label>
@@ -57,25 +56,25 @@
       <label class="cs-tick"><input type="checkbox"><span>Not trying to win back a loss</span></label>
     </div><button type="button" id="cs-reset">Clear the checks</button></section>
     <section class="cs"><h2>WHAT EACH PRICE NEEDS</h2>
-      <table><thead><tr><th scope="col">Price</th><th scope="col">Break-even</th><th scope="col">Prop needs</th></tr></thead><tbody id="cs-table"></tbody></table>
+      <table><thead><tr><th scope="col">Price</th><th scope="col">Break-even</th><th scope="col">You need</th></tr></thead><tbody id="cs-table"></tbody></table>
       <p><b style="color:#74f2b8">CLEARS</b>: meets the need number. <b style="color:#ffd76a">THIN</b>: beats break-even, but misses the need number. <b style="color:#ff9d9d">SHORT</b>: doesn't beat the price.</p>
       <p>Need is break-even plus 3 points, a rule of thumb for the card being a little off. It isn't a tested cutoff or a promise of profit.</p>
     </section>
   </main>
   <script type="module">
-    import {COLOR, need} from './need.mjs?v=20261217';
+    import {COLOR, need} from './need.mjs?v=20261218';
     const $ = id => document.getElementById(id), signed = o => (o > 0 ? '+' : '') + o;
     for (const o of [150, 120, 100, -110, -120, -135, -150, -175, -200, -225, -250, -300]) {
-      const n = need(o, {prop:true}), tr = document.createElement('tr');
+      const n = need(o), tr = document.createElement('tr');
       tr.append(...[signed(o), n.evenText, n.needText].map(t => { const td = document.createElement('td'); td.textContent = t; return td; })); $('cs-table').append(tr);
     }
     function draw() {
       const odds = Number($('cs-odds').value.replace(/[−–]/g, '-').replace(/\s/g, '')), p = parseFloat($('cs-prob').value), prob = p > 0 && p <= 100 ? p / 100 : undefined;
-      const n = need(odds, {prob, prop:$('cs-prop').checked}), out = $('cs-out'); out.style.color = n?.state ? COLOR[n.state] : '';
+      const n = need(odds, {prob}), out = $('cs-out'); out.style.color = n?.state ? COLOR[n.state] : '';
       out.textContent = !$('cs-odds').value.trim() ? 'Enter the odds to see what you need.' : !n ? 'Odds look like -150 or +120.'
         : 'Need ' + n.needText + ' (break-even ' + n.evenText + ')' + (n.state ? ': ' + {clears:'CLEARS', thin:'THIN, beats break-even but misses the need number', short:'SHORT, pass at this price'}[n.state] : '');
     }
-    ['cs-odds', 'cs-prob', 'cs-prop'].forEach(i => $(i).addEventListener('input', draw));
+    ['cs-odds', 'cs-prob'].forEach(i => $(i).addEventListener('input', draw));
     $('cs-reset').addEventListener('click', () => document.querySelectorAll('[data-ticks] input').forEach(c => { c.checked = false; }));
   </script>
 </body>

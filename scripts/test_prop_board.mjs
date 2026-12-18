@@ -50,7 +50,7 @@ test('targeted props: today only, parity passed, nothing dropped, numbers as pub
   const got = targeted(feed, board, '2026-12-17');
   assert.equal(got.map(x => x.player).join(), 'P2,P1,P3');
   assert.deepEqual([got[0].tier, got[0].price, got[0].ev, got[0].second_opinion.prob, got[0].second_opinion.verdict], ['LEAN', -120, .05, .6, 'DISAGREES']);
-  assert.match(got[0].cautions[0], /under 55%/); assert.deepEqual([got[2].tier, got[2].ev], ['UNPRICED', null]);
+  assert.deepEqual(got[0].cautions, []);      // a LEAN under 55% is a normal LEAN assert.deepEqual([got[2].tier, got[2].ev], ['UNPRICED', null]);
   assert.equal(targeted(feed, board, '2026-12-18').length, 0);
   assert.equal(targeted({...feed, parity:{status:'FAIL'}}, board, '2026-12-17').length, 0);
 });

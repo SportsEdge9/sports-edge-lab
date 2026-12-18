@@ -5,7 +5,7 @@
      HIT LIST: M. Michkov (PHI) Shots on Goal UNDER 2.5 -196: CAUTION. Rank 1. Reason.
      HIT LIST: NYI @ COL Moneyline COL -260: CAUTION. Rank 2. Reason.
    and the older "DD1 — Matvei Michkov U2.5 shots, DraftKings -175. CAUTION. Original Hit List rank 1. ..." notes. */
-import {KIND, need} from './need.mjs?v=20261217';
+import {KIND, need} from './need.mjs?v=20261218';
 const MARKETS = [['sog', 'Shots on goal', 'shots on goal|shots|sog'], ['points', 'Points', 'points?'], ['assists', 'Assists', 'assists?'], ['goals', 'Goals', 'goals?'], ['saves', 'Saves', 'saves?'],
   ['pass_yds', 'Pass yards', 'pass(?:ing)? (?:yds|yards)'], ['pass_att', 'Pass attempts', 'pass(?:ing)? att(?:empts)?'], ['pass_comp', 'Completions', '(?:pass )?completions'], ['pass_td', 'Pass TD', 'pass(?:ing)? tds?'],
   ['rush_yds', 'Rush yards', 'rush(?:ing)? (?:yds|yards)'], ['rush_att', 'Rush attempts', 'rush(?:ing)? att(?:empts)?'], ['rec_yds', 'Receiving yards', 'rec(?:eiving)? (?:yds|yards)'], ['receptions', 'Receptions', 'receptions'], ['anytime_td', 'Anytime TD', 'anytime td']];
@@ -86,7 +86,7 @@ export function row(p, n, day, showReason = true) {
   const info = node('span', null, 'hl-info'), tags = node('span', null, 'hl-badges');
   if (p.verdict) tags.append(badge('RESEARCH ' + p.verdict, {SUPPORT:'support', AGAINST:'against', CAUTION:'caution'}[p.verdict]));
   if (p.tier) tags.append(badge('ENGINE ' + p.tier + (num(p.at) && p.at !== p.price ? ' AT ' + odds(p.at) : ''), p.tier.toLowerCase()));
-  const price = num(p.price) ? p.price : p.at, want = need(price, {prob:p.final, prop:p.kind === 'prop'});      // your price first, then the card's
+  const price = num(p.price) ? p.price : p.at, want = need(price, {prob:p.final});      // your price first, then the card's
   if (want) tags.append(badge(want.label, KIND[want.state]));
   info.append(node('span', name, 'hl-player'), node('span', selection(p), 'hl-selection'),
     node('span', [p.matchup, clock(p.start), num(p.prob) ? 'Engine ' + pct(p.prob) : 'No engine number', num(p.second) ? 'New engine ' + pct(p.second) : null].filter(Boolean).join(' · '), 'hl-matchup'), tags);

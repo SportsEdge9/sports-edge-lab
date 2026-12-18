@@ -3,7 +3,7 @@
    Display only. Numbers are shown exactly as the engine published them; only filtering and ordering happen here.
    A listed prop is not an official pick. Official picks and grading come from the WAGER/LEAN feeds, which this file never reads.
    To add a sport, add its line to SPORTS once sel-daily publishes site/board/<sport>.json. */
-import {MIN_PROP, need} from './need.mjs?v=20261217';
+import {need} from './need.mjs?v=20261218';
 export const SPORTS = [['nhl', 'NHL'], ['nfl', 'NFL']];
 export const PAGE_SIZE = 30, LIST_MAX = 50;
 const TIERS = ['WAGER', 'LEAN', 'PASS', 'UNPRICED'];
@@ -56,12 +56,12 @@ export function targeted(feed, board, day) {
   const seen = new Map((board?.date === day ? board.props : []).map(p => [[p.player_id, p.market, Number(p.line)].join('|'), p]));
   return feed.results.map(r => {
     const q = r.requested || {}, b = seen.get([r.player_id, q.market, q.threshold].join('|')), s = b?.second_opinion, same = b?.side === q.side;
-    const priced = r.status === 'EVALUATED', held = priced && r.tier !== 'PASS' && r.final_probability < MIN_PROP;
+    const priced = r.status === 'EVALUATED', held = priced && r.tier !== 'PASS' && q.market === 'goals';
     return {sport:'NHL', game_id:r.game_id, player:q.player || 'Selection ' + r.selection_number, player_id:r.player_id, team:r.team || '', pos:b?.pos, opponent:b?.opponent, start_utc:r.commence_time,
       market:q.market, market_label:LABEL[q.market] || q.market || '', side:q.side || '', line:q.threshold ?? '', projection:r.projection, price:q.odds, book:q.sportsbook,
       final_prob:priced ? r.final_probability : r.calibrated_probability, prob_basis:priced ? 'final' : 'engine only', ev:r.ev, fair_odds:r.fair_odds, tier:priced ? r.tier : 'UNPRICED', min_lean:null, min_wager:null,
       second_opinion:s ? {prob:same ? s.prob : 1 - s.prob, verdict:same ? s.verdict : {AGREES:'DISAGREES', DISAGREES:'AGREES'}[s.verdict] || s.verdict} : null,
-      cautions:[...(held ? ['under 55%, so the official card would not play it'] : []), ...(r.cautions || []).filter(c => !/^user-submitted quote/.test(c))]};
+      cautions:[...(held ? ['goal scorer, so the official card would not play it'] : []), ...(r.cautions || []).filter(c => !/^user-submitted quote/.test(c))]};
   }).sort(ORDER.ev);
 }
 
@@ -96,7 +96,7 @@ function propRow(r, now, rank) {
   line.append(el('span', r.sport + ' · ' + clock(r.start_utc), 'pb-when'));
   txt.append(title, el('div', selection(r), 'pb-sel'), line); who.append(portrait(r), txt);
   const other = Object.entries(r.other_prices || {}).map(([b, o]) => (SHORT[b] || b) + ' ' + odds(o)).join(', ');
-  const s = r.second_opinion, n = r.tier === 'UNPRICED' ? null : need(r.price, {prob:r.final_prob, prop:true});
+  const s = r.second_opinion, n = r.tier === 'UNPRICED' ? null : need(r.price, {prob:r.final_prob});
   li.append(who,
     cell('Projection', num(r.projection) ? String(r.projection) : '—'),
     cell('Probability', pct(r.final_prob), 'pb-prob', r.prob_basis === 'engine only' ? 'engine only' : ''),
