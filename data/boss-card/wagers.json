@@ -1,7 +1,178 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-17T05:01:40+00:00",
+  "updated_utc": "2026-12-18T04:26:14+00:00",
   "wagers": [
+    {
+      "id": "2026-12-17-rust-u25-sog",
+      "date": "2026-12-17",
+      "sport": "nhl",
+      "pick": "Bryan Rust under 2.5 shots",
+      "odds": -178,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "LAK @ PIT",
+      "actual": "2 shots",
+      "bet_type": "prop",
+      "player": "Bryan Rust",
+      "notes": "$1.00 stake, paid $1.56.",
+      "teams": [
+        {
+          "code": "LAK",
+          "sport": "nhl"
+        },
+        {
+          "code": "PIT",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-18T04:26:14+00:00",
+      "updated_utc": "2026-12-18T04:26:14+00:00"
+    },
+    {
+      "id": "2026-12-17-parlay-njd-sf",
+      "date": "2026-12-17",
+      "sport": "other",
+      "pick": "2 Leg Parlay: NJ Devils, SF 49ers",
+      "odds": -137,
+      "risk_units": 1.5,
+      "result": "WIN",
+      "book": "DraftKings",
+      "actual": "NJD 2-1, SF 31-21",
+      "bet_type": "parlay",
+      "legs": [
+        {
+          "pick": "New Jersey Devils",
+          "sport": "nhl",
+          "odds": null,
+          "teams": [
+            {
+              "code": "TOR",
+              "sport": "nhl"
+            },
+            {
+              "code": "NJD",
+              "sport": "nhl"
+            }
+          ],
+          "result": "WIN",
+          "matchup": "TOR @ NJD"
+        },
+        {
+          "pick": "San Francisco 49ers",
+          "sport": "nfl",
+          "odds": null,
+          "teams": [
+            {
+              "code": "SF",
+              "sport": "nfl"
+            },
+            {
+              "code": "LAC",
+              "sport": "nfl"
+            }
+          ],
+          "result": "WIN",
+          "matchup": "SF @ LAC"
+        }
+      ],
+      "notes": "$3.00 stake, to pay $5.19.",
+      "matchup": "",
+      "teams": [],
+      "player": "",
+      "player_image": "",
+      "recorded_utc": "2026-12-18T04:26:14+00:00",
+      "updated_utc": "2026-12-18T04:26:14+00:00"
+    },
+    {
+      "id": "2026-12-17-parekh-u15-sog",
+      "date": "2026-12-17",
+      "sport": "nhl",
+      "pick": "Zayne Parekh under 1.5 shots",
+      "odds": -110,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "CGY @ TBL",
+      "actual": "0 shots",
+      "bet_type": "prop",
+      "player": "Zayne Parekh",
+      "notes": "$1.00 stake, paid $1.90.",
+      "teams": [
+        {
+          "code": "CGY",
+          "sport": "nhl"
+        },
+        {
+          "code": "TBL",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-18T04:26:14+00:00",
+      "updated_utc": "2026-12-18T04:26:14+00:00"
+    },
+    {
+      "id": "2026-12-17-det-pl15",
+      "date": "2026-12-17",
+      "sport": "nhl",
+      "pick": "Detroit Red Wings +1.5",
+      "odds": -158,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "DET @ WSH",
+      "actual": "DET 4-1",
+      "bet_type": "game",
+      "notes": "$1.00 stake, paid $1.63.",
+      "teams": [
+        {
+          "code": "DET",
+          "sport": "nhl"
+        },
+        {
+          "code": "WSH",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-18T04:26:14+00:00",
+      "updated_utc": "2026-12-18T04:26:14+00:00"
+    },
+    {
+      "id": "2026-12-17-blake-o05-pts",
+      "date": "2026-12-17",
+      "sport": "nhl",
+      "pick": "Jackson Blake over 0.5 points",
+      "odds": -180,
+      "risk_units": 1.0,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "CAR @ UTA",
+      "bet_type": "prop",
+      "player": "Jackson Blake",
+      "notes": "$2.00 stake, to pay $3.11.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "CAR",
+          "sport": "nhl"
+        },
+        {
+          "code": "UTA",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-18T04:26:14+00:00",
+      "updated_utc": "2026-12-18T04:26:14+00:00"
+    },
     {
       "id": "ticket-96",
       "issue_number": 96,
