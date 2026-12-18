@@ -47,7 +47,7 @@ export function rowOf(d, { g, play }, E) {
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const link = (sport, g) => (sport === 'nfl' ? './nfl-schedule.html?sport=NFL&selgame=' + encodeURIComponent(g.away + '-' + g.home) + '#games'
   : sport === 'ncaaf' ? './nfl-schedule.html?sport=CFB&selgame=' + encodeURIComponent(g.game_id) + '#games'
-  : sport === 'nhl' ? './nhl-pregame.html?game=' + encodeURIComponent(g.game_id) : './sel-sport.html?sport=ncaab#game-' + encodeURIComponent(g.matchup.replace(' @ ', '-')));
+  : sport === 'nhl' ? './nhl-pregame.html?game=' + encodeURIComponent(g.game_id) : './ncaab-game.html?game=' + encodeURIComponent(g.game_id));
 const fmt = (t, o) => new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York', ...o });
 
 async function boot(root) {

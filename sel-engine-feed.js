@@ -314,7 +314,7 @@
     const call = top && top.game_id === g.game_id ? top.tier + ': ' + playLabel(top) + ' · ' + pct(top.blended_prob ?? top.model_prob)
       : 'ML lean: ' + g.engine_pick + ' · ' + pct(pw);
     if (row) row.replaceChildren('Engine ' + g.home + ' ' + sgn(g.engine_home_spread), el('b', '', '|'), 'mkt ' + sgn(g.market_home_spread), el('b', '', '|'), call);
-    const href = './sel-sport.html?sport=ncaab#' + gameAnchor(g.matchup), w = d.writeupFor(g.matchup);
+    const href = './ncaab-game.html?game=' + encodeURIComponent(g.game_id), w = d.writeupFor(g.matchup);   /* NCAAB Game Center */
     const rep = document.getElementById('sel-feature-ncaab-action'), res = document.getElementById('sel-feature-ncaab-research');
     if (rep) { rep.href = href; rep.setAttribute('aria-label', 'Game report: ' + g.matchup); }
     if (res) { res.href = href; res.setAttribute('aria-label', 'Research write-up: ' + g.matchup + (w && w.verdict ? ' (' + w.verdict + ')' : ' (not posted yet)')); }
@@ -422,6 +422,7 @@
         const calls = [g.ats_pick ? 'ATS ' + g.ats_pick + ' ' + pct(g.ats_cover_prob) + ' ' + (g.ats_tier || '') : '', g.ml_pick ? 'ML ' + g.ml_pick + ' ' + pct(g.ml_prob) + ' ' + (g.ml_tier || '') : '',
           g.total_lean ? 'Total (research only) ' + g.total_lean : ''].filter(Boolean).join(' · ');
         if (calls) c.append(el('p', 'sel-muted', calls));
+        { const gc = el('a', 'sel-play', 'Game Center ›'), gp = el('p'); gc.href = './ncaab-game.html?game=' + encodeURIComponent(g.game_id); gp.append(gc); c.append(gp); }
         /* win % each price needs (need.mjs), against the card's own chance for that side */
         if (g.ats_pick) { const n = needTag({ price: g.ats_price }, g.ats_cover_prob); if (n) { n.prepend('ATS ' + g.ats_pick + ' · '); c.append(n); } }
         if (g.ml_pick) { const n = needTag({ price: g.ml_price }, g.ml_prob); if (n) { n.prepend('ML ' + g.ml_pick + ' · '); c.append(n); } }

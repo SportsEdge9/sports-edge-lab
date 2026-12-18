@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NCAAB Game Center — Sports Edge Lab</title>
+<!-- NCAA basketball Game Center. Every number on this page comes from the SEL NCAAB card feed
+     (data/sel/ncaab/<date>.json, built by sel-daily): engine prediction, final % and tier, the day's ESPN lines,
+     adjusted ratings and Four Factors with D-I ranks, recent form and matchup notes generated from those numbers.
+     Research text is the ChatGPT write-up (data/sel/ncaab/writeups/); grading is THE RUN DOWN. Display only. -->
+<style>
+:root{--bg:#050b11;--panel:#08131b;--line:#18414a;--teal:#19c6ce;--gold:#ffd34c;--gold2:#f4ca71;--txt:#f5f8fb;--mut:#8fa4ae;--good:#74f2b8;--warn:#ffd76a;--bad:#ff9d9d}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#0d2029 0,var(--bg) 60%) fixed;color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--teal)}
+.wrap{max-width:1180px;margin:0 auto;padding:10px 12px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font:italic 900 15px/1 system-ui;letter-spacing:.02em;border:2px solid #fff;border-radius:8px;padding:5px 8px;text-transform:uppercase}
+.gc-title{font:italic 1000 clamp(22px,6vw,40px)/1 system-ui;color:#fff;text-shadow:2px 2px #000;text-transform:uppercase;margin:0}
+.gc-title b{color:var(--gold);font-size:.55em;display:block;letter-spacing:.04em}
+.back{font-weight:800;font-size:13px;text-decoration:none}
+.banner{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin:12px 0;align-items:stretch}
+.team{border-radius:12px;padding:12px 10px;display:flex;align-items:center;gap:10px;min-width:0;border:1px solid #ffffff22;box-shadow:inset 0 0 40px #0008}
+.team.home{flex-direction:row-reverse;text-align:right}
+.team img,.team .code{width:clamp(48px,13vw,96px);height:clamp(48px,13vw,96px);object-fit:contain;filter:drop-shadow(0 3px 4px #000c);flex:none}
+.team .code{display:grid;place-items:center;font:900 22px system-ui;background:#0006;border-radius:50%}
+.team .nm{min-width:0}
+.team .rk{font:900 13px system-ui;color:#fff}
+.team .school{font:italic 1000 clamp(17px,4.6vw,34px)/1.02 system-ui;text-transform:uppercase;text-shadow:2px 2px #000;overflow-wrap:break-word;hyphens:auto}
+@media(max-width:640px){
+  .banner{gap:5px}
+  .team,.team.home{flex-direction:column;text-align:center;padding:10px 6px;gap:6px}
+  .team .school{font-size:clamp(14px,4.4vw,20px)}
+  .team .rec{font-size:12px}
+  .mid{min-width:60px}.when{font-size:11px}
+}
+.team .rec{font-weight:700;font-size:13px;color:#ffffffd9}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 2px;min-width:74px}
+.vs{font:italic 1000 clamp(26px,7vw,46px)/1 system-ui;color:#fff;text-shadow:2px 2px #000}
+.when{font-size:12px;font-weight:700;color:#dfe8ee}
+.grid{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:860px){.grid{grid-template-columns:repeat(3,1fr)}.span3{grid-column:1/-1}.span2{grid-column:span 2}}
+.card{background:linear-gradient(180deg,#0a1922,var(--panel));border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.card h2{margin:-10px -12px 8px;padding:7px 12px;font:italic 1000 18px/1.1 system-ui;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#0f4b52,#0a1922 70%);border-radius:12px 12px 0 0;border-bottom:2px solid var(--teal);text-shadow:1px 1px #000}
+.card h2 small{font:700 11px system-ui;color:var(--mut);text-transform:none;margin-left:6px}
+.pred{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:700px){.pred{grid-template-columns:1.3fr 1fr 1fr 1fr 1.2fr}}
+.box{background:#04101699;border:1px solid #143440;border-radius:10px;padding:8px;text-align:center;min-width:0}
+.box .k{font:800 11px system-ui;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.box .v{font:900 20px/1.2 system-ui}
+.score{display:flex;justify-content:center;align-items:center;gap:10px}
+.score span{font:1000 28px/1 system-ui}
+.score i{font-style:normal;font-weight:800;color:var(--mut);font-size:13px}
+.two{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;justify-items:start;font-weight:800;font-size:15px;width:max-content;margin:4px auto 0}
+.verdict{border:2px solid var(--good);box-shadow:0 0 14px #74f2b855}
+.verdict.LEAN{border-color:var(--warn);box-shadow:0 0 14px #ffd76a44}.verdict.PASS{border-color:#56707a;box-shadow:none}
+.tier{font:italic 1000 26px/1.1 system-ui;color:var(--good)}.LEAN .tier{color:var(--warn)}.PASS .tier{color:#b9c8cf}
+.sub{font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font:800 11px system-ui;color:var(--mut);text-transform:uppercase;padding:4px;text-align:center}
+td{padding:5px 4px;border-top:1px solid #12303a;text-align:center}
+td.l{text-align:left;font-weight:700;color:#cfe0e6}
+td.best{background:#0f5a3b88;font-weight:900}
+td .r{display:block;font-size:10.5px;color:var(--mut);font-weight:700}
+.up{color:var(--good)}.down{color:var(--bad)}
+.tabs{display:flex;gap:6px;margin:0 0 6px}
+.tabs button{background:#0b2a33;color:#cfe;border:1px solid #1e5560;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px}
+.tabs button[aria-pressed=true]{background:var(--teal);color:#032;border-color:var(--teal)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dots{display:flex;gap:3px;justify-content:center;margin:4px 0}
+.dots b{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#032}
+.dots .W{background:var(--good)}.dots .L{background:var(--bad)}
+.kv{display:grid;grid-template-columns:auto auto;gap:1px 8px;justify-content:center;font-size:13.5px}
+.kv span{color:var(--mut);text-align:right}.kv b{text-align:left}
+.notes{list-style:none;margin:0;padding:0}
+.notes li{padding:6px 0;border-top:1px solid #12303a;font-size:14px}.notes li:first-child{border-top:0}
+.notes b{color:var(--gold)}
+.badge{display:inline-block;font:italic 1000 20px/1 system-ui;padding:4px 10px;border-radius:8px;margin-top:6px}
+.SUPPORT{color:var(--good)}.CAUTION{color:var(--warn)}.AGAINST{color:var(--bad)}
+.syn p{margin:6px 0;white-space:pre-line;font-size:14px}
+.final{display:flex;align-items:center;gap:12px;border:2px solid var(--good);border-radius:12px;padding:10px}
+.final.LEAN{border-color:var(--warn)}.final.PASS{border-color:#56707a}
+.final .big{font:italic 1000 clamp(22px,5vw,32px)/1.05 system-ui;text-transform:uppercase}
+.empty{color:var(--mut);font-size:13px}
+.need{font:800 12px system-ui}
+.foot{color:var(--mut);font-size:12px;margin-top:14px}
+#err{display:none;padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="brand">Sports<br>Edge Lab</span>
+    <h1 class="gc-title"><b>NCAA Basketball</b>Game Center</h1>
+    <a class="back" href="./sel-sport.html?sport=ncaab">&larr; Back to Daily Card</a>
+  </div>
+  <div id="err" class="card"></div>
+  <div id="gc" hidden>
+    <section class="banner" aria-label="Matchup">
+      <div class="team away" id="t-away"></div>
+      <div class="mid"><div class="vs">VS</div><div class="when" id="when"></div></div>
+      <div class="team home" id="t-home"></div>
+    </section>
+    <div class="grid">
+      <section class="card span3" aria-labelledby="h-pred"><h2 id="h-pred">SEL Prediction <small id="engine-note"></small></h2><div class="pred" id="pred"></div></section>
+      <section class="card" aria-labelledby="h-mkt"><h2 id="h-mkt">Market Movers <small>ESPN, today's card runs</small></h2><div id="mkt"></div></section>
+      <section class="card" aria-labelledby="h-tape"><h2 id="h-tape">Tale of the Tape <small>adjusted, per 100 poss · D-I rank</small></h2><div id="tape"></div></section>
+      <section class="card" aria-labelledby="h-ff"><h2 id="h-ff">Four Factors <small>season · D-I rank</small></h2>
+        <div class="tabs" role="group" aria-label="Four Factors side"><button type="button" data-ff="off" aria-pressed="true">Offense</button><button type="button" data-ff="def" aria-pressed="false">Defense (allowed)</button></div>
+        <div id="ff"></div></section>
+      <section class="card" aria-labelledby="h-form"><h2 id="h-form">Recent Form <small>this season</small></h2><div id="form" class="form"></div></section>
+      <section class="card" aria-labelledby="h-gwg"><h2 id="h-gwg">Game Within the Game <small>from the numbers above</small></h2><ul class="notes" id="notes"></ul></section>
+      <section class="card syn" aria-labelledby="h-syn"><h2 id="h-syn">Syndicate Report <small>research verdict</small></h2><div id="syn"></div></section>
+      <section class="card span2" aria-labelledby="h-final"><h2 id="h-final">Final Verdict</h2><div id="final"></div></section>
+      <section class="card" aria-labelledby="h-grade"><h2 id="h-grade">Postgame Grading <small>automatic</small></h2><div id="grade"></div></section>
+    </div>
+    <p class="foot">Every number comes from the SEL NCAAB card (engine, ESPN lines and box scores). Final % = 30% engine + 70% the sportsbook's fair %; WAGER/LEAN/PASS come from the final % against the price's NEED %. The research verdict never changes an engine number. Grades come from THE RUN DOWN.</p>
+  </div>
+</div>
+<script type="module">
+import {need} from './need.mjs';
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const pct = p => p == null ? '—' : (p * 100).toFixed(1) + '%';
+const pct0 = p => p == null ? '—' : (p * 100).toFixed(1) + '%';
+const sgn = x => x == null ? '—' : (x > 0 ? '+' : '') + x;
+const odds = x => x == null ? '—' : (x > 0 ? '+' : '') + x;
+const get = async u => { try { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'v=' + Date.now()); return r.ok ? r.json() : null; } catch { return null; } };
+const q = new URLSearchParams(location.search);
+const logo = (code, id) => {
+  const src = id ? 'https://a.espncdn.com/i/teamlogos/ncaa/500/' + id + '.png' : null;
+  if (!src) return el('div', 'code', code);
+  const i = el('img'); i.alt = code + ' logo'; i.src = src; i.onerror = () => i.replaceWith(el('div', 'code', code)); return i;
+};
+const fail = msg => { const e = $('err'); e.style.display = 'block'; e.textContent = msg; };
+
+async function main() {
+  const date = q.get('date');
+  const feed = await get('./data/sel/ncaab/' + (date ? date : 'latest') + '.json');
+  if (!feed || !feed.games) return fail('The NCAAB card is not loaded yet. Run NCAAB card in sel-daily, then check back in a few minutes.');
+  const id = q.get('game'), m = (q.get('m') || location.hash.replace(/^#(game-)?/, '')).toUpperCase();
+  const g = feed.games.find(x => String(x.game_id) === id) || feed.games.find(x => x.matchup.replace(' @ ', '-') === m) || null;
+  if (!g) return fail('That game is not on the ' + feed.date + ' NCAAB card. Open it from the daily card.');
+  const [wu, rd] = await Promise.all([get('./data/sel/ncaab/writeups/' + feed.date + '.json').then(x => x || get('./data/sel/ncaab/writeups/latest.json')), get('./data/sel/rundown/latest.json')]);
+  document.title = g.matchup + ' — NCAAB Game Center';
+  const c = g.center || {}, A = g.away, H = g.home;
+
+  /* banner */
+  for (const side of ['away', 'home']) {
+    const box = $('t-' + side), col = g[side + '_color'];
+    box.style.background = col ? `linear-gradient(${side === 'away' ? 110 : 250}deg,#${col} 0,#${col}cc 45%,#050b11 100%)` : 'linear-gradient(135deg,#0f4b52,#050b11)';
+    const nm = el('div', 'nm');
+    if (g[side + '_rank']) nm.append(el('div', 'rk', '#' + g[side + '_rank']));
+    nm.append(el('div', 'school', g[side + '_name'] || g[side]));
+    const rec = [g[side + '_record'], g[side + '_conf_record'] && '(' + g[side + '_conf_record'] + ')'].filter(Boolean).join(' ');
+    if (rec) nm.append(el('div', 'rec', rec));
+    box.replaceChildren(logo(g[side], g[side + '_team_id']), nm);
+  }
+  const t = new Date(g.tipoff_utc || g.kickoff_utc);
+  $('when').replaceChildren(el('div', '', t.toLocaleString('en-US', {timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric'}) + ' · ' +
+    t.toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'}) + ' ET'), el('div', 'sub', (g.venue || '') + (g.neutral ? ' · neutral' : '')));
+
+  /* prediction */
+  const ps = g.projected_score || {}, hw = g.home_win_prob;
+  $('engine-note').textContent = (feed.engines && feed.engines.games || 'SEL NCAAB') + (g.low_data ? ' · LOW DATA' : '');
+  const ats = g.ats_pick ? g.ats_pick.split(' ')[0] : null;
+  const atsOther = ats === H ? A : H;
+  const pred = [
+    ['SEL projection', (() => { const d = el('div', 'score'); d.append(el('i', '', A), el('span', '', Math.round(ps.away ?? 0)), el('i', '', '–'), el('span', '', Math.round(ps.home ?? 0)), el('i', '', H)); return d; })(), c.proj_poss ? c.proj_poss + ' possessions · total ' + g.engine_total : 'total ' + g.engine_total],
+    ['ML win prob · engine', (() => { const d = el('div', 'two'); d.append(el('span', '', A), el('span', '', pct(hw == null ? null : 1 - hw)), el('span', '', H), el('span', '', pct(hw))); return d; })(), 'fair ML ' + H + ' ' + odds(g.fair_home_ml)],
+    ['ATS cover prob', g.ats_pick ? (() => { const d = el('div', 'two'); d.append(el('span', '', ats), el('span', '', pct(g.ats_cover_prob)), el('span', '', atsOther), el('span', '', pct(1 - g.ats_cover_prob))); return d; })() : el('div', 'v', '—'),
+      g.ats_pick ? 'final % · engine ' + pct(g.ats_engine_prob) + ', market ' + pct(g.ats_market_prob) : 'no line posted'],
+    ['Fair spread', el('div', 'v', H + ' ' + sgn(g.engine_home_spread)), 'market ' + H + ' ' + sgn(g.market_home_spread) + (g.spread_edge != null ? ' · ' + g.spread_edge + ' pt gap' : '')],
+  ];
+  const tier = g.rating || 'PASS';
+  const pbox = pred.map(([k, v, s]) => { const b = el('div', 'box'); b.append(el('div', 'k', k), v, el('div', 'sub', s)); return b; });
+  const vb = el('div', 'box verdict ' + tier); vb.append(el('div', 'k', 'Verdict'), el('div', 'tier', tier));
+  const play = (feed.plays || []).find(p => p.game_id === g.game_id);
+  const pickTxt = play ? (play.market === 'ml' ? play.team + ' ML ' + odds(play.price) : play.team + ' ' + sgn(play.line)) : (g.ats_pick || '—');
+  vb.append(el('div', '', pickTxt));
+  const price = play ? play.price : (g.ats_pick ? g.ats_price : null), prob = play ? play.blended_prob : g.ats_cover_prob;
+  const n = need(price, {prob});
+  if (n) { const s = el('div', 'need', n.label); s.style.color = n.state === 'clears' ? '#74f2b8' : n.state === 'thin' ? '#ffd76a' : '#ff9d9d'; vb.append(s); }
+  $('pred').replaceChildren(...pbox, vb);
+
+  /* market movers */
+  const L = c.lines || {}, o = L.open || {}, cu = L.current || {};
+  const mv = (a, b) => a == null || b == null ? '' : (Math.round((b - a) * 10) / 10);
+  const tb = el('table'); tb.innerHTML = '<tr><th></th><th>Open</th><th>Current</th><th>Move</th></tr>';
+  const row = (k, a, b, fmt, mov) => { const r = el('tr'); const d = mov === '' || mov === 0 ? '' : (mov > 0 ? '▲ ' : '▼ ') + Math.abs(mov);
+    r.append(el('td', 'l', k), el('td', '', fmt(a)), el('td', '', fmt(b)), el('td', mov > 0 ? 'up' : mov < 0 ? 'down' : '', d || '—')); tb.append(r); };
+  row('Spread (' + H + ')', o.spread ?? g.market_home_spread, cu.spread ?? g.market_home_spread, sgn, mv(o.spread, cu.spread));
+  row('Total', o.total ?? g.market_total, cu.total ?? g.market_total, x => x ?? '—', mv(o.total, cu.total));
+  row(H + ' ML', o.home_ml ?? g.home_ml, cu.home_ml ?? g.home_ml, odds, mv(o.home_ml, cu.home_ml));
+  row(A + ' ML', o.away_ml ?? g.away_ml, cu.away_ml ?? g.away_ml, odds, mv(o.away_ml, cu.away_ml));
+  const ms = el('div', 'sub', cu.seen_utc ? 'Open = first card run today; current = latest run (' + new Date(cu.seen_utc).toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'}) + ' ET). Moneylines appear when ESPN posts them.' : 'Lines from the card run.');
+  $('mkt').replaceChildren(tb, ms);
+
+  /* tale of the tape */
+  const ta = (c.tape || {}).away || {}, th = (c.tape || {}).home || {};
+  if (!ta.adj_off && !th.adj_off) $('tape').replaceChildren(el('p', 'empty', 'Ratings not available for this game.'));
+  else {
+    const tt = el('table'); tt.innerHTML = `<tr><th>${A}</th><th></th><th>${H}</th></tr>`;
+    const better = (a, b, hi) => a == null || b == null || a === b ? [false, false] : hi ? [a > b, b > a] : [a < b, b < a];
+    for (const [k, key, rk, hi] of [['Adj. offense', 'adj_off', 'rank_off', true], ['Adj. defense', 'adj_def', 'rank_def', false], ['Adj. tempo', 'adj_tempo', 'rank_tempo', null], ['Net rating', 'net', 'rank_net', true]]) {
+      if (ta[key] == null && th[key] == null) continue;
+      const [ba, bh] = hi == null ? [false, false] : better(ta[key], th[key], hi);
+      const cell = (x, b) => { const d = el('td', b ? 'best' : '', key === 'net' ? sgn(x[key]) : x[key] ?? '—'); if (x[rk]) d.append(el('span', 'r', '#' + x[rk])); return d; };
+      const r = el('tr'); r.append(cell(ta, ba), el('td', 'l', k), cell(th, bh)); tt.append(r);
+    }
+    const fa = ((c.form || {}).away) || {}, fh = ((c.form || {}).home) || {};
+    if (fa.avg_margin != null || fh.avg_margin != null) { const r = el('tr'); r.append(el('td', '', sgn(fa.avg_margin)), el('td', 'l', 'Avg margin'), el('td', '', sgn(fh.avg_margin))); tt.append(r); }
+    $('tape').replaceChildren(tt, el('div', 'sub', 'Points per 100 possessions vs an average D-I team (tempo = possessions). Ranks of ' + (c.d1_teams || 'D-I') + ' teams.'));
+  }
+
+  /* four factors */
+  const ffa = (c.four_factors || {}).away || {}, ffh = (c.four_factors || {}).home || {};
+  const drawFF = side => {
+    if (!ffa[side] && !ffh[side]) return $('ff').replaceChildren(el('p', 'empty', 'Box-score stats not available yet for these teams.'));
+    const ft = el('table'); ft.innerHTML = `<tr><th>${A}</th><th></th><th>${H}</th></tr>`;
+    const hiOff = {efg: true, tov: false, orb: true, ftr: true};
+    for (const [k, lab] of [['efg', 'Effective FG%'], ['tov', 'Turnover rate'], ['orb', 'Off. rebound rate'], ['ftr', 'Free-throw rate']]) {
+      const va = (ffa[side] || {})[k], vh = (ffh[side] || {})[k];
+      const hi = side === 'off' ? hiOff[k] : !hiOff[k];
+      const ba = va != null && vh != null && va !== vh && (hi ? va > vh : va < vh), bh = va != null && vh != null && va !== vh && !ba;
+      const cell = (v, b, x) => { const d = el('td', b ? 'best' : '', pct0(v)); const r = ((x[side + '_rank']) || {})[k]; if (r) d.append(el('span', 'r', '#' + r)); return d; };
+      const r = el('tr'); r.append(cell(va, ba, ffa), el('td', 'l', lab), cell(vh, bh, ffh)); ft.append(r);
+    }
+    $('ff').replaceChildren(ft, el('div', 'sub', side === 'off' ? 'What each team does on offense. Green = the better number.' : 'What each team allows on defense. Green = the better defense.'));
+  };
+  document.querySelectorAll('[data-ff]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-ff]').forEach(x => x.setAttribute('aria-pressed', x === b)); drawFF(b.dataset.ff); });
+  drawFF('off');
+
+  /* recent form */
+  const formBox = (code, f) => { const d = el('div', 'box'); d.append(el('div', 'k', code));
+    if (!f || !f.games) { d.append(el('div', 'empty', 'No results yet')); return d; }
+    const dots = el('div', 'dots'); (f.last5_results || []).forEach(x => dots.append(el('b', x, x))); d.append(dots);
+    const kv = el('div', 'kv');
+    for (const [k, v] of [['Last 5', f.last5 + ' (' + sgn(f.last5_margin) + ')'], ['Season', f.season], ['Home', f.home], ['Away', f.away], ['Neutral', f.neutral]]) if (v && v !== '0-0') kv.append(el('span', '', k), el('b', '', v));
+    d.append(kv); return d; };
+  $('form').replaceChildren(formBox(A, (c.form || {}).away), formBox(H, (c.form || {}).home));
+
+  /* game within the game */
+  const notes = c.notes || [];
+  $('notes').replaceChildren(...(notes.length ? notes.map(x => { const li = el('li'); li.append(el('b', '', x.key + ': '), x.text); return li; }) : [el('li', 'empty', 'Matchup numbers not available yet.')]));
+
+  /* syndicate report */
+  const w = wu && (wu.games || []).find(x => x.matchup === g.matchup);
+  if (w) { const v = el('div', 'badge ' + w.verdict, 'Verdict: ' + w.verdict); const p = el('p', '', (w.text || '').replace(/^Verdict:.*\n?/, ''));
+    $('syn').replaceChildren(p, v, el('div', 'sub', 'ChatGPT research (WEBSITE COPY, ' + (wu.date || '') + '). It never changes the engine numbers.')); }
+  else $('syn').replaceChildren(el('p', 'empty', 'No research write-up posted for this game yet. Run NCAAB DEEP DIVE, then WEBSITE COPY, then import it.'));
+
+  /* final verdict */
+  const fv = el('div', 'final ' + tier);
+  fv.append(logo(play ? play.team : (ats || g.engine_pick), (play ? play.team : ats) === H ? g.home_team_id : g.away_team_id));
+  const fx = el('div'); fx.append(el('div', 'big', tier === 'PASS' ? 'PASS · ' + pickTxt : pickTxt));
+  const s = el('div', 'sub'); s.append('SEL engine ' + tier + (play ? ' · final ' + pct(play.blended_prob) : '') + (w ? ' | Syndicate: ' : ''));
+  if (w) s.append(el('b', w.verdict, w.verdict)); fx.append(s); fv.append(fx);
+  fv.querySelector('img,.code').style.cssText = 'width:64px;height:64px;object-fit:contain;flex:none';
+  $('final').replaceChildren(fv);
+
+  /* postgame grading */
+  const res = rd && rd.sports && rd.sports.ncaab ? (rd.sports.ncaab.results || []).filter(r => r.matchup === g.matchup && Math.abs(Date.parse(r.date) - Date.parse(feed.date)) <= 86400000) : [];
+  if (!res.length) $('grade').replaceChildren(el('p', 'empty', 'Pending game result. Grades post automatically on the next NCAAB card run after the final.'), el('div', 'sub', 'SEL projection: ' + A + ' ' + Math.round(ps.away ?? 0) + ' – ' + H + ' ' + Math.round(ps.home ?? 0)));
+  else { const gt = el('table'); gt.innerHTML = '<tr><th>Pick</th><th>Tier</th><th>Result</th><th>Units</th></tr>';
+    res.forEach(r => { const tr = el('tr'); tr.append(el('td', 'l', r.pick), el('td', '', r.tier), el('td', r.result === 'WIN' ? 'up' : r.result === 'LOSS' ? 'down' : '', r.result), el('td', '', r.units == null ? '—' : sgn(Math.round(r.units * 100) / 100))); gt.append(tr); });
+    $('grade').replaceChildren(gt, el('div', 'sub', 'From THE RUN DOWN.')); }
+
+  $('gc').hidden = false;
+}
+main();
+</script>
+</body>
+</html>
