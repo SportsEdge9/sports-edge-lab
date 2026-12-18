@@ -187,8 +187,16 @@ tr.row td{border-top:.2cqw solid #ffffff26}
     <p class="foot">Every number comes from the SEL NCAAB card (engine, ESPN lines and box scores). Final % = 30% engine + 70% the sportsbook's fair %; WAGER / LEAN / PASS come from the final % against the price's NEED %. The research verdict never changes an engine number. Grades come from THE RUN DOWN.</p>
   </main>
 </div></div>
-<script type="module">
-import {need} from './need.mjs';
+<script data-cfasync="false">
+/* Classic script (not type=module) so Cloudflare's script optimisations can't block it; any failure shows a message, never a blank page. */
+window.addEventListener('error', e => { const x = document.getElementById('err'); if (x && document.getElementById('gc').hidden) { x.style.display = 'block'; x.textContent = 'The Game Center hit a problem loading this game (' + (e.message || 'script error') + '). Pull down to refresh; if it keeps happening, send a screenshot.'; } });
+window.addEventListener('unhandledrejection', e => { const x = document.getElementById('err'); if (x && document.getElementById('gc').hidden) { x.style.display = 'block'; x.textContent = 'The Game Center hit a problem loading this game (' + ((e.reason && e.reason.message) || e.reason) + '). Pull down to refresh.'; } });
+/* NEED % from need.mjs (the site's one rule); if it can't load, the same formula inline: break-even at the price + 3% */
+let need = (odds, {prob} = {}) => { if (typeof odds !== 'number' || Math.abs(odds) < 100) return null;
+  const even = odds > 0 ? 100 / (odds + 100) : -odds / (100 - odds), min = even + 0.03, r = v => Math.round(v * 1000);
+  const state = typeof prob !== 'number' ? null : r(prob) >= r(min) ? 'clears' : r(prob) > r(even) ? 'thin' : 'short';
+  return {need: min, state, label: 'NEED ' + (min * 100).toFixed(1) + '%' + (state ? ' · ' + state.toUpperCase() : '')}; };
+const needReady = import('./need.mjs').then(m => { need = m.need; }).catch(() => {});
 const $ = id => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 const icon = (id, cls) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); if (cls) s.setAttribute('class', cls); s.setAttribute('aria-hidden', 'true');
@@ -202,6 +210,7 @@ const fail = msg => { const e = $('err'); e.style.display = 'block'; e.textConte
 const NOTE_ICON = {Tempo: 'i-ball', Shooting: 'i-target', Rebounding: 'i-layers', Turnovers: 'i-people', 'Free throws': 'i-whistle'};
 
 async function main() {
+  await needReady;
   const date = q.get('date');
   const feed = await get('./data/sel/ncaab/' + (date || 'latest') + '.json');
   if (!feed || !feed.games) return fail('The NCAAB card is not loaded yet. Run NCAAB card in sel-daily, then check back in a few minutes.');
@@ -356,7 +365,7 @@ async function main() {
 
   $('gc').hidden = false;
 }
-main();
+main().catch(e => { const x = $('err'); x.style.display = 'block'; x.textContent = 'The Game Center hit a problem loading this game (' + (e && e.message || e) + '). Pull down to refresh; if it keeps happening, send a screenshot.'; });
 </script>
 </body>
 </html>
