@@ -2,7 +2,7 @@
  "schema": "SEL_SITE_NCAAF_V1",
  "sport": "NCAAF",
  "date": "2026-12-17",
- "generated_utc": "2026-12-18T01:21:19+00:00",
+ "generated_utc": "2026-12-18T03:47:16+00:00",
  "engines": {
   "games": "THE MATRIX (A92/C63/D, original)",
   "props": null
@@ -39,15 +39,13 @@
    "projected_score": "Florida Atlantic 29-37 UConn",
    "pick_text": "UConn by 7.7",
    "rating": "Clear Favourite",
-   "stars": 1,
+   "stars": 0,
    "strength": [],
    "flags": [
     "BOWL"
    ],
    "qb": "QBs (last start): Kalieb Osborne / Caden Veltkamp",
-   "qb_flags": [
-    "stars *"
-   ]
+   "qb_flags": []
   },
   {
    "game_id": 401874406,
@@ -62,13 +60,13 @@
    "bowl": "Union Home Mortgage Gasparilla Bowl",
    "engine_pick": "ALA",
    "home_win_prob": 0.902,
-   "final_home_win_prob": 0.8371,
+   "final_home_win_prob": 0.8351,
    "engine_home_spread": -20.2,
    "market_home_spread": -16.5,
    "engine_total": 54.2,
    "market_total": null,
    "market_home_ml": -675,
-   "market_away_ml": 490,
+   "market_away_ml": 540,
    "venue": "Raymond James Stadium, Tampa, FL",
    "away_record": "6-6",
    "home_record": "9-3",
@@ -101,7 +99,7 @@
    "bowl": "College Football Playoff First Round Game",
    "engine_pick": "IU",
    "home_win_prob": 0.431,
-   "final_home_win_prob": 0.4826,
+   "final_home_win_prob": 0.4792,
    "engine_home_spread": 2.7,
    "market_home_spread": 1.5,
    "engine_total": 47.2,
@@ -140,7 +138,7 @@
    "bowl": "College Football Playoff First Round Game",
    "engine_pick": "TENN",
    "home_win_prob": 0.553,
-   "final_home_win_prob": 0.6369,
+   "final_home_win_prob": 0.6345,
    "engine_home_spread": -2.1,
    "market_home_spread": -4.0,
    "engine_total": 42.7,
@@ -179,13 +177,13 @@
    "bowl": "College Football Playoff First Round Game",
    "engine_pick": "TEX",
    "home_win_prob": 0.936,
-   "final_home_win_prob": 0.8721,
+   "final_home_win_prob": 0.8737,
    "engine_home_spread": -23.7,
    "market_home_spread": -18.5,
    "engine_total": 58.1,
    "market_total": null,
    "market_home_ml": -1000,
-   "market_away_ml": 650,
+   "market_away_ml": 680,
    "venue": "DKR-Texas Memorial Stadium, Austin, TX",
    "away_record": "11-2",
    "home_record": "10-3",
@@ -197,15 +195,13 @@
    "projected_score": "Texas 41-17 Boise State",
    "pick_text": "Texas by 23.7",
    "rating": "Strong Favourite",
-   "stars": 1,
+   "stars": 0,
    "strength": [],
    "flags": [
     "BOWL"
    ],
    "qb": "QBs (last start): Maddux Madsen / Arch Manning",
-   "qb_flags": [
-    "stars *"
-   ]
+   "qb_flags": []
   },
   {
    "game_id": 401874298,
@@ -220,19 +216,19 @@
    "bowl": "College Football Playoff First Round Game",
    "engine_pick": "MIA",
    "home_win_prob": 0.597,
-   "final_home_win_prob": 0.7409,
+   "final_home_win_prob": 0.7012,
    "engine_home_spread": -3.8,
-   "market_home_spread": -8.5,
+   "market_home_spread": -7.0,
    "engine_total": 63.4,
    "market_total": null,
-   "market_home_ml": -340,
-   "market_away_ml": 270,
+   "market_home_ml": -275,
+   "market_away_ml": 235,
    "venue": "Hard Rock Stadium, Miami Gardens, FL",
    "away_record": "11-2",
    "home_record": "11-2",
    "away_rank": 10.0,
    "home_rank": 7.0,
-   "edge": 4.7,
+   "edge": 3.2,
    "e1_vs_line": "disagrees",
    "e1_margin": 11.17,
    "projected_score": "Miami 34-30 Texas Tech",
