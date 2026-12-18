@@ -27,6 +27,7 @@ test('hockey row', () => {
   const a = d('nhl', [h]), r = rowOf(a, E.top5(a)[0], E); assert.deepEqual([r.pick, r.also, r.big, r.unit, r.tag], ['VGK ML 56.2%', 'SJS +1.5 65.1%', '56.2%', 'WIN', 'CLEAR FAVOURITE ★']);
   const b = d('nhl', [h], [{ game_id: 9, market: 'puckline', team: 'SJS', line: 1.5, price: -122, tier: 'LEAN', model_prob: .6507, ev: .07 }]), p = rowOf(b, E.top5(b)[0], E);
   assert.deepEqual([p.pick, p.big, p.unit, p.tone], ['SJS +1.5 puck line -122', '65.1%', 'COVER', 'lean']);
+  const c = d('nhl', [h], [{ game_id: 9, market: 'puckline', team: 'SJS', line: 1.5, price: -122, tier: 'WAGER', model_prob: .6507, blended_prob: .62, ev: .07 }]); assert.equal(rowOf(c, E.top5(c)[0], E).big, '62.0%');   // the final %, not the engine's own
 });
 test('NCAA football shows the final %, with MATRIX\'s own beside it; other sports and old cards are unchanged', async () => {
   const load = async (sport, game) => { ctx.fetch = async p => ({ ok: p.includes('/' + sport + '/latest.json'), json: async () => ({ date: soon.slice(0, 10), games: [structuredClone(game)], plays: [] }) }); const r = await E.load(sport); ctx.fetch = async () => ({ ok: false }); return r; };
