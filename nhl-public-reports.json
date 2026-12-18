@@ -51269,7 +51269,7 @@
    "away": "ANA",
    "home": "MIN",
    "kickoff": "2026-12-19T01:00:00Z",
-   "as_of": "2026-12-18T20:18:48+00:00",
+   "as_of": "2026-12-18T22:40:56+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -51310,7 +51310,7 @@
      },
      "fairMoneyline": "MIN -169",
      "frozen": {
-      "asOf": "2026-12-18T20:18:48+00:00",
+      "asOf": "2026-12-18T22:40:56+00:00",
       "awayWinProbability": 0.3722,
       "winner": "MIN",
       "projectedTotal": 6.37,
@@ -51392,8 +51392,8 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: M. Boldy (MIN) UNDER 1.5 Points -175 · EV +3.4%",
-      "LEAN: R. Hartman (MIN) UNDER 1.5 Shots on goal +130 · EV +2.2%"
+      "LEAN: M. Boldy (MIN) UNDER 1.5 Points -175 · EV +3.3%",
+      "LEAN: R. Hartman (MIN) UNDER 1.5 Shots on goal +130 · EV +2.1%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -51406,9 +51406,9 @@
        "selection": "UNDER 1.5",
        "price": "-175 (draftkings)",
        "projection": 0.97,
-       "engineProbability": "65.8%",
+       "engineProbability": "65.7%",
        "marketProbability": "60.5%",
-       "ev": "+3.4%",
+       "ev": "+3.3%",
        "tier": "LEAN",
        "cautions": "engine 76% vs market 60%: check news/role; opposing goalie not confirmed",
        "research": null
@@ -51423,7 +51423,7 @@
        "projection": 1.0,
        "engineProbability": "44.4%",
        "marketProbability": "39.6%",
-       "ev": "+2.2%",
+       "ev": "+2.1%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
        "research": null
@@ -51444,7 +51444,7 @@
    "away": "SEA",
    "home": "PIT",
    "kickoff": "2026-12-19T00:00:00Z",
-   "as_of": "2026-12-18T20:18:48+00:00",
+   "as_of": "2026-12-18T22:40:56+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -51453,8 +51453,8 @@
     "home_score": null,
     "ml": "PIT",
     "pl": "SEA +1.5",
-    "win_probability": 0.6278,
-    "pl_probability": 0.5891,
+    "win_probability": 0.6314,
+    "pl_probability": 0.5883,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -51474,29 +51474,29 @@
      "puckline": {
       "away": {
        "line": 1.5,
-       "cover_prob": 0.5891,
+       "cover_prob": 0.5883,
        "engine_cover_prob": 0.5991
       },
       "home": {
        "line": -1.5,
-       "cover_prob": 0.4109,
+       "cover_prob": 0.4117,
        "engine_cover_prob": 0.4009
       }
      },
-     "fairMoneyline": "PIT -169",
+     "fairMoneyline": "PIT -171",
      "frozen": {
-      "asOf": "2026-12-18T20:18:48+00:00",
-      "awayWinProbability": 0.3722,
+      "asOf": "2026-12-18T22:40:56+00:00",
+      "awayWinProbability": 0.3686,
       "winner": "PIT",
       "projectedTotal": 6.5,
-      "fairMoneyline": "PIT -169",
+      "fairMoneyline": "PIT -171",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick PIT · Strong Favourite ★★ · win SEA 37.2% / PIT 62.8% · projected total 6.5",
+     "engine": "S1-R pick PIT · Strong Favourite ★★ · win SEA 36.9% / PIT 63.1% · projected total 6.5",
      "puckDrop": "2026-12-19T00:00:00Z"
     },
     "lineup": {
@@ -51515,25 +51515,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "SEA ML +155 (fanduel) / PIT ML -188 (fanduel)",
-     "puckLine": "SEA +1.5 -160 (fanduel) / PIT -1.5 +130 (fanduel)",
+     "moneyline": "SEA ML +160 (fanduel) / PIT ML -194 (fanduel)",
+     "puckLine": "SEA +1.5 -158 (fanduel) / PIT -1.5 +128 (fanduel)",
      "total": "Over 6.5 -128 (fanduel) / Under 6.5 +104 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -175 → -192",
-       "fanduel: -196 → -188"
+       "fanduel: -196 → -194"
       ],
       "home_pl": [
        "draftkings: +136 → +124 (-1.5)",
-       "fanduel: +122 → +130 (-1.5)"
+       "fanduel: +122 → +128 (-1.5)"
       ],
       "away_ml": [
        "draftkings: +145 → +160",
-       "fanduel: +162 → +155"
+       "fanduel: +162 → +160"
       ],
       "away_pl": [
        "draftkings: -162 → -148 (1.5)",
-       "fanduel: -150 → -160 (1.5)"
+       "fanduel: -150 → -158 (1.5)"
       ]
      }
     },
@@ -51564,33 +51564,9 @@
      "recommendation": "CAUTION - Seattle's schedule supports Pittsburgh, but goaltending and rest uncertainty prevent stronger support.",
      "verdict": "CAUTION",
      "matchup": "Pittsburgh receives a 63% moneyline probability from the engine. Seattle's back-to-back schedule provides a potential tactical advantage for Pittsburgh. The projected power-play assignments also support research into Dunn's assists under. Final goaltending remains an important unresolved variable."
-    },
-    "ice": {
-     "topProps": [
-      "LEAN: R. McGroarty (PIT) OVER 0.5 Assists +370 · EV +3.2%"
-     ],
-     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
-     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
-     "players": [
-      {
-       "playerName": "R. McGroarty",
-       "playerId": "8483487",
-       "team": "PIT",
-       "market": "Assists",
-       "selection": "OVER 0.5",
-       "price": "+370 (draftkings)",
-       "projection": 0.32,
-       "engineProbability": "22.0%",
-       "marketProbability": "17.3%",
-       "ev": "+3.2%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      }
-     ]
     }
    },
-   "report": "SEA at PIT — S1-R pick PIT · Strong Favourite ★★ · win SEA 37.2% / PIT 62.8% · projected total 6.5.\n\nResearch (CAUTION):\nENGINE: PIT ** | 63% ML | Total 6.50.\nFIVE-ON-FIVE: Pittsburgh's matchup advantage depends on exploiting Seattle's potential fatigue and sustaining offensive-zone possession.\nSPECIAL TEAMS: Montour projected PP1. Dunn expected PP2. Final assignments require verification.\nGOALTENDING: Conflicting starter reports. Both teams' final goalie inputs remain unverified.\nPERSONNEL: Montour's reported PP1 assignment reduces Dunn's premium offensive opportunities.\nRECENT FORM: Current independently verified team form not found.\nREST AND TRAVEL: Seattle playing on consecutive nights. Pittsburgh's rest situation requires verification.\nTACTICAL BATTLE: Pittsburgh can pressure Seattle through extended offensive-zone shifts and force tired defenders into difficult coverage decisions.\nPLAYERS TO WATCH: Montour, Dunn and both starting goaltenders.\nRISKS: Unresolved goaltending and uncertainty surrounding Pittsburgh's own rest situation weaken the projected advantage.\nVERDICT: CAUTION - Seattle's schedule supports Pittsburgh, but goaltending and rest uncertainty prevent stronger support.\nPittsburgh receives a 63% moneyline probability from the engine. Seattle's back-to-back schedule provides a potential tactical advantage for Pittsburgh. The projected power-play assignments also support research into Dunn's assists under. Final goaltending remains an important unresolved variable."
+   "report": "SEA at PIT — S1-R pick PIT · Strong Favourite ★★ · win SEA 36.9% / PIT 63.1% · projected total 6.5.\n\nResearch (CAUTION):\nENGINE: PIT ** | 63% ML | Total 6.50.\nFIVE-ON-FIVE: Pittsburgh's matchup advantage depends on exploiting Seattle's potential fatigue and sustaining offensive-zone possession.\nSPECIAL TEAMS: Montour projected PP1. Dunn expected PP2. Final assignments require verification.\nGOALTENDING: Conflicting starter reports. Both teams' final goalie inputs remain unverified.\nPERSONNEL: Montour's reported PP1 assignment reduces Dunn's premium offensive opportunities.\nRECENT FORM: Current independently verified team form not found.\nREST AND TRAVEL: Seattle playing on consecutive nights. Pittsburgh's rest situation requires verification.\nTACTICAL BATTLE: Pittsburgh can pressure Seattle through extended offensive-zone shifts and force tired defenders into difficult coverage decisions.\nPLAYERS TO WATCH: Montour, Dunn and both starting goaltenders.\nRISKS: Unresolved goaltending and uncertainty surrounding Pittsburgh's own rest situation weaken the projected advantage.\nVERDICT: CAUTION - Seattle's schedule supports Pittsburgh, but goaltending and rest uncertainty prevent stronger support.\nPittsburgh receives a 63% moneyline probability from the engine. Seattle's back-to-back schedule provides a potential tactical advantage for Pittsburgh. The projected power-play assignments also support research into Dunn's assists under. Final goaltending remains an important unresolved variable."
   },
   {
    "sport": "NHL",
@@ -51603,7 +51579,7 @@
    "away": "MTL",
    "home": "BUF",
    "kickoff": "2026-12-19T00:30:00Z",
-   "as_of": "2026-12-18T20:18:48+00:00",
+   "as_of": "2026-12-18T22:40:56+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -51644,7 +51620,7 @@
      },
      "fairMoneyline": "BUF +111",
      "frozen": {
-      "asOf": "2026-12-18T20:18:48+00:00",
+      "asOf": "2026-12-18T22:40:56+00:00",
       "awayWinProbability": 0.5261,
       "winner": "BUF",
       "projectedTotal": 6.39,
@@ -51723,30 +51699,6 @@
      "recommendation": "CAUTION - Engine selection and final probability disagree.",
      "verdict": "CAUTION",
      "matchup": "Buffalo remains the original engine selection, but Montreal leads the final probability calculation 52% to 48%. Both outputs are preserved without modification. The disagreement warrants an engine consistency review. No official moneyline or puck-line play qualifies."
-    },
-    "ice": {
-     "topProps": [
-      "LEAN: L. Hutson (MTL) OVER 1.5 Shots on goal -120 · EV +2.4%"
-     ],
-     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
-     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
-     "players": [
-      {
-       "playerName": "L. Hutson",
-       "playerId": "8483457",
-       "team": "MTL",
-       "market": "Shots on goal",
-       "selection": "OVER 1.5",
-       "price": "-120 (fanduel)",
-       "projection": 2.0,
-       "engineProbability": "55.8%",
-       "marketProbability": "52.6%",
-       "ev": "+2.4%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      }
-     ]
     }
    },
    "report": "MTL at BUF — S1-R pick BUF · Coin Flip  · win MTL 52.6% / BUF 47.4% · projected total 6.39.\n\nResearch (CAUTION):\nENGINE: BUF | Final ML MTL 52% / BUF 48%. Total 6.39.\nFIVE-ON-FIVE: Buffalo's home-ice position provides a possible advantage, but the final probability favors Montreal.\nSPECIAL TEAMS: Benson's reported PP1 deployment supports his offensive involvement.\nGOALTENDING: Dobes identified as a possible Montreal starter. Final Buffalo starter and original engine inputs require verification.\nPERSONNEL: Benson's recent assists production and PP1 assignment oppose his assists under.\nRECENT FORM: Fresh independent verification not found.\nREST AND TRAVEL: Not found.\nTACTICAL BATTLE: Buffalo needs sustained offensive-zone pressure to overcome Montreal's narrow final probability advantage.\nPLAYERS TO WATCH: Dobes, Benson and Dahlin.\nRISKS: Engine selection conflicts directly with its final moneyline probability. Buffalo is the selected team despite Montreal holding the higher final probability.\nVERDICT: CAUTION - Engine selection and final probability disagree.\nBuffalo remains the original engine selection, but Montreal leads the final probability calculation 52% to 48%. Both outputs are preserved without modification. The disagreement warrants an engine consistency review. No official moneyline or puck-line play qualifies."
@@ -51762,7 +51714,7 @@
    "away": "DET",
    "home": "PHI",
    "kickoff": "2026-12-19T00:00:00Z",
-   "as_of": "2026-12-18T20:18:48+00:00",
+   "as_of": "2026-12-18T22:40:56+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -51771,8 +51723,8 @@
     "home_score": null,
     "ml": "PHI",
     "pl": "DET +1.5",
-    "win_probability": 0.5971,
-    "pl_probability": 0.6227,
+    "win_probability": 0.5745,
+    "pl_probability": 0.6305,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -51792,29 +51744,29 @@
      "puckline": {
       "away": {
        "line": 1.5,
-       "cover_prob": 0.6227,
+       "cover_prob": 0.6305,
        "engine_cover_prob": 0.62
       },
       "home": {
        "line": -1.5,
-       "cover_prob": 0.3773,
+       "cover_prob": 0.3695,
        "engine_cover_prob": 0.38
       }
      },
-     "fairMoneyline": "PHI -148",
+     "fairMoneyline": "PHI -135",
      "frozen": {
-      "asOf": "2026-12-18T20:18:48+00:00",
-      "awayWinProbability": 0.4029,
+      "asOf": "2026-12-18T22:40:56+00:00",
+      "awayWinProbability": 0.4255,
       "winner": "PHI",
       "projectedTotal": 6.43,
-      "fairMoneyline": "PHI -148",
+      "fairMoneyline": "PHI -135",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick PHI · Strong Favourite ★★ · win DET 40.3% / PHI 59.7% · projected total 6.43",
+     "engine": "S1-R pick PHI · Strong Favourite ★★ · win DET 42.5% / PHI 57.5% · projected total 6.43",
      "puckDrop": "2026-12-19T00:00:00Z"
     },
     "lineup": {
@@ -51833,25 +51785,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "DET ML +136 (fanduel) / PHI ML -164 (fanduel)",
-     "puckLine": "DET +1.5 -194 (fanduel) / PHI -1.5 +156 (fanduel)",
+     "moneyline": "DET ML +126 (fanduel) / PHI ML -152 (fanduel)",
+     "puckLine": "DET +1.5 -210 (fanduel) / PHI -1.5 +168 (fanduel)",
      "total": "Over 5.5 -128 (fanduel) / Under 5.5 +104 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -175 → -166",
-       "fanduel: -176 → -164"
+       "draftkings: -175 → -148",
+       "fanduel: -176 → -152"
       ],
       "home_pl": [
-       "draftkings: +145 → +154 (-1.5)",
-       "fanduel: +148 → +156 (-1.5)"
+       "draftkings: +145 → +164 (-1.5)",
+       "fanduel: +148 → +168 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +145 → +140",
-       "fanduel: +146 → +136"
+       "draftkings: +145 → +124",
+       "fanduel: +146 → +126"
       ],
       "away_pl": [
-       "draftkings: -175 → -185 (1.5)",
-       "fanduel: -184 → -194 (1.5)"
+       "draftkings: -175 → -198 (1.5)",
+       "fanduel: -184 → -210 (1.5)"
       ]
      }
     },
@@ -51884,7 +51836,7 @@
      "matchup": "Philadelphia receives a 60% moneyline probability. Detroit's back-to-back schedule supports the engine's direction, but its shot generation remains competitive. Larkin's recent shooting trend conflicts with the New Shots Engine's assessment of his over. Finnie's assists under remains a separate personal selection."
     }
    },
-   "report": "DET at PHI — S1-R pick PHI · Strong Favourite ★★ · win DET 40.3% / PHI 59.7% · projected total 6.43.\n\nResearch (CAUTION):\nENGINE: PHI ** | 60% ML | Total 6.43.\nFIVE-ON-FIVE: Detroit reportedly averages 28.1 shots per game, while Philadelphia allows 26.9. Detroit's offensive volume remains a meaningful threat.\nSPECIAL TEAMS: Current verified assignments and efficiency statistics not found.\nGOALTENDING: Postava identified as a possible Detroit starter in the handoff. Conflicting subsequent starter information requires verification. Original engine goalie inputs unavailable.\nPERSONNEL: Larkin's reported recent shot totals are 4, 4, 1, 6 and 7. Finnie's reported assists under rate is 17 of his last 20 games.\nRECENT FORM: Larkin has exceeded 2.5 shots in four of his reported previous five games.\nREST AND TRAVEL: Detroit playing on consecutive nights.\nTACTICAL BATTLE: Philadelphia can exploit Detroit's fatigue through sustained forechecking and extended offensive-zone possession.\nPLAYERS TO WATCH: Larkin, Finnie, Michkov and Tippett.\nRISKS: Detroit's shooting volume could overcome the schedule disadvantage. Unresolved goaltending creates additional uncertainty.\nVERDICT: CAUTION - Philadelphia's schedule advantage is offset by Detroit's offensive volume and goalie uncertainty.\nPhiladelphia receives a 60% moneyline probability. Detroit's back-to-back schedule supports the engine's direction, but its shot generation remains competitive. Larkin's recent shooting trend conflicts with the New Shots Engine's assessment of his over. Finnie's assists under remains a separate personal selection."
+   "report": "DET at PHI — S1-R pick PHI · Strong Favourite ★★ · win DET 42.5% / PHI 57.5% · projected total 6.43.\n\nResearch (CAUTION):\nENGINE: PHI ** | 60% ML | Total 6.43.\nFIVE-ON-FIVE: Detroit reportedly averages 28.1 shots per game, while Philadelphia allows 26.9. Detroit's offensive volume remains a meaningful threat.\nSPECIAL TEAMS: Current verified assignments and efficiency statistics not found.\nGOALTENDING: Postava identified as a possible Detroit starter in the handoff. Conflicting subsequent starter information requires verification. Original engine goalie inputs unavailable.\nPERSONNEL: Larkin's reported recent shot totals are 4, 4, 1, 6 and 7. Finnie's reported assists under rate is 17 of his last 20 games.\nRECENT FORM: Larkin has exceeded 2.5 shots in four of his reported previous five games.\nREST AND TRAVEL: Detroit playing on consecutive nights.\nTACTICAL BATTLE: Philadelphia can exploit Detroit's fatigue through sustained forechecking and extended offensive-zone possession.\nPLAYERS TO WATCH: Larkin, Finnie, Michkov and Tippett.\nRISKS: Detroit's shooting volume could overcome the schedule disadvantage. Unresolved goaltending creates additional uncertainty.\nVERDICT: CAUTION - Philadelphia's schedule advantage is offset by Detroit's offensive volume and goalie uncertainty.\nPhiladelphia receives a 60% moneyline probability. Detroit's back-to-back schedule supports the engine's direction, but its shot generation remains competitive. Larkin's recent shooting trend conflicts with the New Shots Engine's assessment of his over. Finnie's assists under remains a separate personal selection."
   },
   {
    "sport": "NHL",
@@ -51897,7 +51849,7 @@
    "away": "NSH",
    "home": "NYR",
    "kickoff": "2026-12-19T00:00:00Z",
-   "as_of": "2026-12-18T20:18:48+00:00",
+   "as_of": "2026-12-18T22:40:56+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -51906,8 +51858,8 @@
     "home_score": null,
     "ml": "NSH",
     "pl": "NYR +1.5",
-    "win_probability": 0.5136,
-    "pl_probability": 0.6834,
+    "win_probability": 0.5239,
+    "pl_probability": 0.6798,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -51927,29 +51879,29 @@
      "puckline": {
       "away": {
        "line": -1.5,
-       "cover_prob": 0.3166,
+       "cover_prob": 0.3202,
        "engine_cover_prob": 0.3188
       },
       "home": {
        "line": 1.5,
-       "cover_prob": 0.6834,
+       "cover_prob": 0.6798,
        "engine_cover_prob": 0.6812
       }
      },
-     "fairMoneyline": "NSH -106",
+     "fairMoneyline": "NSH -110",
      "frozen": {
-      "asOf": "2026-12-18T20:18:48+00:00",
-      "awayWinProbability": 0.5136,
+      "asOf": "2026-12-18T22:40:56+00:00",
+      "awayWinProbability": 0.5239,
       "winner": "NSH",
       "projectedTotal": 6.46,
-      "fairMoneyline": "NSH -106",
+      "fairMoneyline": "NSH -110",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick NSH · Slight Edge  · win NSH 51.4% / NYR 48.6% · projected total 6.46",
+     "engine": "S1-R pick NSH · Slight Edge  · win NSH 52.4% / NYR 47.6% · projected total 6.46",
      "puckDrop": "2026-12-19T00:00:00Z"
     },
     "lineup": {
@@ -51968,25 +51920,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "NSH ML -114 (fanduel) / NYR ML -105 (fanduel)",
-     "puckLine": "NSH -1.5 +198 (fanduel) / NYR +1.5 -250 (fanduel)",
-     "total": "Over 6.5 -102 (fanduel) / Under 6.5 -120 (fanduel)",
+     "moneyline": "NSH ML -120 (fanduel) / NYR ML +100 (fanduel)",
+     "puckLine": "NSH -1.5 +194 (fanduel) / NYR +1.5 -245 (fanduel)",
+     "total": "Over 6.5 -104 (fanduel) / Under 6.5 -118 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -108 → -102",
-       "fanduel: -110 → -105"
+       "draftkings: -108 → +102",
+       "fanduel: -110 → +100"
       ],
       "home_pl": [
-       "draftkings: -250 → -258 (1.5)",
-       "fanduel: -290 → -250 (1.5)"
+       "draftkings: -250 → -245 (1.5)",
+       "fanduel: -290 → -245 (1.5)"
       ],
       "away_ml": [
-       "draftkings: -112 → -118",
-       "fanduel: -110 → -114"
+       "draftkings: -112 → -122",
+       "fanduel: -110 → -120"
       ],
       "away_pl": [
-       "draftkings: +205 → +210 (-1.5)",
-       "fanduel: +225 → +198 (-1.5)"
+       "draftkings: +205 → +200 (-1.5)",
+       "fanduel: +225 → +194 (-1.5)"
       ]
      }
     },
@@ -52020,7 +51972,8 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: M. Bourque (NSH) OVER 0.5 Assists +245 · EV +4.9%"
+      "LEAN: M. Bourque (NSH) OVER 0.5 Assists +235 · EV +5.1%",
+      "LEAN: M. Bourque (NSH) OVER 0.5 Points +125 · EV +2.9%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -52031,19 +51984,34 @@
        "team": "NSH",
        "market": "Assists",
        "selection": "OVER 0.5",
-       "price": "+245 (draftkings)",
-       "projection": 0.46,
-       "engineProbability": "30.4%",
-       "marketProbability": "24.7%",
-       "ev": "+4.9%",
+       "price": "+235 (draftkings)",
+       "projection": 0.47,
+       "engineProbability": "31.4%",
+       "marketProbability": "25.7%",
+       "ev": "+5.1%",
        "tier": "LEAN",
-       "cautions": "engine 41% vs market 25%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 42% vs market 26%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "M. Bourque",
+       "playerId": "8482145",
+       "team": "NSH",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+125 (draftkings)",
+       "projection": 0.68,
+       "engineProbability": "45.8%",
+       "marketProbability": "40.4%",
+       "ev": "+2.9%",
+       "tier": "LEAN",
+       "cautions": "engine 56% vs market 40%: check news/role; opposing goalie not confirmed",
        "research": null
       }
      ]
     }
    },
-   "report": "NSH at NYR — S1-R pick NSH · Slight Edge  · win NSH 51.4% / NYR 48.6% · projected total 6.46.\n\nResearch (CAUTION):\nENGINE: NSH | 51% ML | Total 6.46.\nFIVE-ON-FIVE: Nashville reportedly averages 27.4 shots per game compared with New York's 25.7.\nSPECIAL TEAMS: Current independently verified power-play assignments and efficiency statistics not found.\nGOALTENDING: Shesterkin absence reported. Final starting goaltenders and original engine inputs require verification.\nPERSONNEL: Shesterkin and Bjorkstrand absences reported. Marchessault reportedly has gone 11 consecutive games without an assist.\nRECENT FORM: Nashville's defensive consistency remains a concern. Marchessault's recent assists trend supports research into his under.\nREST AND TRAVEL: Not found.\nTACTICAL BATTLE: Nashville can exploit its modest shot-volume advantage, but must avoid defensive breakdowns and transition opportunities.\nPLAYERS TO WATCH: Marchessault, Forsberg and Lafreniere.\nRISKS: The engine identifies minimal separation between the teams. Nashville's defensive vulnerability could offset its shooting advantage.\nVERDICT: CAUTION - Nashville holds only a marginal statistical advantage.\nNashville receives a narrow 51% moneyline probability. The reported shooting advantage supports the selection, but the matchup remains highly competitive. Lafreniere's points over receives research support, while Marchessault's assists under carries price-related caution. No official game play qualifies."
+   "report": "NSH at NYR — S1-R pick NSH · Slight Edge  · win NSH 52.4% / NYR 47.6% · projected total 6.46.\n\nResearch (CAUTION):\nENGINE: NSH | 51% ML | Total 6.46.\nFIVE-ON-FIVE: Nashville reportedly averages 27.4 shots per game compared with New York's 25.7.\nSPECIAL TEAMS: Current independently verified power-play assignments and efficiency statistics not found.\nGOALTENDING: Shesterkin absence reported. Final starting goaltenders and original engine inputs require verification.\nPERSONNEL: Shesterkin and Bjorkstrand absences reported. Marchessault reportedly has gone 11 consecutive games without an assist.\nRECENT FORM: Nashville's defensive consistency remains a concern. Marchessault's recent assists trend supports research into his under.\nREST AND TRAVEL: Not found.\nTACTICAL BATTLE: Nashville can exploit its modest shot-volume advantage, but must avoid defensive breakdowns and transition opportunities.\nPLAYERS TO WATCH: Marchessault, Forsberg and Lafreniere.\nRISKS: The engine identifies minimal separation between the teams. Nashville's defensive vulnerability could offset its shooting advantage.\nVERDICT: CAUTION - Nashville holds only a marginal statistical advantage.\nNashville receives a narrow 51% moneyline probability. The reported shooting advantage supports the selection, but the matchup remains highly competitive. Lafreniere's points over receives research support, while Marchessault's assists under carries price-related caution. No official game play qualifies."
   },
   {
    "sport": "NHL",
@@ -52056,7 +52024,7 @@
    "away": "CAR",
    "home": "COL",
    "kickoff": "2026-12-19T02:00:00Z",
-   "as_of": "2026-12-18T20:18:48+00:00",
+   "as_of": "2026-12-18T22:40:56+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -52065,8 +52033,8 @@
     "home_score": null,
     "ml": "CAR",
     "pl": "COL +1.5",
-    "win_probability": 0.5217,
-    "pl_probability": 0.6801,
+    "win_probability": 0.5196,
+    "pl_probability": 0.6827,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -52086,29 +52054,29 @@
      "puckline": {
       "away": {
        "line": -1.5,
-       "cover_prob": 0.3199,
+       "cover_prob": 0.3173,
        "engine_cover_prob": 0.3174
       },
       "home": {
        "line": 1.5,
-       "cover_prob": 0.6801,
+       "cover_prob": 0.6827,
        "engine_cover_prob": 0.6826
       }
      },
-     "fairMoneyline": "CAR -109",
+     "fairMoneyline": "CAR -108",
      "frozen": {
-      "asOf": "2026-12-18T20:18:48+00:00",
-      "awayWinProbability": 0.5217,
+      "asOf": "2026-12-18T22:40:56+00:00",
+      "awayWinProbability": 0.5196,
       "winner": "CAR",
       "projectedTotal": 6.37,
-      "fairMoneyline": "CAR -109",
+      "fairMoneyline": "CAR -108",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick CAR · Slight Edge  · win CAR 52.2% / COL 47.8% · projected total 6.37",
+     "engine": "S1-R pick CAR · Slight Edge  · win CAR 52.0% / COL 48.0% · projected total 6.37",
      "puckDrop": "2026-12-19T02:00:00Z"
     },
     "lineup": {
@@ -52127,24 +52095,24 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "CAR ML -120 (fanduel) / COL ML +100 (fanduel)",
+     "moneyline": "CAR ML -118 (fanduel) / COL ML -102 (fanduel)",
      "puckLine": "CAR -1.5 +198 (fanduel) / COL +1.5 -250 (fanduel)",
      "total": "Over 6.5 -105 (fanduel) / Under 6.5 -115 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: +102 → +100",
-       "fanduel: +106 → +100"
+       "fanduel: +106 → -102"
       ],
       "home_pl": [
-       "draftkings: -238 → -238 (1.5)",
+       "draftkings: -238 → -250 (1.5)",
        "fanduel: -240 → -250 (1.5)"
       ],
       "away_ml": [
        "draftkings: -122 → -120",
-       "fanduel: -128 → -120"
+       "fanduel: -128 → -118"
       ],
       "away_pl": [
-       "draftkings: +195 → +195 (-1.5)",
+       "draftkings: +195 → +205 (-1.5)",
        "fanduel: +190 → +198 (-1.5)"
       ]
      }
@@ -52176,9 +52144,65 @@
      "recommendation": "SUPPORT - Carolina's defensive structure and Colorado's reported personnel losses support the engine's direction.",
      "verdict": "SUPPORT",
      "matchup": "Carolina receives a narrow 52% moneyline probability. Its shot suppression provides a credible tactical advantage against Colorado. The reported Avalanche personnel losses strengthen that argument if confirmed. The limited probability separation prevents this from being a high-confidence game selection."
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: T. Hall (CAR) OVER 0.5 Assists +220 · EV +6.4%",
+      "LEAN: S. Jarvis (CAR) OVER 0.5 Assists +196 · EV +3.9%",
+      "LEAN: T. Hall (CAR) OVER 0.5 Points +124 · EV +3.0%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "T. Hall",
+       "playerId": "8475791",
+       "team": "CAR",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+220 (fanduel)",
+       "projection": 0.46,
+       "engineProbability": "33.2%",
+       "marketProbability": "28.8%",
+       "ev": "+6.4%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "S. Jarvis",
+       "playerId": "8482093",
+       "team": "CAR",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+196 (fanduel)",
+       "projection": 0.46,
+       "engineProbability": "35.1%",
+       "marketProbability": "31.7%",
+       "ev": "+3.9%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "T. Hall",
+       "playerId": "8475791",
+       "team": "CAR",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+124 (fanduel)",
+       "projection": 0.66,
+       "engineProbability": "46.0%",
+       "marketProbability": "41.3%",
+       "ev": "+3.0%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
     }
    },
-   "report": "CAR at COL — S1-R pick CAR · Slight Edge  · win CAR 52.2% / COL 47.8% · projected total 6.37.\n\nResearch (SUPPORT):\nENGINE: CAR | 52% ML | Total 6.37.\nFIVE-ON-FIVE: Carolina reportedly suppresses opponents to approximately 22.35 shots per 60 minutes.\nSPECIAL TEAMS: Current independently verified efficiency statistics not found.\nGOALTENDING: Blackwood absence reported. Final starting goaltenders and engine input comparison require verification.\nPERSONNEL: MacKinnon, Blackwood and Manson absences reported. Final availability remains unverified.\nRECENT FORM: Current independently verified team form not found.\nREST AND TRAVEL: Carolina's reported back-to-back schedule creates a potential fatigue concern.\nTACTICAL BATTLE: Carolina's aggressive forecheck and defensive structure can limit Colorado's transition opportunities, particularly if the reported personnel absences hold.\nPLAYERS TO WATCH: Jarvis, Blake, Makar and both starting goaltenders.\nRISKS: Colorado's home-ice advantage, goaltending and Carolina's potential fatigue could neutralize the territorial advantage.\nVERDICT: SUPPORT - Carolina's defensive structure and Colorado's reported personnel losses support the engine's direction.\nCarolina receives a narrow 52% moneyline probability. Its shot suppression provides a credible tactical advantage against Colorado. The reported Avalanche personnel losses strengthen that argument if confirmed. The limited probability separation prevents this from being a high-confidence game selection."
+   "report": "CAR at COL — S1-R pick CAR · Slight Edge  · win CAR 52.0% / COL 48.0% · projected total 6.37.\n\nResearch (SUPPORT):\nENGINE: CAR | 52% ML | Total 6.37.\nFIVE-ON-FIVE: Carolina reportedly suppresses opponents to approximately 22.35 shots per 60 minutes.\nSPECIAL TEAMS: Current independently verified efficiency statistics not found.\nGOALTENDING: Blackwood absence reported. Final starting goaltenders and engine input comparison require verification.\nPERSONNEL: MacKinnon, Blackwood and Manson absences reported. Final availability remains unverified.\nRECENT FORM: Current independently verified team form not found.\nREST AND TRAVEL: Carolina's reported back-to-back schedule creates a potential fatigue concern.\nTACTICAL BATTLE: Carolina's aggressive forecheck and defensive structure can limit Colorado's transition opportunities, particularly if the reported personnel absences hold.\nPLAYERS TO WATCH: Jarvis, Blake, Makar and both starting goaltenders.\nRISKS: Colorado's home-ice advantage, goaltending and Carolina's potential fatigue could neutralize the territorial advantage.\nVERDICT: SUPPORT - Carolina's defensive structure and Colorado's reported personnel losses support the engine's direction.\nCarolina receives a narrow 52% moneyline probability. Its shot suppression provides a credible tactical advantage against Colorado. The reported Avalanche personnel losses strengthen that argument if confirmed. The limited probability separation prevents this from being a high-confidence game selection."
   },
   {
    "sport": "NHL",
@@ -52191,7 +52215,7 @@
    "away": "NYI",
    "home": "VGK",
    "kickoff": "2026-12-19T03:00:00Z",
-   "as_of": "2026-12-18T20:18:48+00:00",
+   "as_of": "2026-12-18T22:40:56+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -52200,8 +52224,8 @@
     "home_score": null,
     "ml": "VGK",
     "pl": "NYI +1.5",
-    "win_probability": 0.6213,
-    "pl_probability": 0.6147,
+    "win_probability": 0.6105,
+    "pl_probability": 0.6168,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -52221,29 +52245,29 @@
      "puckline": {
       "away": {
        "line": 1.5,
-       "cover_prob": 0.6147,
+       "cover_prob": 0.6168,
        "engine_cover_prob": 0.6209
       },
       "home": {
        "line": -1.5,
-       "cover_prob": 0.3853,
+       "cover_prob": 0.3832,
        "engine_cover_prob": 0.3791
       }
      },
-     "fairMoneyline": "VGK -164",
+     "fairMoneyline": "VGK -157",
      "frozen": {
-      "asOf": "2026-12-18T20:18:48+00:00",
-      "awayWinProbability": 0.3787,
+      "asOf": "2026-12-18T22:40:56+00:00",
+      "awayWinProbability": 0.3895,
       "winner": "VGK",
       "projectedTotal": 6.5,
-      "fairMoneyline": "VGK -164",
+      "fairMoneyline": "VGK -157",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick VGK · Strong Favourite ★★ · win NYI 37.9% / VGK 62.1% · projected total 6.5",
+     "engine": "S1-R pick VGK · Strong Favourite ★★ · win NYI 39.0% / VGK 61.1% · projected total 6.5",
      "puckDrop": "2026-12-19T03:00:00Z"
     },
     "lineup": {
@@ -52262,25 +52286,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "NYI ML +152 (fanduel) / VGK ML -184 (fanduel)",
-     "puckLine": "NYI +1.5 -178 (fanduel) / VGK -1.5 +142 (fanduel)",
-     "total": "Over 6.5 +112 (fanduel) / Under 6.5 -138 (fanduel)",
+     "moneyline": "NYI ML +146 (fanduel) / VGK ML -178 (fanduel)",
+     "puckLine": "NYI +1.5 -184 (fanduel) / VGK -1.5 +148 (fanduel)",
+     "total": "Over 6.5 +110 (fanduel) / Under 6.5 -134 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -185 → -185",
-       "fanduel: -176 → -184"
+       "draftkings: -185 → -175",
+       "fanduel: -176 → -178"
       ],
       "home_pl": [
        "draftkings: +130 → +145 (-1.5)",
-       "fanduel: +142 → +142 (-1.5)"
+       "fanduel: +142 → +148 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +154 → +154",
-       "fanduel: +146 → +152"
+       "draftkings: +154 → +145",
+       "fanduel: +146 → +146"
       ],
       "away_pl": [
        "draftkings: -155 → -175 (1.5)",
-       "fanduel: -176 → -178 (1.5)"
+       "fanduel: -176 → -184 (1.5)"
       ]
      }
     },
@@ -52314,7 +52338,7 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: I. Sorokin (NYI) OVER 25.5 Saves +100 · EV +5.4%"
+      "LEAN: I. Sorokin (NYI) OVER 25.5 Saves -105 · EV +2.5%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -52325,19 +52349,19 @@
        "team": "NYI",
        "market": "Saves",
        "selection": "OVER 25.5",
-       "price": "+100 (fanduel)",
-       "projection": 28.3,
-       "engineProbability": "52.7%",
-       "marketProbability": "47.4%",
-       "ev": "+5.4%",
+       "price": "-105 (draftkings)",
+       "projection": 27.3,
+       "engineProbability": "52.5%",
+       "marketProbability": "47.8%",
+       "ev": "+2.5%",
        "tier": "LEAN",
-       "cautions": "engine 63% vs market 47%: check news/role; goalie not confirmed",
+       "cautions": "goalie not confirmed",
        "research": null
       }
      ]
     }
    },
-   "report": "NYI at VGK — S1-R pick VGK · Strong Favourite ★★ · win NYI 37.9% / VGK 62.1% · projected total 6.5.\n\nResearch (SUPPORT):\nENGINE: VGK ** | 62% ML | Total 6.50.\nFIVE-ON-FIVE: Vegas can exploit the Islanders' potentially depleted defensive personnel through sustained offensive-zone possession.\nSPECIAL TEAMS: Current independently verified efficiency statistics not found.\nGOALTENDING: Final starting goaltenders and original engine inputs require verification. Sorokin represents a potential obstacle to Vegas' offensive advantage if he starts.\nPERSONNEL: Pulock and Romanov absences reported.\nRECENT FORM: Current independently verified team form not found.\nREST AND TRAVEL: Not found.\nTACTICAL BATTLE: Vegas can pressure the Islanders through offensive-zone cycling, traffic around the crease and extended defensive shifts.\nPLAYERS TO WATCH: Eichel, Karlsson and Sorokin.\nRISKS: Strong Islanders goaltending could neutralize Vegas' territorial advantage. Eichel's official shots over conflicts with the New Shots Engine.\nVERDICT: SUPPORT - Vegas' matchup advantage is supported by the Islanders' reported defensive personnel losses.\nVegas receives a 62% moneyline probability. The Islanders' reported defensive absences create opportunities for sustained Vegas pressure. However, the overall team advantage does not automatically support Eichel's individual shots over. Final personnel and goaltending verification remain necessary."
+   "report": "NYI at VGK — S1-R pick VGK · Strong Favourite ★★ · win NYI 39.0% / VGK 61.1% · projected total 6.5.\n\nResearch (SUPPORT):\nENGINE: VGK ** | 62% ML | Total 6.50.\nFIVE-ON-FIVE: Vegas can exploit the Islanders' potentially depleted defensive personnel through sustained offensive-zone possession.\nSPECIAL TEAMS: Current independently verified efficiency statistics not found.\nGOALTENDING: Final starting goaltenders and original engine inputs require verification. Sorokin represents a potential obstacle to Vegas' offensive advantage if he starts.\nPERSONNEL: Pulock and Romanov absences reported.\nRECENT FORM: Current independently verified team form not found.\nREST AND TRAVEL: Not found.\nTACTICAL BATTLE: Vegas can pressure the Islanders through offensive-zone cycling, traffic around the crease and extended defensive shifts.\nPLAYERS TO WATCH: Eichel, Karlsson and Sorokin.\nRISKS: Strong Islanders goaltending could neutralize Vegas' territorial advantage. Eichel's official shots over conflicts with the New Shots Engine.\nVERDICT: SUPPORT - Vegas' matchup advantage is supported by the Islanders' reported defensive personnel losses.\nVegas receives a 62% moneyline probability. The Islanders' reported defensive absences create opportunities for sustained Vegas pressure. However, the overall team advantage does not automatically support Eichel's individual shots over. Final personnel and goaltending verification remain necessary."
   }
  ]
 }
