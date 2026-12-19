@@ -13,6 +13,7 @@ Exit code 0 with "no change" when the feed hasn't changed.
 from __future__ import annotations
 
 import json
+from datetime import datetime
 import pathlib
 import sys
 import urllib.request
@@ -91,6 +92,22 @@ def save_board(sport: str, board: dict, out: pathlib.Path = OUT) -> bool:
     return True
 
 
+def save_prices(feed, out=OUT):
+    if feed.get("schema") != "SEL_NCAAB_PRICES_V1" or not isinstance(feed.get("quotes"), dict):
+        raise ValueError("Invalid NCAAB price feed")
+    dest = out / "ncaab" / "prices.json"
+    card = json.loads((dest.parent / "latest.json").read_text())
+    if (feed["date"],feed["card_utc"]) != (card["date"],card["generated_utc"]):
+        return False
+    stamp = datetime.fromisoformat(feed["generated_utc"])
+    if stamp.tzinfo is None or stamp < datetime.fromisoformat(feed["card_utc"]):
+        raise ValueError("Invalid price timestamp")
+    if dest.exists() and datetime.fromisoformat(json.loads(dest.read_text())["generated_utc"]) >= stamp:
+        return False
+    dest.write_text(json.dumps(feed, allow_nan=False)+"\n")
+    return True
+
+
 def main(argv=None) -> int:
     changed = False
     for sport, url in FEEDS.items():
@@ -117,6 +134,12 @@ def main(argv=None) -> int:
         changed |= did
         print(f"{sport}: {feed['date']} games={len(feed['games'])} plays={len(feed['plays'])} "
               f"props={len(feed['props'])} -> {'updated' if did else 'no change'}")
+    try:
+        prices = fetch("https://sel-daily.jyburns9.workers.dev/site/ncaab-prices.json")
+        if save_prices(prices, OUT):
+            print("NCAAB updated price pairs", len(prices["quotes"]))
+    except Exception as exc:
+        print("NCAAB prices skipped", exc)
     for sport, url in BOARDS.items():
         try:
             board = fetch(url)

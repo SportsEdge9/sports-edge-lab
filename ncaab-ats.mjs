@@ -26,3 +26,59 @@ export function atsView(g) {
       ['Final ATS',final],['ATS NEED',required],['ATS edge',edge ? edge+' pts':'—'],
       ['ATS price',priceText],['ATS EV',evText]]};
 }
+
+// Separate from the official verdict. Never price an archived side at another handicap.
+export function liveATS(g, feed, snapshot, now = Date.now()) {
+  const result = (status, facts = [], chip = null) => ({status, facts, chip});
+  if (!atsView(g).pick) return result('No card line');
+  const tip = Date.parse(g.tipoff_utc);
+  if (!Number.isFinite(tip) || now >= tip) return result('Pregame pricing closed');
+  const q = snapshot?.quotes?.[g.game_id];
+  if (snapshot?.schema !== 'SEL_NCAAB_PRICES_V1' || !q || q.book !== 'DraftKings' ||
+      snapshot.date !== feed?.date || snapshot.card_utc !== feed?.generated_utc ||
+      q.home_id !== String(g.home_team_id) || q.away_id !== String(g.away_team_id) ||
+      Date.parse(q.tip) !== tip) return result('No matching price');
+  const at = Date.parse(q.at), exported = Date.parse(snapshot.generated_utc);
+  if (!(Date.parse(snapshot.card_utc) <= at && at <= exported && exported <= now))
+    return result('Unverified time');
+  const time = new Date(at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET';
+  if (now-at >= 45*60000) return result('Stale · '+time);
+  const home = g.ats_pick.startsWith(g.home+' ');
+  const price = home ? q.home_price : q.away_price;
+  const opposite = home ? q.away_price : q.home_price;
+  const line = home ? q.home_line : q.away_line;
+  if (![price,opposite].every(x=>Number.isInteger(x) && Math.abs(x)>=100) ||
+      !Number.isFinite(line) || q.home_line !== -q.away_line) return result('Incomplete pair');
+  const signed = x => (x>0?'+':'')+x;
+  const chip = (home?g.home:g.away)+' '+signed(line)+' ('+signed(price)+')';
+  const stamp = 'DraftKings · '+time;
+  const facts = [['DK spread & price',chip]];
+  if (q.home_line !== g.market_home_spread) return result('Line moved · '+stamp, facts, chip);
+  const n=need(price), other=need(opposite);
+  const fair=n.even/(n.even+other.even);
+  facts.push(['DK no-vig',pct(fair)],['DK NEED',n.needText]);
+  if (!valid(g.ats_engine_prob)) return result(stamp,facts,chip);
+  const blend=.30*g.ats_engine_prob+.70*fair;
+  const ev=blend/n.even-1;
+  facts.push(['Live blend',pct(blend)],['Live EV',Math.abs(line%1)===.5 ?
+    (ev>0?'+':'')+(ev*100).toFixed(1)+'%' : '—']);
+  return result(stamp,facts,chip);
+}
+
+// Refresh the small same-origin file without reloading a card or changing its order.
+export function watchPrices(render) {
+  let snapshot=null, busy=false;
+  const refresh=async()=>{
+    if (busy || document.hidden) return;
+    busy=true;
+    try {
+      const response=await fetch('./data/sel/ncaab/prices.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+      if (response.ok) snapshot=await response.json();
+    } catch { /* Retain the last timestamped snapshot until it expires. */ }
+    finally { busy=false; render(snapshot); }
+  };
+  refresh();
+  setInterval(refresh, 5*60000);
+  setInterval(()=>{ if (!document.hidden) render(snapshot); },30000);
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) {render(snapshot); refresh();} });
+}

@@ -184,7 +184,7 @@ tr.row td{border-top:.2cqw solid #ffffff26}
       <section class="panel"><h2><b>Final Verdict</b></h2><div id="final"></div></section>
       <section class="panel s2"><h2><b>Postgame Grading</b><small>(automatic)</small></h2><div id="grade"></div></section>
     </div>
-    <p class="foot">Every number comes from the SEL NCAAB card (engine, ESPN lines and box scores). Final % = 30% engine + 70% the sportsbook's fair %; WAGER / LEAN / PASS come from the final % against the price's NEED %. The research verdict never changes an engine number. Grades come from THE RUN DOWN.</p>
+    <p class="foot">Official ATS uses the card’s assumed −110 price and 50% market reference. The live blend uses 30% engine and 70% DraftKings no-vig at the same spread. DK NEED includes the three-point cushion. Live EV uses the live blend. ESPN snapshots expire at tip or after 45 minutes. Official tiers and grades stay unchanged.</p>
   </main>
 </div></div>
 <script data-cfasync="false">
@@ -196,7 +196,7 @@ let need = (odds, {prob} = {}) => { if (typeof odds !== 'number' || Math.abs(odd
   const even = odds > 0 ? 100 / (odds + 100) : -odds / (100 - odds), min = even + 0.03, r = v => Math.round(v * 1000);
   const state = typeof prob !== 'number' ? null : r(prob) >= r(min) ? 'clears' : r(prob) > r(even) ? 'thin' : 'short';
   return {need: min, state, label: 'NEED ' + (min * 100).toFixed(1) + '%' + (state ? ' · ' + state.toUpperCase() : '')}; };
-const atsReady = import('./ncaab-ats.mjs?v=1').then(m => m.atsView).catch(() => null);
+const atsReady = import('./ncaab-ats.mjs?v=2').catch(() => null);
 const needReady = import('./need.mjs').then(m => { need = m.need; }).catch(() => {});
 const $ = id => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -212,7 +212,7 @@ const fail = msg => { const e = $('err'); e.style.display = 'block'; e.textConte
 const NOTE_ICON = {Tempo: 'i-ball', Shooting: 'i-target', Rebounding: 'i-layers', Turnovers: 'i-people', 'Free throws': 'i-whistle'};
 
 async function main() {
-  const [view] = await Promise.all([atsReady, needReady]);
+  const [atsModule] = await Promise.all([atsReady, needReady]);
   const date = q.get('date');
   const feed = await get('./data/sel/ncaab/' + (date || 'latest') + '.json');
   if (!feed || !feed.games) return fail('The NCAAB card is not loaded yet. Run NCAAB card in sel-daily, then check back in a few minutes.');
@@ -255,7 +255,7 @@ async function main() {
   const proj = el('div', 'score'); proj.append(el('i', '', A), el('b', '', Math.round(ps.away ?? 0)), el('b', '', '-'), el('b', '', Math.round(ps.home ?? 0)), el('i', '', H));
   const mlPickHome = g.ml_pick ? g.ml_pick.startsWith(H + ' ') : null;
   const mlSub = g.ml_pick ? 'final ' + (mlPickHome ? H : A) + ' ' + pct(g.ml_prob) + ' · market ' + pct(g.ml_market_prob) : 'fair ML ' + H + ' ' + odds(g.fair_home_ml);
-  const a = view?.(g);
+  const a = atsModule?.atsView(g);
   const atsTeam = g.ats_pick ? g.ats_pick.split(' ')[0] : null, atsOther = atsTeam === H ? A : H;
   const play = (feed.plays || []).find(p => p.game_id === g.game_id);
   const tier = g.rating || 'PASS';
@@ -283,8 +283,8 @@ async function main() {
       panel.replaceChildren(title, final, el('div','sub','Final ATS'),
         el('div','sub','Raw ' + a.raw + ' · Market ' + pct(g.ats_market_prob)),el('div','sub','Calibrated · ' + a.cal));
       const spreadBox = $('pred').querySelector('.fs');
-      spreadBox.append(el('div','sub','ATS ' + a.priceText),
-        el('div','sub','NEED ' + a.required + ' · EV ' + a.evText));
+      spreadBox.append(el('div','sub','Card ' + a.priceText),
+        el('div','sub','Card NEED ' + a.required + ' · EV ' + a.evText));
     }
   }
 
@@ -299,9 +299,11 @@ async function main() {
   row(A + ' ML', o.away_ml ?? g.away_ml, cu.away_ml ?? g.away_ml, odds);
   const books = el('div', 'books');
   /* DraftKings and FanDuel chips: the line ESPN shows is from one book (g.book); the other says it isn't posted */
-  const bk = g.book || '', line = g.market_home_spread != null ? H + ' ' + sgn(g.market_home_spread) + ' (-110)' : null;
+  let dkChip;
+  const bk = g.book || '', line = g.market_home_spread != null ? H + ' ' + sgn(g.market_home_spread) + ' (card)' : null;
   for (const [name, cls, re] of [['DraftKings', 'dk', /draft/i], ['FanDuel', 'fd', /fan/i]]) {
     const ch = el('div', 'chip'); ch.append(el('em', cls, name.toUpperCase()));
+    if (cls==='dk') dkChip=ch;
     ch.append(re.test(bk) && line ? el('span', '', line) : el('span', 'na', 'not posted')); books.append(ch); }
   $('mkt').replaceChildren(tb, books, el('div', 'sub', cu.seen_utc ? 'Open = first card run today · current = latest (' + new Date(cu.seen_utc).toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'}) + ' ET)' : 'Line from the card run.'));
   const ball = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ball.setAttribute('class', 'ball'); ball.setAttribute('viewBox', '0 0 100 100'); ball.setAttribute('aria-hidden', 'true');
@@ -369,6 +371,18 @@ async function main() {
   const s = el('div', 'sub'); s.append('SEL Engine ' + tier + (play ? ' · ' + pct(play.blended_prob) : g.ats_pick ? ' · ' + pct(g.ats_cover_prob) : '') + (w ? '  |  Syndicate: ' : ''));
   if (w) s.append(el('b', w.verdict, w.verdict)); fx.append(s);
   fv.append(icon('i-crown', 'crown'), logo(who), fx); $('final').replaceChildren(fv);
+
+  if (atsModule && a?.pick) {
+    const liveBox = el('div','sub');
+    $('pred').querySelector('.fs').append(liveBox);
+    atsModule.watchPrices(snapshot=>{
+      const live=atsModule.liveATS(g,feed,snapshot);
+      liveBox.replaceChildren(el('div','',live.status),
+        ...live.facts.map(([k,v])=>el('div','',k+' '+v)));
+      dkChip.lastElementChild.textContent=live.chip || live.status;
+      dkChip.lastElementChild.className=live.chip?'':'na';
+    });
+  }
 
   /* postgame grading */
   const res = rd && rd.sports && rd.sports.ncaab ? (rd.sports.ncaab.results || []).filter(r => r.matchup === g.matchup && Math.abs(Date.parse(r.date) - Date.parse(feed.date)) <= 86400000) : [];

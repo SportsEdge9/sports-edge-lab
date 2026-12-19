@@ -1,6 +1,6 @@
 /* Top 5 Line Predictions (homepage): one board, a tab per sport, same look as Market Movers.
    Display only. The order comes from SEL_ENGINE.top5 and every number from the engine's published card. */
-import { atsView } from './ncaab-ats.mjs?v=1';
+import { atsView, liveATS, watchPrices } from './ncaab-ats.mjs?v=2';
 import { ICONS } from './board-icons.mjs?v=20261217';
 import { need } from './need.mjs?v=20261218b';
 const SPORTS = [['nfl', 'NFL'], ['nhl', 'NHL'], ['ncaaf', 'NCAAF'], ['ncaab', 'NCAAB']];
@@ -20,7 +20,8 @@ export function rowOf(d, { g, play }, E) {
     out.big = a.edge ?? '—'; out.unit = a.edge ? 'EDGE' : '';
     out.tag = ml ? tier : a.tier || (g.low_data ? 'LOW DATA' : '—');
     out.tone = out.tag === 'WAGER' ? 'wager' : out.tag === 'LEAN' ? 'lean' : 'pass';
-    facts.push(['Engine ML',win], ...a.facts);
+    facts.push(['Engine ML',win], ...a.facts.map(([key,v]) =>
+      [key === 'ATS price' ? 'Card price' : key === 'ATS EV' ? 'Card EV' : key === 'ATS NEED' ? 'Card NEED' : key,v]));
     if (ok(g.proj_margin)) fact('Projected margin', g.proj_margin === 0 ? 'Even' :
       (g.proj_margin > 0 ? g.home : g.away) + ' by ' + Math.abs(g.proj_margin).toFixed(1));
     if (ml) fact('ML tier',tier);
@@ -75,7 +76,9 @@ async function boot(root) {
   let data = [], tab = null; const open = new Set();
   for (const [id, label] of SPORTS) { const b = el('button', 'mm-tab'); b.type = 'button'; b.dataset.tab = id; b.innerHTML = ICONS[id]; b.append(el('span', '', label)); b.onclick = () => { tab = id; draw(); }; tabs.append(b); }
   const full = el('a', 'mm-tab'); full.innerHTML = ICONS.card; full.append(el('span', '', 'FULL CARD')); full.href = './sel-sport.html?sport=nfl'; tabs.append(full);
+  let prices=null, painters=[];
   function draw() {
+    painters=[];
     const d = data.find(x => x.sport === tab), label = SPORTS.find(s => s[0] === tab)[1];
     tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tab === tab)));
     full.href = './sel-sport.html?sport=' + tab;
@@ -96,6 +99,18 @@ async function boot(root) {
       const box = el('div', 'mm-detail'), grid = el('div', 'mm-grid'), t = g.kickoff_utc || g.tipoff_utc || g.puck_drop_utc; box.id = 'top5-detail-' + i; box.hidden = !open.has(id);
       r.facts.forEach(([k, v]) => { const c = el('div'); c.append(el('small', '', k), el('strong', '', String(v))); grid.append(c); }); box.append(grid);
       if (t) box.append(el('p', '', fmt(t, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET')); r.notes.forEach(n => box.append(el('p', '', n)));
+      if (tab === 'ncaab' && g.ats_pick) {
+        const extra=el('div','mm-grid'), note=el('p');
+        box.append(extra,note);
+        const paint=()=>{
+          const live=liveATS(g,d.feed,prices);
+          note.textContent=live.status;
+          extra.replaceChildren(...live.facts.map(([k,v])=>{
+            const cell=el('div'); cell.append(el('small','',k),el('strong','',v)); return cell;
+          }));
+        };
+        painters.push(paint); paint();
+      }
       const a = el('a', 'mm-link', 'GAME REPORT ›'); a.href = link(tab, g); box.append(a);
       b.onclick = () => { const on = !open.has(id); on ? open.add(id) : open.delete(id); box.hidden = !on; b.setAttribute('aria-expanded', String(on)); };
       li.append(b, box); return li;
@@ -104,6 +119,7 @@ async function boot(root) {
   }
   data = await (E.homeData || Promise.all(SPORTS.map(([s]) => E.load(s))));
   tab = SPORTS.map(s => s[0]).find(s => data.find(d => d.sport === s)?.feed?.games?.length) || 'nfl'; draw();
+  if (data.some(d=>d.sport==='ncaab' && d.feed)) watchPrices(p=>{ prices=p; painters.forEach(fn=>fn()); });
 }
 if (typeof document !== 'undefined') {
   const go = () => { const r = document.querySelector('[data-top5]'); if (r) boot(r).catch(() => { r.querySelector('[data-top5-status]').textContent = 'Engine cards could not be loaded.'; }); };
