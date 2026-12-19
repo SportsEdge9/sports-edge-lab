@@ -7,51 +7,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
   ],
   "games": [
     {
-      "id": "2026020564",
-      "time": "2026-12-19T01:00:00.000Z",
-      "away": "ANA",
-      "home": "MIN",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020563",
-      "time": "2026-12-19T00:00:00.000Z",
-      "away": "SEA",
-      "home": "PIT",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020559",
-      "time": "2026-12-19T00:30:00.000Z",
-      "away": "MTL",
-      "home": "BUF",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020562",
-      "time": "2026-12-19T00:00:00.000Z",
-      "away": "DET",
-      "home": "PHI",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020561",
-      "time": "2026-12-19T00:00:00.000Z",
-      "away": "NSH",
-      "home": "NYR",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020565",
       "time": "2026-12-19T02:00:00.000Z",
       "away": "CAR",

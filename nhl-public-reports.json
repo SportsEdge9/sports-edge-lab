@@ -52024,7 +52024,7 @@
    "away": "CAR",
    "home": "COL",
    "kickoff": "2026-12-19T02:00:00Z",
-   "as_of": "2026-12-18T22:40:56+00:00",
+   "as_of": "2026-12-19T01:29:33+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -52033,8 +52033,8 @@
     "home_score": null,
     "ml": "CAR",
     "pl": "COL +1.5",
-    "win_probability": 0.5196,
-    "pl_probability": 0.6827,
+    "win_probability": 0.5329,
+    "pl_probability": 0.6791,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -52054,29 +52054,29 @@
      "puckline": {
       "away": {
        "line": -1.5,
-       "cover_prob": 0.3173,
+       "cover_prob": 0.3209,
        "engine_cover_prob": 0.3174
       },
       "home": {
        "line": 1.5,
-       "cover_prob": 0.6827,
+       "cover_prob": 0.6791,
        "engine_cover_prob": 0.6826
       }
      },
-     "fairMoneyline": "CAR -108",
+     "fairMoneyline": "CAR -114",
      "frozen": {
-      "asOf": "2026-12-18T22:40:56+00:00",
-      "awayWinProbability": 0.5196,
+      "asOf": "2026-12-19T01:29:33+00:00",
+      "awayWinProbability": 0.5329,
       "winner": "CAR",
       "projectedTotal": 6.37,
-      "fairMoneyline": "CAR -108",
+      "fairMoneyline": "CAR -114",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick CAR · Slight Edge  · win CAR 52.0% / COL 48.0% · projected total 6.37",
+     "engine": "S1-R pick CAR · Slight Edge  · win CAR 53.3% / COL 46.7% · projected total 6.37",
      "puckDrop": "2026-12-19T02:00:00Z"
     },
     "lineup": {
@@ -52095,25 +52095,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "CAR ML -118 (fanduel) / COL ML -102 (fanduel)",
-     "puckLine": "CAR -1.5 +198 (fanduel) / COL +1.5 -250 (fanduel)",
-     "total": "Over 6.5 -105 (fanduel) / Under 6.5 -115 (fanduel)",
+     "moneyline": "CAR ML -126 (fanduel) / COL ML +105 (fanduel)",
+     "puckLine": "CAR -1.5 +194 (fanduel) / COL +1.5 -245 (fanduel)",
+     "total": "Over 6.5 -106 (fanduel) / Under 6.5 -114 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: +102 → +100",
-       "fanduel: +106 → -102"
+       "draftkings: +102 → +105",
+       "fanduel: +106 → +105"
       ],
       "home_pl": [
-       "draftkings: -238 → -250 (1.5)",
-       "fanduel: -240 → -250 (1.5)"
+       "draftkings: -238 → -238 (1.5)",
+       "fanduel: -240 → -245 (1.5)"
       ],
       "away_ml": [
-       "draftkings: -122 → -120",
-       "fanduel: -128 → -118"
+       "draftkings: -122 → -125",
+       "fanduel: -128 → -126"
       ],
       "away_pl": [
-       "draftkings: +195 → +205 (-1.5)",
-       "fanduel: +190 → +198 (-1.5)"
+       "draftkings: +195 → +195 (-1.5)",
+       "fanduel: +190 → +194 (-1.5)"
       ]
      }
     },
@@ -52147,9 +52147,7 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: T. Hall (CAR) OVER 0.5 Assists +220 · EV +6.4%",
-      "LEAN: S. Jarvis (CAR) OVER 0.5 Assists +196 · EV +3.9%",
-      "LEAN: T. Hall (CAR) OVER 0.5 Points +124 · EV +3.0%"
+      "LEAN: T. Hall (CAR) OVER 0.5 Assists +220 · EV +4.6%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -52162,39 +52160,9 @@
        "selection": "OVER 0.5",
        "price": "+220 (fanduel)",
        "projection": 0.46,
-       "engineProbability": "33.2%",
+       "engineProbability": "32.7%",
        "marketProbability": "28.8%",
-       "ev": "+6.4%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "S. Jarvis",
-       "playerId": "8482093",
-       "team": "CAR",
-       "market": "Assists",
-       "selection": "OVER 0.5",
-       "price": "+196 (fanduel)",
-       "projection": 0.46,
-       "engineProbability": "35.1%",
-       "marketProbability": "31.7%",
-       "ev": "+3.9%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "T. Hall",
-       "playerId": "8475791",
-       "team": "CAR",
-       "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "+124 (fanduel)",
-       "projection": 0.66,
-       "engineProbability": "46.0%",
-       "marketProbability": "41.3%",
-       "ev": "+3.0%",
+       "ev": "+4.6%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
        "research": null
@@ -52202,7 +52170,7 @@
      ]
     }
    },
-   "report": "CAR at COL — S1-R pick CAR · Slight Edge  · win CAR 52.0% / COL 48.0% · projected total 6.37.\n\nResearch (SUPPORT):\nENGINE: CAR | 52% ML | Total 6.37.\nFIVE-ON-FIVE: Carolina reportedly suppresses opponents to approximately 22.35 shots per 60 minutes.\nSPECIAL TEAMS: Current independently verified efficiency statistics not found.\nGOALTENDING: Blackwood absence reported. Final starting goaltenders and engine input comparison require verification.\nPERSONNEL: MacKinnon, Blackwood and Manson absences reported. Final availability remains unverified.\nRECENT FORM: Current independently verified team form not found.\nREST AND TRAVEL: Carolina's reported back-to-back schedule creates a potential fatigue concern.\nTACTICAL BATTLE: Carolina's aggressive forecheck and defensive structure can limit Colorado's transition opportunities, particularly if the reported personnel absences hold.\nPLAYERS TO WATCH: Jarvis, Blake, Makar and both starting goaltenders.\nRISKS: Colorado's home-ice advantage, goaltending and Carolina's potential fatigue could neutralize the territorial advantage.\nVERDICT: SUPPORT - Carolina's defensive structure and Colorado's reported personnel losses support the engine's direction.\nCarolina receives a narrow 52% moneyline probability. Its shot suppression provides a credible tactical advantage against Colorado. The reported Avalanche personnel losses strengthen that argument if confirmed. The limited probability separation prevents this from being a high-confidence game selection."
+   "report": "CAR at COL — S1-R pick CAR · Slight Edge  · win CAR 53.3% / COL 46.7% · projected total 6.37.\n\nResearch (SUPPORT):\nENGINE: CAR | 52% ML | Total 6.37.\nFIVE-ON-FIVE: Carolina reportedly suppresses opponents to approximately 22.35 shots per 60 minutes.\nSPECIAL TEAMS: Current independently verified efficiency statistics not found.\nGOALTENDING: Blackwood absence reported. Final starting goaltenders and engine input comparison require verification.\nPERSONNEL: MacKinnon, Blackwood and Manson absences reported. Final availability remains unverified.\nRECENT FORM: Current independently verified team form not found.\nREST AND TRAVEL: Carolina's reported back-to-back schedule creates a potential fatigue concern.\nTACTICAL BATTLE: Carolina's aggressive forecheck and defensive structure can limit Colorado's transition opportunities, particularly if the reported personnel absences hold.\nPLAYERS TO WATCH: Jarvis, Blake, Makar and both starting goaltenders.\nRISKS: Colorado's home-ice advantage, goaltending and Carolina's potential fatigue could neutralize the territorial advantage.\nVERDICT: SUPPORT - Carolina's defensive structure and Colorado's reported personnel losses support the engine's direction.\nCarolina receives a narrow 52% moneyline probability. Its shot suppression provides a credible tactical advantage against Colorado. The reported Avalanche personnel losses strengthen that argument if confirmed. The limited probability separation prevents this from being a high-confidence game selection."
   },
   {
    "sport": "NHL",
@@ -52215,7 +52183,7 @@
    "away": "NYI",
    "home": "VGK",
    "kickoff": "2026-12-19T03:00:00Z",
-   "as_of": "2026-12-18T22:40:56+00:00",
+   "as_of": "2026-12-19T01:29:33+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -52256,7 +52224,7 @@
      },
      "fairMoneyline": "VGK -157",
      "frozen": {
-      "asOf": "2026-12-18T22:40:56+00:00",
+      "asOf": "2026-12-19T01:29:33+00:00",
       "awayWinProbability": 0.3895,
       "winner": "VGK",
       "projectedTotal": 6.5,
@@ -52338,7 +52306,7 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: I. Sorokin (NYI) OVER 25.5 Saves -105 · EV +2.5%"
+      "LEAN: I. Sorokin (NYI) OVER 25.5 Saves -105 · EV +3.0%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -52351,9 +52319,9 @@
        "selection": "OVER 25.5",
        "price": "-105 (draftkings)",
        "projection": 27.3,
-       "engineProbability": "52.5%",
+       "engineProbability": "52.8%",
        "marketProbability": "47.8%",
-       "ev": "+2.5%",
+       "ev": "+3.0%",
        "tier": "LEAN",
        "cautions": "goalie not confirmed",
        "research": null
