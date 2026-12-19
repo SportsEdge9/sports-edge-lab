@@ -25,15 +25,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
       "homeScore": null
     },
     {
-      "id": "2026020569",
-      "time": "2026-12-19T20:30:00.000Z",
-      "away": "UTA",
-      "home": "EDM",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020573",
       "time": "2026-12-20T00:00:00.000Z",
       "away": "MTL",
