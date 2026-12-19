@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-19T13:33:06+00:00",
+ "generated_utc": "2026-12-19T18:59:10+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -3880,23 +3880,23 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 49,
+     "bets": 55,
      "wins": 27,
-     "losses": 22,
+     "losses": 28,
      "pushes": 0,
-     "units": -2.12,
-     "roi": -0.0433,
-     "hit_rate": 0.551
+     "units": -8.12,
+     "roi": -0.1476,
+     "hit_rate": 0.4909
     },
     {
      "group": "Every game - ML (engine's winner)",
-     "bets": 58,
-     "wins": 30,
-     "losses": 28,
+     "bets": 66,
+     "wins": 36,
+     "losses": 30,
      "pushes": 0,
-     "units": -11.25,
-     "roi": -0.194,
-     "hit_rate": 0.5172
+     "units": -8.87,
+     "roi": -0.1344,
+     "hit_rate": 0.5455
     },
     {
      "group": "WAGER",
@@ -3910,13 +3910,13 @@
     },
     {
      "group": "LEAN",
-     "bets": 46,
+     "bets": 52,
      "wins": 26,
-     "losses": 20,
+     "losses": 26,
      "pushes": 0,
-     "units": -2.17,
-     "roi": -0.0472,
-     "hit_rate": 0.5652
+     "units": -8.17,
+     "roi": -0.1571,
+     "hit_rate": 0.5
     },
     {
      "group": "ML plays (WAGER/LEAN)",
@@ -3940,16 +3940,244 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 36,
+     "bets": 42,
      "wins": 23,
-     "losses": 13,
+     "losses": 19,
      "pushes": 0,
-     "units": 1.11,
-     "roi": 0.0308,
-     "hit_rate": 0.6389
+     "units": -4.89,
+     "roi": -0.1164,
+     "hit_rate": 0.5476
     }
    ],
    "results": [
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": "CHI @ OTT",
+     "away": "CHI",
+     "home": "OTT",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "OTT ML -355",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "5-1 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": "NSH @ NYR",
+     "away": "NSH",
+     "home": "NYR",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "NSH ML -120",
+     "result": "WIN",
+     "units": 0.83,
+     "kind": "game",
+     "actual": "5-1 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": "DET @ PHI",
+     "away": "DET",
+     "home": "PHI",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "PHI ML -148",
+     "result": "WIN",
+     "units": 0.68,
+     "kind": "game",
+     "actual": "2-5 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": "SEA @ PIT",
+     "away": "SEA",
+     "home": "PIT",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "PIT ML -192",
+     "result": "WIN",
+     "units": 0.52,
+     "kind": "game",
+     "actual": "4-5 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": "MTL @ BUF",
+     "away": "MTL",
+     "home": "BUF",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "BUF ML +102",
+     "result": "WIN",
+     "units": 1.02,
+     "kind": "game",
+     "actual": "3-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": "ANA @ MIN",
+     "away": "ANA",
+     "home": "MIN",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "MIN ML -188",
+     "result": "WIN",
+     "units": 0.53,
+     "kind": "game",
+     "actual": "2-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": "CAR @ COL",
+     "away": "CAR",
+     "home": "COL",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "CAR ML -125",
+     "result": "WIN",
+     "units": 0.8,
+     "kind": "game",
+     "actual": "4-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": "NYI @ VGK",
+     "away": "NYI",
+     "home": "VGK",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "VGK ML -175",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "3-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "M. Boldy points under 1.5 -175",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 2.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "F. Nazar points under 0.5 -115",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 2.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "assists",
+     "tier": "LEAN",
+     "pick": "F. Nazar assists under 0.5 -245",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 2.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "sog",
+     "tier": "LEAN",
+     "pick": "A. Frondell sog under 2.5 -185",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 3.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "saves",
+     "tier": "LEAN",
+     "pick": "L. Ullmark saves under 19.5 -120",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 25.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-18",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "A. Frondell points under 0.5 -145",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 1.0
+    },
     {
      "sport": "nhl",
      "date": "2026-12-17",
@@ -5688,13 +5916,13 @@
    "summary": [
     {
      "group": "Every game - ATS (engine side, -110)",
-     "bets": 14,
-     "wins": 8,
-     "losses": 6,
+     "bets": 46,
+     "wins": 31,
+     "losses": 15,
      "pushes": 0,
-     "units": 1.28,
-     "roi": 0.0914,
-     "hit_rate": 0.5714
+     "units": 13.21,
+     "roi": 0.2872,
+     "hit_rate": 0.6739
     },
     {
      "group": "All plays",
@@ -5748,6 +5976,510 @@
     }
    ],
    "results": [
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "GAST @ PITT",
+     "away": "GAST",
+     "home": "PITT",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "GAST +20.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "70-77 (away-home)",
+     "away_team_id": "2247",
+     "home_team_id": "221"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "W&M @ RICH",
+     "away": "W&M",
+     "home": "RICH",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "RICH -6.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "LEAN"
+     ],
+     "actual": "96-87 (away-home)",
+     "away_team_id": "2729",
+     "home_team_id": "257"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "CAM @ ECU",
+     "away": "CAM",
+     "home": "ECU",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "CAM -1.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "89-80 (away-home)",
+     "away_team_id": "2097",
+     "home_team_id": "151"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "FDU @ L-MD",
+     "away": "FDU",
+     "home": "L-MD",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "FDU -2.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "WAGER"
+     ],
+     "actual": "68-60 (away-home)",
+     "away_team_id": "161",
+     "home_team_id": "2352"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "LEM @ SPU",
+     "away": "LEM",
+     "home": "SPU",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "LEM +5.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "77-67 (away-home)",
+     "away_team_id": "2330",
+     "home_team_id": "2612"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "UNCO @ COFC",
+     "away": "UNCO",
+     "home": "COFC",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "UNCO +12.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "80-87 (away-home)",
+     "away_team_id": "2458",
+     "home_team_id": "232"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "DRKE @ DAV",
+     "away": "DRKE",
+     "home": "DAV",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "DAV -3.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "45-56 (away-home)",
+     "away_team_id": "2181",
+     "home_team_id": "2166"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "SIUE @ VAL",
+     "away": "SIUE",
+     "home": "VAL",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "SIUE +12.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "70-74 (away-home)",
+     "away_team_id": "2565",
+     "home_team_id": "2674"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "SDST @ EKU",
+     "away": "SDST",
+     "home": "EKU",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "EKU +3.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "69-62 (away-home)",
+     "away_team_id": "2571",
+     "home_team_id": "2198"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "MVSU @ TULN",
+     "away": "MVSU",
+     "home": "TULN",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "MVSU +12.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "60-69 (away-home)",
+     "away_team_id": "2400",
+     "home_team_id": "2655"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "SCST @ WICH",
+     "away": "SCST",
+     "home": "WICH",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "SCST +26.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "65-91 (away-home)",
+     "away_team_id": "2569",
+     "home_team_id": "2724"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "LR @ KSU",
+     "away": "LR",
+     "home": "KSU",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "LR +13.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "76-88 (away-home)",
+     "away_team_id": "2031",
+     "home_team_id": "2306"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "HPU @ LSU",
+     "away": "HPU",
+     "home": "LSU",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "LSU -7.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "74-113 (away-home)",
+     "away_team_id": "2272",
+     "home_team_id": "99"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "BEL @ BRAD",
+     "away": "BEL",
+     "home": "BRAD",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "BEL -2.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "75-68 (away-home)",
+     "away_team_id": "2057",
+     "home_team_id": "71"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "UNI @ SIU",
+     "away": "UNI",
+     "home": "SIU",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "SIU -8.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "63-66 (away-home)",
+     "away_team_id": "2460",
+     "home_team_id": "79"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "UTU @ UCR",
+     "away": "UTU",
+     "home": "UCR",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "UTU +4.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "97-93 (away-home)",
+     "away_team_id": "3101",
+     "home_team_id": "27"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "ALST @ AF",
+     "away": "ALST",
+     "home": "AF",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "AF -8.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "81-114 (away-home)",
+     "away_team_id": "2011",
+     "home_team_id": "2005"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "PEPP @ MONT",
+     "away": "PEPP",
+     "home": "MONT",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "PEPP -3.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "71-64 (away-home)",
+     "away_team_id": "2492",
+     "home_team_id": "149"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "WEB @ UCSB",
+     "away": "WEB",
+     "home": "UCSB",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "UCSB -19.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "79-103 (away-home)",
+     "away_team_id": "2692",
+     "home_team_id": "2540"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "ISU @ MOST",
+     "away": "ISU",
+     "home": "MOST",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "ISU -29.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "55-69 (away-home)",
+     "away_team_id": "66",
+     "home_team_id": "2623"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "SJSU @ STAN",
+     "away": "SJSU",
+     "home": "STAN",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "SJSU +11.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "55-61 (away-home)",
+     "away_team_id": "23",
+     "home_team_id": "24"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "IONA @ SMC",
+     "away": "IONA",
+     "home": "SMC",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "IONA +21.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "75-83 (away-home)",
+     "away_team_id": "314",
+     "home_team_id": "2608"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "UNM @ UCI",
+     "away": "UNM",
+     "home": "UCI",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "UNM -4.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "79-88 (away-home)",
+     "away_team_id": "167",
+     "home_team_id": "300"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-19",
+     "matchup": "SOU @ PAC",
+     "away": "SOU",
+     "home": "PAC",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "SOU +14.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "83-88 (away-home)",
+     "away_team_id": "2582",
+     "home_team_id": "279"
+    },
     {
      "sport": "ncaab",
      "date": "2026-12-19",
@@ -6050,6 +6782,174 @@
      "actual": "76-107 (away-home)",
      "away_team_id": "325",
      "home_team_id": "204"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-18",
+     "matchup": "CLT @ UIC",
+     "away": "CLT",
+     "home": "UIC",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "CLT +1.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "67-63 (away-home)",
+     "away_team_id": "2429",
+     "home_team_id": "82"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-18",
+     "matchup": "FAU @ LUC",
+     "away": "FAU",
+     "home": "LUC",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "LUC -2.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "50-72 (away-home)",
+     "away_team_id": "2226",
+     "home_team_id": "2350"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-18",
+     "matchup": "CSU @ NEV",
+     "away": "CSU",
+     "home": "NEV",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "CSU +4.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "83-96 (away-home)",
+     "away_team_id": "36",
+     "home_team_id": "2440"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-18",
+     "matchup": "USI @ VAN",
+     "away": "USI",
+     "home": "VAN",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "VAN -38.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "66-93 (away-home)",
+     "away_team_id": "88",
+     "home_team_id": "238"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-18",
+     "matchup": "MIZ @ IU",
+     "away": "MIZ",
+     "home": "IU",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "MIZ +9.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "57-92 (away-home)",
+     "away_team_id": "142",
+     "home_team_id": "84"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-18",
+     "matchup": "GCU @ FLA",
+     "away": "GCU",
+     "home": "FLA",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "GCU +10.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "88-92 (away-home)",
+     "away_team_id": "2253",
+     "home_team_id": "57"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-18",
+     "matchup": "BING @ NIA",
+     "away": "BING",
+     "home": "NIA",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "BING +1.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "91-82 (away-home)",
+     "away_team_id": "2066",
+     "home_team_id": "315"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-18",
+     "matchup": "NHVN @ STBK",
+     "away": "NHVN",
+     "home": "STBK",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "NHVN +15.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "53-86 (away-home)",
+     "away_team_id": "2441",
+     "home_team_id": "2619"
     },
     {
      "sport": "ncaab",
