@@ -61,24 +61,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
       "homeScore": null
     },
     {
-      "id": "2026020568",
-      "time": "2026-12-19T18:00:00.000Z",
-      "away": "CGY",
-      "home": "FLA",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020567",
-      "time": "2026-12-19T17:00:00.000Z",
-      "away": "BOS",
-      "home": "NJD",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020571",
       "time": "2026-12-20T00:00:00.000Z",
       "away": "STL",
