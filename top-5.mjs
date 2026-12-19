@@ -1,5 +1,6 @@
 /* Top 5 Line Predictions (homepage): one board, a tab per sport, same look as Market Movers.
    Display only. The order comes from SEL_ENGINE.top5 and every number from the engine's published card. */
+import { atsView } from './ncaab-ats.mjs?v=1';
 import { ICONS } from './board-icons.mjs?v=20261217';
 import { need } from './need.mjs?v=20261218b';
 const SPORTS = [['nfl', 'NFL'], ['nhl', 'NHL'], ['ncaaf', 'NCAAF'], ['ncaab', 'NCAAB']];
@@ -11,6 +12,24 @@ const BOOK = { draftkings: 'DraftKings', fanduel: 'FanDuel' };
 export function rowOf(d, { g, play }, E) {
   const hockey = !!g.ml_win_prob, tier = play?.tier, facts = [], notes = [], fact = (k, v) => { if (v != null && v !== '' && v !== '—') facts.push([k, v]); };
   const stars = '★'.repeat(g.stars || 0), out = { facts, notes };
+  if (d.sport === 'ncaab') {
+    const a = atsView(g), ml = play?.market === 'ml';
+    const win = a.winner ? a.winner + ' ML ' + a.ml : 'ML pending';
+    out.pick = ml ? play.team + ' ML ' + signed(play.price) : a.pick || 'LINE PENDING';
+    out.also = ml && a.pick ? a.pick : win;
+    out.big = a.edge ?? '—'; out.unit = a.edge ? 'EDGE' : '';
+    out.tag = ml ? tier : a.tier || (g.low_data ? 'LOW DATA' : '—');
+    out.tone = out.tag === 'WAGER' ? 'wager' : out.tag === 'LEAN' ? 'lean' : 'pass';
+    facts.push(['Engine ML',win], ...a.facts);
+    if (ok(g.proj_margin)) fact('Projected margin', g.proj_margin === 0 ? 'Even' :
+      (g.proj_margin > 0 ? g.home : g.away) + ' by ' + Math.abs(g.proj_margin).toFixed(1));
+    if (ml) fact('ML tier',tier);
+    if (g.low_data) notes.push('LOW DATA');
+    if (a.pick && a.cal === 'Pending') notes.push('Calibration pending validation.');
+    const w = d.writeupFor?.(g.matchup);
+    if (w?.verdict) notes.push('Research: ' + w.verdict);
+    return out;
+  }
   if (hockey) {
     const side = g.engine_pick === g.away ? 'away' : 'home', pl = g.puckline || {};
     const best = Object.keys(pl).sort((a, b) => (pl[b].cover_prob || 0) - (pl[a].cover_prob || 0))[0], ml = g.engine_pick + ' ML ' + pct(g.ml_win_prob[side]);

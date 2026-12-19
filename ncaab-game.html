@@ -196,6 +196,7 @@ let need = (odds, {prob} = {}) => { if (typeof odds !== 'number' || Math.abs(odd
   const even = odds > 0 ? 100 / (odds + 100) : -odds / (100 - odds), min = even + 0.03, r = v => Math.round(v * 1000);
   const state = typeof prob !== 'number' ? null : r(prob) >= r(min) ? 'clears' : r(prob) > r(even) ? 'thin' : 'short';
   return {need: min, state, label: 'NEED ' + (min * 100).toFixed(1) + '%' + (state ? ' · ' + state.toUpperCase() : '')}; };
+const atsReady = import('./ncaab-ats.mjs?v=1').then(m => m.atsView).catch(() => null);
 const needReady = import('./need.mjs').then(m => { need = m.need; }).catch(() => {});
 const $ = id => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
@@ -211,7 +212,7 @@ const fail = msg => { const e = $('err'); e.style.display = 'block'; e.textConte
 const NOTE_ICON = {Tempo: 'i-ball', Shooting: 'i-target', Rebounding: 'i-layers', Turnovers: 'i-people', 'Free throws': 'i-whistle'};
 
 async function main() {
-  await needReady;
+  const [view] = await Promise.all([atsReady, needReady]);
   const date = q.get('date');
   const feed = await get('./data/sel/ncaab/' + (date || 'latest') + '.json');
   if (!feed || !feed.games) return fail('The NCAAB card is not loaded yet. Run NCAAB card in sel-daily, then check back in a few minutes.');
@@ -254,6 +255,7 @@ async function main() {
   const proj = el('div', 'score'); proj.append(el('i', '', A), el('b', '', Math.round(ps.away ?? 0)), el('b', '', '-'), el('b', '', Math.round(ps.home ?? 0)), el('i', '', H));
   const mlPickHome = g.ml_pick ? g.ml_pick.startsWith(H + ' ') : null;
   const mlSub = g.ml_pick ? 'final ' + (mlPickHome ? H : A) + ' ' + pct(g.ml_prob) + ' · market ' + pct(g.ml_market_prob) : 'fair ML ' + H + ' ' + odds(g.fair_home_ml);
+  const a = view?.(g);
   const atsTeam = g.ats_pick ? g.ats_pick.split(' ')[0] : null, atsOther = atsTeam === H ? A : H;
   const play = (feed.plays || []).find(p => p.game_id === g.game_id);
   const tier = g.rating || 'PASS';
@@ -269,6 +271,22 @@ async function main() {
       el('div', 'sub', g.ats_pick ? 'final % · engine ' + pct(g.ats_engine_prob) + ', market ' + pct(g.ats_market_prob) : 'no line posted')),
     box('fs', el('div', 'k', 'Fair Spread'), el('div', 'fair', H + ' ' + sgn(g.engine_home_spread)), el('div', 'sub', 'market ' + H + ' ' + sgn(g.market_home_spread) + (g.spread_edge != null ? ' · ' + g.spread_edge + ' pt gap' : ''))),
     vb);
+
+  if (a) {
+    const panel = $('pred').querySelector('.at');
+    if (!a.pick) {
+      panel.replaceChildren(el('div','k','ATS Cover Prob'),el('div','sub','Line unavailable'));
+    } else {
+      const title = el('div','k',a.pick + ' · ' + a.tier);
+      const final = a.final === '—' ? el('div','fair','—') :
+        probs([[atsTeam,g.ats_cover_prob,true],[atsOther,1-g.ats_cover_prob,false]]);
+      panel.replaceChildren(title, final, el('div','sub','Final ATS'),
+        el('div','sub','Raw ' + a.raw + ' · Market ' + pct(g.ats_market_prob)),el('div','sub','Calibrated · ' + a.cal));
+      const spreadBox = $('pred').querySelector('.fs');
+      spreadBox.append(el('div','sub','ATS ' + a.priceText),
+        el('div','sub','NEED ' + a.required + ' · EV ' + a.evText));
+    }
+  }
 
   /* market movers */
   const L = c.lines || {}, o = L.open || {}, cu = L.current || {};
