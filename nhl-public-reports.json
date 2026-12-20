@@ -53091,211 +53091,6 @@
    "embargo_released": true,
    "synthetic": false,
    "identity_verified": true,
-   "game_id": "2026020575",
-   "game_date": "2026-12-19",
-   "away": "SJS",
-   "home": "VAN",
-   "kickoff": "2026-12-20T03:00:00Z",
-   "as_of": "2026-12-19T21:57:00+00:00",
-   "paper_only": true,
-   "wager_gate_passed": false,
-   "source": "sel-daily",
-   "summary": {
-    "away_score": null,
-    "home_score": null,
-    "ml": "SJS",
-    "pl": "VAN +1.5",
-    "win_probability": 0.5976,
-    "pl_probability": 0.6078,
-    "probability_status": "engine",
-    "decision": "PASS",
-    "units": 0,
-    "reason": "No priced edge today: engine pick shown for direction only."
-   },
-   "homepage": {
-    "featured": false,
-    "lock": false
-   },
-   "engines": {
-    "s1r": {
-     "status": "automated pipeline",
-     "engine": "S1-R v1.2 (data through 20261218)",
-     "rating": "Strong Favourite",
-     "stars": 2,
-     "projectedTotal": 6.78,
-     "puckline": {
-      "away": {
-       "line": -1.5,
-       "cover_prob": 0.3922,
-       "engine_cover_prob": 0.3897
-      },
-      "home": {
-       "line": 1.5,
-       "cover_prob": 0.6078,
-       "engine_cover_prob": 0.6103
-      }
-     },
-     "fairMoneyline": "SJS -149",
-     "frozen": {
-      "asOf": "2026-12-19T21:57:00+00:00",
-      "awayWinProbability": 0.5976,
-      "winner": "SJS",
-      "projectedTotal": 6.78,
-      "fairMoneyline": "SJS -149",
-      "scope": "S1-R engine output"
-     }
-    }
-   },
-   "sections": {
-    "rink": {
-     "engine": "S1-R pick SJS · Strong Favourite ★★ · win SJS 59.8% / VAN 40.2% · projected total 6.78",
-     "puckDrop": "2026-12-20T03:00:00Z"
-    },
-    "lineup": {
-     "goalies": [
-      {
-       "team": "SJS",
-       "playerName": "Y. Askarov",
-       "status": "unconfirmed"
-      },
-      {
-       "team": "VAN",
-       "playerName": "L. Meriläinen",
-       "status": "unconfirmed"
-      }
-     ]
-    },
-    "market": {
-     "markets": [],
-     "moneyline": "SJS ML -170 (fanduel) / VAN ML +140 (fanduel)",
-     "puckLine": "SJS -1.5 +142 (fanduel) / VAN +1.5 -176 (fanduel)",
-     "total": "Over 6.5 -134 (fanduel) / Under 6.5 +110 (fanduel)",
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: +130 → +136",
-       "fanduel: +142 → +140"
-      ],
-      "home_pl": [
-       "draftkings: -185 → -170 (1.5)",
-       "fanduel: -170 → -176 (1.5)"
-      ],
-      "away_ml": [
-       "draftkings: -155 → -162",
-       "fanduel: -172 → -170"
-      ],
-      "away_pl": [
-       "draftkings: +154 → +142 (-1.5)",
-       "fanduel: +138 → +142 (-1.5)"
-      ]
-     }
-    },
-    "chet": {
-     "decision": "PASS",
-     "units": 0,
-     "ml": "SJS ML",
-     "pl": "VAN +1.5",
-     "bestEdge": "No priced edge · engine pick SJS",
-     "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
-    },
-    "audit": {
-     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261218))"
-    },
-    "ice": {
-     "topProps": [
-      "LEAN: A. Wennberg (SJS) OVER 1.5 Shots on goal +105 · EV +5.1%",
-      "LEAN: W. Smith (SJS) OVER 2.5 Shots on goal +142 · EV +3.5%",
-      "LEAN: L. Meriläinen (VAN) OVER 23.5 Saves -120 · EV +3.2%"
-     ],
-     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
-     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
-     "players": [
-      {
-       "playerName": "A. Wennberg",
-       "playerId": "8477505",
-       "team": "SJS",
-       "market": "Shots on goal",
-       "selection": "OVER 1.5",
-       "price": "+105 (draftkings)",
-       "projection": 2.0,
-       "engineProbability": "51.3%",
-       "marketProbability": "44.6%",
-       "ev": "+5.1%",
-       "tier": "LEAN",
-       "cautions": "engine 64% vs market 45%: check news/role; opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "W. Smith",
-       "playerId": "8484227",
-       "team": "SJS",
-       "market": "Shots on goal",
-       "selection": "OVER 2.5",
-       "price": "+142 (fanduel)",
-       "projection": 2.0,
-       "engineProbability": "42.8%",
-       "marketProbability": "39.0%",
-       "ev": "+3.5%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "L. Meriläinen",
-       "playerId": "8482447",
-       "team": "VAN",
-       "market": "Saves",
-       "selection": "OVER 23.5",
-       "price": "-120 (draftkings)",
-       "projection": 26.3,
-       "engineProbability": "56.3%",
-       "marketProbability": "51.8%",
-       "ev": "+3.2%",
-       "tier": "LEAN",
-       "cautions": "goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "L. Ohgren",
-       "playerId": "8483499",
-       "team": "VAN",
-       "market": "Shots on goal",
-       "selection": "UNDER 2.5",
-       "price": "-160 (draftkings)",
-       "projection": 2.0,
-       "engineProbability": "63.2%",
-       "marketProbability": "60.4%",
-       "ev": "+2.7%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "M. Celebrini",
-       "playerId": "8484801",
-       "team": "SJS",
-       "market": "Shots on goal",
-       "selection": "OVER 3.5",
-       "price": "+102 (fanduel)",
-       "projection": 3.0,
-       "engineProbability": "50.7%",
-       "marketProbability": "47.8%",
-       "ev": "+2.4%",
-       "tier": "LEAN",
-       "cautions": "votes split 2/3; opposing goalie not confirmed",
-       "research": null
-      }
-     ]
-    }
-   },
-   "report": "SJS at VAN — S1-R pick SJS · Strong Favourite ★★ · win SJS 59.8% / VAN 40.2% · projected total 6.78."
-  },
-  {
-   "sport": "NHL",
-   "phase": "final_review",
-   "embargo_released": true,
-   "synthetic": false,
-   "identity_verified": true,
    "game_id": "2026020570",
    "game_date": "2026-12-19",
    "away": "TBL",
@@ -53551,6 +53346,196 @@
     }
    },
    "report": "STL at WSH — S1-R pick WSH · Strong Favourite ★★ · win STL 38.6% / WSH 61.4% · projected total 6.64."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020575",
+   "game_date": "2026-12-19",
+   "away": "SJS",
+   "home": "VAN",
+   "kickoff": "2026-12-20T03:00:00Z",
+   "as_of": "2026-12-20T01:17:19+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "SJS",
+    "pl": "VAN +1.5",
+    "win_probability": 0.5976,
+    "pl_probability": 0.6068,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261218)",
+     "rating": "Strong Favourite",
+     "stars": 2,
+     "projectedTotal": 6.78,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.3932,
+       "engine_cover_prob": 0.3897
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.6068,
+       "engine_cover_prob": 0.6103
+      }
+     },
+     "fairMoneyline": "SJS -149",
+     "frozen": {
+      "asOf": "2026-12-20T01:17:19+00:00",
+      "awayWinProbability": 0.5976,
+      "winner": "SJS",
+      "projectedTotal": 6.78,
+      "fairMoneyline": "SJS -149",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick SJS · Strong Favourite ★★ · win SJS 59.8% / VAN 40.2% · projected total 6.78",
+     "puckDrop": "2026-12-20T03:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "SJS",
+       "playerName": "Y. Askarov",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "VAN",
+       "playerName": "L. Meriläinen",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "SJS ML -170 (fanduel) / VAN ML +140 (fanduel)",
+     "puckLine": "SJS -1.5 +140 (fanduel) / VAN +1.5 -172 (fanduel)",
+     "total": "Over 6.5 -132 (fanduel) / Under 6.5 +108 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: +130 → +136",
+       "fanduel: +142 → +140"
+      ],
+      "home_pl": [
+       "draftkings: -185 → -170 (1.5)",
+       "fanduel: -170 → -172 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -155 → -162",
+       "fanduel: -172 → -170"
+      ],
+      "away_pl": [
+       "draftkings: +154 → +142 (-1.5)",
+       "fanduel: +138 → +140 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "SJS ML",
+     "pl": "VAN +1.5",
+     "bestEdge": "No priced edge · engine pick SJS",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261218))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: A. Wennberg (SJS) OVER 1.5 Shots on goal +110 · EV +4.5%",
+      "LEAN: L. Ohgren (VAN) UNDER 2.5 Shots on goal -160 · EV +3.9%",
+      "LEAN: L. Meriläinen (VAN) OVER 23.5 Saves -120 · EV +2.1%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "A. Wennberg",
+       "playerId": "8477505",
+       "team": "SJS",
+       "market": "Shots on goal",
+       "selection": "OVER 1.5",
+       "price": "+110 (draftkings)",
+       "projection": 2.0,
+       "engineProbability": "49.7%",
+       "marketProbability": "43.6%",
+       "ev": "+4.5%",
+       "tier": "LEAN",
+       "cautions": "engine 61% vs market 44%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "L. Ohgren",
+       "playerId": "8483499",
+       "team": "VAN",
+       "market": "Shots on goal",
+       "selection": "UNDER 2.5",
+       "price": "-160 (draftkings)",
+       "projection": 2.0,
+       "engineProbability": "63.9%",
+       "marketProbability": "60.5%",
+       "ev": "+3.9%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "L. Meriläinen",
+       "playerId": "8482447",
+       "team": "VAN",
+       "market": "Saves",
+       "selection": "OVER 23.5",
+       "price": "-120 (fanduel)",
+       "projection": 26.3,
+       "engineProbability": "55.7%",
+       "marketProbability": "50.8%",
+       "ev": "+2.1%",
+       "tier": "LEAN",
+       "cautions": "goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "M. Celebrini",
+       "playerId": "8484801",
+       "team": "SJS",
+       "market": "Shots on goal",
+       "selection": "OVER 3.5",
+       "price": "+108 (fanduel)",
+       "projection": 3.0,
+       "engineProbability": "49.0%",
+       "marketProbability": "47.1%",
+       "ev": "+2.0%",
+       "tier": "LEAN",
+       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "SJS at VAN — S1-R pick SJS · Strong Favourite ★★ · win SJS 59.8% / VAN 40.2% · projected total 6.78."
   }
  ]
 }
