@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-20T11:46:06+00:00",
+ "generated_utc": "2026-12-20T12:01:13+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -412,33 +412,33 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 183,
-     "wins": 96,
-     "losses": 87,
+     "bets": 188,
+     "wins": 99,
+     "losses": 89,
      "pushes": 0,
-     "units": -4.44,
-     "roi": -0.0243,
-     "hit_rate": 0.5246
+     "units": -3.65,
+     "roi": -0.0194,
+     "hit_rate": 0.5266
     },
     {
      "group": "Every game - winner (engine)",
-     "bets": 16,
-     "wins": 12,
+     "bets": 18,
+     "wins": 14,
      "losses": 4,
      "pushes": 0,
      "units": null,
      "roi": null,
-     "hit_rate": 0.75
+     "hit_rate": 0.7778
     },
     {
      "group": "Every game - ATS (engine)",
-     "bets": 16,
-     "wins": 10,
+     "bets": 18,
+     "wins": 12,
      "losses": 6,
      "pushes": 0,
      "units": null,
      "roi": null,
-     "hit_rate": 0.625
+     "hit_rate": 0.6667
     },
     {
      "group": "WAGER",
@@ -452,13 +452,13 @@
     },
     {
      "group": "LEAN",
-     "bets": 138,
-     "wins": 73,
-     "losses": 65,
+     "bets": 143,
+     "wins": 76,
+     "losses": 67,
      "pushes": 0,
-     "units": -1.61,
-     "roi": -0.0117,
-     "hit_rate": 0.529
+     "units": -0.82,
+     "roi": -0.0057,
+     "hit_rate": 0.5315
     },
     {
      "group": "Moneyline",
@@ -472,16 +472,168 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 182,
-     "wins": 96,
-     "losses": 86,
+     "bets": 187,
+     "wins": 99,
+     "losses": 88,
      "pushes": 0,
-     "units": -3.44,
-     "roi": -0.0189,
-     "hit_rate": 0.5275
+     "units": -2.65,
+     "roi": -0.0142,
+     "hit_rate": 0.5294
     }
    ],
    "results": [
+    {
+     "sport": "nfl",
+     "date": "2026-12-19",
+     "matchup": "SEA @ PHI",
+     "away": "SEA",
+     "home": "PHI",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "SEA to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "25-17 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-19",
+     "matchup": "SEA @ PHI",
+     "away": "SEA",
+     "home": "PHI",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "PHI +11.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "25-17 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-19",
+     "matchup": "CHI @ BUF",
+     "away": "CHI",
+     "home": "BUF",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "BUF to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "28-34 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-19",
+     "matchup": "CHI @ BUF",
+     "away": "CHI",
+     "home": "BUF",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "BUF -3",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "28-34 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-19",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "rush_att",
+     "tier": "LEAN",
+     "pick": "Saquon Barkley rush_att under 12.5 -103",
+     "result": "WIN",
+     "units": 0.97,
+     "kind": "prop",
+     "actual": 11.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-19",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "rush_att",
+     "tier": "LEAN",
+     "pick": "Emanuel Wilson rush_att over 9.5 -102",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 9.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-19",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "rush_yds",
+     "tier": "LEAN",
+     "pick": "Emanuel Wilson rush_yds over 38.5 -109",
+     "result": "WIN",
+     "units": 0.92,
+     "kind": "prop",
+     "actual": 49.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-19",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "rush_yds",
+     "tier": "LEAN",
+     "pick": "Saquon Barkley rush_yds under 45.5 -111",
+     "result": "WIN",
+     "units": 0.9,
+     "kind": "prop",
+     "actual": 37.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-19",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "rush_yds",
+     "tier": "LEAN",
+     "pick": "Joe Milton III rush_yds under 18.5 -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 34.0,
+     "clv_pts": null,
+     "baseline": null
+    },
     {
      "sport": "nfl",
      "date": "2026-12-17",
