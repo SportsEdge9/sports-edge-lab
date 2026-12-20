@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-19T18:59:10+00:00",
+ "generated_utc": "2026-12-20T00:34:12+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8,26 +8,64 @@
    "summary": [
     {
      "group": "MATRIX every game - ATS",
-     "bets": 7,
-     "wins": 2,
+     "bets": 8,
+     "wins": 3,
      "losses": 5,
      "pushes": 0,
-     "units": -3.22,
-     "roi": -0.46,
-     "hit_rate": 0.2857
+     "units": -2.35,
+     "roi": -0.2938,
+     "hit_rate": 0.375
     },
     {
      "group": "MATRIX every game - ML",
-     "bets": 7,
+     "bets": 8,
      "wins": 5,
-     "losses": 2,
+     "losses": 3,
      "pushes": 0,
-     "units": 0.35,
-     "roi": 0.05,
-     "hit_rate": 0.7143
+     "units": -0.65,
+     "roi": -0.0813,
+     "hit_rate": 0.625
     }
    ],
    "results": [
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-19",
+     "matchup": "IOWA @ TENN",
+     "away": "IOWA",
+     "home": "TENN",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Iowa +4 -115",
+     "result": "WIN",
+     "units": 0.87,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Iowa @ Tennessee",
+     "away_team_id": 2294.0,
+     "home_team_id": 2633.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-19",
+     "matchup": "IOWA @ TENN",
+     "away": "IOWA",
+     "home": "TENN",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Tennessee ML -198",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Iowa @ Tennessee",
+     "away_team_id": 2294.0,
+     "home_team_id": 2633.0
+    },
     {
      "sport": "ncaaf",
      "date": "2026-12-18",
