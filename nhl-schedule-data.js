@@ -16,15 +16,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
       "homeScore": null
     },
     {
-      "id": "2026020580",
-      "time": "2026-12-20T22:00:00.000Z",
-      "away": "DAL",
-      "home": "WPG",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020583",
       "time": "2026-12-21T00:00:00.000Z",
       "away": "ANA",
@@ -56,15 +47,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
       "time": "2026-12-21T01:00:00.000Z",
       "away": "SEA",
       "home": "COL",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020578",
-      "time": "2026-12-20T22:00:00.000Z",
-      "away": "TBL",
-      "home": "DET",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
