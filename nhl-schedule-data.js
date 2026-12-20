@@ -43,24 +43,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
       "homeScore": null
     },
     {
-      "id": "2026020577",
-      "time": "2026-12-20T13:00:00.000Z",
-      "away": "OTT",
-      "home": "CHI",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020576",
-      "time": "2026-12-20T18:00:00.000Z",
-      "away": "PHI",
-      "home": "BOS",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020582",
       "time": "2026-12-21T00:00:00.000Z",
       "away": "NYR",
