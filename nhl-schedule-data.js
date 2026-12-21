@@ -16,15 +16,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
       "homeScore": null
     },
     {
-      "id": "2026020585",
-      "time": "2026-12-21T19:00:00.000Z",
-      "away": "WSH",
-      "home": "TOR",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020589",
       "time": "2026-12-22T03:00:00.000Z",
       "away": "CAR",
