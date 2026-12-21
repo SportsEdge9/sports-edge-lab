@@ -7697,9 +7697,9 @@
             "tier": "EARLY",
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday EARLY selection. Independent market review pending.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "WAIT",
+            "reason": "Cincinnati can win and Indianapolis can still cover. The model has the Bengals by 4.6, and the Colts get more than a touchdown.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -7840,7 +7840,23 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "WAIT",
+            "matchup_read": "Carolina scored 45 against Cincinnati. The question is whether Indianapolis can keep drives alive after putting up just 14 in Tennessee. Richardson’s legs give the Colts a way out of third-and-short. An early two-score deficit would put the game on his passing instead.",
+            "key_number_impact": "A seven-point loss wins at +7.5, pushes at +7 and loses at +6.5.",
+            "action_reason": "Check Richardson’s availability and the Colts’ pass protection. Reprice if the hook disappears. This was Monday’s only EARLY qualifier.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation.",
+            "cover_probability": 0.6403388892316547,
+            "research_links": [
+              [
+                "Colts recap",
+                "https://www.colts.com/news/slow-start-missed-opportunities-sink-colts-anthony-richardson-sr-in-loss-to-titans"
+              ],
+              [
+                "Bengals recap",
+                "https://www.bengals.com/news/bengals-panthers-recap-postgame-notes-quotes-stats-week-15-2026"
+              ]
+            ]
           },
           {
             "game_id": "2026_16_WAS_MIN",
@@ -7863,9 +7879,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "WAIT",
+            "reason": "Minnesota is favored by 6.5, but the model puts the gap under four. Washington is the closest tracking candidate to the EARLY threshold.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -8006,7 +8022,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "WAIT",
+            "matchup_read": "Washington lost by one to Atlanta and Minnesota lost by three to Detroit. If Daniels extends drives and limits Cousins’ possessions, Washington can stay within a touchdown. A short field for Minnesota is the main threat.",
+            "key_number_impact": "Washington needs +7 for a push on a touchdown loss. Both books stopped at +6.5.",
+            "action_reason": "Watch for +7. DraftKings charged less at the same Monday spread. Recheck both quarterbacks before upgrading.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_GB_CHI",
@@ -8029,9 +8050,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "WAIT",
+            "reason": "Chicago projects to win by 1.5. The extra half point over three is the main reason to track Green Bay.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -8172,7 +8193,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "WAIT",
+            "matchup_read": "Chicago scored 28 in Buffalo, while Green Bay held Miami to seven. The matchup turns on whether Williams can extend third downs without giving Green Bay a short field. One late field goal could decide the cover.",
+            "key_number_impact": "The recorded FanDuel opener was +1.5. Monday’s +3.5 crosses three in Green Bay’s favor.",
+            "action_reason": "Recheck the wind in Chicago. At +3, a three-point loss becomes a push and the case weakens.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_NYG_DET",
@@ -8195,9 +8221,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "WAIT",
+            "reason": "Detroit projects to win by nearly nine. The most useful difference between the books is the half point at six.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -8338,7 +8364,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "WAIT",
+            "matchup_read": "Detroit won by three in Minnesota. To cover here, the Lions need to turn red-zone trips into touchdowns. If the Giants can repeat the defensive effort that held Cleveland to 13, a late New York score becomes a real threat.",
+            "key_number_impact": "Detroit winning by six pushes at DraftKings −6 and loses at FanDuel −6.5.",
+            "action_reason": "Compare the price at −6 again. A move to −7 gives up the win on a seven-point margin.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_HOU_PHI",
@@ -8361,9 +8392,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "PASS",
+            "reason": "The model assumes Joe Milton III starts. His reported ankle injury puts Philadelphia’s entire projection in question.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -8504,7 +8535,18 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "PASS",
+            "matchup_read": "Houston scored just 10 against Jacksonville. Philadelphia may be able to keep the game close by shortening drives on defense, but a replacement quarterback on a short week increases the risk of sacks and short fields.",
+            "key_number_impact": "The feed lists Philadelphia −2.5 at open and +7 on Monday. Treat that swing as a data check until the quotes are verified.",
+            "action_reason": "Confirm the Eagles starter and rerun the projection before relying on the six-point Houston margin. A fresh price alone cannot resolve this.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation.",
+            "research_links": [
+              [
+                "Reuters · Milton injury report",
+                "https://www.reuters.com/sports/reports-eagles-qb-joe-milton-iii-ankle-could-miss-rest-season--flm-2026-12-21/"
+              ]
+            ]
           },
           {
             "game_id": "2026_16_LAC_MIA",
@@ -8527,9 +8569,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "PASS",
+            "reason": "Miami gets 4.5 against a projected 3.5-point loss. That leaves little room for a quarterback change.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -8670,7 +8712,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "PASS",
+            "matchup_read": "Miami scored seven in Green Bay. If the Chargers can force McCord into long passing downs, the model’s 16.6 mph wind assumption makes a comeback harder. Miami needs early-down rushing success to avoid that script.",
+            "key_number_impact": "At +4.5 a four-point loss covers. The recorded +3 opener offered no such protection.",
+            "action_reason": "Confirm Miami’s starter and check the game-day wind. A change at quarterback calls for a new projection.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_LA_SEA",
@@ -8693,9 +8740,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "PASS",
+            "reason": "The Rams have the half point over three, but Seattle’s projected margin is already 3.2.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -8836,7 +8883,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "PASS",
+            "matchup_read": "Seattle held Philadelphia to 17 while the Rams scored 30 against Dallas. If Seattle forces Stafford to settle for field goals, the Rams may need a late possession just to stay within three.",
+            "key_number_impact": "The move from +1.5 to +3.5 crossed three. Only about a third of a point separates the posted spread from the projection.",
+            "action_reason": "Leave this on the board for comparison. At +3 the projection already favors Seattle against that number.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_TEN_LV",
@@ -8859,9 +8911,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "WAIT",
+            "reason": "Las Vegas projects to win by 1.3. Tennessee at even money is interesting, but +2.5 leaves a field-goal loss uncovered.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -9002,7 +9054,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "WAIT",
+            "matchup_read": "Tennessee held Indianapolis to 14. Las Vegas scored 30 and still lost to Denver. The Titans need to keep Mendoza off the field with sustained drives or risk having to match touchdowns.",
+            "key_number_impact": "FanDuel offered +100 on +2.5. A three-point loss still loses the full stake.",
+            "action_reason": "Watch whether Tennessee reaches +3 and compare the new price. The extra half point matters more here than a one-cent difference between books.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_JAX_DAL",
@@ -9025,9 +9082,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "PASS",
+            "reason": "Jacksonville’s projected 3.4-point margin nearly matches the spread. Dallas has very little room for error.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -9168,7 +9225,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "PASS",
+            "matchup_read": "Jacksonville just held Houston to 10. Dallas can stay inside the number if Prescott avoids obvious passing downs and turns red-zone trips into touchdowns. Settling for field goals leaves little protection against a late Jaguars score.",
+            "key_number_impact": "Dallas +3.5 covers a three-point loss. DraftKings showed −104 versus FanDuel −110.",
+            "action_reason": "Track +4 or better for a fresh evaluation. The cheaper Monday price does not change the near-even projection.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_BUF_DEN",
@@ -9191,9 +9253,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "PASS",
+            "reason": "Buffalo projects to win by 3.9. The spread has already reached a field goal.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -9334,7 +9396,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "PASS",
+            "matchup_read": "Buffalo scored 34 against Chicago and Denver put up 31 in Las Vegas. If Nix keeps answering Allen, the last possession could decide a game Buffalo wins without covering.",
+            "key_number_impact": "Buffalo moved from −1.5 to −3 in the FanDuel snapshot. A three-point win now pushes.",
+            "action_reason": "Revisit at −2.5. At −3.5 the same field-goal win would lose.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_NE_NYJ",
@@ -9357,9 +9424,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "PASS",
+            "reason": "The model already penalizes New England heavily for its projected quarterback. Counting that downgrade again would overstate the Jets’ case.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -9504,7 +9571,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "PASS",
+            "matchup_read": "The Jets scored 35 in Arizona, but their projected margin here is only 3.7. New England’s Monday game against Kansas City gives us another look at DeVito before the Week 16 number is actionable.",
+            "key_number_impact": "The Jets went from −2.5 to −3. DraftKings was five cents cheaper at the same spread.",
+            "action_reason": "Wait for the Monday game and New England’s quarterback update. A starter change requires a fresh run.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_TB_ATL",
@@ -9527,9 +9599,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "PASS",
+            "reason": "Atlanta’s projected loss is 2.4 points. The move down from +3.5 has taken away the most useful half point.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -9670,7 +9742,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "PASS",
+            "matchup_read": "Atlanta edged Washington by one. Tampa Bay allowed 32 to New Orleans. If Dalton can sustain drives, Atlanta has a path to a close finish, but a late Tampa field goal could erase the cover.",
+            "key_number_impact": "Both Monday quotes were +3. A three-point loss now pushes instead of winning.",
+            "action_reason": "Check Atlanta’s starter. Reconsider the number if +3.5 returns and the projected matchup holds.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_CAR_PIT",
@@ -9693,9 +9770,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "WAIT",
+            "reason": "The model makes Carolina a one-point favorite. Pittsburgh gets 2.5 after opening as the favorite.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -9836,7 +9913,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "WAIT",
+            "matchup_read": "Carolina scored 45 against Cincinnati while Pittsburgh tied Baltimore 13–13. Pittsburgh needs to force long drives and keep Young from creating quick scores. A shootout puts more pressure on Rudolph.",
+            "key_number_impact": "The recorded line flipped from Pittsburgh −1.5 to +2.5, stopping just below three.",
+            "action_reason": "Look for +3 and verify the reason for the change. At the same +2.5, DraftKings offered the lower price.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_SF_KC",
@@ -9859,9 +9941,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "PASS",
+            "reason": "San Francisco projects to win by 2.4. Even the shorter −2.5 quote requires a slightly larger margin.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -10002,7 +10084,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "PASS",
+            "matchup_read": "San Francisco beat the Chargers by 10. Kansas City still has a Monday game to play. Its pass protection and Mahomes’ availability afterward matter more than comparing two prices before that game.",
+            "key_number_impact": "A three-point San Francisco win covers −2.5 at FanDuel and pushes −3 at DraftKings.",
+            "action_reason": "Reprice after Kansas City plays. The lower cost at −3 comes with a different result on a field-goal finish.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_CLE_BAL",
@@ -10025,9 +10112,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "PASS",
+            "reason": "Baltimore projects to win by 1.7. Cleveland’s +2.5 is still short of the most useful number.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -10168,7 +10255,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "PASS",
+            "matchup_read": "Cleveland scored 13 against the Giants and Baltimore scored 13 in Pittsburgh. If Cleveland can pressure Brissett without blitzing, it can keep extra defenders in coverage. The Browns still need enough offense to avoid chasing a touchdown.",
+            "key_number_impact": "Cleveland gained a point from +1.5 to +2.5. A field-goal loss still misses.",
+            "action_reason": "Check both starting quarterbacks. Revisit if Cleveland reaches +3 or better.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           },
           {
             "game_id": "2026_16_ARI_NO",
@@ -10191,9 +10283,9 @@
             "tier": null,
             "research_only": true,
             "official_wager": false,
-            "research_status": "ENGINE BASELINE ONLY",
-            "action": null,
-            "reason": "Monday tracking line only.",
+            "research_status": "Monday analysis · December 21, 2026",
+            "action": "PASS",
+            "reason": "New Orleans projects to win by 6.8. The difference between laying 5.5 and six is more meaningful than the five-cent price gap.",
             "baseline": "monday",
             "season": 2026,
             "nfl_week": 16,
@@ -10334,7 +10426,12 @@
                   ]
                 }
               }
-            }
+            },
+            "monday_action": "PASS",
+            "matchup_read": "The Saints scored 32 in Tampa while Arizona managed 14 against the Jets. New Orleans can separate if it forces Slovis into long passing situations. A late Arizona touchdown is the risk if the Saints protect a lead.",
+            "key_number_impact": "A six-point Saints win covers −5.5 and pushes −6. The FanDuel opener was −2.5.",
+            "action_reason": "Check Arizona’s quarterback situation before reassessing. At −7 the spread would exceed the projected margin.",
+            "research_basis": "SEL Monday snapshot, 10:43 AM ET and Week 15 Run Down. Projected starters and prices require confirmation."
           }
         ]
       },
