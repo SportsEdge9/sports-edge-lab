@@ -644,10 +644,38 @@
     const d = await load('nfl'); ensureStyle(); root.classList.add('sel-eng-scope');
     root.replaceChildren(el('h2', 'sel-section', 'SNIPER · ENGINE EARLY PICKS'));
     if (!d.feed) { root.append(el('p', 'sel-note', 'No current NFL engine card.')); return; }
-    const e = d.feed.early || [];
-    root.append(el('p', 'sel-note', 'Week ' + d.feed.week + ' · ' + d.feed.engines.games + ' · EARLY = engine 4+ points off the Tuesday number, frozen Tuesday and scored on closing-line value.'));
-    if (!e.length) { root.append(el('p', 'sel-note', 'No EARLY picks frozen for this week yet. They post after the Tuesday 11:00 am ET run.')); return; }
-    const t = el('div', 'sel-list'); sortPlays(e).forEach(p => t.append(playRow(p))); root.append(t);
+    const feed = d.feed;
+    root.append(el('p', 'sel-note', 'Week ' + feed.week + ' · ' + feed.engines.games + ' · Independent research'));
+    for (const day of ['monday', 'tuesday']) {
+      const snapshot = feed.sniper_baselines?.[day];
+      const valid = snapshot && Number(snapshot.week) === Number(feed.week)
+        && (!feed.season || Number(snapshot.season) === Number(feed.season))
+        && snapshot.baseline === day && Array.isArray(snapshot.games);
+      const legacy = day === 'tuesday' && !snapshot && Array.isArray(feed.early) && feed.early.length;
+      const title = day === 'monday' ? 'MONDAY' : 'TUESDAY';
+      const stamp = valid && Date.parse(snapshot.run_at);
+      const time = stamp ? ' · ' + new Date(stamp).toLocaleString('en-US', {
+        timeZone:'America/New_York', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'
+      }) + ' ET' : '';
+      root.append(el('h3','sel-section',title + time));
+      if (!valid && !legacy) {
+        root.append(el('p','sel-note',snapshot ? 'Baseline unavailable for this week.' : 'Awaiting ' + (day === 'monday' ? 'Monday' : 'Tuesday') + ' baseline.'));
+        continue;
+      }
+      const picks = (valid ? snapshot.games : feed.early).filter(p => p?.tier === 'EARLY');
+      if (!picks.length) { root.append(el('p','sel-note','No EARLY selections in this snapshot.')); continue; }
+      const list = el('div','sel-list');
+      for (const p of sortPlays(picks)) {
+        const row = el('div','sel-row tier-early');
+        row.append(el('strong','',playLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
+          el('span','',p.matchup || p.game || p.game_id),el('em','sel-tier','EARLY'));
+        const probability = p.model_p ?? p.model_prob;
+        if (Number.isFinite(probability)) row.append(el('span','sel-muted','Engine ' + (p.market === 'spread' ? 'ATS ' : '') + pct(probability)));
+        if (p.caution) row.append(el('span','sel-muted','CAUTION · ' + p.caution));
+        list.append(row);
+      }
+      root.append(list);
+    }
   }
 
   window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, cfbSchedule, sniper, SPORTS, logoUrl, teamLogo, top5, playLabel, nflSelections, nflPickBlock, nflCardFor, nflResearchText, nflResearchNote };
