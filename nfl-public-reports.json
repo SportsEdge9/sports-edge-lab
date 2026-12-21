@@ -2916,7 +2916,7 @@
         "baseline": "monday",
         "research_only": true,
         "imported_at_utc": "2026-12-14T13:21:26Z",
-        "last_imported_at_utc": "2026-12-14T13:21:26Z",
+        "last_imported_at_utc": "2026-12-21T13:01:21.845Z",
         "coverage": {
           "engine_games": 16,
           "published_monday_early": 1,
@@ -5649,7 +5649,7 @@
             "action": "PASS",
             "monday_action": null,
             "expected_market_movement": null,
-            "key_number_impact": "Both books unchanged at +10.5; negative raw edge. Tracking only.",
+            "key_number_impact": "Unchanged at +10.5",
             "reason": "Full-slate market tracking; not an official EARLY qualifier. Independent research pending.",
             "baseline": "monday",
             "season": 2026,
@@ -5658,7 +5658,7 @@
             "qb_flags": [
               "NE QB downgrade (big)"
             ],
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
+            "market_status": "December 21 BetSharp snapshot. Direct book timestamp unavailable.",
             "engine_source": {
               "schema": "SEL_NFL_SNIPER_BASELINE_V1",
               "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-13",
@@ -5795,16 +5795,18 @@
             "closing_line": null,
             "clv": null,
             "current_fanduel_line": 10.5,
-            "current_fanduel_price": null,
-            "current_pinnacle_line": 10.5,
+            "current_fanduel_price": -110,
+            "current_pinnacle_line": null,
             "current_pinnacle_price": null,
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
+            "pinnacle_verification": "NOT_FOUND",
             "current_projected_edge": -1.04,
-            "current_pinnacle_projected_edge": -1.04,
+            "current_pinnacle_projected_edge": null,
             "opening_to_monday_move": 0,
             "opening_to_monday_direction": "UNCHANGED",
-            "market_review_note": "Both books unchanged at +10.5; negative raw edge. Tracking only.",
-            "action_reason": "Both books unchanged at +10.5; negative raw edge. Tracking only."
+            "market_review_note": "PASS. KC -10.5 at both books versus KC by 11.5 on the December 21 card. No spread change or key number crossed. Monday tracking side NE +10.5.",
+            "action_reason": "PASS. KC -10.5 at both books versus KC by 11.5 on the December 21 card. No spread change or key number crossed. Monday tracking side NE +10.5.",
+            "current_draftkings_line": 10.5,
+            "current_draftkings_price": -109
           },
           {
             "game_id": "2026_15_SF_LAC",
@@ -7364,334 +7366,159 @@
             "pinnacle_reported": 15,
             "pinnacle_independently_verified": 0
           }
+        },
+        {
+          "date": "2026-12-21",
+          "imported_at_utc": "2026-12-21T13:01:21.845Z",
+          "snapshot_time_et": null,
+          "baseline": "monday",
+          "research_only": true,
+          "source": "BetSharp indexed odds. Historical comparisons are research only. No official settlement or CLV changes.",
+          "source_urls": {
+            "market": "https://betsharp.com/nfl/game/2026-12-21-new-england-patriots-at-kansas-city-chiefs",
+            "det": "https://www.kingsplaybook.org/nfl/game/2556-detroit-lions-at-minnesota-vikings",
+            "jax": "https://linesmart.app/nfl/games/jacksonville-jaguars-at-houston-texans-2026-12-20/",
+            "jax_alternate": "https://picksmammoth.com/games/nfl/2026-12-20-jacksonville-jaguars-vs-houston-texans/"
+          },
+          "games": [
+            {
+              "game_id": "2026_15_NE_KC",
+              "side": "NE",
+              "monday_fanduel_line": 10.5,
+              "opener_line": 10.5,
+              "market_movement": 0,
+              "prior_fanduel_line": 10.5,
+              "prior_pinnacle_line": 10.5,
+              "current_fanduel_line": 10.5,
+              "current_fanduel_price": -110,
+              "current_pinnacle_line": null,
+              "current_pinnacle_price": null,
+              "current_projected_edge": -1.04,
+              "current_pinnacle_projected_edge": null,
+              "action": "PASS",
+              "action_reason": "PASS. KC -10.5 at both books versus KC by 11.5 on the December 21 card. No spread change or key number crossed. Monday tracking side NE +10.5.",
+              "expected_market_movement": null,
+              "key_number_impact": "Unchanged at +10.5",
+              "market_status": "December 21 BetSharp snapshot. Direct book timestamp unavailable.",
+              "pinnacle_verification": "NOT_FOUND",
+              "market_review_note": "PASS. KC -10.5 at both books versus KC by 11.5 on the December 21 card. No spread change or key number crossed. Monday tracking side NE +10.5.",
+              "current_draftkings_line": 10.5,
+              "current_draftkings_price": -109
+            }
+          ],
+          "completed_games": [
+            {
+              "game_id": "2026_15_DET_MIN",
+              "matchup": "DET @ MIN",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_CHI_BUF",
+              "matchup": "CHI @ BUF",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_BAL_PIT",
+              "matchup": "BAL @ PIT",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_DAL_LA",
+              "matchup": "DAL @ LA",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_NYJ_ARI",
+              "matchup": "NYJ @ ARI",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_ATL_WAS",
+              "matchup": "ATL @ WAS",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_CIN_CAR",
+              "matchup": "CIN @ CAR",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_CLE_NYG",
+              "matchup": "CLE @ NYG",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_IND_TEN",
+              "matchup": "IND @ TEN",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_DEN_LV",
+              "matchup": "DEN @ LV",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_MIA_GB",
+              "matchup": "MIA @ GB",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_JAX_HOU",
+              "matchup": "JAX @ HOU",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_SEA_PHI",
+              "matchup": "SEA @ PHI",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_NO_TB",
+              "matchup": "NO @ TB",
+              "status": "COMPLETED"
+            },
+            {
+              "game_id": "2026_15_SF_LAC",
+              "matchup": "SF @ LAC",
+              "status": "COMPLETED"
+            }
+          ],
+          "summary": {
+            "games": 1,
+            "bet_now": 0,
+            "wait": 0,
+            "pass": 1,
+            "completed_excluded": 15,
+            "pinnacle_reported": 0,
+            "pinnacle_independently_verified": 0
+          },
+          "early_market_notes": {
+            "monday": [
+              "DET +3.5 -110 fanduel | 5.2 pts | last reported DET +3.5 -105 | DET 27-24"
+            ],
+            "tuesday": [
+              "JAX +3.5 -112 fanduel | 6.5 pts | conflicting +3.5 and +4.5 closes | CLV pending | JAX 16-10",
+              "DET +3.5 -113 draftkings | 5.0 pts | last reported DET +3.5 -107 | DET 27-24"
+            ],
+            "unique_games": 2,
+            "unique_covers": 2
+          }
         }
       ],
       "sniper_market_notes": {
-        "date": "2026-12-18",
-        "review_time_et": null,
-        "snapshot_time_et": "16:00",
+        "date": "2026-12-21",
+        "imported_at_utc": "2026-12-21T13:01:21.845Z",
+        "snapshot_time_et": null,
         "baseline": "monday",
         "research_only": true,
-        "source": "Friday public AgentBets FanDuel and Pinnacle market snapshots (4 PM ET); Detroit Pinnacle away-side price from 5 PM ET matchup page; no direct sportsbook verification; missing side prices null.",
+        "source": "BetSharp indexed odds. Historical comparisons are research only. No official settlement or CLV changes.",
         "source_urls": {
-          "fanduel": "https://agentbets.ai/odds/fanduel/nfl",
-          "pinnacle": "https://agentbets.ai/odds/pinnacle/nfl",
-          "detroit_price": "https://agentbets.ai/odds/nfl/detroit-lions-vs-minnesota-vikings/",
-          "detroit_injury": "https://www.prideofdetroit.com/detroit-lions-news/185613/detroit-lions-minnesota-vikings-injury-designations-jahmyr-gibbs-back",
-          "detroit_tackles": "https://www.detroitlions.com/news/notebook-lions-weighing-tackle-options-ahead-of-sunday-at-minnesota-borom-hubbard-beachum",
-          "houston_qb": "https://www.jaguars.com/news/friday-news-lawrence-out-sunday",
-          "arizona_qb": "https://www.newyorkjets.com/news/jets-injury-report-week-15-vs-cardinals-friday-12-18-2026"
+          "market": "https://betsharp.com/nfl/game/2026-12-21-new-england-patriots-at-kansas-city-chiefs",
+          "det": "https://www.kingsplaybook.org/nfl/game/2556-detroit-lions-at-minnesota-vikings",
+          "jax": "https://linesmart.app/nfl/games/jacksonville-jaguars-at-houston-texans-2026-12-20/",
+          "jax_alternate": "https://picksmammoth.com/games/nfl/2026-12-20-jacksonville-jaguars-vs-houston-texans/"
         },
         "games": [
-          {
-            "game_id": "2026_15_DET_MIN",
-            "side": "DET",
-            "monday_fanduel_line": 3.5,
-            "opener_line": 1.5,
-            "market_movement": 1,
-            "prior_fanduel_line": 4.5,
-            "prior_pinnacle_line": 4.5,
-            "current_fanduel_line": 4.5,
-            "current_fanduel_price": null,
-            "current_pinnacle_line": 4.5,
-            "current_pinnacle_price": -107,
-            "current_projected_edge": 5.47,
-            "current_pinnacle_projected_edge": 5.47,
-            "action": "WAIT",
-            "action_reason": "Gibbs expected back with no injury designation; Miller, Cochran, Pacheco and Vaki out. Both starting tackles remain unavailable. Hold WAIT; no new probability calculated.",
-            "expected_market_movement": "Uncertain; monitor response to Gibbs return and depleted OL, no directional certainty.",
-            "key_number_impact": "Gibbs expected back with no injury designation; Miller, Cochran, Pacheco and Vaki out. Both starting tackles remain unavailable. Hold WAIT; no new probability calculated.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null. DET Pinnacle side price from separate 5 PM ET matchup snapshot.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Gibbs expected back with no injury designation; Miller, Cochran, Pacheco and Vaki out. Both starting tackles remain unavailable. Hold WAIT; no new probability calculated.",
-            "current_pinnacle_price_snapshot_time_et": "17:00"
-          },
-          {
-            "game_id": "2026_15_CHI_BUF",
-            "side": "BUF",
-            "monday_fanduel_line": -2.5,
-            "opener_line": -2.5,
-            "market_movement": -0.5,
-            "prior_fanduel_line": -2.5,
-            "prior_pinnacle_line": -3,
-            "current_fanduel_line": -3,
-            "current_fanduel_price": -105,
-            "current_pinnacle_line": -3,
-            "current_pinnacle_price": -109,
-            "current_projected_edge": 2.25,
-            "current_pinnacle_projected_edge": 2.25,
-            "action": "PASS",
-            "action_reason": "FanDuel reached -3 after Pinnacle was at -3 yesterday. Key number 3 crossed from -2.5; tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "FanDuel reached -3 after Pinnacle was at -3 yesterday. Key number 3 crossed from -2.5; tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "FanDuel reached -3 after Pinnacle was at -3 yesterday. Key number 3 crossed from -2.5; tracking only."
-          },
-          {
-            "game_id": "2026_15_BAL_PIT",
-            "side": "PIT",
-            "monday_fanduel_line": -3,
-            "opener_line": -2.5,
-            "market_movement": 0.5,
-            "prior_fanduel_line": -2.5,
-            "prior_pinnacle_line": -2.5,
-            "current_fanduel_line": -2.5,
-            "current_fanduel_price": -115,
-            "current_pinnacle_line": -2.5,
-            "current_pinnacle_price": -110,
-            "current_projected_edge": 3.32,
-            "current_pinnacle_projected_edge": 3.32,
-            "action": "PASS",
-            "action_reason": "Both books remain -2.5, below key number 3. Raw edge +3.32; independent evaluation pending; tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Both books remain -2.5, below key number 3. Raw edge +3.32; independent evaluation pending; tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Both books remain -2.5, below key number 3. Raw edge +3.32; independent evaluation pending; tracking only."
-          },
-          {
-            "game_id": "2026_15_DAL_LA",
-            "side": "DAL",
-            "monday_fanduel_line": 4.5,
-            "opener_line": 4.5,
-            "market_movement": -1,
-            "prior_fanduel_line": 3.5,
-            "prior_pinnacle_line": 3.5,
-            "current_fanduel_line": 3.5,
-            "current_fanduel_price": null,
-            "current_pinnacle_line": 3.5,
-            "current_pinnacle_price": null,
-            "current_projected_edge": 0.44,
-            "current_pinnacle_projected_edge": 0.44,
-            "action": "PASS",
-            "action_reason": "Both books remain +3.5, above key number 3. Limited raw point edge; tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Both books remain +3.5, above key number 3. Limited raw point edge; tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Both books remain +3.5, above key number 3. Limited raw point edge; tracking only."
-          },
-          {
-            "game_id": "2026_15_NYJ_ARI",
-            "side": "ARI",
-            "monday_fanduel_line": 3.5,
-            "opener_line": 3,
-            "market_movement": 2,
-            "prior_fanduel_line": 5.5,
-            "prior_pinnacle_line": 5,
-            "current_fanduel_line": 5.5,
-            "current_fanduel_price": -115,
-            "current_pinnacle_line": 5.5,
-            "current_pinnacle_price": -106,
-            "current_projected_edge": 4.08,
-            "current_pinnacle_projected_edge": 4.08,
-            "action": "PASS",
-            "action_reason": "Pinnacle moved from +5 to +5.5, matching FanDuel. Raw edge +4.08; Carson Beck back injury leaves baseline personnel uncertainty; tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Pinnacle moved from +5 to +5.5, matching FanDuel. Raw edge +4.08; Carson Beck back injury leaves baseline personnel uncertainty; tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Pinnacle moved from +5 to +5.5, matching FanDuel. Raw edge +4.08; Carson Beck back injury leaves baseline personnel uncertainty; tracking only."
-          },
-          {
-            "game_id": "2026_15_ATL_WAS",
-            "side": "WAS",
-            "monday_fanduel_line": -5.5,
-            "opener_line": -5.5,
-            "market_movement": 0,
-            "prior_fanduel_line": -5.5,
-            "prior_pinnacle_line": -6,
-            "current_fanduel_line": -5.5,
-            "current_fanduel_price": -110,
-            "current_pinnacle_line": -5.5,
-            "current_pinnacle_price": -106,
-            "current_projected_edge": 2.41,
-            "current_pinnacle_projected_edge": 2.41,
-            "action": "PASS",
-            "action_reason": "Pinnacle eased from -6 to -5.5, matching FanDuel. Tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Pinnacle eased from -6 to -5.5, matching FanDuel. Tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Pinnacle eased from -6 to -5.5, matching FanDuel. Tracking only."
-          },
-          {
-            "game_id": "2026_15_CIN_CAR",
-            "side": "CAR",
-            "monday_fanduel_line": 3.5,
-            "opener_line": 3.5,
-            "market_movement": 0,
-            "prior_fanduel_line": 3.5,
-            "prior_pinnacle_line": 3.5,
-            "current_fanduel_line": 3.5,
-            "current_fanduel_price": -120,
-            "current_pinnacle_line": 3.5,
-            "current_pinnacle_price": -110,
-            "current_projected_edge": 0.65,
-            "current_pinnacle_projected_edge": 0.65,
-            "action": "PASS",
-            "action_reason": "Both books unchanged at +3.5. Tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Both books unchanged at +3.5. Tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Both books unchanged at +3.5. Tracking only."
-          },
-          {
-            "game_id": "2026_15_CLE_NYG",
-            "side": "CLE",
-            "monday_fanduel_line": 2.5,
-            "opener_line": 3,
-            "market_movement": 0.5,
-            "prior_fanduel_line": 3,
-            "prior_pinnacle_line": 3,
-            "current_fanduel_line": 3,
-            "current_fanduel_price": null,
-            "current_pinnacle_line": 3,
-            "current_pinnacle_price": null,
-            "current_projected_edge": 2.34,
-            "current_pinnacle_projected_edge": 2.34,
-            "action": "PASS",
-            "action_reason": "Both books remain +3. Tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Both books remain +3. Tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Both books remain +3. Tracking only."
-          },
-          {
-            "game_id": "2026_15_IND_TEN",
-            "side": "IND",
-            "monday_fanduel_line": 1.5,
-            "opener_line": 1.5,
-            "market_movement": -3,
-            "prior_fanduel_line": -1.5,
-            "prior_pinnacle_line": -1,
-            "current_fanduel_line": -1.5,
-            "current_fanduel_price": null,
-            "current_pinnacle_line": -1,
-            "current_pinnacle_price": null,
-            "current_projected_edge": -0.57,
-            "current_pinnacle_projected_edge": -0.07,
-            "action": "PASS",
-            "action_reason": "Both books unchanged from Thursday; favorite reversal from Monday persists. Tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Both books unchanged from Thursday; favorite reversal from Monday persists. Tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Both books unchanged from Thursday; favorite reversal from Monday persists. Tracking only."
-          },
-          {
-            "game_id": "2026_15_DEN_LV",
-            "side": "DEN",
-            "monday_fanduel_line": -5.5,
-            "opener_line": -5.5,
-            "market_movement": -1,
-            "prior_fanduel_line": -6.5,
-            "prior_pinnacle_line": -7,
-            "current_fanduel_line": -6.5,
-            "current_fanduel_price": null,
-            "current_pinnacle_line": -7,
-            "current_pinnacle_price": null,
-            "current_projected_edge": 0.11,
-            "current_pinnacle_projected_edge": -0.39,
-            "action": "PASS",
-            "action_reason": "FanDuel -6.5; Pinnacle -7, a key number. Raw advantage largely gone; tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "FanDuel -6.5; Pinnacle -7, a key number. Raw advantage largely gone; tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "FanDuel -6.5; Pinnacle -7, a key number. Raw advantage largely gone; tracking only."
-          },
-          {
-            "game_id": "2026_15_MIA_GB",
-            "side": "GB",
-            "monday_fanduel_line": -13.5,
-            "opener_line": -14.5,
-            "market_movement": 0,
-            "prior_fanduel_line": -13.5,
-            "prior_pinnacle_line": -13.5,
-            "current_fanduel_line": -13.5,
-            "current_fanduel_price": -108,
-            "current_pinnacle_line": -13.5,
-            "current_pinnacle_price": -106,
-            "current_projected_edge": 0.83,
-            "current_pinnacle_projected_edge": 0.83,
-            "action": "PASS",
-            "action_reason": "Both books unchanged at -13.5. Tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Both books unchanged at -13.5. Tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Both books unchanged at -13.5. Tracking only."
-          },
-          {
-            "game_id": "2026_15_JAX_HOU",
-            "side": "HOU",
-            "monday_fanduel_line": 3,
-            "opener_line": 1.5,
-            "market_movement": -6.5,
-            "prior_fanduel_line": -2.5,
-            "prior_pinnacle_line": -3,
-            "current_fanduel_line": -3.5,
-            "current_fanduel_price": -115,
-            "current_pinnacle_line": -4,
-            "current_pinnacle_price": -101,
-            "current_projected_edge": -5.62,
-            "current_pinnacle_projected_edge": -6.12,
-            "action": "PASS",
-            "action_reason": "Trevor Lawrence officially ruled out; Quinn Ewers starts. FanDuel moved from -2.5 to -3.5, Pinnacle from -3 to -4; stale Monday QB baseline, no new engine forecast. Tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Trevor Lawrence officially ruled out; Quinn Ewers starts. FanDuel moved from -2.5 to -3.5, Pinnacle from -3 to -4; stale Monday QB baseline, no new engine forecast. Tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Trevor Lawrence officially ruled out; Quinn Ewers starts. FanDuel moved from -2.5 to -3.5, Pinnacle from -3 to -4; stale Monday QB baseline, no new engine forecast. Tracking only."
-          },
-          {
-            "game_id": "2026_15_SEA_PHI",
-            "side": "SEA",
-            "monday_fanduel_line": -9.5,
-            "opener_line": -7.5,
-            "market_movement": -2,
-            "prior_fanduel_line": -11.5,
-            "prior_pinnacle_line": -11.5,
-            "current_fanduel_line": -11.5,
-            "current_fanduel_price": null,
-            "current_pinnacle_line": -11.5,
-            "current_pinnacle_price": null,
-            "current_projected_edge": -0.61,
-            "current_pinnacle_projected_edge": -0.61,
-            "action": "PASS",
-            "action_reason": "Both books remain -11.5, beyond Monday -9.5; negative raw edge. Tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Both books remain -11.5, beyond Monday -9.5; negative raw edge. Tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Both books remain -11.5, beyond Monday -9.5; negative raw edge. Tracking only."
-          },
-          {
-            "game_id": "2026_15_NO_TB",
-            "side": "TB",
-            "monday_fanduel_line": -6.5,
-            "opener_line": -4.5,
-            "market_movement": 0,
-            "prior_fanduel_line": -6.5,
-            "prior_pinnacle_line": -6.5,
-            "current_fanduel_line": -6.5,
-            "current_fanduel_price": -110,
-            "current_pinnacle_line": -6.5,
-            "current_pinnacle_price": -110,
-            "current_projected_edge": 1.08,
-            "current_pinnacle_projected_edge": 1.08,
-            "action": "PASS",
-            "action_reason": "Both books unchanged at -6.5, below 7. Tracking only.",
-            "expected_market_movement": null,
-            "key_number_impact": "Both books unchanged at -6.5, below 7. Tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Both books unchanged at -6.5, below 7. Tracking only."
-          },
           {
             "game_id": "2026_15_NE_KC",
             "side": "NE",
@@ -7701,38 +7528,138 @@
             "prior_fanduel_line": 10.5,
             "prior_pinnacle_line": 10.5,
             "current_fanduel_line": 10.5,
-            "current_fanduel_price": null,
-            "current_pinnacle_line": 10.5,
+            "current_fanduel_price": -110,
+            "current_pinnacle_line": null,
             "current_pinnacle_price": null,
             "current_projected_edge": -1.04,
-            "current_pinnacle_projected_edge": -1.04,
+            "current_pinnacle_projected_edge": null,
             "action": "PASS",
-            "action_reason": "Both books unchanged at +10.5; negative raw edge. Tracking only.",
+            "action_reason": "PASS. KC -10.5 at both books versus KC by 11.5 on the December 21 card. No spread change or key number crossed. Monday tracking side NE +10.5.",
             "expected_market_movement": null,
-            "key_number_impact": "Both books unchanged at +10.5; negative raw edge. Tracking only.",
-            "market_status": "December 18, 4 PM ET public AgentBets aggregator snapshot; not directly verified at sportsbook; absent side prices null.",
-            "pinnacle_verification": "PUBLIC_AGGREGATOR_NOT_DIRECT_BOOK",
-            "market_review_note": "Both books unchanged at +10.5; negative raw edge. Tracking only."
+            "key_number_impact": "Unchanged at +10.5",
+            "market_status": "December 21 BetSharp snapshot. Direct book timestamp unavailable.",
+            "pinnacle_verification": "NOT_FOUND",
+            "market_review_note": "PASS. KC -10.5 at both books versus KC by 11.5 on the December 21 card. No spread change or key number crossed. Monday tracking side NE +10.5.",
+            "current_draftkings_line": 10.5,
+            "current_draftkings_price": -109
           }
         ],
         "completed_games": [
           {
+            "game_id": "2026_15_DET_MIN",
+            "matchup": "DET @ MIN",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_CHI_BUF",
+            "matchup": "CHI @ BUF",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_BAL_PIT",
+            "matchup": "BAL @ PIT",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_DAL_LA",
+            "matchup": "DAL @ LA",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_NYJ_ARI",
+            "matchup": "NYJ @ ARI",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_ATL_WAS",
+            "matchup": "ATL @ WAS",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_CIN_CAR",
+            "matchup": "CIN @ CAR",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_CLE_NYG",
+            "matchup": "CLE @ NYG",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_IND_TEN",
+            "matchup": "IND @ TEN",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_DEN_LV",
+            "matchup": "DEN @ LV",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_MIA_GB",
+            "matchup": "MIA @ GB",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_JAX_HOU",
+            "matchup": "JAX @ HOU",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_SEA_PHI",
+            "matchup": "SEA @ PHI",
+            "status": "COMPLETED"
+          },
+          {
+            "game_id": "2026_15_NO_TB",
+            "matchup": "NO @ TB",
+            "status": "COMPLETED"
+          },
+          {
             "game_id": "2026_15_SF_LAC",
             "matchup": "SF @ LAC",
-            "status": "COMPLETED",
-            "note": "Thursday historical pregame quotes preserved; no verified closing quote captured."
+            "status": "COMPLETED"
           }
         ],
         "summary": {
-          "games": 15,
+          "games": 1,
           "bet_now": 0,
-          "wait": 1,
-          "pass": 14,
-          "completed_excluded": 1,
-          "pinnacle_reported": 15,
+          "wait": 0,
+          "pass": 1,
+          "completed_excluded": 15,
+          "pinnacle_reported": 0,
           "pinnacle_independently_verified": 0
+        },
+        "early_market_notes": {
+          "monday": [
+            "DET +3.5 -110 fanduel | 5.2 pts | last reported DET +3.5 -105 | DET 27-24"
+          ],
+          "tuesday": [
+            "JAX +3.5 -112 fanduel | 6.5 pts | conflicting +3.5 and +4.5 closes | CLV pending | JAX 16-10",
+            "DET +3.5 -113 draftkings | 5.0 pts | last reported DET +3.5 -107 | DET 27-24"
+          ],
+          "unique_games": 2,
+          "unique_covers": 2
         }
-      }
+      },
+      "sniper_reviews": [
+        {
+          "game_id": "2026_15_NE_KC",
+          "team": "NE",
+          "book": "FanDuel",
+          "line": 10.5,
+          "price": -110,
+          "action": "PASS",
+          "action_reason": "PASS. KC -10.5 at both books versus KC by 11.5 on the December 21 card. No spread change or key number crossed. Monday tracking side NE +10.5.",
+          "key_number_impact": "Unchanged at +10.5",
+          "observed_at": "2026-12-21T13:01:21.845Z",
+          "evidence_ref": "https://betsharp.com/nfl/game/2026-12-21-new-england-patriots-at-kansas-city-chiefs",
+          "context": [
+            "Indexed snapshot reviewed at import. Sportsbook timestamp unavailable.",
+            "DraftKings NE +10.5 -109. KC -10.5 -110 at both books."
+          ]
+        }
+      ]
     }
   ]
 }
