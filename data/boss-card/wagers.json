@@ -1,7 +1,180 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-21T14:59:54+00:00",
+  "updated_utc": "2026-12-21T23:21:34+00:00",
   "wagers": [
+    {
+      "id": "2026-12-21-lin-185",
+      "date": "2026-12-21",
+      "sport": "ncaab",
+      "pick": "Lindenwood +18.5",
+      "odds": -117,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "Lindenwood @ Kansas State",
+      "actual": "",
+      "bet_type": "game",
+      "notes": "",
+      "risk_units": null,
+      "teams": [
+        {
+          "code": "LIN",
+          "sport": "ncaab",
+          "id": "2815"
+        },
+        {
+          "code": "KSU",
+          "sport": "ncaab",
+          "id": "2306"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T23:21:34+00:00",
+      "updated_utc": "2026-12-21T23:21:34+00:00"
+    },
+    {
+      "id": "2026-12-21-ohgren-u25-sog",
+      "date": "2026-12-21",
+      "sport": "nhl",
+      "pick": "Liam Ohgren under 2.5 shots on goal",
+      "odds": -185,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "UTA @ VAN",
+      "actual": "",
+      "bet_type": "prop",
+      "notes": "",
+      "risk_units": null,
+      "teams": [
+        {
+          "code": "UTA",
+          "sport": "nhl"
+        },
+        {
+          "code": "VAN",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Liam Ohgren",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T23:21:34+00:00",
+      "updated_utc": "2026-12-21T23:21:34+00:00"
+    },
+    {
+      "id": "2026-12-21-eichel-u15-pts",
+      "date": "2026-12-21",
+      "sport": "nhl",
+      "pick": "Jack Eichel under 1.5 points",
+      "odds": -215,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "CAR @ VGK",
+      "actual": "",
+      "bet_type": "prop",
+      "notes": "",
+      "risk_units": null,
+      "teams": [
+        {
+          "code": "CAR",
+          "sport": "nhl"
+        },
+        {
+          "code": "VGK",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Jack Eichel",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T23:21:34+00:00",
+      "updated_utc": "2026-12-21T23:21:34+00:00"
+    },
+    {
+      "id": "2026-12-21-konecny-u05-ast",
+      "date": "2026-12-21",
+      "sport": "nhl",
+      "pick": "Travis Konecny under 0.5 assists",
+      "odds": -215,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "CBJ @ PHI",
+      "actual": "",
+      "bet_type": "prop",
+      "notes": "",
+      "risk_units": null,
+      "teams": [
+        {
+          "code": "CBJ",
+          "sport": "nhl"
+        },
+        {
+          "code": "PHI",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Travis Konecny",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T23:21:34+00:00",
+      "updated_utc": "2026-12-21T23:21:34+00:00"
+    },
+    {
+      "id": "2026-12-21-barkov-uta-bonus",
+      "date": "2026-12-21",
+      "sport": "nhl",
+      "pick": "Barkov over 0.5 points + Utah ML",
+      "odds": 100,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "",
+      "actual": "",
+      "bet_type": "parlay",
+      "notes": "$25.00 BONUS BET. To win $25.02 cash. Displayed odds +100.",
+      "risk_units": null,
+      "teams": [],
+      "player": "",
+      "player_image": "",
+      "legs": [
+        {
+          "pick": "Aleksander Barkov over 0.5 points",
+          "sport": "nhl",
+          "odds": null,
+          "teams": [
+            {
+              "code": "STL",
+              "sport": "nhl"
+            },
+            {
+              "code": "FLA",
+              "sport": "nhl"
+            }
+          ],
+          "result": "OPEN",
+          "matchup": "STL @ FLA"
+        },
+        {
+          "pick": "Utah Mammoth moneyline",
+          "sport": "nhl",
+          "odds": -290,
+          "teams": [
+            {
+              "code": "UTA",
+              "sport": "nhl"
+            },
+            {
+              "code": "VAN",
+              "sport": "nhl"
+            }
+          ],
+          "result": "OPEN",
+          "matchup": "UTA @ VAN"
+        }
+      ],
+      "recorded_utc": "2026-12-21T23:21:34+00:00",
+      "updated_utc": "2026-12-21T23:21:34+00:00"
+    },
     {
       "id": "2026-12-20-mccann-u05-ast-bonus",
       "date": "2026-12-20",
@@ -105,7 +278,7 @@
       "actual": "Longwood 90-68",
       "bet_type": "game",
       "notes": "$2.00 stake, paid $3.85. Bet ID DK639332966360974118.",
-      "risk_units": 1.0,
+      "risk_units": 1,
       "teams": [
         {
           "code": "MORG",
@@ -136,7 +309,7 @@
       "actual": "Final: CGY 1, FLA 4",
       "bet_type": "prop",
       "notes": "$2.00 stake, paid $2.78. Bet ID DK639332960370669354.",
-      "risk_units": 1.0,
+      "risk_units": 1,
       "player": "Morgan Frost",
       "teams": [
         {
@@ -223,7 +396,7 @@
       "actual": "Final: LAK 5, CBJ 6 (OT)",
       "bet_type": "prop",
       "notes": "$2.00 stake, paid $2.74. Bet ID DK639332959868171766.",
-      "risk_units": 1.0,
+      "risk_units": 1,
       "player": "Quinton Byfield",
       "teams": [
         {
@@ -310,7 +483,7 @@
       "actual": "Final: DET 2, PHI 5",
       "bet_type": "prop",
       "notes": "$2.00 stake, paid $2.83. Bet ID DK639332264569740714.",
-      "risk_units": 1.0,
+      "risk_units": 1,
       "player": "Emmitt Finnie",
       "teams": [
         {
@@ -339,7 +512,7 @@
       "actual": "FDU 68-60",
       "bet_type": "game",
       "notes": "$2.00 stake, paid $3.98. Bet ID DK639332260241608810.",
-      "risk_units": 1.0,
+      "risk_units": 1,
       "teams": [
         {
           "code": "FDU",
@@ -370,7 +543,7 @@
       "actual": "Final: SEA 4, PIT 5 (OT)",
       "bet_type": "prop",
       "notes": "$2.00 stake, lost. Bet ID DK639332266078534301.",
-      "risk_units": 1.0,
+      "risk_units": 1,
       "player": "Vince Dunn",
       "teams": [
         {
@@ -566,7 +739,7 @@
       "sport": "nhl",
       "pick": "Jackson Blake over 0.5 points",
       "odds": -180,
-      "risk_units": 1.0,
+      "risk_units": 1,
       "result": "LOSS",
       "book": "DraftKings",
       "matchup": "CAR @ UTA",
@@ -716,7 +889,7 @@
       "sport": "nhl",
       "pick": "Parlay 3 Leg",
       "odds": 154,
-      "risk_units": 1.0,
+      "risk_units": 1,
       "result": "WIN",
       "book": "Draftkings",
       "matchup": "",
@@ -792,7 +965,7 @@
       "sport": "nhl",
       "pick": "Ovechkin under 1.5 Shots on Goal",
       "odds": -130,
-      "risk_units": 1.0,
+      "risk_units": 1,
       "result": "LOSS",
       "book": "DraftKings",
       "matchup": "WSH @ DAL",
@@ -822,7 +995,7 @@
       "sport": "nhl",
       "pick": "Benson over .5 points",
       "odds": -165,
-      "risk_units": 1.0,
+      "risk_units": 1,
       "result": "LOSS",
       "book": "Draft Kings",
       "matchup": "CGY @ BUF",
@@ -942,7 +1115,7 @@
       "sport": "nhl",
       "pick": "San Jose Sharks ML",
       "odds": -218,
-      "risk_units": 1.0,
+      "risk_units": 1,
       "result": "WIN",
       "book": "DRAFTKINGS",
       "matchup": "VAN @ SJ",
@@ -977,7 +1150,7 @@
       "actual": "",
       "bet_type": "game",
       "notes": "$2.00 stake, CASHED OUT for $2.00 (no win or loss, so recorded as VOID). Bet ID us-ny:01m9twy47dfcyvfj5nv973h7j4.",
-      "risk_units": 1.0,
+      "risk_units": 1,
       "teams": [
         {
           "code": "VAN",
@@ -1142,7 +1315,7 @@
       "sport": "nfl",
       "pick": "Braelon Allen over 42.5 rushing yards",
       "odds": 174,
-      "risk_units": 1.0,
+      "risk_units": 1,
       "result": "WIN",
       "book": "DraftKings",
       "matchup": "DEN @ NYJ",
@@ -1290,7 +1463,7 @@
       "sport": "nhl",
       "pick": "Artturi Lehkonen 2+ shots",
       "odds": -215,
-      "risk_units": 1.0,
+      "risk_units": 1,
       "result": "WIN",
       "book": "Draft Kings",
       "matchup": "WSH @ COL",
@@ -1320,7 +1493,7 @@
       "sport": "nhl",
       "pick": "Frank Nazar under .5 assists",
       "odds": -175,
-      "risk_units": 1.0,
+      "risk_units": 1,
       "result": "WIN",
       "book": "Draftkings",
       "matchup": "Utah vs Chicago",
@@ -1505,7 +1678,7 @@
       "sport": "nhl",
       "pick": "LA Kings First Period Tie No Bet",
       "odds": -125,
-      "risk_units": 1.0,
+      "risk_units": 1,
       "result": "PUSH",
       "book": "DraftKIngs",
       "matchup": "LA @ SJ",
@@ -1565,7 +1738,7 @@
       "sport": "nhl",
       "pick": "Washington Capitals ML",
       "odds": -192,
-      "risk_units": 1.0,
+      "risk_units": 1,
       "result": "WIN",
       "book": "Draft Kings",
       "matchup": "WAS @ SEA",
@@ -1659,7 +1832,7 @@
       "actual": "",
       "bet_type": "prop",
       "notes": "$2.00 stake, paid $3.80. Bet ID us-ny:01m9eghvz8ep4vfw7hn6jbtjyz.",
-      "risk_units": 1.0,
+      "risk_units": 1,
       "player": "Arseny Gritsyuk",
       "teams": [
         {
@@ -1984,7 +2157,7 @@
       "actual": "",
       "bet_type": "game",
       "notes": "$4.00 stake, lost. Bet ID us-ny:01m96n6rftec3b6pqcxrgx3395.",
-      "risk_units": 2.0,
+      "risk_units": 2,
       "teams": [
         {
           "code": "HOU",
