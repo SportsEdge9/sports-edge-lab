@@ -55291,13 +55291,23 @@
      "pl": "PHI +1.5",
      "bestEdge": "No priced edge · engine pick PHI",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261220))"
+    },
+    "bowman": {
+     "fiveOnFive": "Philadelphia projects T. Konecny alongside T. Zegras and C. Dvorak. That top-line assignment increases the risk to his assist under. Columbus expects A. Fantilli and S. Monahan to play after missing practice.",
+     "goaltendingAnalysis": "C. Talbot CONFIRMED replaces J. Greaves. J. Woll CONFIRMED. The Columbus input is stale.",
+     "recommendation": "CAUTION - Philadelphia has won five straight, but the final win percentages favor Columbus while S1-R picks Philadelphia. The goalie change adds uncertainty to an already close matchup.",
+     "gameWithinGame": {
+      "advantage": "Sources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
+     },
+     "verdict": "CAUTION",
+     "matchup": "Sources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
     }
    },
-   "report": "CBJ at PHI — S1-R pick PHI · Slight Edge  · win CBJ 51.8% / PHI 48.2% · projected total 6.36."
+   "report": "CBJ at PHI — S1-R pick PHI · Slight Edge  · win CBJ 51.8% / PHI 48.2% · projected total 6.36.\n\nResearch (CAUTION):\nENGINE: S1-R: Slight Edge | pick PHI | total 6.36 | final win %: CBJ 52% / PHI 48% | S1-R's own: CBJ 46% / PHI 54% | No official game selection.\nFIVE-ON-FIVE: Philadelphia projects T. Konecny alongside T. Zegras and C. Dvorak. That top-line assignment increases the risk to his assist under. Columbus expects A. Fantilli and S. Monahan to play after missing practice.\nGOALTENDING: C. Talbot CONFIRMED replaces J. Greaves. J. Woll CONFIRMED. The Columbus input is stale.\nVERDICT: CAUTION - Philadelphia has won five straight, but the final win percentages favor Columbus while S1-R picks Philadelphia. The goalie change adds uncertainty to an already close matchup.\nSources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
   },
   {
    "sport": "NHL",
@@ -55410,10 +55420,20 @@
      "pl": "VGK +1.5",
      "bestEdge": "No priced edge · engine pick CAR",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261220))"
+    },
+    "bowman": {
+     "fiveOnFive": "Carolina projects S. Jarvis with N. Ehlers and J. Staal on the third line and lists Jarvis on PP2. His assist over depends heavily on even-strength finishing. Vegas can give J. Eichel extra touches on the projected first power play.",
+     "goaltendingAnalysis": "B. Bussi LIKELY replaces P. Kochetkov. A. Hill CONFIRMED replaces C. Hart. Treat both goalie inputs as stale.",
+     "recommendation": "CAUTION - Bussi held opponents to two goals or fewer in six of his past seven appearances. Hill allowed three on 18 shots last time out. That supports the Carolina direction, but both expected starters differ from the card.",
+     "gameWithinGame": {
+      "advantage": "Sources include Carolina Hurricanes projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
+     },
+     "verdict": "CAUTION",
+     "matchup": "Sources include Carolina Hurricanes projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
     },
     "ice": {
      "topProps": [
@@ -55436,7 +55456,7 @@
        "ev": "+3.5%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "J. Eichel (VGK) Points UNDER 1.5 -245 draftkings: CAUTION. The points model AGREES at 70% and Bussi has been difficult to beat. The likely Carolina starter differs from the packet, so the projection needs a fresh goalie input. Official #3. LEAN. proj 0.79 | engine 74% / mkt 68% | EV +3.5%"
       },
       {
        "playerName": "S. Jarvis",
@@ -55451,12 +55471,12 @@
        "ev": "+2.9%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "S. Jarvis (CAR) Assists OVER 0.5 +195 draftkings: CAUTION. The assists model AGREES at 35%. The Hurricanes list Jarvis on PP2 and Hill replaces Hart in the Vegas net. Official #7. LEAN. proj 0.53 | engine 35% / mkt 30% | EV +2.9%"
       }
      ]
     }
    },
-   "report": "CAR at VGK — S1-R pick CAR · Mismatch ★★★ · win CAR 59.6% / VGK 40.5% · projected total 6.45."
+   "report": "CAR at VGK — S1-R pick CAR · Mismatch ★★★ · win CAR 59.6% / VGK 40.5% · projected total 6.45.\n\nResearch (CAUTION):\nENGINE: S1-R: Mismatch *** | pick CAR | total 6.45 | final win %: CAR 60% / VGK 40% | S1-R's own: CAR 63% / VGK 37% | No official game selection.\nFIVE-ON-FIVE: Carolina projects S. Jarvis with N. Ehlers and J. Staal on the third line and lists Jarvis on PP2. His assist over depends heavily on even-strength finishing. Vegas can give J. Eichel extra touches on the projected first power play.\nGOALTENDING: B. Bussi LIKELY replaces P. Kochetkov. A. Hill CONFIRMED replaces C. Hart. Treat both goalie inputs as stale.\nVERDICT: CAUTION - Bussi held opponents to two goals or fewer in six of his past seven appearances. Hill allowed three on 18 shots last time out. That supports the Carolina direction, but both expected starters differ from the card.\nSources include Carolina Hurricanes projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
   },
   {
    "sport": "NHL",
@@ -55569,10 +55589,20 @@
      "pl": "VAN +1.5",
      "bestEdge": "No priced edge · engine pick UTA",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "SUPPORT"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261220))"
+    },
+    "bowman": {
+     "fiveOnFive": "Utah expects L. Cooley back between A. Lee and D. Guenther. That gives Lee a stronger scoring opportunity while J. McBain projects on the third line. Vancouver projects L. Ohgren with M. Rossi and B. Boeser. The first-line role is the main risk to the shots under.",
+     "goaltendingAnalysis": "K. Vejmelka UNCONFIRMED. L. Meriläinen CONFIRMED. Both names match the packet.",
+     "recommendation": "SUPPORT - Utah enters 20-13-5 against a 7-29-2 Vancouver team missing several forwards. The matchup favors Utah. Vancouver needs extended possession from its top line to limit the workload on Meriläinen. Utah can win without generating enough attempts for the saves over.",
+     "gameWithinGame": {
+      "advantage": "Sources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
+     },
+     "verdict": "SUPPORT",
+     "matchup": "Sources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
     },
     "ice": {
      "topProps": [
@@ -55596,7 +55626,7 @@
        "ev": "+18.4%",
        "tier": "WAGER",
        "cautions": "engine 39% vs market 17%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "research": "J. McBain (UTA) Assists OVER 0.5 +380 draftkings: CAUTION. Third-line deployment limits his passing opportunities. The second model AGREES at 19%, below break-even at +380. Official #1. WAGER. proj 0.45 | engine 25% / mkt 17% | EV +18.4%"
       },
       {
        "playerName": "J. McBain",
@@ -55611,7 +55641,7 @@
        "ev": "+12.3%",
        "tier": "WAGER",
        "cautions": "engine 51% vs market 28%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "research": "J. McBain (UTA) Assists OVER 0.5 +380 draftkings: CAUTION. Third-line deployment limits his passing opportunities. The second model AGREES at 19%, below break-even at +380. Official #1. WAGER. proj 0.45 | engine 25% / mkt 17% | EV +18.4%"
       },
       {
        "playerName": "L. Meriläinen",
@@ -55626,7 +55656,7 @@
        "ev": "+3.3%",
        "tier": "LEAN",
        "cautions": "goalie not confirmed",
-       "research": null
+       "research": "L. Meriläinen (VAN) Saves OVER 25.5 -102 fanduel: CAUTION. The start is confirmed. He needs 26 stops after facing only 21 shots in his last outing. Early Utah goals could reduce late shot volume. Official #4. LEAN. proj 27.3 | engine 52% / mkt 48% | EV +3.3%"
       },
       {
        "playerName": "L. Ohgren",
@@ -55641,7 +55671,7 @@
        "ev": "+3.0%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "L. Ohgren (VAN) Shots on Goal UNDER 2.5 -190 draftkings: SUPPORT. The New Shots Engine AGREES at 72% and projects 1.8 shots. A top-line assignment and projected PP1 exposure keep this from being a low-risk under. Official #5. LEAN. proj 1 | engine 68% / mkt 62% | EV +3.0%"
       },
       {
        "playerName": "A. Lee",
@@ -55656,7 +55686,7 @@
        "ev": "+2.9%",
        "tier": "LEAN",
        "cautions": "engine 58% vs market 43%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "research": "A. Lee (UTA) Points OVER 0.5 +115 draftkings: CAUTION. Cooley’s expected return improves the second line. The points model AGREES at 45%, below the break-even rate at +115. Official #6. LEAN. proj 0.73 | engine 48% / mkt 43% | EV +2.9%"
       },
       {
        "playerName": "A. Lee",
@@ -55671,7 +55701,7 @@
        "ev": "+2.9%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "A. Lee (UTA) Points OVER 0.5 +115 draftkings: CAUTION. Cooley’s expected return improves the second line. The points model AGREES at 45%, below the break-even rate at +115. Official #6. LEAN. proj 0.73 | engine 48% / mkt 43% | EV +2.9%"
       },
       {
        "playerName": "N. Schmaltz",
@@ -55686,7 +55716,7 @@
        "ev": "+2.8%",
        "tier": "LEAN",
        "cautions": "votes split 2/3; opposing goalie not confirmed",
-       "research": null
+       "research": "N. Schmaltz (UTA) Shots on Goal OVER 2.5 +128 fanduel: AGAINST. The New Shots Engine DISAGREES at 33% and projects 2.0 shots. Even with first-line and projected PP1 minutes, he needs three shots to clear. Official #9. LEAN. proj 2 | engine 45% / mkt 44% | EV +2.8%"
       },
       {
        "playerName": "F. Hronek",
@@ -55701,7 +55731,7 @@
        "ev": "+2.8%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "F. Hronek (VAN) Assists UNDER 0.5 -125 draftkings: CAUTION. The assists model AGREES at 57%, but Hronek projects on the first pair and first power play. Utah’s starter remains unconfirmed. Official #10. LEAN. proj 0.37 | engine 57% / mkt 52% | EV +2.8%"
       },
       {
        "playerName": "M. Sergachev",
@@ -55716,12 +55746,12 @@
        "ev": "+2.2%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "M. Sergachev (UTA) Shots on Goal OVER 1.5 -150 draftkings: CAUTION. The New Shots Engine is NEUTRAL at 55% with 1.9 expected shots. The projected PP1 role helps, but 55% falls below break-even at -150. Official #11. LEAN. proj 2 | engine 61% / mkt 56% | EV +2.2%"
       }
      ]
     }
    },
-   "report": "UTA at VAN — S1-R pick UTA · Mismatch ★★★ · win UTA 71.4% / VAN 28.6% · projected total 6.63."
+   "report": "UTA at VAN — S1-R pick UTA · Mismatch ★★★ · win UTA 71.4% / VAN 28.6% · projected total 6.63.\n\nResearch (SUPPORT):\nENGINE: S1-R: Mismatch *** | pick UTA | total 6.63 | final win %: UTA 71% / VAN 29% | S1-R's own: UTA 64% / VAN 36% | No official game selection.\nFIVE-ON-FIVE: Utah expects L. Cooley back between A. Lee and D. Guenther. That gives Lee a stronger scoring opportunity while J. McBain projects on the third line. Vancouver projects L. Ohgren with M. Rossi and B. Boeser. The first-line role is the main risk to the shots under.\nGOALTENDING: K. Vejmelka UNCONFIRMED. L. Meriläinen CONFIRMED. Both names match the packet.\nVERDICT: SUPPORT - Utah enters 20-13-5 against a 7-29-2 Vancouver team missing several forwards. The matchup favors Utah. Vancouver needs extended possession from its top line to limit the workload on Meriläinen. Utah can win without generating enough attempts for the saves over.\nSources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
   },
   {
    "sport": "NHL",
@@ -55834,13 +55864,23 @@
      "pl": "STL +1.5",
      "bestEdge": "No priced edge · engine pick FLA",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261220))"
+    },
+    "bowman": {
+     "fiveOnFive": "P. Buchnevich returns as St. Louis opens a back-to-back. Florida projects A. Barkov on PP1. His opportunities with the man advantage matter if the Blues keep the middle closed at even strength.",
+     "goaltendingAnalysis": "J. Binnington CONFIRMED replaces J. Hofer. J. Markstrom CONFIRMED. The St. Louis input is stale.",
+     "recommendation": "CAUTION - Binnington allowed seven goals on 31 shots in his last appearance. Markstrom stopped 30 of 31. Florida has the stronger recent goalie performance, but the final 67% is materially above the 55% standalone projection.",
+     "gameWithinGame": {
+      "advantage": "Sources include St. Louis Blues projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
+     },
+     "verdict": "CAUTION",
+     "matchup": "Sources include St. Louis Blues projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
     }
    },
-   "report": "STL at FLA — S1-R pick FLA · Clear Favourite ★ · win STL 33.4% / FLA 66.6% · projected total 6.65."
+   "report": "STL at FLA — S1-R pick FLA · Clear Favourite ★ · win STL 33.4% / FLA 66.6% · projected total 6.65.\n\nResearch (CAUTION):\nENGINE: S1-R: Clear Favourite * | pick FLA | total 6.65 | final win %: STL 33% / FLA 67% | S1-R's own: STL 45% / FLA 55% | No official game selection.\nFIVE-ON-FIVE: P. Buchnevich returns as St. Louis opens a back-to-back. Florida projects A. Barkov on PP1. His opportunities with the man advantage matter if the Blues keep the middle closed at even strength.\nGOALTENDING: J. Binnington CONFIRMED replaces J. Hofer. J. Markstrom CONFIRMED. The St. Louis input is stale.\nVERDICT: CAUTION - Binnington allowed seven goals on 31 shots in his last appearance. Markstrom stopped 30 of 31. Florida has the stronger recent goalie performance, but the final 67% is materially above the 55% standalone projection.\nSources include St. Louis Blues projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
   }
  ]
 }
