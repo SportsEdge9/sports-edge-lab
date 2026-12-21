@@ -1,6 +1,6 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-21T14:54:29+00:00",
+  "updated_utc": "2026-12-21T14:55:08+00:00",
   "wagers": [
     {
       "id": "2026-12-20-mccann-u05-ast-bonus",
@@ -595,10 +595,10 @@
       "date": "2026-12-16",
       "sport": "nhl",
       "pick": "Travis Sanheim under 0.5 assists",
-      "odds": -240,
+      "odds": -245,
       "risk_units": 0.5,
       "result": "WIN",
-      "book": "",
+      "book": "DraftKings",
       "matchup": "NYR @ PHI",
       "actual": "",
       "notes": "",
@@ -617,7 +617,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-16T21:21:23+00:00",
-      "updated_utc": "2026-12-17T04:55:26+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-95",
@@ -685,10 +685,10 @@
       "date": "2026-12-16",
       "sport": "nhl",
       "pick": "Mikael Granlund over 0.5 points",
-      "odds": -210,
+      "odds": -230,
       "risk_units": 0.5,
       "result": "LOSS",
-      "book": "",
+      "book": "DraftKings",
       "matchup": "VAN @ ANA",
       "actual": "",
       "notes": "",
@@ -707,7 +707,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-16T21:20:17+00:00",
-      "updated_utc": "2026-12-17T04:56:07+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-101",
@@ -716,7 +716,7 @@
       "sport": "nhl",
       "pick": "Parlay 3 Leg",
       "odds": 154,
-      "risk_units": 0.5,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "Draftkings",
       "matchup": "",
@@ -732,7 +732,7 @@
           "sport": "nhl",
           "odds": null,
           "teams": [],
-          "result": "OPEN",
+          "result": "WIN",
           "matchup": ""
         },
         {
@@ -740,7 +740,7 @@
           "sport": "nhl",
           "odds": null,
           "teams": [],
-          "result": "OPEN",
+          "result": "WIN",
           "matchup": ""
         },
         {
@@ -748,12 +748,12 @@
           "sport": "nhl",
           "odds": null,
           "teams": [],
-          "result": "OPEN",
+          "result": "WIN",
           "matchup": ""
         }
       ],
       "recorded_utc": "2026-12-17T05:01:40+00:00",
-      "updated_utc": "2026-12-17T05:01:40+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-100",
@@ -764,7 +764,7 @@
       "odds": -196,
       "risk_units": 0.5,
       "result": "WIN",
-      "book": "",
+      "book": "FanDuel",
       "matchup": "NYR @ PHI",
       "actual": "",
       "notes": "Re-logged; first entered by mistake as ticket 95.",
@@ -783,7 +783,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-16T21:55:17+00:00",
-      "updated_utc": "2026-12-17T04:54:55+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-88",
@@ -791,8 +791,8 @@
       "date": "2026-12-15",
       "sport": "nhl",
       "pick": "Ovechkin under 1.5 Shots on Goal",
-      "odds": -110,
-      "risk_units": 0.5,
+      "odds": -130,
+      "risk_units": 1.0,
       "result": "LOSS",
       "book": "DraftKings",
       "matchup": "WSH @ DAL",
@@ -813,7 +813,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-15T21:47:44+00:00",
-      "updated_utc": "2026-12-16T21:56:22+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-87",
@@ -821,8 +821,8 @@
       "date": "2026-12-15",
       "sport": "nhl",
       "pick": "Benson over .5 points",
-      "odds": -145,
-      "risk_units": 0.5,
+      "odds": -165,
+      "risk_units": 1.0,
       "result": "LOSS",
       "book": "Draft Kings",
       "matchup": "CGY @ BUF",
@@ -843,7 +843,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-15T21:46:21+00:00",
-      "updated_utc": "2026-12-16T02:45:25+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-86",
@@ -854,7 +854,7 @@
       "odds": -115,
       "risk_units": 0.5,
       "result": "LOSS",
-      "book": "DraftKings",
+      "book": "FanDuel",
       "matchup": "CAR @ CBJ",
       "actual": "",
       "notes": "",
@@ -873,7 +873,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-15T21:45:03+00:00",
-      "updated_utc": "2026-12-16T02:46:51+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-80",
@@ -899,11 +899,11 @@
           "sport": "nhl"
         }
       ],
-      "player": "Cole Makar",
+      "player": "Cale Makar",
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T23:03:06+00:00",
-      "updated_utc": "2026-12-15T05:20:56+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-79",
@@ -911,10 +911,10 @@
       "date": "2026-12-14",
       "sport": "nhl",
       "pick": "Stenberg  over. 5 points",
-      "odds": -160,
+      "odds": -195,
       "risk_units": 0.5,
       "result": "WIN",
-      "book": "FANDUEL",
+      "book": "DraftKings",
       "matchup": "VAN @ SJ",
       "actual": "",
       "notes": "",
@@ -933,7 +933,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T23:00:48+00:00",
-      "updated_utc": "2026-12-15T05:21:28+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-78",
@@ -941,8 +941,8 @@
       "date": "2026-12-14",
       "sport": "nhl",
       "pick": "San Jose Sharks ML",
-      "odds": -212,
-      "risk_units": 0.5,
+      "odds": -218,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "DRAFTKINGS",
       "matchup": "VAN @ SJ",
@@ -963,7 +963,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T22:57:29+00:00",
-      "updated_utc": "2026-12-15T05:22:13+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "2026-12-14-sjs-ml-fd-cashout",
@@ -1029,7 +1029,7 @@
       "issue_number": 59,
       "date": "2026-12-13",
       "sport": "nhl",
-      "pick": "Gage Gonclaves under .5 points",
+      "pick": "Gage Goncalves under .5 points",
       "odds": -115,
       "risk_units": 0.5,
       "result": "LOSS",
@@ -1048,11 +1048,11 @@
           "sport": "nhl"
         }
       ],
-      "player": "Gage Gonclaves",
+      "player": "Gage Goncalves",
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T14:26:14+00:00",
-      "updated_utc": "2026-12-14T14:26:14+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-57",
@@ -1062,18 +1062,18 @@
       "pick": "CHIEFS -2.5",
       "odds": null,
       "risk_units": null,
-      "result": "LOSS",
+      "result": "VOID",
       "book": "",
       "matchup": "",
       "actual": "",
-      "notes": "",
+      "notes": "Duplicate of ticket 47; only one Chiefs -2.5 slip exists.",
       "bet_type": "game",
       "teams": [],
       "player": "",
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T02:13:20+00:00",
-      "updated_utc": "2026-12-14T02:13:20+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-56",
@@ -1082,11 +1082,11 @@
       "sport": "nfl",
       "pick": "Buffalo -2.5",
       "odds": -117,
-      "risk_units": 1.0,
+      "risk_units": 2.5,
       "result": "WIN",
       "book": "Draftkings",
       "matchup": "Buffalo @ Green Bay",
-      "actual": "37-34",
+      "actual": "40-37",
       "notes": "",
       "bet_type": "game",
       "teams": [
@@ -1103,7 +1103,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T02:10:54+00:00",
-      "updated_utc": "2026-12-14T14:45:14+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-52",
@@ -1111,41 +1111,59 @@
       "date": "2026-12-13",
       "sport": "nfl",
       "pick": "Irving under 3.5 receptions",
-      "odds": -128,
+      "odds": -126,
       "risk_units": 0.5,
       "result": "LOSS",
       "book": "Draftkings",
-      "matchup": "",
+      "matchup": "TB @ BAL",
       "actual": "5 receptions",
       "notes": "",
       "bet_type": "prop",
-      "teams": [],
+      "teams": [
+        {
+          "code": "TB",
+          "sport": "nfl"
+        },
+        {
+          "code": "BAL",
+          "sport": "nfl"
+        }
+      ],
       "player": "Bucky Irving",
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T01:57:39+00:00",
-      "updated_utc": "2026-12-14T01:57:39+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-50",
       "issue_number": 50,
       "date": "2026-12-13",
       "sport": "nfl",
-      "pick": "Braelon Allen",
-      "odds": 175,
-      "risk_units": 0.5,
+      "pick": "Braelon Allen over 42.5 rushing yards",
+      "odds": 174,
+      "risk_units": 1.0,
       "result": "WIN",
-      "book": "FanDuel",
-      "matchup": "Denver Broncos vs NY Jets",
+      "book": "DraftKings",
+      "matchup": "DEN @ NYJ",
       "actual": "83 yards",
       "notes": "",
       "bet_type": "prop",
-      "teams": [],
+      "teams": [
+        {
+          "code": "DEN",
+          "sport": "nfl"
+        },
+        {
+          "code": "NYJ",
+          "sport": "nfl"
+        }
+      ],
       "player": "Braelon Allen",
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T00:11:49+00:00",
-      "updated_utc": "2026-12-14T00:11:49+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-48",
@@ -1183,21 +1201,21 @@
       "date": "2026-12-13",
       "sport": "nfl",
       "pick": "KC CHIEFS -2.5",
-      "odds": null,
+      "odds": -115,
       "risk_units": 0.5,
       "result": "LOSS",
-      "book": "",
-      "matchup": "BENGALS VS Chiefs",
+      "book": "FanDuel",
+      "matchup": "KC @ CIN",
       "actual": "",
       "notes": "",
       "bet_type": "game",
       "teams": [
         {
-          "code": "CIN",
+          "code": "KC",
           "sport": "nfl"
         },
         {
-          "code": "KC",
+          "code": "CIN",
           "sport": "nfl"
         }
       ],
@@ -1205,7 +1223,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-13T21:39:44+00:00",
-      "updated_utc": "2026-12-14T14:43:55+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "2026-12-13-cle-45-cashout",
@@ -1270,12 +1288,12 @@
       "issue_number": 55,
       "date": "2026-12-12",
       "sport": "nhl",
-      "pick": "Lehkonen over 2.5 shots",
-      "odds": -225,
-      "risk_units": 0.5,
+      "pick": "Artturi Lehkonen 2+ shots",
+      "odds": -215,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "Draft Kings",
-      "matchup": "Washington vs Seattle",
+      "matchup": "WSH @ COL",
       "actual": "3",
       "notes": "",
       "bet_type": "prop",
@@ -1285,24 +1303,24 @@
           "sport": "nhl"
         },
         {
-          "code": "SEA",
+          "code": "COL",
           "sport": "nhl"
         }
       ],
-      "player": "Arturri Lehkonen",
+      "player": "Artturi Lehkonen",
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T02:07:38+00:00",
-      "updated_utc": "2026-12-14T02:07:38+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-54",
       "issue_number": 54,
       "date": "2026-12-12",
       "sport": "nhl",
-      "pick": "Frank Nazur under .5 assists",
+      "pick": "Frank Nazar under .5 assists",
       "odds": -175,
-      "risk_units": 0.5,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "Draftkings",
       "matchup": "Utah vs Chicago",
@@ -1323,37 +1341,37 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T02:04:55+00:00",
-      "updated_utc": "2026-12-14T02:04:55+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-53",
       "issue_number": 53,
       "date": "2026-12-12",
       "sport": "nhl",
-      "pick": "Artemi Panarinin",
-      "odds": -215,
+      "pick": "Artemi Panarin over 0.5 assists",
+      "odds": -140,
       "risk_units": 0.5,
       "result": "WIN",
       "book": "Draftkings",
-      "matchup": "Washington vs Colorado",
+      "matchup": "VAN @ LAK",
       "actual": "",
       "notes": "",
       "bet_type": "prop",
       "teams": [
         {
-          "code": "WSH",
+          "code": "VAN",
           "sport": "nhl"
         },
         {
-          "code": "COL",
+          "code": "LAK",
           "sport": "nhl"
         }
       ],
-      "player": "Artemi Panarinin",
+      "player": "Artemi Panarin",
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T02:01:23+00:00",
-      "updated_utc": "2026-12-14T02:01:23+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-51",
@@ -1361,7 +1379,7 @@
       "date": "2026-12-12",
       "sport": "nhl",
       "pick": "Redwings +1.5",
-      "odds": 165,
+      "odds": -162,
       "risk_units": 0.5,
       "result": "WIN",
       "book": "Draftkings",
@@ -1383,29 +1401,29 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T01:52:40+00:00",
-      "updated_utc": "2026-12-14T01:52:40+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-66",
       "issue_number": 66,
       "date": "2026-12-11",
       "sport": "nhl",
-      "pick": "CAR 1st Period Puckline .5",
+      "pick": "CAR 1st Period Puckline -.5",
       "odds": -102,
       "risk_units": 0.5,
       "result": "LOSS",
       "book": "FanDuel",
-      "matchup": "CAR @ BOS",
+      "matchup": "NYI @ CAR",
       "actual": "1-1",
       "notes": "",
       "bet_type": "game",
       "teams": [
         {
-          "code": "CAR",
+          "code": "NYI",
           "sport": "nhl"
         },
         {
-          "code": "BOS",
+          "code": "CAR",
           "sport": "nhl"
         }
       ],
@@ -1413,7 +1431,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T14:55:37+00:00",
-      "updated_utc": "2026-12-14T14:55:37+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-65",
@@ -1443,32 +1461,42 @@
       "player_image": "",
       "legs": [
         {
-          "pick": "Flyers ML -205",
+          "pick": "Philadelphia Flyers ML",
           "sport": "nhl",
-          "odds": null,
-          "teams": [],
-          "result": "OPEN",
-          "matchup": ""
+          "odds": -205,
+          "teams": [
+            {
+              "code": "CGY",
+              "sport": "nhl"
+            },
+            {
+              "code": "PHI",
+              "sport": "nhl"
+            }
+          ],
+          "result": "WIN",
+          "matchup": "CGY @ PHI"
         },
         {
-          "pick": "Hurricanes ML -420",
+          "pick": "Carolina Hurricanes ML",
           "sport": "nhl",
-          "odds": null,
-          "teams": [],
-          "result": "OPEN",
-          "matchup": ""
-        },
-        {
-          "pick": "2 Leg Parlay -119",
-          "sport": "nhl",
-          "odds": null,
-          "teams": [],
-          "result": "OPEN",
-          "matchup": ""
+          "odds": -420,
+          "teams": [
+            {
+              "code": "NYI",
+              "sport": "nhl"
+            },
+            {
+              "code": "CAR",
+              "sport": "nhl"
+            }
+          ],
+          "result": "WIN",
+          "matchup": "NYI @ CAR"
         }
       ],
       "recorded_utc": "2026-12-14T14:53:52+00:00",
-      "updated_utc": "2026-12-14T14:53:52+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-63",
@@ -1477,7 +1505,7 @@
       "sport": "nhl",
       "pick": "LA Kings First Period Tie No Bet",
       "odds": -125,
-      "risk_units": 0.5,
+      "risk_units": 1.0,
       "result": "PUSH",
       "book": "DraftKIngs",
       "matchup": "LA @ SJ",
@@ -1498,7 +1526,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T14:34:52+00:00",
-      "updated_utc": "2026-12-14T14:34:52+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-60",
@@ -1537,7 +1565,7 @@
       "sport": "nhl",
       "pick": "Washington Capitals ML",
       "odds": -192,
-      "risk_units": 0.5,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "Draft Kings",
       "matchup": "WAS @ SEA",
@@ -1558,7 +1586,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T14:33:04+00:00",
-      "updated_utc": "2026-12-14T14:33:04+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-61",
@@ -1569,7 +1597,7 @@
       "odds": -155,
       "risk_units": 0.5,
       "result": "WIN",
-      "book": "",
+      "book": "DraftKings",
       "matchup": "WAS @ SEA",
       "actual": "1 Shot",
       "notes": "",
@@ -1588,7 +1616,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T14:30:59+00:00",
-      "updated_utc": "2026-12-14T14:30:59+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "2026-12-10-samberg-1pt",
@@ -1620,66 +1648,6 @@
       "updated_utc": "2026-12-21T14:54:29+00:00"
     },
     {
-      "id": "ticket-69",
-      "issue_number": 69,
-      "date": "2026-12-09",
-      "sport": "nhl",
-      "pick": "Ryan Leonard 1+ Points",
-      "odds": -172,
-      "risk_units": 0.5,
-      "result": "WIN",
-      "book": "Fan Duel",
-      "matchup": "WAS @ VAN",
-      "actual": "2",
-      "notes": "",
-      "bet_type": "prop",
-      "teams": [
-        {
-          "code": "WAS",
-          "sport": "nhl"
-        },
-        {
-          "code": "VAN",
-          "sport": "nhl"
-        }
-      ],
-      "player": "Ryan Leonard",
-      "player_image": "",
-      "legs": [],
-      "recorded_utc": "2026-12-14T15:01:45+00:00",
-      "updated_utc": "2026-12-14T15:01:45+00:00"
-    },
-    {
-      "id": "ticket-68",
-      "issue_number": 68,
-      "date": "2026-12-09",
-      "sport": "nhl",
-      "pick": "Josh Hofer Over 26.5 Saves",
-      "odds": -120,
-      "risk_units": 0.5,
-      "result": "WIN",
-      "book": "FanDuel",
-      "matchup": "COL @ STL",
-      "actual": "32",
-      "notes": "",
-      "bet_type": "prop",
-      "teams": [
-        {
-          "code": "COL",
-          "sport": "nhl"
-        },
-        {
-          "code": "STL",
-          "sport": "nhl"
-        }
-      ],
-      "player": "Josh Hofer",
-      "player_image": "",
-      "legs": [],
-      "recorded_utc": "2026-12-14T15:00:05+00:00",
-      "updated_utc": "2026-12-14T15:00:05+00:00"
-    },
-    {
       "id": "2026-12-09-gritsyuk-1pt",
       "date": "2026-12-09",
       "sport": "nhl",
@@ -1709,6 +1677,66 @@
       "updated_utc": "2026-12-21T14:54:29+00:00"
     },
     {
+      "id": "ticket-68",
+      "issue_number": 68,
+      "date": "2026-12-08",
+      "sport": "nhl",
+      "pick": "Joel Hofer Over 26.5 Saves",
+      "odds": -120,
+      "risk_units": 1.5,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "COL @ STL",
+      "actual": "32",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "COL",
+          "sport": "nhl"
+        },
+        {
+          "code": "STL",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Joel Hofer",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T15:00:05+00:00",
+      "updated_utc": "2026-12-21T14:55:08+00:00"
+    },
+    {
+      "id": "ticket-69",
+      "issue_number": 69,
+      "date": "2026-12-07",
+      "sport": "nhl",
+      "pick": "Ryan Leonard 1+ Points",
+      "odds": -172,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "Fan Duel",
+      "matchup": "WAS @ VAN",
+      "actual": "2",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "WAS",
+          "sport": "nhl"
+        },
+        {
+          "code": "VAN",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Ryan Leonard",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T15:01:45+00:00",
+      "updated_utc": "2026-12-21T14:55:08+00:00"
+    },
+    {
       "id": "ticket-73",
       "issue_number": 73,
       "date": "2026-12-06",
@@ -1716,19 +1744,19 @@
       "pick": "Dawson Mercer 3+ SOG",
       "odds": 330,
       "risk_units": 0.5,
-      "result": "LOSS",
+      "result": "VOID",
       "book": "FanDuel",
-      "matchup": "WIN @ NJ",
+      "matchup": "WPG @ ANA",
       "actual": "",
-      "notes": "",
+      "notes": "$1.00 stake, CASHED OUT for $1.00 (no win or loss, so recorded as VOID).",
       "bet_type": "prop",
       "teams": [
         {
-          "code": "WIN",
+          "code": "WPG",
           "sport": "nhl"
         },
         {
-          "code": "NJD",
+          "code": "ANA",
           "sport": "nhl"
         }
       ],
@@ -1736,7 +1764,37 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T15:07:47+00:00",
-      "updated_utc": "2026-12-14T15:07:47+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
+    },
+    {
+      "id": "ticket-72",
+      "issue_number": 72,
+      "date": "2026-12-06",
+      "sport": "nhl",
+      "pick": "Tristan Luneau 1+ points",
+      "odds": 190,
+      "risk_units": 0.5,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "WPG @ ANA",
+      "actual": "1",
+      "notes": "",
+      "bet_type": "prop",
+      "teams": [
+        {
+          "code": "WPG",
+          "sport": "nhl"
+        },
+        {
+          "code": "ANA",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Tristan Luneau",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-14T15:06:26+00:00",
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-71",
@@ -1747,7 +1805,7 @@
       "odds": 128,
       "risk_units": 0.5,
       "result": "WIN",
-      "book": "",
+      "book": "FanDuel",
       "matchup": "BUF @ SEA",
       "actual": "1 point",
       "notes": "",
@@ -1762,29 +1820,29 @@
           "sport": "nhl"
         }
       ],
-      "player": "Brandon Mountour",
+      "player": "Brandon Montour",
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T15:04:45+00:00",
-      "updated_utc": "2026-12-14T15:04:45+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "ticket-70",
       "issue_number": 70,
       "date": "2026-12-06",
       "sport": "nhl",
-      "pick": "Gabriel Vilardi",
+      "pick": "Gabriel Vilardi 3+ shots",
       "odds": 265,
       "risk_units": 0.5,
       "result": "LOSS",
       "book": "FanDuel",
-      "matchup": "WIN @ ANA",
+      "matchup": "WPG @ ANA",
       "actual": "2",
       "notes": "",
       "bet_type": "prop",
       "teams": [
         {
-          "code": "WIN",
+          "code": "WPG",
           "sport": "nhl"
         },
         {
@@ -1796,7 +1854,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-14T15:03:19+00:00",
-      "updated_utc": "2026-12-14T15:03:19+00:00"
+      "updated_utc": "2026-12-21T14:55:08+00:00"
     },
     {
       "id": "2026-12-06-warren-u165-att",
@@ -1971,36 +2029,6 @@
       "legs": [],
       "recorded_utc": "2026-12-21T14:54:29+00:00",
       "updated_utc": "2026-12-21T14:54:29+00:00"
-    },
-    {
-      "id": "ticket-72",
-      "issue_number": 72,
-      "date": "2026-12-05",
-      "sport": "nhl",
-      "pick": "Tristan Luneau 1+ points",
-      "odds": 190,
-      "risk_units": 0.5,
-      "result": "WIN",
-      "book": "FanDuel",
-      "matchup": "WIN @ ANA",
-      "actual": "1",
-      "notes": "",
-      "bet_type": "prop",
-      "teams": [
-        {
-          "code": "WIN",
-          "sport": "nhl"
-        },
-        {
-          "code": "ANA",
-          "sport": "nhl"
-        }
-      ],
-      "player": "Tristan Luneau",
-      "player_image": "",
-      "legs": [],
-      "recorded_utc": "2026-12-14T15:06:26+00:00",
-      "updated_utc": "2026-12-14T15:06:26+00:00"
     }
   ]
 }
