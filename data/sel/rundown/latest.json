@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-21T15:43:29+00:00",
+ "generated_utc": "2026-12-21T22:19:09+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -6150,23 +6150,23 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 57,
-     "wins": 28,
-     "losses": 29,
+     "bets": 68,
+     "wins": 34,
+     "losses": 34,
      "pushes": 0,
-     "units": -8.5,
-     "roi": -0.1491,
-     "hit_rate": 0.4912
+     "units": -9.86,
+     "roi": -0.145,
+     "hit_rate": 0.5
     },
     {
      "group": "Every game - ML (engine's winner)",
-     "bets": 75,
-     "wins": 41,
-     "losses": 34,
+     "bets": 84,
+     "wins": 48,
+     "losses": 36,
      "pushes": 0,
-     "units": -9.73,
-     "roi": -0.1297,
-     "hit_rate": 0.5467
+     "units": -7.24,
+     "roi": -0.0862,
+     "hit_rate": 0.5714
     },
     {
      "group": "WAGER",
@@ -6180,13 +6180,13 @@
     },
     {
      "group": "LEAN",
-     "bets": 54,
-     "wins": 27,
-     "losses": 27,
+     "bets": 65,
+     "wins": 33,
+     "losses": 32,
      "pushes": 0,
-     "units": -8.55,
-     "roi": -0.1583,
-     "hit_rate": 0.5
+     "units": -9.91,
+     "roi": -0.1525,
+     "hit_rate": 0.5077
     },
     {
      "group": "ML plays (WAGER/LEAN)",
@@ -6210,16 +6210,332 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 44,
-     "wins": 24,
-     "losses": 20,
+     "bets": 55,
+     "wins": 30,
+     "losses": 25,
      "pushes": 0,
-     "units": -5.27,
-     "roi": -0.1198,
+     "units": -6.63,
+     "roi": -0.1205,
      "hit_rate": 0.5455
     }
    ],
    "results": [
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": "OTT @ CHI",
+     "away": "OTT",
+     "home": "CHI",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "OTT ML -290",
+     "result": "WIN",
+     "units": 0.34,
+     "kind": "game",
+     "actual": "5-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": "PHI @ BOS",
+     "away": "PHI",
+     "home": "BOS",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "PHI ML -110",
+     "result": "WIN",
+     "units": 0.91,
+     "kind": "game",
+     "actual": "4-1 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": "TBL @ DET",
+     "away": "TBL",
+     "home": "DET",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "TBL ML -112",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "1-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": "DAL @ WPG",
+     "away": "DAL",
+     "home": "WPG",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "DAL ML -120",
+     "result": "WIN",
+     "units": 0.83,
+     "kind": "game",
+     "actual": "5-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": "LAK @ BUF",
+     "away": "LAK",
+     "home": "BUF",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "BUF ML -162",
+     "result": "WIN",
+     "units": 0.62,
+     "kind": "game",
+     "actual": "2-5 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": "NSH @ NJD",
+     "away": "NSH",
+     "home": "NJD",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "NJD ML -155",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "3-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": "NYR @ NYI",
+     "away": "NYR",
+     "home": "NYI",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "NYI ML -120",
+     "result": "WIN",
+     "units": 0.83,
+     "kind": "game",
+     "actual": "3-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": "ANA @ EDM",
+     "away": "ANA",
+     "home": "EDM",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "EDM ML -142",
+     "result": "WIN",
+     "units": 0.7,
+     "kind": "game",
+     "actual": "2-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": "SEA @ COL",
+     "away": "SEA",
+     "home": "COL",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "COL ML -385",
+     "result": "WIN",
+     "units": 0.26,
+     "kind": "game",
+     "actual": "4-5 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "sog",
+     "tier": "LEAN",
+     "pick": "M. Necas sog over 2.5 -113",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 1.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "J. McCann points under 0.5 -120",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 1.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "V. Dunn points under 0.5 -150",
+     "result": "WIN",
+     "units": 0.67,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "C. Stephenson points under 0.5 -150",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 1.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "assists",
+     "tier": "LEAN",
+     "pick": "V. Dunn assists under 0.5 -220",
+     "result": "WIN",
+     "units": 0.45,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "assists",
+     "tier": "LEAN",
+     "pick": "J. McCann assists under 0.5 -235",
+     "result": "WIN",
+     "units": 0.43,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "T. Bertuzzi points under 0.5 -125",
+     "result": "WIN",
+     "units": 0.8,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "F. Nazar points under 0.5 -115",
+     "result": "WIN",
+     "units": 0.87,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "T. St\u00fctzle points under 1.5 -175",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 2.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "sog",
+     "tier": "LEAN",
+     "pick": "R. Donato sog under 1.5 -130",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 2.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-20",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "assists",
+     "tier": "LEAN",
+     "pick": "F. Nazar assists under 0.5 -240",
+     "result": "WIN",
+     "units": 0.42,
+     "kind": "prop",
+     "actual": 0.0
+    },
     {
      "sport": "nhl",
      "date": "2026-12-19",
