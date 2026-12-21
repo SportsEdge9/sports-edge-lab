@@ -1,7 +1,423 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-18T04:26:14+00:00",
+  "updated_utc": "2026-12-21T14:54:29+00:00",
   "wagers": [
+    {
+      "id": "2026-12-20-mccann-u05-ast-bonus",
+      "date": "2026-12-20",
+      "sport": "nhl",
+      "pick": "Jared McCann under 0.5 assists",
+      "odds": -235,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "SEA @ COL",
+      "actual": "Final: SEA 4, COL 5 (OT)",
+      "bet_type": "prop",
+      "notes": "$25.00 BONUS BET, paid $10.63 cash. Units left blank because no cash was risked. Bet ID DK639334077765378102.",
+      "player": "Jared McCann",
+      "risk_units": null,
+      "teams": [
+        {
+          "code": "SEA",
+          "sport": "nhl"
+        },
+        {
+          "code": "COL",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-19-texas-175",
+      "date": "2026-12-19",
+      "sport": "ncaaf",
+      "pick": "Texas -17.5",
+      "odds": -112,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "Boise State @ Texas",
+      "actual": "Texas 44-18",
+      "bet_type": "game",
+      "notes": "$1.00 stake, paid $1.89. Bet ID DK639332231769925406.",
+      "risk_units": 0.5,
+      "teams": [
+        {
+          "code": "BSU",
+          "sport": "ncaaf",
+          "id": "68"
+        },
+        {
+          "code": "TEX",
+          "sport": "ncaaf",
+          "id": "251"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-19-marquette-65",
+      "date": "2026-12-19",
+      "sport": "ncaab",
+      "pick": "Marquette -6.5",
+      "odds": -106,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "Xavier @ Marquette",
+      "actual": "Marquette 75-53",
+      "bet_type": "game",
+      "notes": "$1.00 stake, paid $1.94. Bet ID DK639333162299774404.",
+      "risk_units": 0.5,
+      "teams": [
+        {
+          "code": "XAV",
+          "sport": "ncaab",
+          "id": "2752"
+        },
+        {
+          "code": "MARQ",
+          "sport": "ncaab",
+          "id": "269"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-19-longwood-135",
+      "date": "2026-12-19",
+      "sport": "ncaab",
+      "pick": "Longwood -13.5",
+      "odds": -108,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "Morgan State @ Longwood",
+      "actual": "Longwood 90-68",
+      "bet_type": "game",
+      "notes": "$2.00 stake, paid $3.85. Bet ID DK639332966360974118.",
+      "risk_units": 1.0,
+      "teams": [
+        {
+          "code": "MORG",
+          "sport": "ncaab",
+          "id": "2415"
+        },
+        {
+          "code": "LONG",
+          "sport": "ncaab",
+          "id": "2344"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-19-frost-u05-ast",
+      "date": "2026-12-19",
+      "sport": "nhl",
+      "pick": "Morgan Frost under 0.5 assists",
+      "odds": -255,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "CGY @ FLA",
+      "actual": "Final: CGY 1, FLA 4",
+      "bet_type": "prop",
+      "notes": "$2.00 stake, paid $2.78. Bet ID DK639332960370669354.",
+      "risk_units": 1.0,
+      "player": "Morgan Frost",
+      "teams": [
+        {
+          "code": "CGY",
+          "sport": "nhl"
+        },
+        {
+          "code": "FLA",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-19-fla-ml",
+      "date": "2026-12-19",
+      "sport": "nhl",
+      "pick": "Florida Panthers ML",
+      "odds": -265,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "CGY @ FLA",
+      "actual": "FLA 4-1",
+      "bet_type": "game",
+      "notes": "$1.00 stake, paid $1.37. Bet ID DK639332964463799379.",
+      "risk_units": 0.5,
+      "teams": [
+        {
+          "code": "CGY",
+          "sport": "nhl"
+        },
+        {
+          "code": "FLA",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-19-fiala-u05-ast",
+      "date": "2026-12-19",
+      "sport": "nhl",
+      "pick": "Kevin Fiala under 0.5 assists",
+      "odds": -300,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "LAK @ CBJ",
+      "actual": "Final: LAK 5, CBJ 6 (OT)",
+      "bet_type": "prop",
+      "notes": "$1.00 stake, paid $1.33. Bet ID DK639332963289325344.",
+      "risk_units": 0.5,
+      "player": "Kevin Fiala",
+      "teams": [
+        {
+          "code": "LAK",
+          "sport": "nhl"
+        },
+        {
+          "code": "CBJ",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-19-byfield-u05-ast",
+      "date": "2026-12-19",
+      "sport": "nhl",
+      "pick": "Quinton Byfield under 0.5 assists",
+      "odds": -270,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "LAK @ CBJ",
+      "actual": "Final: LAK 5, CBJ 6 (OT)",
+      "bet_type": "prop",
+      "notes": "$2.00 stake, paid $2.74. Bet ID DK639332959868171766.",
+      "risk_units": 1.0,
+      "player": "Quinton Byfield",
+      "teams": [
+        {
+          "code": "LAK",
+          "sport": "nhl"
+        },
+        {
+          "code": "CBJ",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-18-min-pl15-bonus",
+      "date": "2026-12-18",
+      "sport": "nhl",
+      "pick": "Minnesota Wild -1.5",
+      "odds": 130,
+      "result": "LOSS",
+      "book": "DraftKings",
+      "matchup": "ANA @ MIN",
+      "actual": "MIN 3-2",
+      "bet_type": "game",
+      "notes": "$25.00 BONUS BET, lost. Units left blank because no cash was risked. Bet ID DK639332232490629812.",
+      "risk_units": null,
+      "teams": [
+        {
+          "code": "ANA",
+          "sport": "nhl"
+        },
+        {
+          "code": "MIN",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-18-marchessault-u05-ast",
+      "date": "2026-12-18",
+      "sport": "nhl",
+      "pick": "Jonathan Marchessault under 0.5 assists",
+      "odds": -310,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "NSH @ NYR",
+      "actual": "Final: NSH 5, NYR 1",
+      "bet_type": "prop",
+      "notes": "$1.00 stake, paid $1.32. Bet ID DK639332260643293750.",
+      "risk_units": 0.5,
+      "player": "Jonathan Marchessault",
+      "teams": [
+        {
+          "code": "NSH",
+          "sport": "nhl"
+        },
+        {
+          "code": "NYR",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-18-finnie-u05-ast",
+      "date": "2026-12-18",
+      "sport": "nhl",
+      "pick": "Emmitt Finnie under 0.5 assists",
+      "odds": -240,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "DET @ PHI",
+      "actual": "Final: DET 2, PHI 5",
+      "bet_type": "prop",
+      "notes": "$2.00 stake, paid $2.83. Bet ID DK639332264569740714.",
+      "risk_units": 1.0,
+      "player": "Emmitt Finnie",
+      "teams": [
+        {
+          "code": "DET",
+          "sport": "nhl"
+        },
+        {
+          "code": "PHI",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-18-fdu-15",
+      "date": "2026-12-18",
+      "sport": "ncaab",
+      "pick": "Fairleigh Dickinson -1.5",
+      "odds": -101,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "Fairleigh Dickinson @ Loyola Maryland",
+      "actual": "FDU 68-60",
+      "bet_type": "game",
+      "notes": "$2.00 stake, paid $3.98. Bet ID DK639332260241608810.",
+      "risk_units": 1.0,
+      "teams": [
+        {
+          "code": "FDU",
+          "sport": "ncaab",
+          "id": "161"
+        },
+        {
+          "code": "L-MD",
+          "sport": "ncaab",
+          "id": "2352"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-18-dunn-u05-ast",
+      "date": "2026-12-18",
+      "sport": "nhl",
+      "pick": "Vince Dunn under 0.5 assists",
+      "odds": -210,
+      "result": "LOSS",
+      "book": "DraftKings",
+      "matchup": "SEA @ PIT",
+      "actual": "Final: SEA 4, PIT 5 (OT)",
+      "bet_type": "prop",
+      "notes": "$2.00 stake, lost. Bet ID DK639332266078534301.",
+      "risk_units": 1.0,
+      "player": "Vince Dunn",
+      "teams": [
+        {
+          "code": "SEA",
+          "sport": "nhl"
+        },
+        {
+          "code": "PIT",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-18-alabama-125",
+      "date": "2026-12-18",
+      "sport": "ncaaf",
+      "pick": "Alabama -12.5",
+      "odds": -114,
+      "result": "LOSS",
+      "book": "FanDuel",
+      "matchup": "Cincinnati @ Alabama",
+      "actual": "Alabama 37-27",
+      "bet_type": "game",
+      "notes": "$5.00 stake, lost. Bet ID us-ny:01m9mp3h7eeg88zr3gx6zrjh48.",
+      "risk_units": 2.5,
+      "teams": [
+        {
+          "code": "CIN",
+          "sport": "ncaaf",
+          "id": "2132"
+        },
+        {
+          "code": "ALA",
+          "sport": "ncaaf",
+          "id": "333"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
     {
       "id": "2026-12-17-rust-u25-sog",
       "date": "2026-12-17",
@@ -151,13 +567,13 @@
       "pick": "Jackson Blake over 0.5 points",
       "odds": -180,
       "risk_units": 1.0,
-      "result": "OPEN",
+      "result": "LOSS",
       "book": "DraftKings",
       "matchup": "CAR @ UTA",
       "bet_type": "prop",
       "player": "Jackson Blake",
-      "notes": "$2.00 stake, to pay $3.11.",
-      "actual": "",
+      "notes": "$2.00 stake, lost.",
+      "actual": "Final: CAR 0, UTA 1",
       "teams": [
         {
           "code": "CAR",
@@ -171,7 +587,7 @@
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-18T04:26:14+00:00",
-      "updated_utc": "2026-12-18T04:26:14+00:00"
+      "updated_utc": "2026-12-21T14:54:29+00:00"
     },
     {
       "id": "ticket-96",
@@ -550,6 +966,35 @@
       "updated_utc": "2026-12-15T05:22:13+00:00"
     },
     {
+      "id": "2026-12-14-sjs-ml-fd-cashout",
+      "date": "2026-12-14",
+      "sport": "nhl",
+      "pick": "San Jose Sharks ML",
+      "odds": -220,
+      "result": "VOID",
+      "book": "FanDuel",
+      "matchup": "VAN @ SJS",
+      "actual": "",
+      "bet_type": "game",
+      "notes": "$2.00 stake, CASHED OUT for $2.00 (no win or loss, so recorded as VOID). Bet ID us-ny:01m9twy47dfcyvfj5nv973h7j4.",
+      "risk_units": 1.0,
+      "teams": [
+        {
+          "code": "VAN",
+          "sport": "nhl"
+        },
+        {
+          "code": "SJS",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
       "id": "ticket-64",
       "issue_number": 64,
       "date": "2026-12-13",
@@ -761,6 +1206,64 @@
       "legs": [],
       "recorded_utc": "2026-12-13T21:39:44+00:00",
       "updated_utc": "2026-12-14T14:43:55+00:00"
+    },
+    {
+      "id": "2026-12-13-cle-45-cashout",
+      "date": "2026-12-13",
+      "sport": "nfl",
+      "pick": "Cleveland Browns -4.5",
+      "odds": -120,
+      "result": "VOID",
+      "book": "FanDuel",
+      "matchup": "ATL @ CLE",
+      "actual": "",
+      "bet_type": "game",
+      "notes": "$1.00 stake, CASHED OUT for $1.00 (no win or loss, so recorded as VOID). Bet ID us-ny:01m99fmy5qe88ak0pf8cvngqgp.",
+      "risk_units": 0.5,
+      "teams": [
+        {
+          "code": "ATL",
+          "sport": "nfl"
+        },
+        {
+          "code": "CLE",
+          "sport": "nfl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-13-buf-25-fd",
+      "date": "2026-12-13",
+      "sport": "nfl",
+      "pick": "Buffalo Bills -2.5",
+      "odds": -105,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "BUF @ GB",
+      "actual": "BUF 40-37",
+      "bet_type": "game",
+      "notes": "$1.00 stake, paid $1.95. Bet ID us-ny:01m99h4nmnfbarhf1k1dt5fm14.",
+      "risk_units": 0.5,
+      "teams": [
+        {
+          "code": "BUF",
+          "sport": "nfl"
+        },
+        {
+          "code": "GB",
+          "sport": "nfl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
     },
     {
       "id": "ticket-55",
@@ -1088,6 +1591,35 @@
       "updated_utc": "2026-12-14T14:30:59+00:00"
     },
     {
+      "id": "2026-12-10-samberg-1pt",
+      "date": "2026-12-10",
+      "sport": "nhl",
+      "pick": "Dylan Samberg 1+ points",
+      "odds": 205,
+      "result": "LOSS",
+      "book": "DraftKings",
+      "matchup": "CHI @ WPG",
+      "actual": "Final: CHI 2, WPG 5",
+      "bet_type": "prop",
+      "notes": "$1.00 stake, lost. Bet ID DK639325402905324535.",
+      "risk_units": 0.5,
+      "player": "Dylan Samberg",
+      "teams": [
+        {
+          "code": "CHI",
+          "sport": "nhl"
+        },
+        {
+          "code": "WPG",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
       "id": "ticket-69",
       "issue_number": 69,
       "date": "2026-12-09",
@@ -1146,6 +1678,35 @@
       "legs": [],
       "recorded_utc": "2026-12-14T15:00:05+00:00",
       "updated_utc": "2026-12-14T15:00:05+00:00"
+    },
+    {
+      "id": "2026-12-09-gritsyuk-1pt",
+      "date": "2026-12-09",
+      "sport": "nhl",
+      "pick": "Arseny Gritsyuk 1+ points",
+      "odds": -111,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "DET @ NJD",
+      "actual": "",
+      "bet_type": "prop",
+      "notes": "$2.00 stake, paid $3.80. Bet ID us-ny:01m9eghvz8ep4vfw7hn6jbtjyz.",
+      "risk_units": 1.0,
+      "player": "Arseny Gritsyuk",
+      "teams": [
+        {
+          "code": "DET",
+          "sport": "nhl"
+        },
+        {
+          "code": "NJD",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
     },
     {
       "id": "ticket-73",
@@ -1236,6 +1797,180 @@
       "legs": [],
       "recorded_utc": "2026-12-14T15:03:19+00:00",
       "updated_utc": "2026-12-14T15:03:19+00:00"
+    },
+    {
+      "id": "2026-12-06-warren-u165-att",
+      "date": "2026-12-06",
+      "sport": "nfl",
+      "pick": "Jaylen Warren under 16.5 rush attempts",
+      "odds": -125,
+      "result": "LOSS",
+      "book": "FanDuel",
+      "matchup": "HOU @ PIT",
+      "actual": "",
+      "bet_type": "prop",
+      "notes": "$1.00 stake, lost. Bet ID us-ny:01m969zn52fv6vhk11ybjx7znr.",
+      "risk_units": 0.5,
+      "player": "Jaylen Warren",
+      "teams": [
+        {
+          "code": "HOU",
+          "sport": "nfl"
+        },
+        {
+          "code": "PIT",
+          "sport": "nfl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-06-ward-250yds",
+      "date": "2026-12-06",
+      "sport": "nfl",
+      "pick": "Cam Ward 250+ passing yards",
+      "odds": -245,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "WAS @ TEN",
+      "actual": "",
+      "bet_type": "prop",
+      "notes": "$1.00 stake, paid $1.41. Bet ID us-ny:01m96dqrccfp08cb6a3rjkvj6h.",
+      "risk_units": 0.5,
+      "player": "Cam Ward",
+      "teams": [
+        {
+          "code": "WAS",
+          "sport": "nfl"
+        },
+        {
+          "code": "TEN",
+          "sport": "nfl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-06-sf-ml",
+      "date": "2026-12-06",
+      "sport": "nfl",
+      "pick": "San Francisco 49ers ML",
+      "odds": -900,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "SF @ NYG",
+      "actual": "",
+      "bet_type": "game",
+      "notes": "$1.00 stake, paid $1.11. Bet ID us-ny:01m96fnsfee669gp9yd32j7qf6.",
+      "risk_units": 0.5,
+      "teams": [
+        {
+          "code": "SF",
+          "sport": "nfl"
+        },
+        {
+          "code": "NYG",
+          "sport": "nfl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-06-mccord-u315-att",
+      "date": "2026-12-06",
+      "sport": "nfl",
+      "pick": "Kyle McCord under 31.5 pass attempts",
+      "odds": -130,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "MIA @ DEN",
+      "actual": "",
+      "bet_type": "prop",
+      "notes": "$1.00 stake, paid $1.77. Bet ID us-ny:01m9690ebseq2sez27h2ypcghf.",
+      "risk_units": 0.5,
+      "player": "Kyle McCord",
+      "teams": [
+        {
+          "code": "MIA",
+          "sport": "nfl"
+        },
+        {
+          "code": "DEN",
+          "sport": "nfl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-06-hou-pit-o325",
+      "date": "2026-12-06",
+      "sport": "nfl",
+      "pick": "Texans/Steelers over 32.5 (alternate total)",
+      "odds": -200,
+      "result": "LOSS",
+      "book": "FanDuel",
+      "matchup": "HOU @ PIT",
+      "actual": "",
+      "bet_type": "game",
+      "notes": "$4.00 stake, lost. Bet ID us-ny:01m96n6rftec3b6pqcxrgx3395.",
+      "risk_units": 2.0,
+      "teams": [
+        {
+          "code": "HOU",
+          "sport": "nfl"
+        },
+        {
+          "code": "PIT",
+          "sport": "nfl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
+    },
+    {
+      "id": "2026-12-06-det-35",
+      "date": "2026-12-06",
+      "sport": "nfl",
+      "pick": "Detroit Lions -3.5",
+      "odds": -128,
+      "result": "WIN",
+      "book": "FanDuel",
+      "matchup": "DET @ ATL",
+      "actual": "",
+      "bet_type": "game",
+      "notes": "$1.00 stake, paid $1.78. Bet ID us-ny:01m968mjnkee0b5s914cqd98kk.",
+      "risk_units": 0.5,
+      "teams": [
+        {
+          "code": "DET",
+          "sport": "nfl"
+        },
+        {
+          "code": "ATL",
+          "sport": "nfl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T14:54:29+00:00",
+      "updated_utc": "2026-12-21T14:54:29+00:00"
     },
     {
       "id": "ticket-72",
