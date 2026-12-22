@@ -5,6 +5,7 @@ Runs in GitHub Actions on a schedule. Reads the published feed (no ChatGPT, no u
 and writes:
   data/sel/<sport>/latest.json        latest engine results (what pages should read)
   data/sel/<sport>/<YYYY-MM-DD>.json  one file per run day, kept as history
+  data/sel/ncaaf/sniper.json          NCAA football SNIPER's early-week picks, for sniper.html
   data/sel/prop-board/<sport>.json    every evaluated prop, for the Prop Finder board (display only, latest run only)
 
 Only data/sel/ is written. Existing pages and feeds are never touched.
@@ -108,6 +109,23 @@ def save_prices(feed, out=OUT):
     return True
 
 
+def save_sniper(feed: dict, out: pathlib.Path = OUT) -> bool:
+    """NCAA football SNIPER: the saved early-week picks for sniper.html. A newer week is never replaced by an older one."""
+    if feed.get("schema") != "SEL_NCAAF_SNIPER_V1" or not isinstance(feed.get("sniper_baselines"), dict):
+        raise ValueError(f"unexpected schema {feed.get('schema')!r}")
+    if any(len(str(feed.get(k))) != 10 for k in ("date", "week_of")):
+        raise ValueError("missing date or week_of")
+    if any(not isinstance(b.get("games"), list) for b in feed["sniper_baselines"].values()):
+        raise ValueError("a baseline has no games list")
+    f = out / "ncaaf" / "sniper.json"
+    text = json.dumps(feed, indent=1) + "\n"
+    if f.exists() and (f.read_text() == text or json.loads(f.read_text()).get("date", "") > feed["date"]):
+        return False
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text)
+    return True
+
+
 def main(argv=None) -> int:
     changed = False
     for sport, url in FEEDS.items():
@@ -140,6 +158,11 @@ def main(argv=None) -> int:
             print("NCAAB updated price pairs", len(prices["quotes"]))
     except Exception as exc:
         print("NCAAB prices skipped", exc)
+    try:      # nothing published yet, or a bad file, must not stop the other feeds
+        early = fetch("https://sel-daily.jyburns9.workers.dev/site/ncaaf-sniper.json")
+        print(f"NCAA SNIPER: week of {early.get('week_of')} -> {'updated' if save_sniper(early) else 'no change'}")
+    except Exception as exc:
+        print(f"NCAA SNIPER: skipped ({exc})")
     for sport, url in BOARDS.items():
         try:
             board = fetch(url)
