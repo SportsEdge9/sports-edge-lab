@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-22T11:46:11+00:00",
+ "generated_utc": "2026-12-22T12:15:58+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8778,56 +8778,116 @@
     },
     {
      "group": "All plays",
-     "bets": 39,
-     "wins": 23,
-     "losses": 16,
+     "bets": 45,
+     "wins": 26,
+     "losses": 19,
      "pushes": 0,
-     "units": 4.93,
-     "roi": 0.1264,
-     "hit_rate": 0.5897
+     "units": 4.66,
+     "roi": 0.1036,
+     "hit_rate": 0.5778
     },
     {
      "group": "ATS",
-     "bets": 39,
-     "wins": 23,
-     "losses": 16,
+     "bets": 45,
+     "wins": 26,
+     "losses": 19,
      "pushes": 0,
-     "units": 4.93,
-     "roi": 0.1264,
-     "hit_rate": 0.5897
+     "units": 4.66,
+     "roi": 0.1036,
+     "hit_rate": 0.5778
     },
     {
      "group": "WAGER",
-     "bets": 19,
+     "bets": 22,
      "wins": 11,
-     "losses": 8,
+     "losses": 11,
      "pushes": 0,
-     "units": 2.01,
-     "roi": 0.1058,
-     "hit_rate": 0.5789
+     "units": -0.99,
+     "roi": -0.045,
+     "hit_rate": 0.5
     },
     {
      "group": "LEAN",
-     "bets": 20,
-     "wins": 12,
+     "bets": 23,
+     "wins": 15,
      "losses": 8,
      "pushes": 0,
-     "units": 2.92,
-     "roi": 0.146,
-     "hit_rate": 0.6
+     "units": 5.65,
+     "roi": 0.2457,
+     "hit_rate": 0.6522
     },
     {
      "group": "Totals (research only)",
-     "bets": 162,
-     "wins": 90,
-     "losses": 72,
+     "bets": 208,
+     "wins": 116,
+     "losses": 92,
      "pushes": 0,
-     "units": 9.9,
-     "roi": 0.0611,
-     "hit_rate": 0.5556
+     "units": 13.56,
+     "roi": 0.0652,
+     "hit_rate": 0.5577
     }
    ],
    "results": [
+    {
+     "sport": "ncaab",
+     "date": "2026-12-22",
+     "matchup": "UWF @ UNA",
+     "away": "UWF",
+     "home": "UNA",
+     "market": "spread",
+     "tier": "WAGER",
+     "pick": "UWF +4.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "play",
+     "away_team_id": 2697,
+     "home_team_id": 2453
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-22",
+     "matchup": "TAR @ STET",
+     "away": "TAR",
+     "home": "STET",
+     "market": "spread",
+     "tier": "WAGER",
+     "pick": "STET +1.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "play",
+     "away_team_id": 2627,
+     "home_team_id": 56
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-22",
+     "matchup": "SELA @ NWST",
+     "away": "SELA",
+     "home": "NWST",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "NWST -2.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "cohort": "play",
+     "away_team_id": 2545,
+     "home_team_id": 2466
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-22",
+     "matchup": "LIN @ KSU",
+     "away": "LIN",
+     "home": "KSU",
+     "market": "spread",
+     "tier": "WAGER",
+     "pick": "LIN +17.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "play",
+     "away_team_id": 2815,
+     "home_team_id": 2306
+    },
     {
      "sport": "ncaab",
      "date": "2026-12-21",
@@ -8968,6 +9028,36 @@
      "cohort": "play",
      "away_team_id": 356,
      "home_team_id": 142
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-21",
+     "matchup": "UNCA @ UAB",
+     "away": "UNCA",
+     "home": "UAB",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "UNCA +12.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "cohort": "play",
+     "away_team_id": 2427,
+     "home_team_id": 5
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-21",
+     "matchup": "USU @ GW",
+     "away": "USU",
+     "home": "GW",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "USU -9.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "cohort": "play",
+     "away_team_id": 328,
+     "home_team_id": 45
     },
     {
      "sport": "ncaab",
