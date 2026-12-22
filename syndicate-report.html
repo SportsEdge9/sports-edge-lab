@@ -205,6 +205,54 @@ a{color:var(--teal)}
     foot.textContent = 'Engine card ' + feed.date + ' · ' + ((feed.engines && feed.engines.games) || 'THE MATRIX') + ' · game ' + g.game_id + '.';
     root.append(foot);
   }
+  async function nhlReport() {
+    document.title = 'NHL Syndicate Report — Sports Edge Lab';
+    document.getElementById('synBack').href = './nhl-schedule.html';
+    const tag = document.querySelector('.syn-tag');
+    tag.textContent = 'NHL MATCHUP BREAKDOWN';
+    document.querySelector('.syn-foot').textContent = 'Research verdicts are separate from official SEL picks. Totals are for review only.';
+    const report = await getJSON('./data/sel/nhl/writeups/latest.json');
+    if (!report || report.sport !== 'NHL' || !Array.isArray(report.games)) {
+      message('NHL research is unavailable. Please refresh in a moment.');
+      return;
+    }
+    tag.textContent += ' · ' + report.date;
+    root.replaceChildren();
+    function add(parent, type, text, cls) {
+      const node = document.createElement(type);
+      if (cls) node.className = cls;
+      node.textContent = text;
+      parent.append(node);
+      return node;
+    }
+    function section(title, label, lines) {
+      const box = add(root, 'details', '', 'syn-sec');
+      box.style.marginTop = '10px';
+      const head = add(box, 'summary', '');
+      head.style.gridTemplateColumns = 'minmax(0,1fr) 22px';
+      const h = add(head, 'h2', title);
+      add(h, 'small', label);
+      add(head, 'span', '⌄', 'syn-chev');
+      const body = add(box, 'div', '', 'syn-body');
+      for (const line of lines) if (line) add(body, 'p', line);
+      return box;
+    }
+    report.games.forEach((game, i) => {
+      section(game.matchup, game.verdict || 'Game research', String(game.text || '').split('\n')).open = i === 0;
+    });
+    const notes = report.prop_notes || [];
+    const independent = line => /^(SYNDICATE|HIT LIST|FAST START|REJECTED|INDEPENDENT|TARGETED)\b/i.test(line.trim());
+    const groups = [
+      ['Prop notes', notes.filter(line => !independent(line))],
+      ['Independent research', notes.filter(independent)],
+      ['Market movement', report.market_movers || []]
+    ];
+    for (const [name, lines] of groups) if (lines.length) section(name, lines.length + (lines.length === 1 ? ' entry' : ' entries'), lines);
+  }
+  if ((params.get('sport') || '').toLowerCase() === 'nhl') {
+    nhlReport().catch(() => message('Unable to display the NHL report.'));
+    return;
+  }
   main();
 })();
 </script></body></html>
