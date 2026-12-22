@@ -11,6 +11,7 @@ Effective 2026-12-10. Engine results and ChatGPT write-ups reach the site as dat
 
 ## Where it shows today
 - `sel-engine-feed.js` reads the files and fills the homepage spots: the Top 5 Line Predictions order (`top5`, drawn by `top-5.mjs` in `#sel-top5`) and the Prop Finder rows (`#sel-engine-props`). Market Movers is its own file, `market-movers.mjs`: NFL moves run from SNIPER's Monday DraftKings line (`sniper_baselines.monday.market_lines`) to the live DraftKings line on ESPN; other sports run from the opening line. Display only. `sel-engine-feed.js` also builds the full cards on `sel-sport.html?sport=nhl` and `?sport=nfl`.
+- `sniper.html` (`#sel-engine-sniper`) shows NFL SNIPER from `data/sel/nfl/latest.json`, then NCAA football from `data/sel/ncaaf/sniper.json` (schema `SEL_NCAAF_SNIPER_V1`): THE MATRIX's picks 7-10 points off Monday's and Tuesday's lines. A saved baseline never changes.
 - The old NHL and NFL Top 5 boards are hidden, not deleted. Other NFL sections (SNIPER, BIG VERN, Featured Game) are unchanged.
 - Restyle freely, by editing the CSS in `sel-sport.html` or adding CSS for the ids above. Keep the `<script>` tags that load `sel-engine-feed.js`.
 - New sports use the same page: `sel-sport.html?sport=nfl`, `ncaaf`, `nba`, `mlb` or `ncaab`, once their feed exists.

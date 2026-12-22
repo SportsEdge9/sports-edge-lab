@@ -640,7 +640,40 @@
   }
 
   /* ---------- SNIPER page: the pipeline's EARLY picks (engine vs the Tuesday line) ---------- */
+  /* NFL and NCAA football sit in their own boxes, so a problem with one never hides the other. */
   async function sniper(root) {
+    const nfl = el('div'), ncaa = el('div'); root.replaceChildren(nfl, ncaa);
+    await Promise.allSettled([sniperNfl(nfl), sniperNcaa(ncaa)]);
+  }
+
+  /* NCAA football: THE MATRIX's picks 7-10 points off the early-week line (sel-daily sel/ncaa_sniper.py). Shown as saved. */
+  async function sniperNcaa(root) {
+    const [f] = await Promise.all([getJSON('./data/sel/ncaaf/sniper.json'), needReady]); ensureStyle(); root.classList.add('sel-eng-scope');
+    root.replaceChildren(el('h2', 'sel-section', 'SNIPER · NCAA FOOTBALL EARLY PICKS'));
+    const monday = f && Date.parse(f.week_of + 'T12:00:00Z');
+    if (!monday || Date.now() - monday > 7 * DAY) { root.append(el('p', 'sel-note', "Awaiting this week's Monday baseline.")); return; }
+    root.append(el('p', 'sel-note', 'Week of ' + new Date(monday).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' }) + ' · THE MATRIX, 7-10 points off the early line · Independent research'));
+    if (f.note) root.append(el('p', 'sel-note', f.note));
+    for (const day of ['monday', 'tuesday']) {
+      const b = f.sniper_baselines?.[day], ok = b && b.baseline === day && b.week_of === f.week_of && Array.isArray(b.games);
+      const at = ok && Date.parse(b.run_at) ? ' · ' + new Date(b.run_at).toLocaleString('en-US', { timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET' : '';
+      root.append(el('h3', 'sel-section', day.toUpperCase() + at));
+      if (!ok) { root.append(el('p', 'sel-note', 'Awaiting ' + (day === 'monday' ? 'Monday' : 'Tuesday') + ' baseline.')); continue; }
+      if (!b.games.length) { root.append(el('p', 'sel-note', 'No game was 7-10 points off its line.')); continue; }
+      const list = el('div', 'sel-list');
+      for (const p of b.games) {
+        const row = el('div', 'sel-row tier-early');
+        row.append(el('strong', '', playLabel(p) + ' ' + odds(p.price) + (p.book ? ' (' + p.book + ')' : '')),
+          el('span', '', p.matchup + (p.bowl ? ' · ' + p.bowl : '') + ' · ' + time(p.kickoff_utc)), el('em', 'sel-tier', 'EARLY'),
+          el('span', 'sel-muted', 'MATRIX: ' + p.engine_pick + ' · ' + p.gap.toFixed(1) + ' points off this line'));
+        if (p.caution) row.append(el('span', 'sel-muted', 'CAUTION · ' + p.caution));
+        list.append(row);
+      }
+      root.append(list);
+    }
+  }
+
+  async function sniperNfl(root) {
     const d = await load('nfl'); ensureStyle(); root.classList.add('sel-eng-scope');
     root.replaceChildren(el('h2', 'sel-section', 'SNIPER · ENGINE EARLY PICKS'));
     if (!d.feed) { root.append(el('p', 'sel-note', 'No current NFL engine card.')); return; }
