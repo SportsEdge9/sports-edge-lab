@@ -1,0 +1,171 @@
+{
+ "schema": "SEL_NCAAF_SNIPER_V1",
+ "sport": "NCAAF",
+ "date": "2026-12-22",
+ "generated_utc": "2026-12-22T13:38:31+00:00",
+ "week_of": "2026-12-21",
+ "engine": "THE MATRIX (A92/C63/D, original)",
+ "note": "MATRIX's 7-10 point zone went 157-97 (61.8%) in 2023-26 against ESPN's saved line. That was not an early-week line, so these early picks have no proven record yet.",
+ "sniper_baselines": {
+  "tuesday": {
+   "schema": "SEL_NCAAF_SNIPER_BASELINE_V1",
+   "baseline": "tuesday",
+   "week_of": "2026-12-21",
+   "date": "2026-12-22",
+   "run_at": "2026-12-22T13:38:31+00:00",
+   "season": 2026,
+   "checked": 14,
+   "lined": 14,
+   "games": [
+    {
+     "game_id": 401874413,
+     "matchup": "UTSA @ AFA",
+     "game": "UTSA @ Air Force",
+     "kickoff_utc": "2026-12-23T22:30:00Z",
+     "bowl": "Lockheed Martin Armed Forces Bowl",
+     "market": "spread",
+     "side": "away",
+     "team": "UTSA",
+     "line": 10.0,
+     "price": -108,
+     "book": "DK (ESPN)",
+     "gap": 9.77,
+     "engine_pick": "Air Force by 0.2",
+     "tier": "EARLY",
+     "caution": "confirm Owen McCown starts for UTSA; bowl or playoff game, where MATRIX trails the market"
+    },
+    {
+     "game_id": 401874416,
+     "matchup": "SDSU @ UNLV",
+     "game": "San Diego State @ UNLV",
+     "kickoff_utc": "2026-12-25T00:00:00Z",
+     "bowl": "Sheraton Hawai\u02bbi Bowl",
+     "market": "spread",
+     "side": "away",
+     "team": "SDSU",
+     "line": 2.5,
+     "price": -108,
+     "book": "DK (ESPN)",
+     "gap": 9.69,
+     "engine_pick": "San Diego State by 7.2",
+     "tier": "EARLY",
+     "caution": "confirm Stone Saunders starts for SDSU; bowl or playoff game, where MATRIX trails the market"
+    }
+   ],
+   "all_games": [
+    {
+     "game_id": 401874409,
+     "matchup": "DEL @ M-OH",
+     "kickoff_utc": "2026-12-22T18:30:00Z",
+     "matrix_margin": -7.15,
+     "market_home_margin": -2.5,
+     "edge": -4.65
+    },
+    {
+     "game_id": 401874410,
+     "matchup": "TOL @ GASO",
+     "kickoff_utc": "2026-12-22T22:00:00Z",
+     "matrix_margin": 9.48,
+     "market_home_margin": 10.5,
+     "edge": -1.02
+    },
+    {
+     "game_id": 401874411,
+     "matchup": "ASU @ WASH",
+     "kickoff_utc": "2026-12-23T01:30:00Z",
+     "matrix_margin": 4.58,
+     "market_home_margin": 9.5,
+     "edge": -4.92
+    },
+    {
+     "game_id": 401874412,
+     "matchup": "UL @ JXST",
+     "kickoff_utc": "2026-12-23T19:00:00Z",
+     "matrix_margin": -1.74,
+     "market_home_margin": -3.0,
+     "edge": 1.26
+    },
+    {
+     "game_id": 401874413,
+     "matchup": "UTSA @ AFA",
+     "kickoff_utc": "2026-12-23T22:30:00Z",
+     "matrix_margin": 0.23,
+     "market_home_margin": 10.0,
+     "edge": -9.77
+    },
+    {
+     "game_id": 401915245,
+     "matchup": "STAN @ ORST",
+     "kickoff_utc": "2026-12-24T00:30:00Z",
+     "matrix_margin": 11.71,
+     "market_home_margin": 1.5,
+     "edge": 10.21
+    },
+    {
+     "game_id": 401874414,
+     "matchup": "LIB @ UNM",
+     "kickoff_utc": "2026-12-24T02:00:00Z",
+     "matrix_margin": -9.87,
+     "market_home_margin": -3.5,
+     "edge": -6.37
+    },
+    {
+     "game_id": 401874415,
+     "matchup": "WYO @ TULN",
+     "kickoff_utc": "2026-12-24T19:30:00Z",
+     "matrix_margin": -3.57,
+     "market_home_margin": -1.5,
+     "edge": -2.07
+    },
+    {
+     "game_id": 401874416,
+     "matchup": "SDSU @ UNLV",
+     "kickoff_utc": "2026-12-25T00:00:00Z",
+     "matrix_margin": -7.19,
+     "market_home_margin": 2.5,
+     "edge": -9.69
+    },
+    {
+     "game_id": 401874417,
+     "matchup": "UVA @ NU",
+     "kickoff_utc": "2026-12-26T17:00:00Z",
+     "matrix_margin": 8.7,
+     "market_home_margin": 2.5,
+     "edge": 6.2
+    },
+    {
+     "game_id": 401874418,
+     "matchup": "JMU @ PITT",
+     "kickoff_utc": "2026-12-26T19:00:00Z",
+     "matrix_margin": -9.9,
+     "market_home_margin": -4.5,
+     "edge": -5.4
+    },
+    {
+     "game_id": 401874419,
+     "matchup": "ILL @ UNC",
+     "kickoff_utc": "2026-12-26T20:30:00Z",
+     "matrix_margin": -6.69,
+     "market_home_margin": 6.5,
+     "edge": -13.19
+    },
+    {
+     "game_id": 401874420,
+     "matchup": "MRSH @ CMU",
+     "kickoff_utc": "2026-12-26T22:30:00Z",
+     "matrix_margin": -2.81,
+     "market_home_margin": -3.5,
+     "edge": 0.69
+    },
+    {
+     "game_id": 401874422,
+     "matchup": "MINN @ UCF",
+     "kickoff_utc": "2026-12-27T00:30:00Z",
+     "matrix_margin": -3.21,
+     "market_home_margin": 3.0,
+     "edge": -6.21
+    }
+   ]
+  }
+ }
+}
