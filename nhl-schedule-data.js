@@ -7,15 +7,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
   ],
   "games": [
     {
-      "id": "2026020587",
-      "time": "2026-12-22T00:00:00.000Z",
-      "away": "CBJ",
-      "home": "PHI",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020589",
       "time": "2026-12-22T03:00:00.000Z",
       "away": "CAR",
@@ -29,15 +20,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
       "time": "2026-12-22T02:00:00.000Z",
       "away": "UTA",
       "home": "VAN",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020586",
-      "time": "2026-12-22T00:00:00.000Z",
-      "away": "STL",
-      "home": "FLA",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null

@@ -55315,450 +55315,6 @@
    "embargo_released": true,
    "synthetic": false,
    "identity_verified": true,
-   "game_id": "2026020589",
-   "game_date": "2026-12-21",
-   "away": "CAR",
-   "home": "VGK",
-   "kickoff": "2026-12-22T03:00:00Z",
-   "as_of": "2026-12-21T22:52:18+00:00",
-   "paper_only": true,
-   "wager_gate_passed": false,
-   "source": "sel-daily",
-   "summary": {
-    "away_score": null,
-    "home_score": null,
-    "ml": "CAR",
-    "pl": "VGK +1.5",
-    "win_probability": 0.5955,
-    "pl_probability": 0.6078,
-    "probability_status": "engine",
-    "decision": "PASS",
-    "units": 0,
-    "reason": "No priced edge today: engine pick shown for direction only."
-   },
-   "homepage": {
-    "featured": false,
-    "lock": false
-   },
-   "engines": {
-    "s1r": {
-     "status": "automated pipeline",
-     "engine": "S1-R v1.2 (data through 20261220)",
-     "rating": "Mismatch",
-     "stars": 3,
-     "projectedTotal": 6.45,
-     "puckline": {
-      "away": {
-       "line": -1.5,
-       "cover_prob": 0.3922,
-       "engine_cover_prob": 0.4169
-      },
-      "home": {
-       "line": 1.5,
-       "cover_prob": 0.6078,
-       "engine_cover_prob": 0.5831
-      }
-     },
-     "fairMoneyline": "CAR -147",
-     "frozen": {
-      "asOf": "2026-12-21T22:52:18+00:00",
-      "awayWinProbability": 0.5955,
-      "winner": "CAR",
-      "projectedTotal": 6.45,
-      "fairMoneyline": "CAR -147",
-      "scope": "S1-R engine output"
-     }
-    }
-   },
-   "sections": {
-    "rink": {
-     "engine": "S1-R pick CAR · Mismatch ★★★ · win CAR 59.6% / VGK 40.5% · projected total 6.45",
-     "puckDrop": "2026-12-22T03:00:00Z"
-    },
-    "lineup": {
-     "goalies": [
-      {
-       "team": "CAR",
-       "playerName": "P. Kochetkov",
-       "status": "unconfirmed"
-      },
-      {
-       "team": "VGK",
-       "playerName": "C. Hart",
-       "status": "unconfirmed"
-      }
-     ]
-    },
-    "market": {
-     "markets": [],
-     "moneyline": "CAR ML -166 (fanduel) / VGK ML +138 (fanduel)",
-     "puckLine": "CAR -1.5 +160 (fanduel) / VGK +1.5 -200 (fanduel)",
-     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: +136 → +136",
-       "fanduel: +146 → +138"
-      ],
-      "home_pl": [
-       "draftkings: -192 → -192 (1.5)",
-       "fanduel: -176 → -200 (1.5)"
-      ],
-      "away_ml": [
-       "draftkings: -162 → -162",
-       "fanduel: -178 → -166"
-      ],
-      "away_pl": [
-       "draftkings: +160 → +160 (-1.5)",
-       "fanduel: +142 → +160 (-1.5)"
-      ]
-     }
-    },
-    "chet": {
-     "decision": "PASS",
-     "units": 0,
-     "ml": "CAR ML",
-     "pl": "VGK +1.5",
-     "bestEdge": "No priced edge · engine pick CAR",
-     "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": "CAUTION"
-    },
-    "audit": {
-     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261220))"
-    },
-    "bowman": {
-     "fiveOnFive": "Carolina projects S. Jarvis with N. Ehlers and J. Staal on the third line and lists Jarvis on PP2. His assist over depends heavily on even-strength finishing. Vegas can give J. Eichel extra touches on the projected first power play.",
-     "goaltendingAnalysis": "B. Bussi LIKELY replaces P. Kochetkov. A. Hill CONFIRMED replaces C. Hart. Treat both goalie inputs as stale.",
-     "recommendation": "CAUTION - Bussi held opponents to two goals or fewer in six of his past seven appearances. Hill allowed three on 18 shots last time out. That supports the Carolina direction, but both expected starters differ from the card.",
-     "gameWithinGame": {
-      "advantage": "Sources include Carolina Hurricanes projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
-     },
-     "verdict": "CAUTION",
-     "matchup": "Sources include Carolina Hurricanes projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
-    },
-    "ice": {
-     "topProps": [
-      "LEAN: J. Eichel (VGK) UNDER 1.5 Points -245 · EV +3.5%",
-      "LEAN: S. Jarvis (CAR) OVER 0.5 Assists +195 · EV +2.9%"
-     ],
-     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
-     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
-     "players": [
-      {
-       "playerName": "J. Eichel",
-       "playerId": "8478403",
-       "team": "VGK",
-       "market": "Points",
-       "selection": "UNDER 1.5",
-       "price": "-245 (draftkings)",
-       "projection": 0.79,
-       "engineProbability": "73.5%",
-       "marketProbability": "68.3%",
-       "ev": "+3.5%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": "J. Eichel (VGK) Points UNDER 1.5 -245 draftkings: CAUTION. The points model AGREES at 70% and Bussi has been difficult to beat. The likely Carolina starter differs from the packet, so the projection needs a fresh goalie input. Official #3. LEAN. proj 0.79 | engine 74% / mkt 68% | EV +3.5%"
-      },
-      {
-       "playerName": "S. Jarvis",
-       "playerId": "8482093",
-       "team": "CAR",
-       "market": "Assists",
-       "selection": "OVER 0.5",
-       "price": "+195 (draftkings)",
-       "projection": 0.53,
-       "engineProbability": "34.9%",
-       "marketProbability": "29.8%",
-       "ev": "+2.9%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": "S. Jarvis (CAR) Assists OVER 0.5 +195 draftkings: CAUTION. The assists model AGREES at 35%. The Hurricanes list Jarvis on PP2 and Hill replaces Hart in the Vegas net. Official #7. LEAN. proj 0.53 | engine 35% / mkt 30% | EV +2.9%"
-      }
-     ]
-    }
-   },
-   "report": "CAR at VGK — S1-R pick CAR · Mismatch ★★★ · win CAR 59.6% / VGK 40.5% · projected total 6.45.\n\nResearch (CAUTION):\nENGINE: S1-R: Mismatch *** | pick CAR | total 6.45 | final win %: CAR 60% / VGK 40% | S1-R's own: CAR 63% / VGK 37% | No official game selection.\nFIVE-ON-FIVE: Carolina projects S. Jarvis with N. Ehlers and J. Staal on the third line and lists Jarvis on PP2. His assist over depends heavily on even-strength finishing. Vegas can give J. Eichel extra touches on the projected first power play.\nGOALTENDING: B. Bussi LIKELY replaces P. Kochetkov. A. Hill CONFIRMED replaces C. Hart. Treat both goalie inputs as stale.\nVERDICT: CAUTION - Bussi held opponents to two goals or fewer in six of his past seven appearances. Hill allowed three on 18 shots last time out. That supports the Carolina direction, but both expected starters differ from the card.\nSources include Carolina Hurricanes projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
-  },
-  {
-   "sport": "NHL",
-   "phase": "final_review",
-   "embargo_released": true,
-   "synthetic": false,
-   "identity_verified": true,
-   "game_id": "2026020588",
-   "game_date": "2026-12-21",
-   "away": "UTA",
-   "home": "VAN",
-   "kickoff": "2026-12-22T02:00:00Z",
-   "as_of": "2026-12-21T22:52:18+00:00",
-   "paper_only": true,
-   "wager_gate_passed": false,
-   "source": "sel-daily",
-   "summary": {
-    "away_score": null,
-    "home_score": null,
-    "ml": "UTA",
-    "pl": "VAN +1.5",
-    "win_probability": 0.714,
-    "pl_probability": 0.5242,
-    "probability_status": "engine",
-    "decision": "PASS",
-    "units": 0,
-    "reason": "No priced edge today: engine pick shown for direction only."
-   },
-   "homepage": {
-    "featured": false,
-    "lock": false
-   },
-   "engines": {
-    "s1r": {
-     "status": "automated pipeline",
-     "engine": "S1-R v1.2 (data through 20261220)",
-     "rating": "Mismatch",
-     "stars": 3,
-     "projectedTotal": 6.63,
-     "puckline": {
-      "away": {
-       "line": -1.5,
-       "cover_prob": 0.4758,
-       "engine_cover_prob": 0.4311
-      },
-      "home": {
-       "line": 1.5,
-       "cover_prob": 0.5242,
-       "engine_cover_prob": 0.5689
-      }
-     },
-     "fairMoneyline": "UTA -250",
-     "frozen": {
-      "asOf": "2026-12-21T22:52:18+00:00",
-      "awayWinProbability": 0.714,
-      "winner": "UTA",
-      "projectedTotal": 6.63,
-      "fairMoneyline": "UTA -250",
-      "scope": "S1-R engine output"
-     }
-    }
-   },
-   "sections": {
-    "rink": {
-     "engine": "S1-R pick UTA · Mismatch ★★★ · win UTA 71.4% / VAN 28.6% · projected total 6.63",
-     "puckDrop": "2026-12-22T02:00:00Z"
-    },
-    "lineup": {
-     "goalies": [
-      {
-       "team": "UTA",
-       "playerName": "K. Vejmelka",
-       "status": "unconfirmed"
-      },
-      {
-       "team": "VAN",
-       "playerName": "L. Meriläinen",
-       "status": "unconfirmed"
-      }
-     ]
-    },
-    "market": {
-     "markets": [],
-     "moneyline": "UTA ML -295 (fanduel) / VAN ML +235 (fanduel)",
-     "puckLine": "UTA -1.5 -122 (fanduel) / VAN +1.5 +100 (fanduel)",
-     "total": "Over 6.5 -105 (fanduel) / Under 6.5 -115 (fanduel)",
-     "openVsCurrent": {
-      "home_ml": [
-       "draftkings: +220 → +235",
-       "fanduel: +235 → +235"
-      ],
-      "home_pl": [
-       "draftkings: -118 → -102 (1.5)",
-       "fanduel: -106 → +100 (1.5)"
-      ],
-      "away_ml": [
-       "draftkings: -270 → -290",
-       "fanduel: -295 → -295"
-      ],
-      "away_pl": [
-       "draftkings: -102 → -118 (-1.5)",
-       "fanduel: -114 → -122 (-1.5)"
-      ]
-     }
-    },
-    "chet": {
-     "decision": "PASS",
-     "units": 0,
-     "ml": "UTA ML",
-     "pl": "VAN +1.5",
-     "bestEdge": "No priced edge · engine pick UTA",
-     "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": "SUPPORT"
-    },
-    "audit": {
-     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261220))"
-    },
-    "bowman": {
-     "fiveOnFive": "Utah expects L. Cooley back between A. Lee and D. Guenther. That gives Lee a stronger scoring opportunity while J. McBain projects on the third line. Vancouver projects L. Ohgren with M. Rossi and B. Boeser. The first-line role is the main risk to the shots under.",
-     "goaltendingAnalysis": "K. Vejmelka UNCONFIRMED. L. Meriläinen CONFIRMED. Both names match the packet.",
-     "recommendation": "SUPPORT - Utah enters 20-13-5 against a 7-29-2 Vancouver team missing several forwards. The matchup favors Utah. Vancouver needs extended possession from its top line to limit the workload on Meriläinen. Utah can win without generating enough attempts for the saves over.",
-     "gameWithinGame": {
-      "advantage": "Sources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
-     },
-     "verdict": "SUPPORT",
-     "matchup": "Sources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
-    },
-    "ice": {
-     "topProps": [
-      "WAGER: J. McBain (UTA) OVER 0.5 Assists +380 · EV +18.4%",
-      "WAGER: J. McBain (UTA) OVER 0.5 Points +215 · EV +12.3%",
-      "LEAN: L. Meriläinen (VAN) OVER 25.5 Saves -102 · EV +3.3%"
-     ],
-     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
-     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
-     "players": [
-      {
-       "playerName": "J. McBain",
-       "playerId": "8480855",
-       "team": "UTA",
-       "market": "Assists",
-       "selection": "OVER 0.5",
-       "price": "+380 (draftkings)",
-       "projection": 0.45,
-       "engineProbability": "24.7%",
-       "marketProbability": "17.1%",
-       "ev": "+18.4%",
-       "tier": "WAGER",
-       "cautions": "engine 39% vs market 17%: check news/role; opposing goalie not confirmed",
-       "research": "J. McBain (UTA) Assists OVER 0.5 +380 draftkings: CAUTION. Third-line deployment limits his passing opportunities. The second model AGREES at 19%, below break-even at +380. Official #1. WAGER. proj 0.45 | engine 25% / mkt 17% | EV +18.4%"
-      },
-      {
-       "playerName": "J. McBain",
-       "playerId": "8480855",
-       "team": "UTA",
-       "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "+215 (draftkings)",
-       "projection": 0.62,
-       "engineProbability": "35.6%",
-       "marketProbability": "27.6%",
-       "ev": "+12.3%",
-       "tier": "WAGER",
-       "cautions": "engine 51% vs market 28%: check news/role; opposing goalie not confirmed",
-       "research": "J. McBain (UTA) Assists OVER 0.5 +380 draftkings: CAUTION. Third-line deployment limits his passing opportunities. The second model AGREES at 19%, below break-even at +380. Official #1. WAGER. proj 0.45 | engine 25% / mkt 17% | EV +18.4%"
-      },
-      {
-       "playerName": "L. Meriläinen",
-       "playerId": "8482447",
-       "team": "VAN",
-       "market": "Saves",
-       "selection": "OVER 25.5",
-       "price": "-102 (fanduel)",
-       "projection": 27.3,
-       "engineProbability": "52.2%",
-       "marketProbability": "47.6%",
-       "ev": "+3.3%",
-       "tier": "LEAN",
-       "cautions": "goalie not confirmed",
-       "research": "L. Meriläinen (VAN) Saves OVER 25.5 -102 fanduel: CAUTION. The start is confirmed. He needs 26 stops after facing only 21 shots in his last outing. Early Utah goals could reduce late shot volume. Official #4. LEAN. proj 27.3 | engine 52% / mkt 48% | EV +3.3%"
-      },
-      {
-       "playerName": "L. Ohgren",
-       "playerId": "8483499",
-       "team": "VAN",
-       "market": "Shots on goal",
-       "selection": "UNDER 2.5",
-       "price": "-190 (draftkings)",
-       "projection": 1.0,
-       "engineProbability": "67.5%",
-       "marketProbability": "62.4%",
-       "ev": "+3.0%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": "L. Ohgren (VAN) Shots on Goal UNDER 2.5 -190 draftkings: SUPPORT. The New Shots Engine AGREES at 72% and projects 1.8 shots. A top-line assignment and projected PP1 exposure keep this from being a low-risk under. Official #5. LEAN. proj 1 | engine 68% / mkt 62% | EV +3.0%"
-      },
-      {
-       "playerName": "A. Lee",
-       "playerId": "8475314",
-       "team": "UTA",
-       "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "+115 (draftkings)",
-       "projection": 0.73,
-       "engineProbability": "47.9%",
-       "marketProbability": "42.6%",
-       "ev": "+2.9%",
-       "tier": "LEAN",
-       "cautions": "engine 58% vs market 43%: check news/role; opposing goalie not confirmed",
-       "research": "A. Lee (UTA) Points OVER 0.5 +115 draftkings: CAUTION. Cooley’s expected return improves the second line. The points model AGREES at 45%, below the break-even rate at +115. Official #6. LEAN. proj 0.73 | engine 48% / mkt 43% | EV +2.9%"
-      },
-      {
-       "playerName": "A. Lee",
-       "playerId": "8475314",
-       "team": "UTA",
-       "market": "Assists",
-       "selection": "OVER 0.5",
-       "price": "+235 (draftkings)",
-       "projection": 0.46,
-       "engineProbability": "30.7%",
-       "marketProbability": "25.7%",
-       "ev": "+2.9%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": "A. Lee (UTA) Points OVER 0.5 +115 draftkings: CAUTION. Cooley’s expected return improves the second line. The points model AGREES at 45%, below the break-even rate at +115. Official #6. LEAN. proj 0.73 | engine 48% / mkt 43% | EV +2.9%"
-      },
-      {
-       "playerName": "N. Schmaltz",
-       "playerId": "8477951",
-       "team": "UTA",
-       "market": "Shots on goal",
-       "selection": "OVER 2.5",
-       "price": "+128 (fanduel)",
-       "projection": 2.0,
-       "engineProbability": "45.1%",
-       "marketProbability": "43.6%",
-       "ev": "+2.8%",
-       "tier": "LEAN",
-       "cautions": "votes split 2/3; opposing goalie not confirmed",
-       "research": "N. Schmaltz (UTA) Shots on Goal OVER 2.5 +128 fanduel: AGAINST. The New Shots Engine DISAGREES at 33% and projects 2.0 shots. Even with first-line and projected PP1 minutes, he needs three shots to clear. Official #9. LEAN. proj 2 | engine 45% / mkt 44% | EV +2.8%"
-      },
-      {
-       "playerName": "F. Hronek",
-       "playerId": "8479425",
-       "team": "VAN",
-       "market": "Assists",
-       "selection": "UNDER 0.5",
-       "price": "-125 (draftkings)",
-       "projection": 0.37,
-       "engineProbability": "57.1%",
-       "marketProbability": "52.2%",
-       "ev": "+2.8%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": "F. Hronek (VAN) Assists UNDER 0.5 -125 draftkings: CAUTION. The assists model AGREES at 57%, but Hronek projects on the first pair and first power play. Utah’s starter remains unconfirmed. Official #10. LEAN. proj 0.37 | engine 57% / mkt 52% | EV +2.8%"
-      },
-      {
-       "playerName": "M. Sergachev",
-       "playerId": "8479410",
-       "team": "UTA",
-       "market": "Shots on goal",
-       "selection": "OVER 1.5",
-       "price": "-150 (draftkings)",
-       "projection": 2.0,
-       "engineProbability": "61.3%",
-       "marketProbability": "56.4%",
-       "ev": "+2.2%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": "M. Sergachev (UTA) Shots on Goal OVER 1.5 -150 draftkings: CAUTION. The New Shots Engine is NEUTRAL at 55% with 1.9 expected shots. The projected PP1 role helps, but 55% falls below break-even at -150. Official #11. LEAN. proj 2 | engine 61% / mkt 56% | EV +2.2%"
-      }
-     ]
-    }
-   },
-   "report": "UTA at VAN — S1-R pick UTA · Mismatch ★★★ · win UTA 71.4% / VAN 28.6% · projected total 6.63.\n\nResearch (SUPPORT):\nENGINE: S1-R: Mismatch *** | pick UTA | total 6.63 | final win %: UTA 71% / VAN 29% | S1-R's own: UTA 64% / VAN 36% | No official game selection.\nFIVE-ON-FIVE: Utah expects L. Cooley back between A. Lee and D. Guenther. That gives Lee a stronger scoring opportunity while J. McBain projects on the third line. Vancouver projects L. Ohgren with M. Rossi and B. Boeser. The first-line role is the main risk to the shots under.\nGOALTENDING: K. Vejmelka UNCONFIRMED. L. Meriläinen CONFIRMED. Both names match the packet.\nVERDICT: SUPPORT - Utah enters 20-13-5 against a 7-29-2 Vancouver team missing several forwards. The matchup favors Utah. Vancouver needs extended possession from its top line to limit the workload on Meriläinen. Utah can win without generating enough attempts for the saves over.\nSources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
-  },
-  {
-   "sport": "NHL",
-   "phase": "final_review",
-   "embargo_released": true,
-   "synthetic": false,
-   "identity_verified": true,
    "game_id": "2026020586",
    "game_date": "2026-12-21",
    "away": "STL",
@@ -55881,6 +55437,390 @@
     }
    },
    "report": "STL at FLA — S1-R pick FLA · Clear Favourite ★ · win STL 33.4% / FLA 66.6% · projected total 6.65.\n\nResearch (CAUTION):\nENGINE: S1-R: Clear Favourite * | pick FLA | total 6.65 | final win %: STL 33% / FLA 67% | S1-R's own: STL 45% / FLA 55% | No official game selection.\nFIVE-ON-FIVE: P. Buchnevich returns as St. Louis opens a back-to-back. Florida projects A. Barkov on PP1. His opportunities with the man advantage matter if the Blues keep the middle closed at even strength.\nGOALTENDING: J. Binnington CONFIRMED replaces J. Hofer. J. Markstrom CONFIRMED. The St. Louis input is stale.\nVERDICT: CAUTION - Binnington allowed seven goals on 31 shots in his last appearance. Markstrom stopped 30 of 31. Florida has the stronger recent goalie performance, but the final 67% is materially above the 55% standalone projection.\nSources include St. Louis Blues projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020589",
+   "game_date": "2026-12-21",
+   "away": "CAR",
+   "home": "VGK",
+   "kickoff": "2026-12-22T03:00:00Z",
+   "as_of": "2026-12-22T01:15:06+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "CAR",
+    "pl": "VGK +1.5",
+    "win_probability": 0.5955,
+    "pl_probability": 0.6078,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261220)",
+     "rating": "Mismatch",
+     "stars": 3,
+     "projectedTotal": 6.45,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.3922,
+       "engine_cover_prob": 0.4169
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.6078,
+       "engine_cover_prob": 0.5831
+      }
+     },
+     "fairMoneyline": "CAR -147",
+     "frozen": {
+      "asOf": "2026-12-22T01:15:06+00:00",
+      "awayWinProbability": 0.5955,
+      "winner": "CAR",
+      "projectedTotal": 6.45,
+      "fairMoneyline": "CAR -147",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick CAR · Mismatch ★★★ · win CAR 59.6% / VGK 40.5% · projected total 6.45",
+     "puckDrop": "2026-12-22T03:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "CAR",
+       "playerName": "P. Kochetkov",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "VGK",
+       "playerName": "C. Hart",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "CAR ML -166 (fanduel) / VGK ML +138 (fanduel)",
+     "puckLine": "CAR -1.5 +160 (fanduel) / VGK +1.5 -200 (fanduel)",
+     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: +136 → +136",
+       "fanduel: +146 → +138"
+      ],
+      "home_pl": [
+       "draftkings: -192 → -192 (1.5)",
+       "fanduel: -176 → -200 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -162 → -162",
+       "fanduel: -178 → -166"
+      ],
+      "away_pl": [
+       "draftkings: +160 → +160 (-1.5)",
+       "fanduel: +142 → +160 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "CAR ML",
+     "pl": "VGK +1.5",
+     "bestEdge": "No priced edge · engine pick CAR",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": "CAUTION"
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261220))"
+    },
+    "bowman": {
+     "fiveOnFive": "Carolina projects S. Jarvis with N. Ehlers and J. Staal on the third line and lists Jarvis on PP2. His assist over depends heavily on even-strength finishing. Vegas can give J. Eichel extra touches on the projected first power play.",
+     "goaltendingAnalysis": "B. Bussi LIKELY replaces P. Kochetkov. A. Hill CONFIRMED replaces C. Hart. Treat both goalie inputs as stale.",
+     "recommendation": "CAUTION - Bussi held opponents to two goals or fewer in six of his past seven appearances. Hill allowed three on 18 shots last time out. That supports the Carolina direction, but both expected starters differ from the card.",
+     "gameWithinGame": {
+      "advantage": "Sources include Carolina Hurricanes projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
+     },
+     "verdict": "CAUTION",
+     "matchup": "Sources include Carolina Hurricanes projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: J. Eichel (VGK) UNDER 1.5 Points -245 · EV +3.5%",
+      "LEAN: S. Aho (CAR) OVER 2.5 Shots on goal +142 · EV +2.5%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "J. Eichel",
+       "playerId": "8478403",
+       "team": "VGK",
+       "market": "Points",
+       "selection": "UNDER 1.5",
+       "price": "-245 (draftkings)",
+       "projection": 0.8,
+       "engineProbability": "73.5%",
+       "marketProbability": "68.0%",
+       "ev": "+3.5%",
+       "tier": "LEAN",
+       "cautions": "engine 84% vs market 68%: check news/role; opposing goalie not confirmed",
+       "research": "J. Eichel (VGK) Points UNDER 1.5 -245 draftkings: CAUTION. The points model AGREES at 70% and Bussi has been difficult to beat. The likely Carolina starter differs from the packet, so the projection needs a fresh goalie input. Official #3. LEAN. proj 0.79 | engine 74% / mkt 68% | EV +3.5%"
+      },
+      {
+       "playerName": "S. Aho",
+       "playerId": "8478427",
+       "team": "CAR",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+142 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "42.4%",
+       "marketProbability": "38.0%",
+       "ev": "+2.5%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "CAR at VGK — S1-R pick CAR · Mismatch ★★★ · win CAR 59.6% / VGK 40.5% · projected total 6.45.\n\nResearch (CAUTION):\nENGINE: S1-R: Mismatch *** | pick CAR | total 6.45 | final win %: CAR 60% / VGK 40% | S1-R's own: CAR 63% / VGK 37% | No official game selection.\nFIVE-ON-FIVE: Carolina projects S. Jarvis with N. Ehlers and J. Staal on the third line and lists Jarvis on PP2. His assist over depends heavily on even-strength finishing. Vegas can give J. Eichel extra touches on the projected first power play.\nGOALTENDING: B. Bussi LIKELY replaces P. Kochetkov. A. Hill CONFIRMED replaces C. Hart. Treat both goalie inputs as stale.\nVERDICT: CAUTION - Bussi held opponents to two goals or fewer in six of his past seven appearances. Hill allowed three on 18 shots last time out. That supports the Carolina direction, but both expected starters differ from the card.\nSources include Carolina Hurricanes projected lineup and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020588",
+   "game_date": "2026-12-21",
+   "away": "UTA",
+   "home": "VAN",
+   "kickoff": "2026-12-22T02:00:00Z",
+   "as_of": "2026-12-22T01:15:06+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "UTA",
+    "pl": "VAN +1.5",
+    "win_probability": 0.7115,
+    "pl_probability": 0.5253,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261220)",
+     "rating": "Mismatch",
+     "stars": 3,
+     "projectedTotal": 6.63,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.4747,
+       "engine_cover_prob": 0.4311
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.5253,
+       "engine_cover_prob": 0.5689
+      }
+     },
+     "fairMoneyline": "UTA -247",
+     "frozen": {
+      "asOf": "2026-12-22T01:15:06+00:00",
+      "awayWinProbability": 0.7115,
+      "winner": "UTA",
+      "projectedTotal": 6.63,
+      "fairMoneyline": "UTA -247",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick UTA · Mismatch ★★★ · win UTA 71.2% / VAN 28.8% · projected total 6.63",
+     "puckDrop": "2026-12-22T02:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "UTA",
+       "playerName": "K. Vejmelka",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "VAN",
+       "playerName": "L. Meriläinen",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "UTA ML -285 (fanduel) / VAN ML +230 (fanduel)",
+     "puckLine": "UTA -1.5 -120 (fanduel) / VAN +1.5 -102 (fanduel)",
+     "total": "Over 6.5 -114 (fanduel) / Under 6.5 -106 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: +220 → +235",
+       "fanduel: +235 → +230"
+      ],
+      "home_pl": [
+       "draftkings: -118 → -102 (1.5)",
+       "fanduel: -106 → -102 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -270 → -290",
+       "fanduel: -295 → -285"
+      ],
+      "away_pl": [
+       "draftkings: -102 → -118 (-1.5)",
+       "fanduel: -114 → -120 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "UTA ML",
+     "pl": "VAN +1.5",
+     "bestEdge": "No priced edge · engine pick UTA",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": "SUPPORT"
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261220))"
+    },
+    "bowman": {
+     "fiveOnFive": "Utah expects L. Cooley back between A. Lee and D. Guenther. That gives Lee a stronger scoring opportunity while J. McBain projects on the third line. Vancouver projects L. Ohgren with M. Rossi and B. Boeser. The first-line role is the main risk to the shots under.",
+     "goaltendingAnalysis": "K. Vejmelka UNCONFIRMED. L. Meriläinen CONFIRMED. Both names match the packet.",
+     "recommendation": "SUPPORT - Utah enters 20-13-5 against a 7-29-2 Vancouver team missing several forwards. The matchup favors Utah. Vancouver needs extended possession from its top line to limit the workload on Meriläinen. Utah can win without generating enough attempts for the saves over.",
+     "gameWithinGame": {
+      "advantage": "Sources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
+     },
+     "verdict": "SUPPORT",
+     "matchup": "Sources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
+    },
+    "ice": {
+     "topProps": [
+      "WAGER: J. McBain (UTA) OVER 0.5 Assists +380 · EV +19.3%",
+      "WAGER: J. McBain (UTA) OVER 0.5 Points +215 · EV +12.8%",
+      "LEAN: L. Ohgren (VAN) UNDER 1.5 Shots on goal +140 · EV +4.2%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "J. McBain",
+       "playerId": "8480855",
+       "team": "UTA",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+380 (draftkings)",
+       "projection": 0.47,
+       "engineProbability": "24.9%",
+       "marketProbability": "17.1%",
+       "ev": "+19.3%",
+       "tier": "WAGER",
+       "cautions": "engine 39% vs market 17%: check news/role; opposing goalie not confirmed",
+       "research": "J. McBain (UTA) Assists OVER 0.5 +380 draftkings: CAUTION. Third-line deployment limits his passing opportunities. The second model AGREES at 19%, below break-even at +380. Official #1. WAGER. proj 0.45 | engine 25% / mkt 17% | EV +18.4%"
+      },
+      {
+       "playerName": "J. McBain",
+       "playerId": "8480855",
+       "team": "UTA",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+215 (draftkings)",
+       "projection": 0.65,
+       "engineProbability": "35.8%",
+       "marketProbability": "27.6%",
+       "ev": "+12.8%",
+       "tier": "WAGER",
+       "cautions": "engine 51% vs market 28%: check news/role; opposing goalie not confirmed",
+       "research": "J. McBain (UTA) Assists OVER 0.5 +380 draftkings: CAUTION. Third-line deployment limits his passing opportunities. The second model AGREES at 19%, below break-even at +380. Official #1. WAGER. proj 0.45 | engine 25% / mkt 17% | EV +18.4%"
+      },
+      {
+       "playerName": "L. Ohgren",
+       "playerId": "8483499",
+       "team": "VAN",
+       "market": "Shots on goal",
+       "selection": "UNDER 1.5",
+       "price": "+140 (draftkings)",
+       "projection": 1.0,
+       "engineProbability": "43.4%",
+       "marketProbability": "37.6%",
+       "ev": "+4.2%",
+       "tier": "LEAN",
+       "cautions": "engine 54% vs market 38%: check news/role; opposing goalie not confirmed; line moved against this side",
+       "research": "L. Ohgren (VAN) Shots on Goal UNDER 2.5 -190 draftkings: SUPPORT. The New Shots Engine AGREES at 72% and projects 1.8 shots. A top-line assignment and projected PP1 exposure keep this from being a low-risk under. Official #5. LEAN. proj 1 | engine 68% / mkt 62% | EV +3.0%"
+      },
+      {
+       "playerName": "F. Hronek",
+       "playerId": "8479425",
+       "team": "VAN",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-125 (draftkings)",
+       "projection": 0.37,
+       "engineProbability": "57.5%",
+       "marketProbability": "52.2%",
+       "ev": "+3.4%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": "F. Hronek (VAN) Assists UNDER 0.5 -125 draftkings: CAUTION. The assists model AGREES at 57%, but Hronek projects on the first pair and first power play. Utah’s starter remains unconfirmed. Official #10. LEAN. proj 0.37 | engine 57% / mkt 52% | EV +2.8%"
+      },
+      {
+       "playerName": "M. Sergachev",
+       "playerId": "8479410",
+       "team": "UTA",
+       "market": "Shots on goal",
+       "selection": "OVER 1.5",
+       "price": "-150 (draftkings)",
+       "projection": 2.0,
+       "engineProbability": "61.4%",
+       "marketProbability": "56.4%",
+       "ev": "+2.4%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": "M. Sergachev (UTA) Shots on Goal OVER 1.5 -150 draftkings: CAUTION. The New Shots Engine is NEUTRAL at 55% with 1.9 expected shots. The projected PP1 role helps, but 55% falls below break-even at -150. Official #11. LEAN. proj 2 | engine 61% / mkt 56% | EV +2.2%"
+      }
+     ]
+    }
+   },
+   "report": "UTA at VAN — S1-R pick UTA · Mismatch ★★★ · win UTA 71.2% / VAN 28.8% · projected total 6.63.\n\nResearch (SUPPORT):\nENGINE: S1-R: Mismatch *** | pick UTA | total 6.63 | final win %: UTA 71% / VAN 29% | S1-R's own: UTA 64% / VAN 36% | No official game selection.\nFIVE-ON-FIVE: Utah expects L. Cooley back between A. Lee and D. Guenther. That gives Lee a stronger scoring opportunity while J. McBain projects on the third line. Vancouver projects L. Ohgren with M. Rossi and B. Boeser. The first-line role is the main risk to the shots under.\nGOALTENDING: K. Vejmelka UNCONFIRMED. L. Meriläinen CONFIRMED. Both names match the packet.\nVERDICT: SUPPORT - Utah enters 20-13-5 against a 7-29-2 Vancouver team missing several forwards. The matchup favors Utah. Vancouver needs extended possession from its top line to limit the workload on Meriläinen. Utah can win without generating enough attempts for the saves over.\nSources include NHL.com projected lineups and Daily Faceoff and the December 21 SEL packet. Power-play roles are projections unless verified by the club."
   }
  ]
 }
