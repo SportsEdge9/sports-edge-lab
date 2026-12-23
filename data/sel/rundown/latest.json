@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-23T12:51:20+00:00",
+ "generated_utc": "2026-12-23T20:20:38+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -6680,23 +6680,23 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 71,
-     "wins": 37,
-     "losses": 34,
+     "bets": 76,
+     "wins": 41,
+     "losses": 35,
      "pushes": 0,
-     "units": -7.98,
-     "roi": -0.1124,
-     "hit_rate": 0.5211
+     "units": -6.73,
+     "roi": -0.0886,
+     "hit_rate": 0.5395
     },
     {
      "group": "Every game - ML (engine's winner)",
-     "bets": 89,
-     "wins": 49,
-     "losses": 40,
+     "bets": 100,
+     "wins": 53,
+     "losses": 47,
      "pushes": 0,
-     "units": -10.56,
-     "roi": -0.1187,
-     "hit_rate": 0.5506
+     "units": -14.69,
+     "roi": -0.1469,
+     "hit_rate": 0.53
     },
     {
      "group": "WAGER",
@@ -6710,13 +6710,13 @@
     },
     {
      "group": "LEAN",
-     "bets": 68,
-     "wins": 36,
-     "losses": 32,
+     "bets": 73,
+     "wins": 40,
+     "losses": 33,
      "pushes": 0,
-     "units": -8.03,
-     "roi": -0.1181,
-     "hit_rate": 0.5294
+     "units": -6.78,
+     "roi": -0.0929,
+     "hit_rate": 0.5479
     },
     {
      "group": "ML plays (WAGER/LEAN)",
@@ -6740,16 +6740,284 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 58,
-     "wins": 33,
-     "losses": 25,
+     "bets": 63,
+     "wins": 37,
+     "losses": 26,
      "pushes": 0,
-     "units": -4.75,
-     "roi": -0.0819,
-     "hit_rate": 0.569
+     "units": -3.5,
+     "roi": -0.0556,
+     "hit_rate": 0.5873
     }
    ],
    "results": [
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "STL @ TBL",
+     "away": "STL",
+     "home": "TBL",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "TBL ML -238",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "2-1 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "BOS @ NYI",
+     "away": "BOS",
+     "home": "NYI",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "NYI ML +102",
+     "result": "WIN",
+     "units": 1.02,
+     "kind": "game",
+     "actual": "2-5 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "NJD @ NYR",
+     "away": "NJD",
+     "home": "NYR",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "NJD ML -154",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "2-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "BUF @ PIT",
+     "away": "BUF",
+     "home": "PIT",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "PIT ML -102",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "4-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "MTL @ CBJ",
+     "away": "MTL",
+     "home": "CBJ",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "MTL ML -162",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "3-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "TOR @ DET",
+     "away": "TOR",
+     "home": "DET",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "DET ML -164",
+     "result": "WIN",
+     "units": 0.61,
+     "kind": "game",
+     "actual": "3-6 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "WPG @ NSH",
+     "away": "WPG",
+     "home": "NSH",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "NSH ML -166",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "3-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "CGY @ DAL",
+     "away": "CGY",
+     "home": "DAL",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "DAL ML -238",
+     "result": "WIN",
+     "units": 0.42,
+     "kind": "game",
+     "actual": "2-5 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "LAK @ MIN",
+     "away": "LAK",
+     "home": "MIN",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "MIN ML -205",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "9-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "VGK @ ANA",
+     "away": "VGK",
+     "home": "ANA",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "VGK ML -114",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "1-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": "SJS @ SEA",
+     "away": "SJS",
+     "home": "SEA",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "SJS ML -122",
+     "result": "WIN",
+     "units": 0.82,
+     "kind": "game",
+     "actual": "5-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "T. Thompson points under 1.5 -185",
+     "result": "WIN",
+     "units": 0.54,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "N. Kucherov points under 1.5 -155",
+     "result": "WIN",
+     "units": 0.65,
+     "kind": "prop",
+     "actual": 1.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "D. Pastrnak points under 1.5 -200",
+     "result": "WIN",
+     "units": 0.5,
+     "kind": "prop",
+     "actual": 1.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "sog",
+     "tier": "LEAN",
+     "pick": "L. Mailloux sog under 1.5 -180",
+     "result": "WIN",
+     "units": 0.56,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-22",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "saves",
+     "tier": "LEAN",
+     "pick": "J. Oettinger saves under 22.5 -125",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 23.0
+    },
     {
      "sport": "nhl",
      "date": "2026-12-21",
