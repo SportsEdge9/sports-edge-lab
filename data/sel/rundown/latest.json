@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-24T11:46:08+00:00",
+ "generated_utc": "2026-12-24T12:16:00+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -9893,56 +9893,71 @@
     },
     {
      "group": "All plays",
-     "bets": 61,
-     "wins": 37,
-     "losses": 24,
+     "bets": 63,
+     "wins": 38,
+     "losses": 25,
      "pushes": 0,
-     "units": 9.67,
-     "roi": 0.1585,
-     "hit_rate": 0.6066
+     "units": 9.58,
+     "roi": 0.1521,
+     "hit_rate": 0.6032
     },
     {
      "group": "ATS",
-     "bets": 61,
-     "wins": 37,
-     "losses": 24,
+     "bets": 63,
+     "wins": 38,
+     "losses": 25,
      "pushes": 0,
-     "units": 9.67,
-     "roi": 0.1585,
-     "hit_rate": 0.6066
+     "units": 9.58,
+     "roi": 0.1521,
+     "hit_rate": 0.6032
     },
     {
      "group": "WAGER",
-     "bets": 26,
+     "bets": 27,
      "wins": 14,
-     "losses": 12,
+     "losses": 13,
      "pushes": 0,
-     "units": 0.74,
-     "roi": 0.0285,
-     "hit_rate": 0.5385
+     "units": -0.26,
+     "roi": -0.0096,
+     "hit_rate": 0.5185
     },
     {
      "group": "LEAN",
-     "bets": 35,
-     "wins": 23,
+     "bets": 36,
+     "wins": 24,
      "losses": 12,
      "pushes": 0,
-     "units": 8.93,
-     "roi": 0.2551,
-     "hit_rate": 0.6571
+     "units": 9.84,
+     "roi": 0.2733,
+     "hit_rate": 0.6667
     },
     {
      "group": "Totals (research only)",
-     "bets": 283,
-     "wins": 155,
-     "losses": 128,
+     "bets": 292,
+     "wins": 157,
+     "losses": 135,
      "pushes": 0,
-     "units": 13.05,
-     "roi": 0.0461,
-     "hit_rate": 0.5477
+     "units": 7.87,
+     "roi": 0.027,
+     "hit_rate": 0.5377
     }
    ],
    "results": [
+    {
+     "sport": "ncaab",
+     "date": "2026-12-24",
+     "matchup": "IDHO @ ASU",
+     "away": "IDHO",
+     "home": "ASU",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "IDHO +21.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "cohort": "play",
+     "away_team_id": 70,
+     "home_team_id": 9
+    },
     {
      "sport": "ncaab",
      "date": "2026-12-23",
@@ -10881,6 +10896,21 @@
      "cohort": "play",
      "away_team_id": 253,
      "home_team_id": 254
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-23",
+     "matchup": "NJIT @ WAG",
+     "away": "NJIT",
+     "home": "WAG",
+     "market": "spread",
+     "tier": "WAGER",
+     "pick": "WAG -2.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "play",
+     "away_team_id": 2885,
+     "home_team_id": 2681
     },
     {
      "sport": "ncaab",
