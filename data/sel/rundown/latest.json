@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-23T20:20:38+00:00",
+ "generated_utc": "2026-12-24T11:46:08+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8,26 +8,268 @@
    "summary": [
     {
      "group": "MATRIX every game - ATS",
-     "bets": 15,
+     "bets": 19,
      "wins": 8,
-     "losses": 7,
+     "losses": 11,
      "pushes": 0,
-     "units": 0.26,
-     "roi": 0.0173,
-     "hit_rate": 0.5333
+     "units": -3.74,
+     "roi": -0.1968,
+     "hit_rate": 0.4211
     },
     {
      "group": "MATRIX every game - ML",
-     "bets": 15,
-     "wins": 11,
-     "losses": 4,
+     "bets": 19,
+     "wins": 13,
+     "losses": 6,
      "pushes": 0,
-     "units": -0.15,
-     "roi": -0.01,
-     "hit_rate": 0.7333
+     "units": -1.26,
+     "roi": -0.0663,
+     "hit_rate": 0.6842
+    },
+    {
+     "group": "Flagged plays",
+     "bets": 2,
+     "wins": 0,
+     "losses": 2,
+     "pushes": 0,
+     "units": -2.0,
+     "roi": -1.0,
+     "hit_rate": 0.0
+    },
+    {
+     "group": "LEAN",
+     "bets": 2,
+     "wins": 0,
+     "losses": 2,
+     "pushes": 0,
+     "units": -2.0,
+     "roi": -1.0,
+     "hit_rate": 0.0
+    },
+    {
+     "group": "Strength: EDGE 7-10",
+     "bets": 1,
+     "wins": 0,
+     "losses": 1,
+     "pushes": 0,
+     "units": -1.0,
+     "roi": -1.0,
+     "hit_rate": 0.0
+    },
+    {
+     "group": "Strength: BOWL",
+     "bets": 2,
+     "wins": 0,
+     "losses": 2,
+     "pushes": 0,
+     "units": -2.0,
+     "roi": -1.0,
+     "hit_rate": 0.0
+    },
+    {
+     "group": "EARLY Tuesday (SNIPER)",
+     "bets": 1,
+     "wins": 0,
+     "losses": 1,
+     "pushes": 0,
+     "units": -1.0,
+     "roi": -1.0,
+     "hit_rate": 0.0
     }
    ],
    "results": [
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-23",
+     "matchup": "UL @ JXST",
+     "away": "UL",
+     "home": "JXST",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Jacksonville State +3 +102",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Louisiana @ Jacksonville State",
+     "away_team_id": 309.0,
+     "home_team_id": 55.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-23",
+     "matchup": "UL @ JXST",
+     "away": "UL",
+     "home": "JXST",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Louisiana ML -166",
+     "result": "WIN",
+     "units": 0.6,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Louisiana @ Jacksonville State",
+     "away_team_id": 309.0,
+     "home_team_id": 55.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-23",
+     "matchup": "UTSA @ AFA",
+     "away": "UTSA",
+     "home": "AFA",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "UTSA +9.5 -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "flag",
+     "flags": [
+      "EDGE 7-10",
+      "BOWL"
+     ],
+     "game": "UTSA @ Air Force",
+     "away_team_id": 2636.0,
+     "home_team_id": 2005.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-23",
+     "matchup": "UTSA @ AFA",
+     "away": "UTSA",
+     "home": "AFA",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "UTSA +9.5 -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "UTSA @ Air Force",
+     "away_team_id": 2636.0,
+     "home_team_id": 2005.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-23",
+     "matchup": "UTSA @ AFA",
+     "away": "UTSA",
+     "home": "AFA",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Air Force ML -345",
+     "result": "WIN",
+     "units": 0.29,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "UTSA @ Air Force",
+     "away_team_id": 2636.0,
+     "home_team_id": 2005.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-23",
+     "matchup": "STAN @ ORST",
+     "away": "STAN",
+     "home": "ORST",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "Oregon State -1.5 -104",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "flag",
+     "flags": [
+      "CAUTION 10+",
+      "BOWL"
+     ],
+     "game": "Stanford @ Oregon State",
+     "away_team_id": 24.0,
+     "home_team_id": 204.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-23",
+     "matchup": "STAN @ ORST",
+     "away": "STAN",
+     "home": "ORST",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Oregon State -1.5 -105",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Stanford @ Oregon State",
+     "away_team_id": 24.0,
+     "home_team_id": 204.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-23",
+     "matchup": "STAN @ ORST",
+     "away": "STAN",
+     "home": "ORST",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Oregon State ML -115",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Stanford @ Oregon State",
+     "away_team_id": 24.0,
+     "home_team_id": 204.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-23",
+     "matchup": "LIB @ UNM",
+     "away": "LIB",
+     "home": "UNM",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Liberty -3 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Liberty @ New Mexico",
+     "away_team_id": 2335.0,
+     "home_team_id": 167.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-23",
+     "matchup": "LIB @ UNM",
+     "away": "LIB",
+     "home": "UNM",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Liberty ML -155",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Liberty @ New Mexico",
+     "away_team_id": 2335.0,
+     "home_team_id": 167.0
+    },
     {
      "sport": "ncaaf",
      "date": "2026-12-22",
@@ -141,6 +383,25 @@
      "game": "Arizona State @ Washington",
      "away_team_id": 9.0,
      "home_team_id": 264.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-22",
+     "matchup": "UTSA @ AFA",
+     "away": "UTSA",
+     "home": "AFA",
+     "market": "spread",
+     "tier": "EARLY",
+     "pick": "UTSA +10 -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "sniper",
+     "flags": [
+      "SNIPER Tuesday"
+     ],
+     "game": "UTSA @ Air Force",
+     "baseline": "tuesday",
+     "clv_pts": 0.5
     },
     {
      "sport": "ncaaf",
