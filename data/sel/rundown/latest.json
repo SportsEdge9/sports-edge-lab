@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-25T11:46:09+00:00",
+ "generated_utc": "2026-12-25T12:01:12+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -1008,33 +1008,33 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 301,
-     "wins": 153,
-     "losses": 148,
+     "bets": 305,
+     "wins": 156,
+     "losses": 149,
      "pushes": 0,
-     "units": -18.32,
-     "roi": -0.0609,
-     "hit_rate": 0.5083
+     "units": -16.77,
+     "roi": -0.055,
+     "hit_rate": 0.5115
     },
     {
      "group": "Every game - winner (engine)",
-     "bets": 31,
-     "wins": 21,
+     "bets": 32,
+     "wins": 22,
      "losses": 9,
      "pushes": 1,
      "units": null,
      "roi": null,
-     "hit_rate": 0.7
+     "hit_rate": 0.7097
     },
     {
      "group": "Every game - ATS (engine)",
-     "bets": 31,
-     "wins": 18,
+     "bets": 32,
+     "wins": 19,
      "losses": 13,
      "pushes": 0,
      "units": null,
      "roi": null,
-     "hit_rate": 0.5806
+     "hit_rate": 0.5938
     },
     {
      "group": "WAGER",
@@ -1048,13 +1048,13 @@
     },
     {
      "group": "LEAN",
-     "bets": 256,
-     "wins": 130,
-     "losses": 126,
+     "bets": 260,
+     "wins": 133,
+     "losses": 127,
      "pushes": 0,
-     "units": -15.49,
-     "roi": -0.0605,
-     "hit_rate": 0.5078
+     "units": -13.94,
+     "roi": -0.0536,
+     "hit_rate": 0.5115
     },
     {
      "group": "EARLY (SNIPER)",
@@ -1088,16 +1088,116 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 300,
-     "wins": 153,
-     "losses": 147,
+     "bets": 304,
+     "wins": 156,
+     "losses": 148,
      "pushes": 0,
-     "units": -17.32,
-     "roi": -0.0577,
-     "hit_rate": 0.51
+     "units": -15.77,
+     "roi": -0.0519,
+     "hit_rate": 0.5132
     }
    ],
    "results": [
+    {
+     "sport": "nfl",
+     "date": "2026-12-24",
+     "matchup": "HOU @ PHI",
+     "away": "HOU",
+     "home": "PHI",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "HOU to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "17-13 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-24",
+     "matchup": "HOU @ PHI",
+     "away": "HOU",
+     "home": "PHI",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "PHI +6.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "17-13 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-24",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "pass_att",
+     "tier": "LEAN",
+     "pick": "Tanner McKee pass_att under 30.5 -114",
+     "result": "WIN",
+     "units": 0.88,
+     "kind": "prop",
+     "actual": 26.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-24",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "pass_comp",
+     "tier": "LEAN",
+     "pick": "Tanner McKee pass_comp under 18.5 -129",
+     "result": "WIN",
+     "units": 0.78,
+     "kind": "prop",
+     "actual": 14.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-24",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "rush_att",
+     "tier": "LEAN",
+     "pick": "Woody Marks rush_att under 15.5 -119",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 17.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-24",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "pass_yds",
+     "tier": "LEAN",
+     "pick": "Tanner McKee pass_yds under 170.5 -113",
+     "result": "WIN",
+     "units": 0.89,
+     "kind": "prop",
+     "actual": 119.0,
+     "clv_pts": null,
+     "baseline": null
+    },
     {
      "sport": "nfl",
      "date": "2026-12-21",
