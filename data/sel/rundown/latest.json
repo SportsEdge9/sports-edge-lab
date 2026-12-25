@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-24T12:51:11+00:00",
+ "generated_utc": "2026-12-25T11:46:09+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8,41 +8,41 @@
    "summary": [
     {
      "group": "MATRIX every game - ATS",
-     "bets": 19,
-     "wins": 8,
-     "losses": 11,
+     "bets": 21,
+     "wins": 9,
+     "losses": 12,
      "pushes": 0,
-     "units": -3.74,
-     "roi": -0.1968,
-     "hit_rate": 0.4211
+     "units": -3.79,
+     "roi": -0.1805,
+     "hit_rate": 0.4286
     },
     {
      "group": "MATRIX every game - ML",
-     "bets": 19,
-     "wins": 13,
-     "losses": 6,
+     "bets": 21,
+     "wins": 14,
+     "losses": 7,
      "pushes": 0,
-     "units": -1.26,
-     "roi": -0.0663,
-     "hit_rate": 0.6842
+     "units": -1.41,
+     "roi": -0.0671,
+     "hit_rate": 0.6667
     },
     {
      "group": "Flagged plays",
-     "bets": 2,
+     "bets": 4,
      "wins": 0,
-     "losses": 2,
+     "losses": 4,
      "pushes": 0,
-     "units": -2.0,
+     "units": -4.0,
      "roi": -1.0,
      "hit_rate": 0.0
     },
     {
      "group": "LEAN",
-     "bets": 2,
+     "bets": 4,
      "wins": 0,
-     "losses": 2,
+     "losses": 4,
      "pushes": 0,
-     "units": -2.0,
+     "units": -4.0,
      "roi": -1.0,
      "hit_rate": 0.0
     },
@@ -57,17 +57,7 @@
      "hit_rate": 0.0
     },
     {
-     "group": "Strength: BOWL",
-     "bets": 2,
-     "wins": 0,
-     "losses": 2,
-     "pushes": 0,
-     "units": -2.0,
-     "roi": -1.0,
-     "hit_rate": 0.0
-    },
-    {
-     "group": "EARLY Tuesday (SNIPER)",
+     "group": "Strength: SHORT DOG",
      "bets": 1,
      "wins": 0,
      "losses": 1,
@@ -75,9 +65,145 @@
      "units": -1.0,
      "roi": -1.0,
      "hit_rate": 0.0
+    },
+    {
+     "group": "Strength: BOWL",
+     "bets": 4,
+     "wins": 0,
+     "losses": 4,
+     "pushes": 0,
+     "units": -4.0,
+     "roi": -1.0,
+     "hit_rate": 0.0
+    },
+    {
+     "group": "EARLY Tuesday (SNIPER)",
+     "bets": 2,
+     "wins": 0,
+     "losses": 2,
+     "pushes": 0,
+     "units": -2.0,
+     "roi": -1.0,
+     "hit_rate": 0.0
     }
    ],
    "results": [
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-24",
+     "matchup": "WYO @ TULN",
+     "away": "WYO",
+     "home": "TULN",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Wyoming -1.5 -105",
+     "result": "WIN",
+     "units": 0.95,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Wyoming @ Tulane",
+     "away_team_id": 2751.0,
+     "home_team_id": 2655.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-24",
+     "matchup": "WYO @ TULN",
+     "away": "WYO",
+     "home": "TULN",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Wyoming ML -118",
+     "result": "WIN",
+     "units": 0.85,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Wyoming @ Tulane",
+     "away_team_id": 2751.0,
+     "home_team_id": 2655.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-24",
+     "matchup": "SDSU @ UNLV",
+     "away": "SDSU",
+     "home": "UNLV",
+     "market": "ml",
+     "tier": "LEAN",
+     "pick": "San Diego State ML +130",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "flag",
+     "flags": [
+      "SHORT DOG",
+      "BOWL"
+     ],
+     "game": "San Diego State @ UNLV",
+     "away_team_id": 21.0,
+     "home_team_id": 2439.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-24",
+     "matchup": "SDSU @ UNLV",
+     "away": "SDSU",
+     "home": "UNLV",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "San Diego State +5.5 -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "flag",
+     "flags": [
+      "CAUTION 10+",
+      "BOWL"
+     ],
+     "game": "San Diego State @ UNLV",
+     "away_team_id": 21.0,
+     "home_team_id": 2439.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-24",
+     "matchup": "SDSU @ UNLV",
+     "away": "SDSU",
+     "home": "UNLV",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "San Diego State +5.5 -112",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "San Diego State @ UNLV",
+     "away_team_id": 21.0,
+     "home_team_id": 2439.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-24",
+     "matchup": "SDSU @ UNLV",
+     "away": "SDSU",
+     "home": "UNLV",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "San Diego State ML +180",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "San Diego State @ UNLV",
+     "away_team_id": 21.0,
+     "home_team_id": 2439.0
+    },
     {
      "sport": "ncaaf",
      "date": "2026-12-23",
@@ -402,6 +528,25 @@
      "game": "UTSA @ Air Force",
      "baseline": "tuesday",
      "clv_pts": 0.5
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-22",
+     "matchup": "SDSU @ UNLV",
+     "away": "SDSU",
+     "home": "UNLV",
+     "market": "spread",
+     "tier": "EARLY",
+     "pick": "SDSU +2.5 -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "sniper",
+     "flags": [
+      "SNIPER Tuesday"
+     ],
+     "game": "San Diego State @ UNLV",
+     "baseline": "tuesday",
+     "clv_pts": -4.5
     },
     {
      "sport": "ncaaf",
