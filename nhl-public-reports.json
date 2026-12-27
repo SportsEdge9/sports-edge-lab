@@ -58956,7 +58956,7 @@
    "away": "VAN",
    "home": "CGY",
    "kickoff": "2026-12-27T03:00:00Z",
-   "as_of": "2026-12-26T22:39:40+00:00",
+   "as_of": "2026-12-27T01:46:24+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -58997,7 +58997,7 @@
      },
      "fairMoneyline": "CGY -161",
      "frozen": {
-      "asOf": "2026-12-26T22:39:40+00:00",
+      "asOf": "2026-12-27T01:46:24+00:00",
       "awayWinProbability": 0.3831,
       "winner": "CGY",
       "projectedTotal": 6.73,
@@ -59063,8 +59063,9 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: M. Pospisil (CGY) OVER 0.5 Points +180 · EV +7.4%",
-      "LEAN: M. Backlund (CGY) OVER 2.5 Shots on goal +122 · EV +4.7%"
+      "LEAN: M. Pospisil (CGY) OVER 0.5 Points +180 · EV +6.7%",
+      "LEAN: M. Backlund (CGY) OVER 2.5 Shots on goal +122 · EV +4.7%",
+      "LEAN: F. Hronek (VAN) UNDER 0.5 Assists -120 · EV +2.7%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -59076,12 +59077,12 @@
        "market": "Points",
        "selection": "OVER 0.5",
        "price": "+180 (draftkings)",
-       "projection": 0.65,
-       "engineProbability": "38.4%",
+       "projection": 0.64,
+       "engineProbability": "38.1%",
        "marketProbability": "31.7%",
-       "ev": "+7.4%",
+       "ev": "+6.7%",
        "tier": "LEAN",
-       "cautions": "engine 51% vs market 32%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 50% vs market 32%: check news/role; opposing goalie not confirmed",
        "research": null
       },
       {
@@ -59095,6 +59096,21 @@
        "engineProbability": "47.1%",
        "marketProbability": "43.6%",
        "ev": "+4.7%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "F. Hronek",
+       "playerId": "8479425",
+       "team": "VAN",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-120 (draftkings)",
+       "projection": 0.41,
+       "engineProbability": "56.0%",
+       "marketProbability": "51.1%",
+       "ev": "+2.7%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
        "research": null
@@ -59115,7 +59131,7 @@
    "away": "UTA",
    "home": "LAK",
    "kickoff": "2026-12-27T03:00:00Z",
-   "as_of": "2026-12-26T22:39:40+00:00",
+   "as_of": "2026-12-27T01:46:24+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -59124,7 +59140,7 @@
     "home_score": null,
     "ml": "UTA",
     "pl": "LAK +1.5",
-    "win_probability": 0.5395,
+    "win_probability": 0.538,
     "pl_probability": 0.6849,
     "probability_status": "engine",
     "decision": "PASS",
@@ -59154,20 +59170,20 @@
        "engine_cover_prob": 0.6869
       }
      },
-     "fairMoneyline": "UTA -117",
+     "fairMoneyline": "UTA -116",
      "frozen": {
-      "asOf": "2026-12-26T22:39:40+00:00",
-      "awayWinProbability": 0.5395,
+      "asOf": "2026-12-27T01:46:24+00:00",
+      "awayWinProbability": 0.538,
       "winner": "UTA",
       "projectedTotal": 6.37,
-      "fairMoneyline": "UTA -117",
+      "fairMoneyline": "UTA -116",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick UTA · Slight Edge  · win UTA 53.9% / LAK 46.1% · projected total 6.37",
+     "engine": "S1-R pick UTA · Slight Edge  · win UTA 53.8% / LAK 46.2% · projected total 6.37",
      "puckDrop": "2026-12-27T03:00:00Z"
     },
     "lineup": {
@@ -59186,13 +59202,13 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "UTA ML -128 (fanduel) / LAK ML +106 (fanduel)",
+     "moneyline": "UTA ML -126 (fanduel) / LAK ML +105 (fanduel)",
      "puckLine": "UTA -1.5 +198 (fanduel) / LAK +1.5 -250 (fanduel)",
      "total": "Over 6.5 +106 (fanduel) / Under 6.5 -130 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -112 → +110",
-       "fanduel: -110 → +106"
+       "fanduel: -110 → +105"
       ],
       "home_pl": [
        "draftkings: +205 → -250 (1.5)",
@@ -59200,7 +59216,7 @@
       ],
       "away_ml": [
        "draftkings: -108 → -130",
-       "fanduel: -110 → -128"
+       "fanduel: -110 → -126"
       ],
       "away_pl": [
        "draftkings: -250 → +205 (-1.5)",
@@ -59222,8 +59238,8 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: Q. Byfield (LAK) UNDER 0.5 Assists -200 · EV +4.0%",
-      "LEAN: Q. Byfield (LAK) UNDER 0.5 Points +105 · EV +3.5%"
+      "LEAN: Q. Byfield (LAK) UNDER 0.5 Assists -200 · EV +4.2%",
+      "LEAN: Q. Byfield (LAK) UNDER 0.5 Points +105 · EV +3.6%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -59236,11 +59252,11 @@
        "selection": "UNDER 0.5",
        "price": "-200 (draftkings)",
        "projection": 0.2,
-       "engineProbability": "69.3%",
+       "engineProbability": "69.5%",
        "marketProbability": "63.4%",
-       "ev": "+4.0%",
+       "ev": "+4.2%",
        "tier": "LEAN",
-       "cautions": "engine 80% vs market 63%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 81% vs market 63%: check news/role; opposing goalie not confirmed",
        "research": null
       },
       {
@@ -59253,7 +59269,7 @@
        "projection": 0.49,
        "engineProbability": "50.5%",
        "marketProbability": "45.1%",
-       "ev": "+3.5%",
+       "ev": "+3.6%",
        "tier": "LEAN",
        "cautions": "engine 61% vs market 45%: check news/role; opposing goalie not confirmed",
        "research": null
@@ -59261,7 +59277,7 @@
      ]
     }
    },
-   "report": "UTA at LAK — S1-R pick UTA · Slight Edge  · win UTA 53.9% / LAK 46.1% · projected total 6.37."
+   "report": "UTA at LAK — S1-R pick UTA · Slight Edge  · win UTA 53.8% / LAK 46.2% · projected total 6.37."
   },
   {
    "sport": "NHL",
@@ -59274,7 +59290,7 @@
    "away": "VGK",
    "home": "SJS",
    "kickoff": "2026-12-27T03:00:00Z",
-   "as_of": "2026-12-26T22:39:40+00:00",
+   "as_of": "2026-12-27T01:46:24+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -59315,7 +59331,7 @@
      },
      "fairMoneyline": "VGK -150",
      "frozen": {
-      "asOf": "2026-12-26T22:39:40+00:00",
+      "asOf": "2026-12-27T01:46:24+00:00",
       "awayWinProbability": 0.6007,
       "winner": "VGK",
       "projectedTotal": 6.51,
@@ -59381,22 +59397,22 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: M. Marner (VGK) OVER 2.5 Shots on goal +105 · EV +2.3%"
+      "LEAN: J. Eichel (VGK) UNDER 1.5 Points -175 · EV +2.8%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
      "players": [
       {
-       "playerName": "M. Marner",
-       "playerId": "8478483",
+       "playerName": "J. Eichel",
+       "playerId": "8478403",
        "team": "VGK",
-       "market": "Shots on goal",
-       "selection": "OVER 2.5",
-       "price": "+105 (draftkings)",
-       "projection": 3.0,
-       "engineProbability": "49.9%",
-       "marketProbability": "45.6%",
-       "ev": "+2.3%",
+       "market": "Points",
+       "selection": "UNDER 1.5",
+       "price": "-175 (draftkings)",
+       "projection": 1.04,
+       "engineProbability": "65.4%",
+       "marketProbability": "60.5%",
+       "ev": "+2.8%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
        "research": null
