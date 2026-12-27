@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-26T12:51:13+00:00",
+ "generated_utc": "2026-12-27T01:16:11+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8,23 +8,23 @@
    "summary": [
     {
      "group": "MATRIX every game - ATS",
-     "bets": 21,
-     "wins": 9,
+     "bets": 22,
+     "wins": 10,
      "losses": 12,
      "pushes": 0,
-     "units": -3.79,
-     "roi": -0.1805,
-     "hit_rate": 0.4286
+     "units": -2.86,
+     "roi": -0.13,
+     "hit_rate": 0.4545
     },
     {
      "group": "MATRIX every game - ML",
-     "bets": 21,
-     "wins": 14,
+     "bets": 22,
+     "wins": 15,
      "losses": 7,
      "pushes": 0,
-     "units": -1.41,
-     "roi": -0.0671,
-     "hit_rate": 0.6667
+     "units": -0.73,
+     "roi": -0.0332,
+     "hit_rate": 0.6818
     },
     {
      "group": "Flagged plays",
@@ -88,6 +88,44 @@
     }
    ],
    "results": [
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-26",
+     "matchup": "UVA @ NU",
+     "away": "UVA",
+     "home": "NU",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Northwestern -3 -108",
+     "result": "WIN",
+     "units": 0.93,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Virginia @ Northwestern",
+     "away_team_id": 258.0,
+     "home_team_id": 77.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-26",
+     "matchup": "UVA @ NU",
+     "away": "UVA",
+     "home": "NU",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Northwestern ML -148",
+     "result": "WIN",
+     "units": 0.68,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Virginia @ Northwestern",
+     "away_team_id": 258.0,
+     "home_team_id": 77.0
+    },
     {
      "sport": "ncaaf",
      "date": "2026-12-24",
