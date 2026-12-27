@@ -1,0 +1,758 @@
+{
+ "schema": "SEL_SITE_NCAAB_V1",
+ "date": "2026-12-27",
+ "generated_utc": "2026-12-27T12:16:14+00:00",
+ "engines": {
+  "games": "SEL NCAAB v0.5",
+  "props": null
+ },
+ "notes": "Research card. Totals are research only (total_lean), never plays. plays[] = best 3, never filled with PASS.",
+ "games": [
+  {
+   "game_id": "401925784",
+   "matchup": "CLRY @ DUQ",
+   "away": "CLRY",
+   "home": "DUQ",
+   "away_name": "Cleary University Cougars",
+   "home_name": "Duquesne Dukes",
+   "away_team_id": "128438",
+   "home_team_id": "2184",
+   "tipoff_utc": "2026-12-27T19:00Z",
+   "kickoff_utc": "2026-12-27T19:00Z",
+   "neutral": false,
+   "engine_pick": "DUQ",
+   "home_win_prob": 0.999,
+   "projected_score": {
+    "away": 54.7,
+    "home": 95.0
+   },
+   "engine_home_spread": -40.5,
+   "market_home_spread": null,
+   "engine_total": 149.7,
+   "market_total": null,
+   "spread_edge": null,
+   "ats_pick": null,
+   "ats_cover_prob": null,
+   "ats_tier": null,
+   "ats_engine_prob": null,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": null,
+   "total_prob": null,
+   "rating": "PASS",
+   "stars": 0,
+   "low_data": true,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 40.3,
+   "fair_home_ml": -113142,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "8-5",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": null,
+   "home_color": "002D62",
+   "venue": "UPMC Cooper Fieldhouse, Pittsburgh PA",
+   "book": null,
+   "away_school": "Cleary University",
+   "home_school": "Duquesne",
+   "away_mascot": "Cougars",
+   "home_mascot": "Dukes",
+   "center": {
+    "proj_poss": 70.8,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 104.0,
+      "adj_def": 110.2,
+      "net": -6.2,
+      "rank_off": 194,
+      "rank_def": 272,
+      "rank_net": 220,
+      "games": 13,
+      "adj_tempo": 61.6,
+      "rank_tempo": 348
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4632,
+       "tov": 0.2044,
+       "orb": 0.2326,
+       "ftr": 0.1324,
+       "three_rate": 0.3824
+      },
+      "def": {
+       "efg": 0.5133,
+       "tov": 0.1599,
+       "orb": 0.5,
+       "ftr": 0.2533,
+       "three_rate": 0.2933
+      },
+      "games": 1,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5461,
+       "tov": 0.191,
+       "orb": 0.3402,
+       "ftr": 0.4449,
+       "three_rate": 0.3378
+      },
+      "def": {
+       "efg": 0.5085,
+       "tov": 0.1985,
+       "orb": 0.2908,
+       "ftr": 0.3026,
+       "three_rate": 0.3636
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 98,
+       "tov": 285,
+       "orb": 157,
+       "ftr": 29
+      },
+      "def_rank": {
+       "efg": 234,
+       "tov": 93,
+       "orb": 136,
+       "ftr": 96
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-1",
+      "last5_margin": -24.0,
+      "last5_results": [
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-1",
+      "neutral": "0-0",
+      "season": "0-1",
+      "avg_margin": -24.0,
+      "games": 1
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": 6.0,
+      "last5_results": [
+       "L",
+       "W",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "6-2",
+      "away": "0-0",
+      "neutral": "2-3",
+      "season": "8-5",
+      "avg_margin": 5.4,
+      "games": 13
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Free throws",
+      "text": "DUQ free-throw rate 44.5% on offense vs CLRY allowing 25.3%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "DUQ offensive rebound rate 34.0% on offense vs CLRY allowing 50.0%."
+     },
+     {
+      "key": "Shooting",
+      "text": "CLRY eFG% 46.3% on offense vs DUQ allowing 50.8%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401911260",
+   "matchup": "MOBU @ SLU",
+   "away": "MOBU",
+   "home": "SLU",
+   "away_name": "Missouri Baptist Spartans",
+   "home_name": "Saint Louis Billikens",
+   "away_team_id": "2880",
+   "home_team_id": "139",
+   "tipoff_utc": "2026-12-27T20:00Z",
+   "kickoff_utc": "2026-12-27T20:00Z",
+   "neutral": false,
+   "engine_pick": "SLU",
+   "home_win_prob": 1.0,
+   "projected_score": {
+    "away": 53.0,
+    "home": 114.0
+   },
+   "engine_home_spread": -61.0,
+   "market_home_spread": null,
+   "engine_total": 167.0,
+   "market_total": null,
+   "spread_edge": null,
+   "ats_pick": null,
+   "ats_cover_prob": null,
+   "ats_tier": null,
+   "ats_engine_prob": null,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": null,
+   "total_prob": null,
+   "rating": "PASS",
+   "stars": 0,
+   "low_data": true,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 60.9,
+   "fair_home_ml": -999900,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "9-4",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": null,
+   "home_color": "00539C",
+   "venue": "Chaifetz Arena, St. Louis MO",
+   "book": null,
+   "away_school": "Missouri Baptist",
+   "home_school": "Saint Louis",
+   "away_mascot": "Spartans",
+   "home_mascot": "Billikens",
+   "center": {
+    "proj_poss": 77.0,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 117.8,
+      "adj_def": 101.8,
+      "net": 15.9,
+      "rank_off": 42,
+      "rank_def": 108,
+      "rank_net": 69,
+      "games": 13,
+      "adj_tempo": 74.0,
+      "rank_tempo": 74
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.2917,
+       "tov": 0.1541,
+       "orb": 0.1556,
+       "ftr": 0.0667,
+       "three_rate": 0.3167
+      },
+      "def": {
+       "efg": 0.7353,
+       "tov": 0.1192,
+       "orb": 0.5,
+       "ftr": 0.2206,
+       "three_rate": 0.5
+      },
+      "games": 1,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.6142,
+       "tov": 0.1663,
+       "orb": 0.2829,
+       "ftr": 0.3708,
+       "three_rate": 0.4582
+      },
+      "def": {
+       "efg": 0.4576,
+       "tov": 0.1875,
+       "orb": 0.318,
+       "ftr": 0.3818,
+       "three_rate": 0.397
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 3,
+       "tov": 128,
+       "orb": 311,
+       "ftr": 132
+      },
+      "def_rank": {
+       "efg": 47,
+       "tov": 154,
+       "orb": 245,
+       "ftr": 277
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-1",
+      "last5_margin": -71.0,
+      "last5_results": [
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-1",
+      "neutral": "0-0",
+      "season": "0-1",
+      "avg_margin": -71.0,
+      "games": 1
+     },
+     "home": {
+      "last5": "5-0",
+      "last5_margin": 26.0,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "7-1",
+      "away": "0-1",
+      "neutral": "2-2",
+      "season": "9-4",
+      "avg_margin": 14.8,
+      "games": 13
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Free throws",
+      "text": "MOBU free-throw rate 6.7% on offense vs SLU allowing 38.2%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "SLU offensive rebound rate 28.3% on offense vs MOBU allowing 50.0%."
+     },
+     {
+      "key": "Shooting",
+      "text": "MOBU eFG% 29.2% on offense vs SLU allowing 45.8%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401928799",
+   "matchup": "OLLU @ SHSU",
+   "away": "OLLU",
+   "home": "SHSU",
+   "away_name": "Our Lady of the Lake Saints",
+   "home_name": "Sam Houston Bearkats",
+   "away_team_id": "3158",
+   "home_team_id": "2534",
+   "tipoff_utc": "2026-12-27T20:30Z",
+   "kickoff_utc": "2026-12-27T20:30Z",
+   "neutral": false,
+   "engine_pick": "SHSU",
+   "home_win_prob": 1.0,
+   "projected_score": {
+    "away": 52.8,
+    "home": 102.8
+   },
+   "engine_home_spread": -50.0,
+   "market_home_spread": null,
+   "engine_total": 155.6,
+   "market_total": null,
+   "spread_edge": null,
+   "ats_pick": null,
+   "ats_cover_prob": null,
+   "ats_tier": null,
+   "ats_engine_prob": null,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": null,
+   "total_prob": null,
+   "rating": "PASS",
+   "stars": 0,
+   "low_data": true,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 49.9,
+   "fair_home_ml": -999900,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "7-6",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": null,
+   "home_color": "f56423",
+   "venue": "Bernard G. Johnson Coliseum, Huntsville TX",
+   "book": null,
+   "away_school": "Our Lady of the Lake",
+   "home_school": "Sam Houston",
+   "away_mascot": "Saints",
+   "home_mascot": "Bearkats",
+   "center": {
+    "proj_poss": 76.5,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 104.1,
+      "adj_def": 102.0,
+      "net": 2.0,
+      "rank_off": 193,
+      "rank_def": 112,
+      "rank_net": 145,
+      "games": 13,
+      "adj_tempo": 73.0,
+      "rank_tempo": 94
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.3548,
+       "tov": 0.146,
+       "orb": 0.2708,
+       "ftr": 0.3226,
+       "three_rate": 0.371
+      },
+      "def": {
+       "efg": 0.5769,
+       "tov": 0.2168,
+       "orb": 0.4857,
+       "ftr": 0.2,
+       "three_rate": 0.5846
+      },
+      "games": 1,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5291,
+       "tov": 0.2039,
+       "orb": 0.3319,
+       "ftr": 0.3316,
+       "three_rate": 0.4278
+      },
+      "def": {
+       "efg": 0.4897,
+       "tov": 0.1483,
+       "orb": 0.2743,
+       "ftr": 0.3123,
+       "three_rate": 0.4253
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 167,
+       "tov": 326,
+       "orb": 183,
+       "ftr": 216
+      },
+      "def_rank": {
+       "efg": 159,
+       "tov": 344,
+       "orb": 72,
+       "ftr": 115
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-1",
+      "last5_margin": -30.0,
+      "last5_results": [
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-1",
+      "neutral": "0-0",
+      "season": "0-1",
+      "avg_margin": -30.0,
+      "games": 1
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": 1.0,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "3-0",
+      "away": "3-6",
+      "neutral": "1-0",
+      "season": "7-6",
+      "avg_margin": 2.2,
+      "games": 13
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Rebounding",
+      "text": "SHSU offensive rebound rate 33.2% on offense vs OLLU allowing 48.6%."
+     },
+     {
+      "key": "Shooting",
+      "text": "OLLU eFG% 35.5% on offense vs SHSU allowing 49.0%."
+     },
+     {
+      "key": "Free throws",
+      "text": "SHSU free-throw rate 33.2% on offense vs OLLU allowing 20.0%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401920083",
+   "matchup": "MCD @ GMU",
+   "away": "MCD",
+   "home": "GMU",
+   "away_name": "McDaniel Green Terror",
+   "home_name": "George Mason Patriots",
+   "away_team_id": "14632",
+   "home_team_id": "2244",
+   "tipoff_utc": "2026-12-27T21:00Z",
+   "kickoff_utc": "2026-12-27T21:00Z",
+   "neutral": false,
+   "engine_pick": "GMU",
+   "home_win_prob": 1.0,
+   "projected_score": {
+    "away": 46.6,
+    "home": 100.2
+   },
+   "engine_home_spread": -53.5,
+   "market_home_spread": null,
+   "engine_total": 146.7,
+   "market_total": null,
+   "spread_edge": null,
+   "ats_pick": null,
+   "ats_cover_prob": null,
+   "ats_tier": null,
+   "ats_engine_prob": null,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": null,
+   "total_prob": null,
+   "rating": "PASS",
+   "stars": 0,
+   "low_data": true,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 53.6,
+   "fair_home_ml": -999900,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": null,
+   "home_record": "11-2",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": null,
+   "home_color": "016600",
+   "venue": "EagleBank Arena, Fairfax VA",
+   "book": null,
+   "away_school": "McDaniel",
+   "home_school": "George Mason",
+   "away_mascot": "Green Terror",
+   "home_mascot": "Patriots",
+   "center": {
+    "proj_poss": 73.0,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 107.0,
+      "adj_def": 96.8,
+      "net": 10.2,
+      "rank_off": 139,
+      "rank_def": 57,
+      "rank_net": 94,
+      "games": 13,
+      "adj_tempo": 66.0,
+      "rank_tempo": 278
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4191,
+       "tov": 0.1582,
+       "orb": 0.1556,
+       "ftr": 0.0882,
+       "three_rate": 0.3971
+      },
+      "def": {
+       "efg": 0.5192,
+       "tov": 0.1295,
+       "orb": 0.3556,
+       "ftr": 0.141,
+       "three_rate": 0.6026
+      },
+      "games": 1,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4957,
+       "tov": 0.1628,
+       "orb": 0.341,
+       "ftr": 0.5517,
+       "three_rate": 0.3779
+      },
+      "def": {
+       "efg": 0.4427,
+       "tov": 0.2126,
+       "orb": 0.2387,
+       "ftr": 0.3037,
+       "three_rate": 0.394
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 273,
+       "tov": 101,
+       "orb": 152,
+       "ftr": 2
+      },
+      "def_rank": {
+       "efg": 16,
+       "tov": 45,
+       "orb": 12,
+       "ftr": 97
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-1",
+      "last5_margin": -30.0,
+      "last5_results": [
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-1",
+      "neutral": "0-0",
+      "season": "0-1",
+      "avg_margin": -30.0,
+      "games": 1
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 7.8,
+      "last5_results": [
+       "L",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "9-0",
+      "away": "0-1",
+      "neutral": "2-1",
+      "season": "11-2",
+      "avg_margin": 14.8,
+      "games": 13
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Free throws",
+      "text": "GMU free-throw rate 55.2% on offense vs MCD allowing 14.1%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "MCD offensive rebound rate 15.6% on offense vs GMU allowing 23.9%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "MCD turnover rate 15.8% on offense vs GMU allowing 21.3%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  }
+ ],
+ "plays": [],
+ "props": []
+}
