@@ -7,28 +7,10 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
   ],
   "games": [
     {
-      "id": "2026020612",
-      "time": "2026-12-27T20:00:00.000Z",
-      "away": "PHI",
-      "home": "CHI",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020613",
       "time": "2026-12-27T23:00:00.000Z",
       "away": "EDM",
       "home": "CBJ",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
-      "id": "2026020614",
-      "time": "2026-12-27T22:00:00.000Z",
-      "away": "NYR",
-      "home": "STL",
       "state": "SCHEDULED",
       "awayScore": null,
       "homeScore": null
