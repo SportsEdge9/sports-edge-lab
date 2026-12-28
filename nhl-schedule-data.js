@@ -7,15 +7,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
   ],
   "games": [
     {
-      "id": "2026020619",
-      "time": "2026-12-28T19:00:00.000Z",
-      "away": "VGK",
-      "home": "MIN",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020620",
       "time": "2026-12-29T00:00:00.000Z",
       "away": "DET",

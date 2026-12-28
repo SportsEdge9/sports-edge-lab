@@ -60696,7 +60696,7 @@
    "away": "DET",
    "home": "BUF",
    "kickoff": "2026-12-29T00:00:00Z",
-   "as_of": "2026-12-28T12:36:18+00:00",
+   "as_of": "2026-12-28T22:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -60705,8 +60705,8 @@
     "home_score": null,
     "ml": "BUF",
     "pl": "DET +1.5",
-    "win_probability": 0.5592,
-    "pl_probability": 0.6495,
+    "win_probability": 0.5395,
+    "pl_probability": 0.655,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -60726,29 +60726,29 @@
      "puckline": {
       "away": {
        "line": 1.5,
-       "cover_prob": 0.6495,
+       "cover_prob": 0.655,
        "engine_cover_prob": 0.6454
       },
       "home": {
        "line": -1.5,
-       "cover_prob": 0.3505,
+       "cover_prob": 0.345,
        "engine_cover_prob": 0.3546
       }
      },
-     "fairMoneyline": "BUF -127",
+     "fairMoneyline": "BUF -117",
      "frozen": {
-      "asOf": "2026-12-28T12:36:18+00:00",
-      "awayWinProbability": 0.4408,
+      "asOf": "2026-12-28T22:01:16+00:00",
+      "awayWinProbability": 0.4605,
       "winner": "BUF",
       "projectedTotal": 6.38,
-      "fairMoneyline": "BUF -127",
+      "fairMoneyline": "BUF -117",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick BUF · Clear Favourite ★ · win DET 44.1% / BUF 55.9% · projected total 6.38",
+     "engine": "S1-R pick BUF · Clear Favourite ★ · win DET 46.1% / BUF 53.9% · projected total 6.38",
      "puckDrop": "2026-12-29T00:00:00Z"
     },
     "lineup": {
@@ -60767,25 +60767,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "DET ML +115 (fanduel) / BUF ML -138 (fanduel)",
-     "puckLine": "DET +1.5 -215 (fanduel) / BUF -1.5 +172 (fanduel)",
+     "moneyline": "DET ML +106 (fanduel) / BUF ML -128 (fanduel)",
+     "puckLine": "DET +1.5 -240 (fanduel) / BUF -1.5 +190 (fanduel)",
      "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -148 → -142",
-       "fanduel: -140 → -138"
+       "draftkings: -148 → -130",
+       "fanduel: -140 → -128"
       ],
       "home_pl": [
        "draftkings: +160 → +180 (-1.5)",
-       "fanduel: +172 → +172 (-1.5)"
+       "fanduel: +172 → +190 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +124 → +120",
-       "fanduel: +116 → +115"
+       "draftkings: +124 → +110",
+       "fanduel: +116 → +106"
       ],
       "away_pl": [
        "draftkings: -192 → -218 (1.5)",
-       "fanduel: -215 → -215 (1.5)"
+       "fanduel: -215 → -240 (1.5)"
       ]
      }
     },
@@ -60816,9 +60816,33 @@
      "recommendation": "SUPPORT - Buffalo's recent scoring, opportunity generation and improved penalty killing support the home selection.",
      "verdict": "SUPPORT",
      "matchup": "Buffalo's seven-game winning streak is supported by measurable improvements in offensive production and penalty killing. Detroit's defensive structure gives the Red Wings a credible opportunity to keep the game close. Buffalo's stronger finishing and recent form provide the better overall case. The research supports the Sabres while recognizing limited separation potential."
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: T. Thompson (BUF) UNDER 3.5 Shots on goal -130 · EV +2.3%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "T. Thompson",
+       "playerId": "8479420",
+       "team": "BUF",
+       "market": "Shots on goal",
+       "selection": "UNDER 3.5",
+       "price": "-130 (fanduel)",
+       "projection": 3.0,
+       "engineProbability": "57.8%",
+       "marketProbability": "55.9%",
+       "ev": "+2.3%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
     }
    },
-   "report": "DET at BUF — S1-R pick BUF · Clear Favourite ★ · win DET 44.1% / BUF 55.9% · projected total 6.38.\n\nResearch (SUPPORT):\nENGINE: S1-R: Clear Favourite * | pick BUF | total 6.38 | final win %: DET 44% / BUF 56% | S1-R's own: DET 43% / BUF 57%\nFIVE-ON-FIVE: Detroit averages 2.63 goals and 28.2 shots per game while allowing 3.03 goals and 25.3 shots. Buffalo averages 3.32 goals and 27.1 shots while allowing 3.16 goals and 27.7 shots. Detroit suppresses shot volume effectively but continues to struggle with offensive finishing. Buffalo's recent opportunity generation supports its improved scoring.\nSPECIAL TEAMS: Detroit PP 22.1%, PK 74.8%. Buffalo PP 14.0%, PK 75.9%. Buffalo has killed 94.7% of opposing power plays since December 12. Detroit's published PP1 features Brandsegg-Nygård, Finnie, Raymond, DeBrincat and Seider. Buffalo's PP1 features Benson, Doan, Quinn, Thompson and Dahlin.\nGOALTENDING: DET M. Postava CONFIRMED through Jonathan Mills and Daily Faceoff. BUF C. Ellis LIKELY after occupying the starter's crease. Ellis owns a 5-1-1 record, 2.70 GAA and .897 SV% across his last seven appearances. Both projected starters remain consistent with the original packet.\nPERSONNEL: Michael Brandsegg-Nygård moved onto Detroit's PP1 while Andrew Copp dropped off the first unit. Buffalo's Josh Norris remains unavailable. Ukko-Pekka Luukkonen is dealing with a lower-body injury. Jiri Kulich carries a day-to-day concern. Buffalo injury reporting also includes Jason Zucker, Mattias Samuelsson, Noah Ostlund and Matt Grzelcyk. Viktor Arvidsson remains a Detroit injury concern.\nRECENT FORM: Detroit 14-19-5 overall, 4-4-2 last ten and 6-9-2 away. Buffalo 20-13-5 overall, 8-2-0 last ten and 10-8-0 home. Buffalo has won seven consecutive games, scored 29 goals since December 12 and generated 20 scoring chances per game during that stretch according to Stathletes. Tage Thompson recorded four points Saturday and Josh Doan registered his third consecutive multi-point performance.\nREST AND TRAVEL: Both teams had Sunday off. Buffalo remains home following Saturday's 5-1 victory over New Jersey. Detroit travels following Saturday's loss to Nashville.\nTACTICAL BATTLE: Buffalo should use its forecheck and improving puck recovery to generate chances against Detroit's structured defensive coverage. Detroit can remain competitive by limiting interior access and forcing Buffalo to rely on its struggling power play. Buffalo's recent penalty-killing improvement helps offset Detroit's special-teams advantage.\nPLAYERS TO WATCH: Tage Thompson for finishing and shot generation, Josh Doan for recent production, Rasmus Dahlin for transition offense, Lucas Raymond and Alex DeBrincat for Detroit's scoring opportunities, Michael Brandsegg-Nygård for increased power-play responsibility.\nRISKS: Detroit's strong shot suppression, Buffalo's 14.0% season power play, unresolved Buffalo starter confirmation and market movement toward Detroit limit confidence in multi-goal separation.\nVERDICT: SUPPORT - Buffalo's recent scoring, opportunity generation and improved penalty killing support the home selection.\nBuffalo's seven-game winning streak is supported by measurable improvements in offensive production and penalty killing. Detroit's defensive structure gives the Red Wings a credible opportunity to keep the game close. Buffalo's stronger finishing and recent form provide the better overall case. The research supports the Sabres while recognizing limited separation potential."
+   "report": "DET at BUF — S1-R pick BUF · Clear Favourite ★ · win DET 46.1% / BUF 53.9% · projected total 6.38.\n\nResearch (SUPPORT):\nENGINE: S1-R: Clear Favourite * | pick BUF | total 6.38 | final win %: DET 44% / BUF 56% | S1-R's own: DET 43% / BUF 57%\nFIVE-ON-FIVE: Detroit averages 2.63 goals and 28.2 shots per game while allowing 3.03 goals and 25.3 shots. Buffalo averages 3.32 goals and 27.1 shots while allowing 3.16 goals and 27.7 shots. Detroit suppresses shot volume effectively but continues to struggle with offensive finishing. Buffalo's recent opportunity generation supports its improved scoring.\nSPECIAL TEAMS: Detroit PP 22.1%, PK 74.8%. Buffalo PP 14.0%, PK 75.9%. Buffalo has killed 94.7% of opposing power plays since December 12. Detroit's published PP1 features Brandsegg-Nygård, Finnie, Raymond, DeBrincat and Seider. Buffalo's PP1 features Benson, Doan, Quinn, Thompson and Dahlin.\nGOALTENDING: DET M. Postava CONFIRMED through Jonathan Mills and Daily Faceoff. BUF C. Ellis LIKELY after occupying the starter's crease. Ellis owns a 5-1-1 record, 2.70 GAA and .897 SV% across his last seven appearances. Both projected starters remain consistent with the original packet.\nPERSONNEL: Michael Brandsegg-Nygård moved onto Detroit's PP1 while Andrew Copp dropped off the first unit. Buffalo's Josh Norris remains unavailable. Ukko-Pekka Luukkonen is dealing with a lower-body injury. Jiri Kulich carries a day-to-day concern. Buffalo injury reporting also includes Jason Zucker, Mattias Samuelsson, Noah Ostlund and Matt Grzelcyk. Viktor Arvidsson remains a Detroit injury concern.\nRECENT FORM: Detroit 14-19-5 overall, 4-4-2 last ten and 6-9-2 away. Buffalo 20-13-5 overall, 8-2-0 last ten and 10-8-0 home. Buffalo has won seven consecutive games, scored 29 goals since December 12 and generated 20 scoring chances per game during that stretch according to Stathletes. Tage Thompson recorded four points Saturday and Josh Doan registered his third consecutive multi-point performance.\nREST AND TRAVEL: Both teams had Sunday off. Buffalo remains home following Saturday's 5-1 victory over New Jersey. Detroit travels following Saturday's loss to Nashville.\nTACTICAL BATTLE: Buffalo should use its forecheck and improving puck recovery to generate chances against Detroit's structured defensive coverage. Detroit can remain competitive by limiting interior access and forcing Buffalo to rely on its struggling power play. Buffalo's recent penalty-killing improvement helps offset Detroit's special-teams advantage.\nPLAYERS TO WATCH: Tage Thompson for finishing and shot generation, Josh Doan for recent production, Rasmus Dahlin for transition offense, Lucas Raymond and Alex DeBrincat for Detroit's scoring opportunities, Michael Brandsegg-Nygård for increased power-play responsibility.\nRISKS: Detroit's strong shot suppression, Buffalo's 14.0% season power play, unresolved Buffalo starter confirmation and market movement toward Detroit limit confidence in multi-goal separation.\nVERDICT: SUPPORT - Buffalo's recent scoring, opportunity generation and improved penalty killing support the home selection.\nBuffalo's seven-game winning streak is supported by measurable improvements in offensive production and penalty killing. Detroit's defensive structure gives the Red Wings a credible opportunity to keep the game close. Buffalo's stronger finishing and recent form provide the better overall case. The research supports the Sabres while recognizing limited separation potential."
   },
   {
    "sport": "NHL",
@@ -60831,7 +60855,7 @@
    "away": "NSH",
    "home": "FLA",
    "kickoff": "2026-12-29T00:00:00Z",
-   "as_of": "2026-12-28T12:36:18+00:00",
+   "as_of": "2026-12-28T22:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -60841,7 +60865,7 @@
     "ml": "FLA",
     "pl": "NSH +1.5",
     "win_probability": 0.6055,
-    "pl_probability": 0.6488,
+    "pl_probability": 0.6502,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -60861,18 +60885,18 @@
      "puckline": {
       "away": {
        "line": 1.5,
-       "cover_prob": 0.6488,
+       "cover_prob": 0.6502,
        "engine_cover_prob": 0.6895
       },
       "home": {
        "line": -1.5,
-       "cover_prob": 0.3512,
+       "cover_prob": 0.3498,
        "engine_cover_prob": 0.3105
       }
      },
      "fairMoneyline": "FLA -153",
      "frozen": {
-      "asOf": "2026-12-28T12:36:18+00:00",
+      "asOf": "2026-12-28T22:01:16+00:00",
       "awayWinProbability": 0.3945,
       "winner": "FLA",
       "projectedTotal": 6.53,
@@ -60895,7 +60919,7 @@
       },
       {
        "team": "FLA",
-       "playerName": "J. Markstrom",
+       "playerName": "A. Schmid",
        "status": "unconfirmed"
       }
      ]
@@ -60903,8 +60927,8 @@
     "market": {
      "markets": [],
      "moneyline": "NSH ML +140 (fanduel) / FLA ML -170 (fanduel)",
-     "puckLine": "NSH +1.5 -176 (fanduel) / FLA -1.5 +142 (fanduel)",
-     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
+     "puckLine": "NSH +1.5 -180 (fanduel) / FLA -1.5 +146 (fanduel)",
+     "total": "Over 6.5 +100 (fanduel) / Under 6.5 -122 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -175 → -175",
@@ -60912,7 +60936,7 @@
       ],
       "home_pl": [
        "draftkings: +142 → +145 (-1.5)",
-       "fanduel: +152 → +142 (-1.5)"
+       "fanduel: +152 → +146 (-1.5)"
       ],
       "away_ml": [
        "draftkings: +145 → +145",
@@ -60920,7 +60944,7 @@
       ],
       "away_pl": [
        "draftkings: -170 → -175 (1.5)",
-       "fanduel: -188 → -176 (1.5)"
+       "fanduel: -188 → -180 (1.5)"
       ]
      }
     },
@@ -60954,26 +60978,25 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: B. Tkachuk (FLA) OVER 0.5 Assists +162 · EV +4.8%",
-      "LEAN: J. Marchessault (NSH) UNDER 0.5 Assists -250 · EV +3.6%",
-      "LEAN: M. Tkachuk (FLA) OVER 0.5 Assists -115 · EV +3.2%"
+      "LEAN: J. Marchessault (NSH) UNDER 0.5 Points -105 · EV +5.9%",
+      "LEAN: J. Marchessault (NSH) UNDER 0.5 Assists -220 · EV +5.5%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
      "players": [
       {
-       "playerName": "B. Tkachuk",
-       "playerId": "8480801",
-       "team": "FLA",
-       "market": "Assists",
-       "selection": "OVER 0.5",
-       "price": "+162 (fanduel)",
-       "projection": 0.47,
-       "engineProbability": "40.0%",
-       "marketProbability": "39.6%",
-       "ev": "+4.8%",
+       "playerName": "J. Marchessault",
+       "playerId": "8476539",
+       "team": "NSH",
+       "market": "Points",
+       "selection": "UNDER 0.5",
+       "price": "-105 (draftkings)",
+       "projection": 0.41,
+       "engineProbability": "54.2%",
+       "marketProbability": "47.2%",
+       "ev": "+5.9%",
        "tier": "LEAN",
-       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "cautions": "engine 67% vs market 47%: check news/role; opposing goalie not confirmed",
        "research": null
       },
       {
@@ -60982,58 +61005,13 @@
        "team": "NSH",
        "market": "Assists",
        "selection": "UNDER 0.5",
-       "price": "-250 (draftkings)",
-       "projection": 0.15,
-       "engineProbability": "74.0%",
-       "marketProbability": "68.8%",
-       "ev": "+3.6%",
+       "price": "-220 (draftkings)",
+       "projection": 0.16,
+       "engineProbability": "72.5%",
+       "marketProbability": "65.7%",
+       "ev": "+5.5%",
        "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "M. Tkachuk",
-       "playerId": "8479314",
-       "team": "FLA",
-       "market": "Assists",
-       "selection": "OVER 0.5",
-       "price": "-115 (fanduel)",
-       "projection": 0.82,
-       "engineProbability": "55.2%",
-       "marketProbability": "52.8%",
-       "ev": "+3.2%",
-       "tier": "LEAN",
-       "cautions": "votes split 2/3; opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "J. Marchessault",
-       "playerId": "8476539",
-       "team": "NSH",
-       "market": "Points",
-       "selection": "UNDER 0.5",
-       "price": "-115 (draftkings)",
-       "projection": 0.4,
-       "engineProbability": "55.1%",
-       "marketProbability": "49.5%",
-       "ev": "+3.0%",
-       "tier": "LEAN",
-       "cautions": "engine 66% vs market 49%: check news/role; opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "S. Jones",
-       "playerId": "8477495",
-       "team": "FLA",
-       "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "-125 (draftkings)",
-       "projection": 0.83,
-       "engineProbability": "57.1%",
-       "marketProbability": "51.6%",
-       "ev": "+2.7%",
-       "tier": "LEAN",
-       "cautions": "engine 67% vs market 52%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 85% vs market 66%: check news/role; opposing goalie not confirmed",
        "research": null
       }
      ]
@@ -61052,7 +61030,7 @@
    "away": "EDM",
    "home": "WSH",
    "kickoff": "2026-12-29T00:00:00Z",
-   "as_of": "2026-12-28T12:36:18+00:00",
+   "as_of": "2026-12-28T22:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -61061,8 +61039,8 @@
     "home_score": null,
     "ml": "WSH",
     "pl": "EDM +1.5",
-    "win_probability": 0.5833,
-    "pl_probability": 0.6559,
+    "win_probability": 0.6028,
+    "pl_probability": 0.655,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -61082,29 +61060,29 @@
      "puckline": {
       "away": {
        "line": 1.5,
-       "cover_prob": 0.6559,
+       "cover_prob": 0.655,
        "engine_cover_prob": 0.6835
       },
       "home": {
        "line": -1.5,
-       "cover_prob": 0.3441,
+       "cover_prob": 0.345,
        "engine_cover_prob": 0.3165
       }
      },
-     "fairMoneyline": "WSH -140",
+     "fairMoneyline": "WSH -152",
      "frozen": {
-      "asOf": "2026-12-28T12:36:18+00:00",
-      "awayWinProbability": 0.4167,
+      "asOf": "2026-12-28T22:01:16+00:00",
+      "awayWinProbability": 0.3972,
       "winner": "WSH",
       "projectedTotal": 6.27,
-      "fairMoneyline": "WSH -140",
+      "fairMoneyline": "WSH -152",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick WSH · Slight Edge  · win EDM 41.7% / WSH 58.3% · projected total 6.27",
+     "engine": "S1-R pick WSH · Slight Edge  · win EDM 39.7% / WSH 60.3% · projected total 6.27",
      "puckDrop": "2026-12-29T00:00:00Z"
     },
     "lineup": {
@@ -61123,25 +61101,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "EDM ML +130 (fanduel) / WSH ML -156 (fanduel)",
-     "puckLine": "EDM +1.5 -192 (fanduel) / WSH -1.5 +154 (fanduel)",
-     "total": "Over 6.5 +106 (fanduel) / Under 6.5 -130 (fanduel)",
+     "moneyline": "EDM ML +140 (fanduel) / WSH ML -170 (fanduel)",
+     "puckLine": "EDM +1.5 -188 (fanduel) / WSH -1.5 +152 (fanduel)",
+     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -155 → -155",
-       "fanduel: -160 → -156"
+       "draftkings: -155 → -170",
+       "fanduel: -160 → -170"
       ],
       "home_pl": [
        "draftkings: +160 → +160 (-1.5)",
-       "fanduel: +152 → +154 (-1.5)"
+       "fanduel: +152 → +152 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +130 → +130",
-       "fanduel: +132 → +130"
+       "draftkings: +130 → +142",
+       "fanduel: +132 → +140"
       ],
       "away_pl": [
        "draftkings: -192 → -192 (1.5)",
-       "fanduel: -192 → -192 (1.5)"
+       "fanduel: -192 → -188 (1.5)"
       ]
      }
     },
@@ -61175,30 +61153,46 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: A. Ovechkin (WSH) UNDER 2.5 Shots on goal -165 · EV +3.0%"
+      "LEAN: V. Desharnais (WSH) OVER 0.5 Assists +550 · EV +16.7%",
+      "LEAN: V. Desharnais (WSH) OVER 0.5 Points +450 · EV +16.6%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
      "players": [
       {
-       "playerName": "A. Ovechkin",
-       "playerId": "8471214",
+       "playerName": "V. Desharnais",
+       "playerId": "8479576",
        "team": "WSH",
-       "market": "Shots on goal",
-       "selection": "UNDER 2.5",
-       "price": "-165 (draftkings)",
-       "projection": 1.0,
-       "engineProbability": "64.1%",
-       "marketProbability": "58.7%",
-       "ev": "+3.0%",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+550 (draftkings)",
+       "projection": 0.35,
+       "engineProbability": "18.0%",
+       "marketProbability": "11.5%",
+       "ev": "+16.7%",
        "tier": "LEAN",
-       "cautions": "engine 74% vs market 59%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 30% vs market 11%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "V. Desharnais",
+       "playerId": "8479576",
+       "team": "WSH",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+450 (draftkings)",
+       "projection": 0.39,
+       "engineProbability": "21.2%",
+       "marketProbability": "14.2%",
+       "ev": "+16.6%",
+       "tier": "LEAN",
+       "cautions": "engine 34% vs market 14%: check news/role; opposing goalie not confirmed",
        "research": null
       }
      ]
     }
    },
-   "report": "EDM at WSH — S1-R pick WSH · Slight Edge  · win EDM 41.7% / WSH 58.3% · projected total 6.27.\n\nResearch (CAUTION):\nENGINE: S1-R: Slight Edge | pick WSH | total 6.27 | final win %: EDM 42% / WSH 58% | S1-R's own: EDM 47% / WSH 53%\nFIVE-ON-FIVE: Edmonton averages 3.58 goals and 25.4 shots per game while allowing 2.63 goals and 26.6 shots. Washington averages 3.63 goals and 29.0 shots while allowing 3.31 goals and 25.6 shots. Edmonton's finishing efficiency and defensive performance compensate for relatively modest shot generation. Washington owns a potential territorial and scheduling advantage.\nSPECIAL TEAMS: Edmonton PP 28.7%, PK 80.2%. Washington PP 25.5%, PK 79.2%. Edmonton PP1 features Bouchard, McDavid, Draisaitl, Brazeau and Nugent-Hopkins. Washington PP1 features Ilya Protas, Dubois, Tuch, Leonard and Hutson. Ovechkin remains on PP2 with Sourdif, Strome, Wilson and Sandin.\nGOALTENDING: EDM T. Jarry CONFIRMED. WSH L. Thompson LIKELY. Jarry has appeared only twice in four weeks but owns a 1.86 GAA and .932 SV% over his last nine appearances. Thompson has improved to a 2.01 GAA and .913 SV% over his latest 11 outings. Both remain consistent with the engine's original projections.\nPERSONNEL: Edmonton injury reporting includes Zach Hyman, Trent Frederic and Filip Hallander. McDavid, Draisaitl and Podkolzin project together on Edmonton's first line. Washington projects Ovechkin alongside Strome and Beauvillier on the third line. Ovechkin remains outside the first power-play unit.\nRECENT FORM: Edmonton 28-8-4 overall, 9-1-0 last ten and 16-3-2 away. Washington 20-15-0 overall, 7-3-0 last ten and 10-9-0 home. Washington has outscored opponents 28-4 during the second period over its last 14 games. McDavid entered on a reported 16-game point streak.\nREST AND TRAVEL: Edmonton is the only team on the slate playing the second night of a back-to-back. The Oilers required overtime Sunday in Columbus before traveling to Washington. Washington remained home after Saturday's 6-4 victory over Columbus.\nTACTICAL BATTLE: Washington should apply a physical forecheck and force Edmonton into extended defensive shifts. The second period presents a particularly important opportunity given Washington's recent middle-frame dominance and Edmonton's travel schedule. Edmonton can counter through elite finishing, quick transition attacks and its dangerous first power-play unit.\nPLAYERS TO WATCH: Connor McDavid and Leon Draisaitl for transition and power-play production, A. Ovechkin for reduced shooting opportunities, Dylan Strome for secondary-line creation, Logan Thompson for Washington's defensive stability.\nRISKS: Edmonton's dominant road record, nine victories in ten games, strong scoring defense, elite finishing and 28.7% power play challenge Washington's scheduling advantage. Increased Washington possession against a tired opponent could threaten Ovechkin's shot under.\nVERDICT: CAUTION - Washington owns a legitimate rest advantage, but Edmonton's superior overall performance and road dominance create substantial uncertainty.\nWashington has the clearest scheduling advantage on the slate and should attempt to wear Edmonton down through extended offensive possessions. The Capitals' recent second-period performance strengthens that argument. Edmonton remains dangerous because of its elite finishing, defensive results and exceptional road record. Washington's prediction deserves caution despite the favorable schedule."
+   "report": "EDM at WSH — S1-R pick WSH · Slight Edge  · win EDM 39.7% / WSH 60.3% · projected total 6.27.\n\nResearch (CAUTION):\nENGINE: S1-R: Slight Edge | pick WSH | total 6.27 | final win %: EDM 42% / WSH 58% | S1-R's own: EDM 47% / WSH 53%\nFIVE-ON-FIVE: Edmonton averages 3.58 goals and 25.4 shots per game while allowing 2.63 goals and 26.6 shots. Washington averages 3.63 goals and 29.0 shots while allowing 3.31 goals and 25.6 shots. Edmonton's finishing efficiency and defensive performance compensate for relatively modest shot generation. Washington owns a potential territorial and scheduling advantage.\nSPECIAL TEAMS: Edmonton PP 28.7%, PK 80.2%. Washington PP 25.5%, PK 79.2%. Edmonton PP1 features Bouchard, McDavid, Draisaitl, Brazeau and Nugent-Hopkins. Washington PP1 features Ilya Protas, Dubois, Tuch, Leonard and Hutson. Ovechkin remains on PP2 with Sourdif, Strome, Wilson and Sandin.\nGOALTENDING: EDM T. Jarry CONFIRMED. WSH L. Thompson LIKELY. Jarry has appeared only twice in four weeks but owns a 1.86 GAA and .932 SV% over his last nine appearances. Thompson has improved to a 2.01 GAA and .913 SV% over his latest 11 outings. Both remain consistent with the engine's original projections.\nPERSONNEL: Edmonton injury reporting includes Zach Hyman, Trent Frederic and Filip Hallander. McDavid, Draisaitl and Podkolzin project together on Edmonton's first line. Washington projects Ovechkin alongside Strome and Beauvillier on the third line. Ovechkin remains outside the first power-play unit.\nRECENT FORM: Edmonton 28-8-4 overall, 9-1-0 last ten and 16-3-2 away. Washington 20-15-0 overall, 7-3-0 last ten and 10-9-0 home. Washington has outscored opponents 28-4 during the second period over its last 14 games. McDavid entered on a reported 16-game point streak.\nREST AND TRAVEL: Edmonton is the only team on the slate playing the second night of a back-to-back. The Oilers required overtime Sunday in Columbus before traveling to Washington. Washington remained home after Saturday's 6-4 victory over Columbus.\nTACTICAL BATTLE: Washington should apply a physical forecheck and force Edmonton into extended defensive shifts. The second period presents a particularly important opportunity given Washington's recent middle-frame dominance and Edmonton's travel schedule. Edmonton can counter through elite finishing, quick transition attacks and its dangerous first power-play unit.\nPLAYERS TO WATCH: Connor McDavid and Leon Draisaitl for transition and power-play production, A. Ovechkin for reduced shooting opportunities, Dylan Strome for secondary-line creation, Logan Thompson for Washington's defensive stability.\nRISKS: Edmonton's dominant road record, nine victories in ten games, strong scoring defense, elite finishing and 28.7% power play challenge Washington's scheduling advantage. Increased Washington possession against a tired opponent could threaten Ovechkin's shot under.\nVERDICT: CAUTION - Washington owns a legitimate rest advantage, but Edmonton's superior overall performance and road dominance create substantial uncertainty.\nWashington has the clearest scheduling advantage on the slate and should attempt to wear Edmonton down through extended offensive possessions. The Capitals' recent second-period performance strengthens that argument. Edmonton remains dangerous because of its elite finishing, defensive results and exceptional road record. Washington's prediction deserves caution despite the favorable schedule."
   },
   {
    "sport": "NHL",
@@ -61211,7 +61205,7 @@
    "away": "TBL",
    "home": "CAR",
    "kickoff": "2026-12-29T00:00:00Z",
-   "as_of": "2026-12-28T12:36:18+00:00",
+   "as_of": "2026-12-28T22:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -61220,8 +61214,8 @@
     "home_score": null,
     "ml": "CAR",
     "pl": "TBL +1.5",
-    "win_probability": 0.6578,
-    "pl_probability": 0.5804,
+    "win_probability": 0.6771,
+    "pl_probability": 0.5699,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -61241,29 +61235,29 @@
      "puckline": {
       "away": {
        "line": 1.5,
-       "cover_prob": 0.5804,
+       "cover_prob": 0.5699,
        "engine_cover_prob": 0.5954
       },
       "home": {
        "line": -1.5,
-       "cover_prob": 0.4196,
+       "cover_prob": 0.4301,
        "engine_cover_prob": 0.4046
       }
      },
-     "fairMoneyline": "CAR -192",
+     "fairMoneyline": "CAR -210",
      "frozen": {
-      "asOf": "2026-12-28T12:36:18+00:00",
-      "awayWinProbability": 0.3422,
+      "asOf": "2026-12-28T22:01:16+00:00",
+      "awayWinProbability": 0.3229,
       "winner": "CAR",
       "projectedTotal": 6.35,
-      "fairMoneyline": "CAR -192",
+      "fairMoneyline": "CAR -210",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick CAR · Mismatch ★★★ · win TBL 34.2% / CAR 65.8% · projected total 6.35",
+     "engine": "S1-R pick CAR · Mismatch ★★★ · win TBL 32.3% / CAR 67.7% · projected total 6.35",
      "puckDrop": "2026-12-29T00:00:00Z"
     },
     "lineup": {
@@ -61282,25 +61276,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "TBL ML +180 (fanduel) / CAR ML -220 (fanduel)",
-     "puckLine": "TBL +1.5 -142 (fanduel) / CAR -1.5 +116 (fanduel)",
-     "total": "Over 6.5 +106 (fanduel) / Under 6.5 -130 (fanduel)",
+     "moneyline": "TBL ML +198 (fanduel) / CAR ML -245 (fanduel)",
+     "puckLine": "TBL +1.5 -134 (fanduel) / CAR -1.5 +110 (fanduel)",
+     "total": "Over 5.5 -134 (fanduel) / Under 5.5 +110 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -170 → -218",
-       "fanduel: -192 → -220"
+       "draftkings: -170 → -238",
+       "fanduel: -192 → -245"
       ],
       "home_pl": [
-       "draftkings: +145 → +124 (-1.5)",
-       "fanduel: +134 → +116 (-1.5)"
+       "draftkings: +145 → +110 (-1.5)",
+       "fanduel: +134 → +110 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +142 → +180",
-       "fanduel: +158 → +180"
+       "draftkings: +142 → +195",
+       "fanduel: +158 → +198"
       ],
       "away_pl": [
-       "draftkings: -175 → -148 (1.5)",
-       "fanduel: -164 → -142 (1.5)"
+       "draftkings: -175 → -130 (1.5)",
+       "fanduel: -164 → -134 (1.5)"
       ]
      }
     },
@@ -61334,9 +61328,9 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: N. Kucherov (TBL) UNDER 1.5 Points -235 · EV +4.7%",
-      "LEAN: T. Hall (CAR) OVER 0.5 Assists +205 · EV +4.3%",
-      "LEAN: T. Hall (CAR) OVER 0.5 Points +120 · EV +4.1%"
+      "WAGER: N. Kucherov (TBL) UNDER 1.5 Points -245 · EV +6.7%",
+      "LEAN: N. Kucherov (TBL) UNDER 0.5 Assists +100 · EV +6.9%",
+      "LEAN: N. Kucherov (TBL) UNDER 2.5 Shots on goal -105 · EV +2.7%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -61347,64 +61341,64 @@
        "team": "TBL",
        "market": "Points",
        "selection": "UNDER 1.5",
-       "price": "-235 (draftkings)",
-       "projection": 0.76,
-       "engineProbability": "73.4%",
-       "marketProbability": "67.5%",
-       "ev": "+4.7%",
-       "tier": "LEAN",
-       "cautions": "engine 84% vs market 67%: check news/role; opposing goalie not confirmed",
+       "price": "-245 (draftkings)",
+       "projection": 0.64,
+       "engineProbability": "75.8%",
+       "marketProbability": "68.3%",
+       "ev": "+6.7%",
+       "tier": "WAGER",
+       "cautions": "engine 90% vs market 68%: check news/role; opposing goalie not confirmed",
        "research": null
       },
       {
-       "playerName": "T. Hall",
-       "playerId": "8475791",
-       "team": "CAR",
+       "playerName": "N. Kucherov",
+       "playerId": "8476453",
+       "team": "TBL",
        "market": "Assists",
-       "selection": "OVER 0.5",
-       "price": "+205 (draftkings)",
-       "projection": 0.51,
-       "engineProbability": "34.2%",
-       "marketProbability": "28.8%",
-       "ev": "+4.3%",
+       "selection": "UNDER 0.5",
+       "price": "+100 (draftkings)",
+       "projection": 0.39,
+       "engineProbability": "53.5%",
+       "marketProbability": "46.1%",
+       "ev": "+6.9%",
        "tier": "LEAN",
-       "cautions": "engine 44% vs market 29%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 67% vs market 46%: check news/role; opposing goalie not confirmed",
        "research": null
       },
       {
-       "playerName": "T. Hall",
-       "playerId": "8475791",
-       "team": "CAR",
-       "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "+120 (draftkings)",
-       "projection": 0.73,
-       "engineProbability": "47.3%",
-       "marketProbability": "41.3%",
-       "ev": "+4.1%",
+       "playerName": "N. Kucherov",
+       "playerId": "8476453",
+       "team": "TBL",
+       "market": "Shots on goal",
+       "selection": "UNDER 2.5",
+       "price": "-105 (draftkings)",
+       "projection": 2.0,
+       "engineProbability": "52.6%",
+       "marketProbability": "47.2%",
+       "ev": "+2.7%",
        "tier": "LEAN",
-       "cautions": "engine 59% vs market 41%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 63% vs market 47%: check news/role; opposing goalie not confirmed",
        "research": null
       },
       {
-       "playerName": "L. Stankoven",
-       "playerId": "8482702",
-       "team": "CAR",
+       "playerName": "B. Point",
+       "playerId": "8478010",
+       "team": "TBL",
        "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "+110 (draftkings)",
-       "projection": 0.75,
-       "engineProbability": "49.4%",
-       "marketProbability": "44.0%",
-       "ev": "+3.7%",
+       "selection": "UNDER 0.5",
+       "price": "-105 (draftkings)",
+       "projection": 0.46,
+       "engineProbability": "52.6%",
+       "marketProbability": "47.2%",
+       "ev": "+2.7%",
        "tier": "LEAN",
-       "cautions": "engine 59% vs market 44%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 63% vs market 47%: check news/role; opposing goalie not confirmed",
        "research": null
       }
      ]
     }
    },
-   "report": "TBL at CAR — S1-R pick CAR · Mismatch ★★★ · win TBL 34.2% / CAR 65.8% · projected total 6.35.\n\nResearch (SUPPORT):\nENGINE: S1-R: Mismatch *** | pick CAR | total 6.35 | final win %: TBL 34% / CAR 66% | S1-R's own: TBL 38% / CAR 62%\nFIVE-ON-FIVE: Tampa Bay averages 3.05 goals and 28.3 shots per game while allowing 2.92 goals and 25.4 shots. Carolina averages 4.08 goals and 33.9 shots while allowing just 2.11 goals and 22.8 shots. Carolina owns significant advantages in offensive generation, defensive suppression and sustained territorial possession.\nSPECIAL TEAMS: Tampa Bay PP 18.3%, PK 77.6%. Carolina PP 25.8%. Carolina season PK not found in the recovered handoff. Seth Jarvis projects for increased first-unit responsibility while Nikolaj Ehlers moves to the second unit. Carolina PP2 features Hall, Staal, Stankoven, Ehlers and Nikishin. Kucherov retains premium offensive and first-unit power-play responsibilities.\nGOALTENDING: TBL A. Vasilevskiy UNCONFIRMED. CAR P. Kochetkov / Brandon Bussi UNCONFIRMED. Kochetkov was projected by NHL.com and occupied the expected starter's crease during Sunday practice, although Bussi would ordinarily be next in the rotation. Carolina did not conduct a morning skate. Kochetkov's reported season numbers are 19-2-1, .912 SV% and 1.81 GAA. Vasilevskiy's reported numbers are 13-9-4, .901 SV% and 2.46 GAA.\nPERSONNEL: NHL.com lists Brandon Hagel, Sam O'Reilly and Conor Geekie among Tampa Bay's injured players. Carolina lists no injuries in its projected lineup. Kucherov projects alongside Point and Goncalves. Carolina projects Hall-Stankoven-Blake on its second line. Jarvis and Ehlers carry updated power-play deployment.\nRECENT FORM: Tampa Bay 20-13-5 overall, 3-4-3 last ten and 9-8-2 away. Carolina 28-6-3 overall, 7-3-0 last ten and 14-2-2 home. Carolina has won six consecutive home games. Tampa Bay enters following Saturday's 4-1 loss to Florida.\nREST AND TRAVEL: Tampa Bay travels after Saturday's game against Florida. Carolina remains home following Saturday's game. Neither team is playing the second night of a back-to-back.\nTACTICAL BATTLE: Carolina's aggressive forecheck and ability to recover possession should limit Tampa Bay's controlled exits and transition opportunities. The Hurricanes can generate scoring chances through multiple lines while restricting Tampa Bay's shot volume. Tampa Bay's best response is efficient counterattacking and capitalizing on limited power-play opportunities.\nPLAYERS TO WATCH: N. Kucherov for multi-point production against elite suppression, T. Hall for secondary scoring and reduced minutes, L. Stankoven for scoring consistency, Seth Jarvis for improved power-play deployment, Nikolaj Ehlers for secondary-unit finishing.\nRISKS: Vasilevskiy's ability to keep Tampa Bay competitive, unresolved Carolina starting goalie and Tampa Bay's high-end offensive talent. Carolina's scoring depth creates uncertainty for individual secondary-line point overs despite the favorable team environment.\nVERDICT: SUPPORT - Carolina's possession, offensive generation, defensive suppression and dominant home performance provide strong independent support.\nCarolina owns one of the clearest statistical advantages on the slate. The Hurricanes generate sustained offensive pressure while allowing exceptionally little opposing shot volume. Tampa Bay's injury situation increases the challenge of matching Carolina's depth. The matchup supports Carolina while individual secondary-scoring props require greater caution."
+   "report": "TBL at CAR — S1-R pick CAR · Mismatch ★★★ · win TBL 32.3% / CAR 67.7% · projected total 6.35.\n\nResearch (SUPPORT):\nENGINE: S1-R: Mismatch *** | pick CAR | total 6.35 | final win %: TBL 34% / CAR 66% | S1-R's own: TBL 38% / CAR 62%\nFIVE-ON-FIVE: Tampa Bay averages 3.05 goals and 28.3 shots per game while allowing 2.92 goals and 25.4 shots. Carolina averages 4.08 goals and 33.9 shots while allowing just 2.11 goals and 22.8 shots. Carolina owns significant advantages in offensive generation, defensive suppression and sustained territorial possession.\nSPECIAL TEAMS: Tampa Bay PP 18.3%, PK 77.6%. Carolina PP 25.8%. Carolina season PK not found in the recovered handoff. Seth Jarvis projects for increased first-unit responsibility while Nikolaj Ehlers moves to the second unit. Carolina PP2 features Hall, Staal, Stankoven, Ehlers and Nikishin. Kucherov retains premium offensive and first-unit power-play responsibilities.\nGOALTENDING: TBL A. Vasilevskiy UNCONFIRMED. CAR P. Kochetkov / Brandon Bussi UNCONFIRMED. Kochetkov was projected by NHL.com and occupied the expected starter's crease during Sunday practice, although Bussi would ordinarily be next in the rotation. Carolina did not conduct a morning skate. Kochetkov's reported season numbers are 19-2-1, .912 SV% and 1.81 GAA. Vasilevskiy's reported numbers are 13-9-4, .901 SV% and 2.46 GAA.\nPERSONNEL: NHL.com lists Brandon Hagel, Sam O'Reilly and Conor Geekie among Tampa Bay's injured players. Carolina lists no injuries in its projected lineup. Kucherov projects alongside Point and Goncalves. Carolina projects Hall-Stankoven-Blake on its second line. Jarvis and Ehlers carry updated power-play deployment.\nRECENT FORM: Tampa Bay 20-13-5 overall, 3-4-3 last ten and 9-8-2 away. Carolina 28-6-3 overall, 7-3-0 last ten and 14-2-2 home. Carolina has won six consecutive home games. Tampa Bay enters following Saturday's 4-1 loss to Florida.\nREST AND TRAVEL: Tampa Bay travels after Saturday's game against Florida. Carolina remains home following Saturday's game. Neither team is playing the second night of a back-to-back.\nTACTICAL BATTLE: Carolina's aggressive forecheck and ability to recover possession should limit Tampa Bay's controlled exits and transition opportunities. The Hurricanes can generate scoring chances through multiple lines while restricting Tampa Bay's shot volume. Tampa Bay's best response is efficient counterattacking and capitalizing on limited power-play opportunities.\nPLAYERS TO WATCH: N. Kucherov for multi-point production against elite suppression, T. Hall for secondary scoring and reduced minutes, L. Stankoven for scoring consistency, Seth Jarvis for improved power-play deployment, Nikolaj Ehlers for secondary-unit finishing.\nRISKS: Vasilevskiy's ability to keep Tampa Bay competitive, unresolved Carolina starting goalie and Tampa Bay's high-end offensive talent. Carolina's scoring depth creates uncertainty for individual secondary-line point overs despite the favorable team environment.\nVERDICT: SUPPORT - Carolina's possession, offensive generation, defensive suppression and dominant home performance provide strong independent support.\nCarolina owns one of the clearest statistical advantages on the slate. The Hurricanes generate sustained offensive pressure while allowing exceptionally little opposing shot volume. Tampa Bay's injury situation increases the challenge of matching Carolina's depth. The matchup supports Carolina while individual secondary-scoring props require greater caution."
   },
   {
    "sport": "NHL",
@@ -61417,7 +61411,7 @@
    "away": "SJS",
    "home": "WPG",
    "kickoff": "2026-12-29T00:00:00Z",
-   "as_of": "2026-12-28T12:36:18+00:00",
+   "as_of": "2026-12-28T22:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -61426,8 +61420,8 @@
     "home_score": null,
     "ml": "SJS",
     "pl": "SJS +1.5",
-    "win_probability": 0.434,
-    "pl_probability": 0.6858,
+    "win_probability": 0.4376,
+    "pl_probability": 0.687,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -61447,36 +61441,36 @@
      "puckline": {
       "away": {
        "line": 1.5,
-       "cover_prob": 0.6858,
+       "cover_prob": 0.687,
        "engine_cover_prob": 0.7267
       },
       "home": {
        "line": -1.5,
-       "cover_prob": 0.3142,
+       "cover_prob": 0.313,
        "engine_cover_prob": 0.2733
       }
      },
-     "fairMoneyline": "SJS +130",
+     "fairMoneyline": "SJS +129",
      "frozen": {
-      "asOf": "2026-12-28T12:36:18+00:00",
-      "awayWinProbability": 0.434,
+      "asOf": "2026-12-28T22:01:16+00:00",
+      "awayWinProbability": 0.4376,
       "winner": "SJS",
       "projectedTotal": 6.67,
-      "fairMoneyline": "SJS +130",
+      "fairMoneyline": "SJS +129",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick SJS · Slight Edge  · win SJS 43.4% / WPG 56.6% · projected total 6.67",
+     "engine": "S1-R pick SJS · Slight Edge  · win SJS 43.8% / WPG 56.2% · projected total 6.67",
      "puckDrop": "2026-12-29T00:00:00Z"
     },
     "lineup": {
      "goalies": [
       {
        "team": "SJS",
-       "playerName": "Y. Askarov",
+       "playerName": "A. Nedeljkovic",
        "status": "unconfirmed"
       },
       {
@@ -61488,25 +61482,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "SJS ML +122 (fanduel) / WPG ML -146 (fanduel)",
-     "puckLine": "SJS +1.5 -210 (fanduel) / WPG -1.5 +168 (fanduel)",
-     "total": "Over 6.5 -108 (fanduel) / Under 6.5 -112 (fanduel)",
+     "moneyline": "SJS ML +118 (fanduel) / WPG ML -142 (fanduel)",
+     "puckLine": "SJS +1.5 -215 (fanduel) / WPG -1.5 +172 (fanduel)",
+     "total": "Over 6.5 -106 (fanduel) / Under 6.5 -114 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
        "draftkings: -142 → -142",
-       "fanduel: -142 → -146"
+       "fanduel: -142 → -142"
       ],
       "home_pl": [
        "draftkings: +164 → +170 (-1.5)",
-       "fanduel: +164 → +168 (-1.5)"
+       "fanduel: +164 → +172 (-1.5)"
       ],
       "away_ml": [
        "draftkings: +120 → +120",
-       "fanduel: +118 → +122"
+       "fanduel: +118 → +118"
       ],
       "away_pl": [
        "draftkings: -198 → -205 (1.5)",
-       "fanduel: -205 → -210 (1.5)"
+       "fanduel: -205 → -215 (1.5)"
       ]
      }
     },
@@ -61540,38 +61534,38 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: K. Connor (WPG) OVER 3.5 Shots on goal -108 · EV +2.9%",
-      "LEAN: M. Scheifele (WPG) OVER 2.5 Shots on goal +132 · EV +2.6%"
+      "LEAN: J. Morrissey (WPG) UNDER 0.5 Assists -105 · EV +3.7%",
+      "LEAN: A. Wennberg (SJS) OVER 1.5 Shots on goal +125 · EV +2.4%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
      "players": [
       {
-       "playerName": "K. Connor",
-       "playerId": "8478398",
+       "playerName": "J. Morrissey",
+       "playerId": "8477504",
        "team": "WPG",
-       "market": "Shots on goal",
-       "selection": "OVER 3.5",
-       "price": "-108 (fanduel)",
-       "projection": 3.0,
-       "engineProbability": "53.4%",
-       "marketProbability": "50.4%",
-       "ev": "+2.9%",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-105 (draftkings)",
+       "projection": 0.43,
+       "engineProbability": "53.1%",
+       "marketProbability": "47.2%",
+       "ev": "+3.7%",
        "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
+       "cautions": "engine 64% vs market 47%: check news/role; opposing goalie not confirmed",
        "research": null
       },
       {
-       "playerName": "M. Scheifele",
-       "playerId": "8476460",
-       "team": "WPG",
+       "playerName": "A. Wennberg",
+       "playerId": "8477505",
+       "team": "SJS",
        "market": "Shots on goal",
-       "selection": "OVER 2.5",
-       "price": "+132 (fanduel)",
+       "selection": "OVER 1.5",
+       "price": "+125 (draftkings)",
        "projection": 2.0,
-       "engineProbability": "44.2%",
-       "marketProbability": "42.4%",
-       "ev": "+2.6%",
+       "engineProbability": "45.5%",
+       "marketProbability": "40.4%",
+       "ev": "+2.4%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
        "research": null
@@ -61579,7 +61573,7 @@
      ]
     }
    },
-   "report": "SJS at WPG — S1-R pick SJS · Slight Edge  · win SJS 43.4% / WPG 56.6% · projected total 6.67.\n\nResearch (CAUTION):\nENGINE: S1-R: Slight Edge | pick SJS | total 6.67 | final win %: SJS 43% / WPG 57% | S1-R's own: SJS 52% / WPG 48%\nFIVE-ON-FIVE: San Jose averages 2.83 goals and 27.4 shots per game while allowing 3.63 goals and 30.1 shots. Winnipeg averages 3.03 goals and allows 3.08 goals per game. San Jose's recent winning form challenges its weaker season-long defensive profile. Winnipeg possesses favorable opportunities for sustained offensive possession and first-line shot generation.\nSPECIAL TEAMS: San Jose PP 23.2%, PK 69.6%. Winnipeg's Connor and Scheifele retain first-unit responsibilities. San Jose's vulnerable penalty killing creates additional shooting opportunities for Winnipeg's leading forwards. Winnipeg's exact season special-teams percentages were not found in the recovered handoff.\nGOALTENDING: SJS Alex Nedeljkovic CONFIRMED instead of injured Y. Askarov. WPG Stuart Skinner CONFIRMED. STALE ENGINE INPUT. Skinner has allowed two or fewer goals in four of his last five games, posting a .935 SV% and 4-1-0 record during that stretch. Nedeljkovic replaces Askarov following a reported hand injury.\nPERSONNEL: Yaroslav Askarov remains unavailable. San Jose injury reporting includes Igor Chernyshov on injured reserve and Michael Misa as an injury concern. Winnipeg carries uncertainty surrounding Dylan DeMelo, with Gabriel Vilardi listed on injured reserve in the earlier research. Connor and Scheifele retain premium offensive deployment.\nRECENT FORM: San Jose 8-1-1 over its last ten with six consecutive victories. Winnipeg 6-4-0 over its last ten. Skinner stopped 30 of 32 shots in Winnipeg's most recent victory over Minnesota. San Jose's recent performance is considerably stronger than its season-long defensive numbers.\nREST AND TRAVEL: San Jose travels following Saturday's shootout victory over Vegas. Winnipeg returns from Saturday's victory in Minnesota. Neither team is playing consecutive nights.\nTACTICAL BATTLE: Winnipeg should attack San Jose's defensive coverage through first-line possession and power-play opportunities. San Jose can challenge Winnipeg through its recent offensive confidence and transition speed. Skinner's improved goaltending creates a meaningful obstacle for the Sharks. Winnipeg's ability to sustain offensive pressure will influence both official shot overs.\nPLAYERS TO WATCH: K. Connor for high-volume shooting, M. Scheifele for shooting versus distribution responsibilities, Stuart Skinner for sustained improvement and Alex Nedeljkovic for the impact of San Jose's goalie substitution.\nRISKS: San Jose's starting goalie change, weak season-long defensive metrics, vulnerable penalty kill and Skinner's recent form. S1-R selects San Jose with a standalone 52% probability while the final probability favors Winnipeg 57% to 43%. Official props #13 and #15 are associated with the stale environment.\nVERDICT: CAUTION - San Jose's six-game winning streak supports upset potential, but the goalie substitution, defensive weaknesses and disagreement between probabilities reduce confidence.\nSan Jose enters with considerable momentum after six consecutive victories. Winnipeg possesses a favorable offensive"
+   "report": "SJS at WPG — S1-R pick SJS · Slight Edge  · win SJS 43.8% / WPG 56.2% · projected total 6.67.\n\nResearch (CAUTION):\nENGINE: S1-R: Slight Edge | pick SJS | total 6.67 | final win %: SJS 43% / WPG 57% | S1-R's own: SJS 52% / WPG 48%\nFIVE-ON-FIVE: San Jose averages 2.83 goals and 27.4 shots per game while allowing 3.63 goals and 30.1 shots. Winnipeg averages 3.03 goals and allows 3.08 goals per game. San Jose's recent winning form challenges its weaker season-long defensive profile. Winnipeg possesses favorable opportunities for sustained offensive possession and first-line shot generation.\nSPECIAL TEAMS: San Jose PP 23.2%, PK 69.6%. Winnipeg's Connor and Scheifele retain first-unit responsibilities. San Jose's vulnerable penalty killing creates additional shooting opportunities for Winnipeg's leading forwards. Winnipeg's exact season special-teams percentages were not found in the recovered handoff.\nGOALTENDING: SJS Alex Nedeljkovic CONFIRMED instead of injured Y. Askarov. WPG Stuart Skinner CONFIRMED. STALE ENGINE INPUT. Skinner has allowed two or fewer goals in four of his last five games, posting a .935 SV% and 4-1-0 record during that stretch. Nedeljkovic replaces Askarov following a reported hand injury.\nPERSONNEL: Yaroslav Askarov remains unavailable. San Jose injury reporting includes Igor Chernyshov on injured reserve and Michael Misa as an injury concern. Winnipeg carries uncertainty surrounding Dylan DeMelo, with Gabriel Vilardi listed on injured reserve in the earlier research. Connor and Scheifele retain premium offensive deployment.\nRECENT FORM: San Jose 8-1-1 over its last ten with six consecutive victories. Winnipeg 6-4-0 over its last ten. Skinner stopped 30 of 32 shots in Winnipeg's most recent victory over Minnesota. San Jose's recent performance is considerably stronger than its season-long defensive numbers.\nREST AND TRAVEL: San Jose travels following Saturday's shootout victory over Vegas. Winnipeg returns from Saturday's victory in Minnesota. Neither team is playing consecutive nights.\nTACTICAL BATTLE: Winnipeg should attack San Jose's defensive coverage through first-line possession and power-play opportunities. San Jose can challenge Winnipeg through its recent offensive confidence and transition speed. Skinner's improved goaltending creates a meaningful obstacle for the Sharks. Winnipeg's ability to sustain offensive pressure will influence both official shot overs.\nPLAYERS TO WATCH: K. Connor for high-volume shooting, M. Scheifele for shooting versus distribution responsibilities, Stuart Skinner for sustained improvement and Alex Nedeljkovic for the impact of San Jose's goalie substitution.\nRISKS: San Jose's starting goalie change, weak season-long defensive metrics, vulnerable penalty kill and Skinner's recent form. S1-R selects San Jose with a standalone 52% probability while the final probability favors Winnipeg 57% to 43%. Official props #13 and #15 are associated with the stale environment.\nVERDICT: CAUTION - San Jose's six-game winning streak supports upset potential, but the goalie substitution, defensive weaknesses and disagreement between probabilities reduce confidence.\nSan Jose enters with considerable momentum after six consecutive victories. Winnipeg possesses a favorable offensive"
   },
   {
    "sport": "NHL",
@@ -61592,7 +61586,7 @@
    "away": "LAK",
    "home": "VAN",
    "kickoff": "2026-12-29T02:30:00Z",
-   "as_of": "2026-12-28T12:36:18+00:00",
+   "as_of": "2026-12-28T22:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -61633,7 +61627,7 @@
      },
      "fairMoneyline": "LAK -208",
      "frozen": {
-      "asOf": "2026-12-28T12:36:18+00:00",
+      "asOf": "2026-12-28T22:01:16+00:00",
       "awayWinProbability": 0.6753,
       "winner": "LAK",
       "projectedTotal": 6.61,
@@ -61656,7 +61650,7 @@
       },
       {
        "team": "VAN",
-       "playerName": "L. Meriläinen",
+       "playerName": "K. Lankinen",
        "status": "unconfirmed"
       }
      ]
@@ -61699,28 +61693,13 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: A. Laferriere (LAK) OVER 2.5 Shots on goal -120 · EV +4.7%",
-      "LEAN: L. Ohgren (VAN) UNDER 1.5 Shots on goal +144 · EV +3.6%",
-      "LEAN: A. Kempe (LAK) OVER 2.5 Shots on goal -130 · EV +2.5%"
+      "LEAN: L. Ohgren (VAN) UNDER 1.5 Shots on goal +144 · EV +4.5%",
+      "LEAN: E. Gustafsson (LAK) OVER 0.5 Points +130 · EV +3.7%",
+      "LEAN: K. Lankinen (VAN) OVER 24.5 Saves -108 · EV +3.3%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
      "players": [
-      {
-       "playerName": "A. Laferriere",
-       "playerId": "8482155",
-       "team": "LAK",
-       "market": "Shots on goal",
-       "selection": "OVER 2.5",
-       "price": "-120 (draftkings)",
-       "projection": 3.0,
-       "engineProbability": "57.1%",
-       "marketProbability": "52.2%",
-       "ev": "+4.7%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      },
       {
        "playerName": "L. Ohgren",
        "playerId": "8483499",
@@ -61729,24 +61708,99 @@
        "selection": "UNDER 1.5",
        "price": "+144 (fanduel)",
        "projection": 1.0,
-       "engineProbability": "42.4%",
-       "marketProbability": "38.4%",
-       "ev": "+3.6%",
+       "engineProbability": "42.8%",
+       "marketProbability": "38.9%",
+       "ev": "+4.5%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
        "research": null
       },
       {
-       "playerName": "A. Kempe",
-       "playerId": "8477960",
+       "playerName": "E. Gustafsson",
+       "playerId": "8476979",
+       "team": "LAK",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+130 (draftkings)",
+       "projection": 0.66,
+       "engineProbability": "45.1%",
+       "marketProbability": "39.6%",
+       "ev": "+3.7%",
+       "tier": "LEAN",
+       "cautions": "engine 55% vs market 40%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "K. Lankinen",
+       "playerId": "8480947",
+       "team": "VAN",
+       "market": "Saves",
+       "selection": "OVER 24.5",
+       "price": "-108 (fanduel)",
+       "projection": 27.3,
+       "engineProbability": "53.6%",
+       "marketProbability": "49.2%",
+       "ev": "+3.3%",
+       "tier": "LEAN",
+       "cautions": "goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "E. Haula",
+       "playerId": "8475287",
+       "team": "LAK",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+160 (draftkings)",
+       "projection": 0.62,
+       "engineProbability": "39.6%",
+       "marketProbability": "34.6%",
+       "ev": "+2.9%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "Q. Byfield",
+       "playerId": "8482124",
        "team": "LAK",
        "market": "Shots on goal",
        "selection": "OVER 2.5",
-       "price": "-130 (draftkings)",
+       "price": "+122 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "46.3%",
+       "marketProbability": "43.6%",
+       "ev": "+2.8%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "F. Hronek",
+       "playerId": "8479425",
+       "team": "VAN",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-135 (draftkings)",
+       "projection": 0.37,
+       "engineProbability": "59.0%",
+       "marketProbability": "53.9%",
+       "ev": "+2.7%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "A. Laferriere",
+       "playerId": "8482155",
+       "team": "LAK",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "-125 (draftkings)",
        "projection": 3.0,
-       "engineProbability": "58.0%",
-       "marketProbability": "53.8%",
-       "ev": "+2.5%",
+       "engineProbability": "57.0%",
+       "marketProbability": "52.8%",
+       "ev": "+2.6%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
        "research": null
