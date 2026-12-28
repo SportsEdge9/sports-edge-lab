@@ -1,7 +1,7 @@
 /* Injuries, weather and live stats for the pregame centers. Read in the browser from ESPN (injuries, box score) and Open-Meteo (forecast), plus the
    absences the Game Lab read from the owner's research. Shown as sent: nothing here reaches an engine, and no number is worked out. */
 import {CODES} from './market-movers.mjs?v=20261228f';
-import {banner, board, el, fold, link} from './pregame-ui.mjs?v=20261228p';
+import {banner, board, el, fold, link} from './pregame-ui.mjs?v=20261228q';
 const API = 'https://site.api.espn.com/apis/site/v2/sports/', PATH = {nfl:['football/nfl', ''], ncaaf:['football/college-football', '&groups=80'], nhl:['hockey/nhl', '']}, ET = 'America/New_York';
 const num = v => typeof v === 'number' && Number.isFinite(v), code = (s, c) => { c = String(c || '').toUpperCase(); return (CODES[s] || {})[c] || c; }, last = n => String(n).toLowerCase().replace(/\b(jr|sr|ii|iii|iv)\b\.?/g, '').trim().split(/[\s.]+/).pop();
 const day = t => new Intl.DateTimeFormat('en-CA', {timeZone:ET}).format(new Date(t)), clock = t => new Date(t).toLocaleTimeString('en-US', {timeZone:ET, hour:'numeric', minute:'2-digit'}) + ' ET', short = t => new Date(t).toLocaleDateString('en-US', {timeZone:ET, month:'short', day:'numeric'});

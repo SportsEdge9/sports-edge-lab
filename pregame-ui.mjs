@@ -11,11 +11,12 @@ export const NICK = {
 const SPORT = {nfl:['NFL', 'nfl-game.html'], ncaaf:['NCAA FB', 'ncaa-game.html'], nhl:['NHL', 'nhl-pregame.html']};
 
 export function nav(...links) { const n = el('nav', undefined, 'gx-top'); n.setAttribute('aria-label', 'Site navigation'); n.append(...links); return n; }
-/* both sides' win chance as one bar */
+const blended = () => picture('./assets/blended.webp', 'Blended', 'pg-blended');
+/* both sides' blended win chance as one bar */
 export function bar(away, home, p) {
   if (!ok(p)) return null; const b = el('div', undefined, 'pg-bar'), t = el('div', undefined, 'pg-track'), a = el('i'), text = el('div', undefined, 'pg-pcts');
   a.style.width = Math.max(2, Math.min(98, 100 * (1 - p))) + '%'; t.append(a); t.setAttribute('aria-hidden', 'true');
-  text.append(el('span', away + ' ' + pc(1 - p), p < .5 ? 'pg-fav' : ''), el('small', 'win chance'), el('span', home + ' ' + pc(p), p >= .5 ? 'pg-fav' : '')); b.append(t, text); return b;
+  text.append(el('span', away + ' ' + pc(1 - p), p < .5 ? 'pg-fav' : ''), blended(), el('span', home + ' ' + pc(p), p >= .5 ? 'pg-fav' : '')); b.append(t, text); return b;
 }
 
 /* ---- the list of games ---- */
@@ -63,7 +64,7 @@ export function price(odds, book) { const o = el('span'); o.append(el('b', odds 
 export const versus = (text, a, b) => { const d = ok(a) && ok(b) ? Math.round(1000 * a) - Math.round(1000 * b) : 0; return el('span', text, d > 0 ? 'pg-over' : d < 0 ? 'pg-under' : ''); };
 /* heads: column names. groups: [[title, [[cell, ...], ...]]]. moves: [title, column names, rows] or null */
 export function board(heads, groups, moves) {
-  const box = el('div', undefined, 'pg-board'), head = l => { const r = el('tr', undefined, 'pg-heads'); l.forEach(x => { const c = el('th', x); c.scope = 'col'; r.append(c); }); return r; };
+  const box = el('div', undefined, 'pg-board'), head = l => { const r = el('tr', undefined, 'pg-heads'); l.forEach(x => { const c = el('th', x === 'Blended' ? '' : x); c.scope = 'col'; if (x === 'Blended') c.append(blended()); r.append(c); }); return r; };
   const title = (t, n) => { const r = el('tr', undefined, 'pg-group'), c = el('th'); c.colSpan = n; c.scope = 'colgroup'; c.append(el('span', t)); r.append(c); return r; }, row = cells => { const r = el('tr'); cells.forEach((x, i) => { const d = el(i ? 'td' : 'th'); if (!i) d.scope = 'row'; d.append(x); r.append(d); }); return r; };
   const t = el('table'), top = el('thead'); top.append(head(heads)); t.append(top); for (const [name, rows] of groups) { const b = el('tbody'); b.append(title(name, heads.length), ...rows.map(row)); t.append(b); } box.append(t);
   if (moves) { const m = el('table', undefined, 'pg-moves' + (moves[1][1] === 'Book' ? ' pg-books' : '')), b = el('tbody'); b.append(title(moves[0], moves[1].length), head(moves[1]), ...moves[2].map(row)); m.append(b); box.append(m); }

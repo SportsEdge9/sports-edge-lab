@@ -1,11 +1,11 @@
 /* NHL Pregame Center: today's games, and one clear page per game. Every number is copied from the published feeds, never recalculated.
    Reads data/sel/nhl/<date>.json (game, odds, goalies, engine plays), prop-board/nhl.json (props) and writeups/ (the owner's research).
    A game with no feed file (before Dec 10, 2026, or a hand-made import) falls back to the older view in nhl-pregame.html. */
-import {extras} from './pregame-live.mjs?v=20261228p';
+import {extras} from './pregame-live.mjs?v=20261228q';
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach, covers} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, banner, board, bookLogo, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228p';
+import {NICK, NO_RESEARCH, banner, board, bookLogo, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228q';
 
 const num = v => typeof v === 'number' && Number.isFinite(v);
 const pct = v => num(v) ? (v * 100).toFixed(1) + '%' : '—';
