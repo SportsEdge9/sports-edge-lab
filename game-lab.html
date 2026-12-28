@@ -1,11 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070d10">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050b24">
 <title>Game Lab | Sports Edge Lab</title>
-<link rel="stylesheet" href="./nhl-game.css?v=20261228c"><link rel="stylesheet" href="./game-lab.css?v=20261228b">
-<style>body{margin:0;background:#070d10}</style></head><body>
+<link rel="stylesheet" href="./nhl-game.css?v=20261228c"><link rel="stylesheet" href="./game-lab.css?v=20261228d">
+<style>body{margin:0;background:#050b24}</style></head><body>
 <main class="gx" id="lab"><p class="gx-note">Loading the Game Lab…</p></main>
 <script src="./sel-engine-feed.js?v=20261228f"></script>
 <script type="module">
-import {start} from './game-lab.mjs?v=20261228b'; import {SPORTS, current, start as football} from './game-lab-football.mjs?v=20261228c';
+import {start} from './game-lab.mjs?v=20261228d'; import {SPORTS, current, start as football} from './game-lab-football.mjs?v=20261228d';
 const root = document.getElementById('lab'), asked = new URLSearchParams(location.search).get('sport'), sport = asked === 'today' ? await current() : asked, known = Object.hasOwn(SPORTS, sport || '');
 document.title = (known ? SPORTS[sport].name : 'NHL') + ' Game Lab | Sports Edge Lab';
 (known ? football(root, sport) : start(root)).catch(e => { console.error(e); const p = document.createElement('p'); p.textContent = "The Game Lab couldn't load. Check your connection and refresh."; root.replaceChildren(p); });

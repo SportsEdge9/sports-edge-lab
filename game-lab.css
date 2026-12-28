@@ -1,14 +1,39 @@
-/* Game Lab pages (NHL, NFL, NCAA football). Builds on nhl-game.css. */
-.gl .gx-hero{margin:0 0 12px}
-.gl-goals{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:4px 0 8px}
-.gl-goals img{width:46px;height:46px;display:block;margin:0 auto}.gl-goals b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}.gl-goals small{display:block;font-size:13px;color:#aac3cc}.gl-goals i{font-style:normal;font-size:14px;color:#aac3cc}
-.gl-facts{margin:0 0 10px;padding:0;list-style:none}.gl-facts li{padding:7px 0;border-top:1px solid #24434d}.gl-facts small{display:block;font-size:13px;color:#aac3cc}
-.gl-look th,.gl-look td{color:var(--gold)}
-.gl-rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:8px 0}.gl-rec div{padding:10px 6px;border:1px solid #2b4c57;border-radius:9px;text-align:center;background:#0a1a22}.gl-rec small{display:block;font-size:13px;color:#aac3cc}.gl-rec b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
-.gl-res{margin:0;padding:0;list-style:none}.gl-res>li{padding:11px 0;border-top:1px solid #24434d}.gl-res strong{display:block}.gl-res small{display:block;font-size:13px;color:#aac3cc}
+/* Game Lab pages (NHL, NFL, NCAA football), in the colors of the Game Lab logo: navy, lime and white. Builds on nhl-game.css. */
+@font-face{font-family:Oswald;src:url(./assets/fonts/oswald-700.woff2) format("woff2");font-weight:700;font-display:swap}
+body{background:#050b24 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='260' fill='none' stroke='%23b9f000' stroke-width='4' stroke-linecap='round' opacity='.09'%3E%3Cpath d='M24 30l22 22M46 30L24 52M150 168l22 22M172 168l-22 22M66 120q50-6 82-52M148 68l-20 4M148 68l-2 20M30 226h60M90 226l-14-10M90 226l-14 10'/%3E%3Ccircle cx='48' cy='124' r='13'/%3E%3Ccircle cx='178' cy='38' r='13'/%3E%3Ccircle cx='190' cy='236' r='13'/%3E%3C/svg%3E")!important}
+.gl{--lime:#b9f000;--navy:#050b24;--ink:#0b1540;--line:#2b3a78;--mut:#b7c2e6;--block:Oswald,"Arial Narrow",Impact,sans-serif;color:#fff}
+.gl a{color:var(--lime)}.gl.gx .gx-note,.gl .gx-foot{color:var(--mut)}
+.gl .gx-hero{margin:0 0 14px;padding:14px 12px 16px;border:0;border-bottom:6px solid var(--lime);border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#2a3c86,#0b1540 70%)}
+.gl .gx-hero h1{margin:8px 0 0;font:700 26px/1.15 var(--block);letter-spacing:.03em;color:#fff}.gl .gx-hero p{color:#d8dff6}
+.gl-logo{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
+.gl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.gl-tabs a{display:grid;place-items:center;min-height:46px;border:3px solid #fff;border-radius:12px;background:var(--ink);color:#fff;font:700 17px var(--block);letter-spacing:.04em;text-decoration:none}.gl-tabs a[aria-current]{background:var(--lime);color:var(--navy)}
+/* a game: white sticker edge, lime name strip, navy body, like the letters in the logo */
+.gl-panel{margin:18px 0;border:4px solid #fff;border-radius:20px;overflow:hidden;background:var(--ink);box-shadow:0 0 0 4px var(--navy),0 0 0 5px #7f8dbd,0 10px 22px #0008}
+.gl-panel>header{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:6px 12px;background:var(--lime);border-bottom:5px solid var(--navy)}
+.gl-panel h2{margin:0;font:700 28px/1.1 var(--block);letter-spacing:.03em;color:var(--navy)}
+.gl-panel>header img{width:44px;height:44px;padding:4px;box-sizing:border-box;object-fit:contain;border:3px solid var(--navy);border-radius:50%;background:#fff}
+.gl-body{padding:12px 14px 6px}.gl-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin:0 0 12px;font-size:15px;color:#dfe5fa}
+.gl-stamp{padding:3px 10px;border:2px solid currentColor;border-radius:8px;font-size:14px}.gl-support{color:var(--lime)}.gl-caution{color:#ffe08a}.gl-against{color:#ffb3b3}
+.gl h3,.gl .gx-card h2,.gl .gx-table caption{font:700 18px/1.25 var(--block);letter-spacing:.03em;text-transform:uppercase;color:var(--lime)}.gl h3{margin:18px 0 4px}.gl .gx-card h2{font-size:24px}.gl .gx-table caption{padding:10px 0 4px}
+.gl-mix{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.gl-mix>div{position:relative;padding:4px 0 8px}
+.gl-mix>div+div:before{position:absolute;left:-10px;top:26px;font:700 26px/1 var(--block);color:#fff}.gl-mix>div:nth-child(2):before{content:"+"}.gl-mix>div:nth-child(3):before{content:"="}
+.gl-beaker{display:block;width:62px;height:68px;margin:0 auto 4px;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}.gl-beaker svg{display:block;width:100%;height:100%}
+.gl-mix small{display:block;font-size:13px;line-height:1.35;color:var(--mut)}.gl-mix b{display:block;font:700 18px/1.3 var(--block)}
+.gl-out,.gl-goals{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:2px 14px;margin:4px 0 0;padding:10px 12px;border-radius:14px;background:var(--lime);color:var(--navy);text-align:center}
+.gl-out small{flex-basis:100%;font-size:14px;font-weight:700}.gl-out b{font:700 32px/1.1 var(--block)}.gl-out span{font:700 20px/1.1 var(--block)}
+.gl-goals{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.gl-goals b{display:block;font:700 36px/1.05 var(--block);font-variant-numeric:tabular-nums}.gl-goals small{display:block;font-size:14px;font-weight:700}.gl-goals i{font-style:normal;font-size:14px;font-weight:700}
+/* news, marked like a play diagram: X is out, O is in */
+.gl-facts{margin:4px 0 10px;padding:0;list-style:none}.gl-facts li{position:relative;padding:9px 0 9px 34px;border-top:1px solid var(--line)}.gl-facts li:first-child{border-top:0}.gl-facts b{display:block;line-height:1.35}
+.gl-facts li:before{position:absolute;left:4px;top:8px;content:"→";font:700 21px/1.2 var(--block);color:var(--lime)}.gl-facts .gl-k-OUT:before{content:"✕";color:#ff9c9c}.gl-facts .gl-k-QB:before,.gl-facts .gl-k-GOALIE:before,.gl-facts .gl-k-IN:before{content:"";width:12px;height:12px;top:13px;border:4px solid var(--lime);border-radius:50%}
+.gl-facts em{display:inline-block;margin:3px 0;padding:1px 9px;border-radius:7px;background:var(--lime);color:var(--navy);font-style:normal;font-weight:800;font-size:14px}.gl-facts small{display:block;font-size:14px;line-height:1.4;color:var(--mut)}
+.gl .gx-table th,.gl .gx-table td{border-top-color:var(--line)}.gl .gx-table thead th{color:var(--mut)}.gl td{white-space:nowrap}
+.gl .gl-look th,.gl .gl-look td{color:#1a1200;background:var(--gold);font-weight:800}
+.gl .gx-warnbox{color:#fff;background:#2a2608}
+.gl-foot{display:flex;align-items:center;justify-content:space-between;margin:0}.gl-foot a{display:inline-flex;align-items:center;min-height:46px;font-weight:800;text-decoration:none}.gl-foot small{font-size:13px;color:var(--mut)}
+.gl .gx-card{position:relative;border:4px solid #fff;border-radius:20px;background:var(--ink)}.gl details.gx-card>summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+.gl-prof{position:absolute;right:18px;bottom:100%;width:168px;height:95px;margin-bottom:-2px}.gl .gx-card:has(.gl-prof){margin-top:112px}
+.gl-rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:8px 0}.gl-rec div{padding:10px 6px;border:2px solid var(--lime);border-radius:12px;text-align:center;background:var(--navy)}.gl-rec small{display:block;font-size:13px;color:var(--mut)}.gl-rec b{display:block;font:700 24px/1.3 var(--block);font-variant-numeric:tabular-nums}
+.gl-res{margin:0;padding:0;list-style:none}.gl-res>li{padding:11px 0;border-top:1px solid var(--line)}.gl-res strong{display:block}.gl-res small{display:block;font-size:13px;color:var(--mut)}
 .gl-res ul{margin:6px 0 0;padding:0;list-style:none}.gl-res ul li{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:3px 0;font-variant-numeric:tabular-nums}
-.gl-WIN{color:#98fc9b;font-weight:800}.gl-LOSS{color:#ffb0b0;font-weight:800}.gl-PUSH{color:#aac3cc;font-weight:800}
-.gl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.gl-tabs a{display:grid;place-items:center;min-height:44px;border:1px solid #2b4c57;border-radius:9px;background:#0a1a22;color:#cfe3ea;font-weight:800;text-decoration:none}.gl-tabs a[aria-current]{border-color:var(--gold);color:var(--gold)}
-.gl-pair{display:flex;align-items:center;gap:10px}.gl-pair h2{margin:0}.gl-pair img{width:36px;height:36px;object-fit:contain}
-.gl td{white-space:nowrap}
-.gl-final th,.gl-final td{color:#fff;font-weight:800;border-top:2px solid var(--gold)}
+.gl-WIN{color:var(--lime);font-weight:800}.gl-LOSS{color:#ffb3b3;font-weight:800}.gl-PUSH{color:var(--mut);font-weight:800}
+.gl .gx-btn{border:3px solid #fff;border-radius:12px;background:var(--navy);color:#fff}

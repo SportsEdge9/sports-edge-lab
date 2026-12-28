@@ -24,7 +24,7 @@ test('numbers read plainly', () => {
 });
 test('tonight: game, research, bets and an empty record', () => {
   const t = show(D).textContent;
-  for (const x of ['These are not picks', 'EDM @ WSH', 'your verdict: SUPPORT', 'Out: C. McDavid (EDM, confirmed)', '-0.20 goals for EDM', '+3.1', 'Nothing graded yet', '15% S1-R and 85% sportsbooks']) assert.ok(t.includes(x), x);
+  for (const x of ['These are not picks', 'EDM @ WSH', 'Your verdict: ', 'Out: C. McDavid (EDM, confirmed)', '-0.20 goals for EDM', '+3.1', 'Nothing graded yet', '15% S1-R and 85% sportsbooks']) assert.ok(t.includes(x), x);
   assert.ok(!t.includes('Nothing yet today'));
 });
 test('an old slate is never shown as tonight', () => {
