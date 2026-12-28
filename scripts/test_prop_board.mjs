@@ -1,7 +1,7 @@
 // node --test scripts/test_prop_board.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LIST_MAX, ORDER, best, filter, rows, topFive, targeted} from '../prop-board.mjs';
+import {LIST_MAX, ORDER, best, chart, filter, games, rate, role, rows, topFive, targeted} from '../prop-board.mjs';
 
 const NOW = Date.parse('2026-12-16T20:00:00Z'), LATER = '2026-12-17T00:30:00Z';
 const p = (player, x = {}) => ({sport:'NHL', game_id:'1', player, team:'ANA', market:'sog', start_utc:LATER, tier:'PASS', book:'draftkings', final_prob:.5, ev:-.02, score:50, ...x});
@@ -53,4 +53,31 @@ test('targeted props: today only, parity passed, nothing dropped, numbers as pub
   assert.deepEqual(got[0].cautions, []);      // a LEAN under 55% is a normal LEAN assert.deepEqual([got[2].tier, got[2].ev], ['UNPRICED', null]);
   assert.equal(targeted(feed, board, '2026-12-18').length, 0);
   assert.equal(targeted({...feed, parity:{status:'FAIL'}}, board, '2026-12-17').length, 0);
+});
+
+test('the chart opens on the best list, and searching or "all" covers the whole board', () => {
+  const list = [p('A. Best', {ev:.02}), p('B. Minus', {ev:-.02}), p('C. Football', {sport:'NFL', ev:-.1})], names = f => chart(list, f).map(r => r.player[0]).join('');
+  assert.equal(names({show:'best', player:''}), 'A'); assert.equal(names({show:'all', player:''}), 'ABC');
+  assert.equal(names({show:'best', player:'minus'}), 'ABC'); assert.equal(names({show:'all', sport:'NFL'}), 'C');
+});
+
+test('hit rate order: small samples and missing data go last', () => {
+  const list = [p('none'), p('few', {hits:{l10:[2, 2]}}), p('mid', {hits:{l10:[6, 10]}}), p('top', {hits:{l10:[8, 9]}})];
+  assert.equal([...list].sort(ORDER.hit).map(r => r.player).join(), 'top,mid,few,none');
+  assert.equal(games([7, 10]), '7 of 10'); assert.equal(games(null), '—'); assert.equal(rate([0, 0]), null);
+});
+
+test('role shows the expected top power play, ice time, share and a clear change only', () => {
+  const x = role({role:{kind:'toi', recent:18.99, season:17.2, recent_games:10, top_pp:true}});
+  assert.deepEqual([x.value, x.note], ['PP1', '18:59 ▲']); assert.match(x.long, /^Expected on the top power play/);
+  assert.equal(role({role:{kind:'toi', recent:15, season:15.5, recent_games:10, top_pp:null}}).value, '15:00');
+  assert.equal(role({role:{kind:'toi', recent:15, season:15.5, recent_games:10, top_pp:null}}).long.includes('power play'), false);
+  assert.deepEqual(role({role:{kind:'share', of:'targets', recent:.18, season:.25, recent_games:4}}).value, '18% ▼');
+  assert.equal(role({}), null); assert.equal(role({role:{kind:'new', recent:1, season:1}}), null);
+});
+
+test('targeted props carry implied, and hit rates flip with the side', () => {
+  const feed = {date:'d', parity:{status:'PASS'}, results:[{status:'EVALUATED', tier:'PASS', player_id:'1', requested:{player:'P', market:'sog', side:'under', threshold:1.5, odds:-150}}]};
+  const [r] = targeted(feed, {date:'d', props:[{player_id:'1', market:'sog', line:1.5, side:'over', hits:{l10:[7, 10], l5:null}}]}, 'd');
+  assert.equal(r.implied_prob, .6); assert.deepEqual(r.hits, {l10:[3, 10], l5:null});
 });
