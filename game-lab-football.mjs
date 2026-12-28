@@ -1,6 +1,6 @@
 /* Football Game Lab (NFL and NCAA football): engine + sportsbooks + the owner's research package, tracking only.
    Data: data/sel/game-lab/nfl.json and ncaaf.json (imported from sel-daily). Everything is shown as sent; nothing is recalculated here. */
-import {betTable, card, el, factList, frame, get, link, record, results, table, time, today, when} from './game-lab.mjs?v=20261228b';
+import {beaker, betTable, card, el, factList, foot, frame, get, panel, record, results, today, when} from './game-lab.mjs?v=20261228d';
 export const SPORTS = {
   nfl: {name:'NFL', engine:'NFL-G1', page:'nfl-game.html', back:'NFL Pregame'},
   ncaaf: {name:'NCAA Football', engine:'MATRIX', page:'ncaa-game.html', back:'NCAA Pregame'},
@@ -10,13 +10,15 @@ const KIND = {QB:'Starting QB', OUT:'Out', IN:'Back in', WIND:'Wind'};
 export const by = (m, g) => m == null ? '—' : Math.abs(m) < .05 ? 'Even' : `${m > 0 ? g.home : g.away} by ${Math.abs(m).toFixed(1)}`;
 export const upcoming = (d, now) => (d?.games || []).filter(g => Date.parse(g.start_utc) > now - 5 * 36e5);
 
-function game(g, S, ids) {
-  const s = card(''), t = g.total, pair = el('div', 'gl-pair');
+function game(g, S, ids, share) {
+  const t = g.total;
   const logo = side => { try { const n = globalThis.SEL_ENGINE?.teamLogo(S === SPORTS.nfl ? 'nfl' : 'ncaaf', g[side], ids[g.game_id]?.[side]); if (n?.tagName === 'IMG') { n.alt = ''; n.onerror = () => n.remove(); return n; } } catch { /* the codes are enough */ } return ''; };
-  pair.append(logo('away'), el('h2', '', g.matchup), logo('home'));
-  s.append(pair, el('p', 'gx-note', [when(g.start_utc), g.verdict && `your verdict: ${g.verdict}`, `run ${time(g.evaluated_utc)}`].filter(Boolean).join(' · ')));
-  const rows = [[`${S.engine} alone`, 'engine'], ['Sportsbooks', 'books'], ['Both together', 'numbers'], ['With your research', 'combined']];
-  s.append(table('Expected result in points', t ? ['', 'Winner', 'Total'] : ['', 'Winner'], rows.map(([label, k]) => ({cls:k === 'combined' ? 'gl-final' : '', cells:[label, by(g.margin[k], g), ...(t ? [t[k] == null ? '—' : t[k].toFixed(1)] : [])]}))));
+  const [box, s] = panel(g, [logo('away'), logo('home')], when(g.start_utc)), total = k => t ? `Total ${t[k] == null ? '—' : t[k].toFixed(1)}` : '';
+  /* the mix: how full each beaker is = its share of the numbers */
+  const mix = el('div', 'gl-mix'), out = el('div', 'gl-out');
+  for (const [label, k, fill, sub] of [[S.engine, 'engine', share, `${Math.round(100 * share)}%`], ['Sportsbooks', 'books', 1 - share, `${Math.round(100 * (1 - share))}%`], ['Both', 'numbers', 1, 'together']]) { const d = el('div'); d.append(beaker(fill), el('small', '', label), el('small', '', sub), el('b', '', by(g.margin[k], g))); if (t) d.append(el('small', '', total(k))); mix.append(d); }
+  out.append(el('small', '', 'With your research'), el('b', '', by(g.margin.combined, g))); if (t) out.append(el('span', '', total('combined')));
+  s.append(mix, out);
   if (g.far) s.append(el('p', 'gx-warnbox', `${S.engine} is 10 or more points off the line. That has shown no edge on past games, so nothing here is marked gold.`));
   const unnamed = [g.away, g.home].filter(x => !(g.qb_checked || []).includes(x));
   if (g.facts.length) s.append(el('h3', '', 'What your research changed'), factList(g.facts, f => {
@@ -24,8 +26,8 @@ function game(g, S, ids) {
     return [f.kind === 'WIND' ? `Wind: ${f.name}` : null, m];
   }, KIND)); else s.append(el('p', 'gx-note', 'No quarterback or lineup news in the package was clear enough to use, so the numbers stand as they were.'));
   if (unnamed.length) s.append(el('p', 'gx-note', `No starting QB named in your research for ${unnamed.join(' or ')}.`));
-  s.append(betTable(g.bets), link('Full game report ›', `${S.page}?game=${encodeURIComponent(g.game_id)}&date=${today(new Date(g.start_utc))}`));
-  return s;
+  s.append(betTable(g.bets), foot(g, `${S.page}?game=${encodeURIComponent(g.game_id)}&date=${today(new Date(g.start_utc))}`));
+  return box;
 }
 
 export function render(root, d, key, now = Date.now(), ids = {}) {
@@ -34,8 +36,8 @@ export function render(root, d, key, now = Date.now(), ids = {}) {
   if (!soon.length) { const s = card('Upcoming games'); s.append(el('p', '', `Nothing yet. Games show up here a few minutes after your ${S.name === 'NFL' ? 'NFL' : 'NCAA'} write-up is sent, if it's sent before kickoff.`)); root.append(s); }
   if (!d) return;
   if (d.games.length) root.append(el('p', 'gx-note', `Implied is the break-even chance at the price. Combined is the chance with your research in. Gap is Combined minus Implied. Gold means ${Math.round(100 * d.look)} points or more.`));
-  for (const g of soon) root.append(game(g, S, ids));
-  if (old.length) { const x = el('details', 'gx-card'); x.append(el('summary', '', `Show ${old.length} game${old.length === 1 ? '' : 's'} already played`)); for (const g of old) x.append(game(g, S, ids)); root.append(x); }
+  for (const g of soon) root.append(game(g, S, ids, d.share));
+  if (old.length) { const x = el('details', 'gx-card'); x.append(el('summary', '', `Show ${old.length} game${old.length === 1 ? '' : 's'} already played`)); for (const g of old) x.append(game(g, S, ids, d.share)); root.append(x); }
   root.append(record(d, S.engine, 'kickoff'));
   if (d.results.length) root.append(results(d.results, g => g.margin && `forecast ${by(g.margin.combined, {away:g.matchup.split(' @ ')[0], home:g.matchup.split(' @ ')[1]})}${g.total ? `, total ${g.total.combined.toFixed(1)}` : ''}`));
   root.append(el('p', 'gx-foot', `The numbers are ${Math.round(100 * d.share)}% ${S.engine} and ${Math.round(100 * (1 - d.share))}% sportsbooks, the mix that did best on past games. The gain over the books alone was small and isn't proven. Starting QBs move them most${key === 'nfl' ? '; most other news is already in the line' : '. Other injuries are listed but not counted, since there is no free data to size them'}. Your verdicts are graded but don't move them yet. This record is separate from The Run Down and The Boss's Card.`));

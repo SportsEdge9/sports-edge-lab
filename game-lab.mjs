@@ -25,26 +25,40 @@ export function card(title) { const s = el('section', 'gx-card'); if (title) s.a
 /* facts read from the research. say(f) -> [label or null, what it moved] */
 export function factList(facts, say, kinds) {
   const u = el('ul', 'gl-facts');
-  for (const f of facts) { const [label, moved] = say(f), li = el('li', '', label || `${kinds[f.kind] || f.kind}: ${f.name} (${f.team}, ${STATUS[f.status] || f.status})`); li.append(el('small', '', moved + (/: $/.test(moved) ? f.note : f.note.charAt(0).toUpperCase() + f.note.slice(1)))); u.append(li); }
+  for (const f of facts) { const [label, moved] = say(f), li = el('li', `gl-k-${f.kind}`), note = f.note.charAt(0).toUpperCase() + f.note.slice(1), real = /^[+-]/.test(moved);
+    li.append(el('b', '', label || `${kinds[f.kind] || f.kind}: ${f.name} (${f.team}, ${STATUS[f.status] || f.status})`)); if (real) li.append(el('em', '', moved.trim().replace(/\.$/, ''))); li.append(el('small', '', real ? note : moved + (/: $/.test(moved) ? f.note : note))); u.append(li); }
   return u;
+}
+/* one game: matchup strip on top, the details below */
+export function panel(g, logos, starts) {
+  const s = el('section', 'gl-panel'), head = el('header'), h = el('h2', '', g.matchup), body = el('div', 'gl-body'), meta = el('p', 'gl-meta');
+  head.append(logos[0], h, logos[1]); meta.append(el('span', '', starts)); if (g.verdict) { const v = el('span', `gl-stamp gl-${g.verdict.toLowerCase()}`, 'Your verdict: '); v.append(el('b', '', g.verdict)); meta.append(v); }
+  body.append(meta); s.append(head, body); return [s, body];
+}
+/* a beaker filled to a share between 0 and 1 */
+export function beaker(share) {
+  const s = el('span', 'gl-beaker'), y = 54 - 40 * Math.max(0, Math.min(1, Number(share) || 0)); s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = `<svg viewBox="0 0 56 62"><path d="M20 6V24L6 50Q3 57 11 57H45Q53 57 50 50L36 24V6Z" fill="#fff"/><clipPath id="gl-b"><path d="M20 6V24L6 50Q3 57 11 57H45Q53 57 50 50L36 24V6Z"/></clipPath><rect x="0" y="${y.toFixed(1)}" width="56" height="60" fill="#b9f000" clip-path="url(#gl-b)"/><path d="M20 6V24L6 50Q3 57 11 57H45Q53 57 50 50L36 24V6Z" fill="none" stroke="#050b24" stroke-width="5" stroke-linejoin="round"/><path d="M15 6H41" stroke="#050b24" stroke-width="7" stroke-linecap="round"/></svg>`;
+  return s;
 }
 export const betTable = bets => table('Every bet, best price first', ['Bet', 'Price', 'Implied', 'Combined', 'Gap'], bets.map(b => ({cls: b.look ? 'gl-look' : '', cells: [b.bet, price(b.odds), pct(b.need), pct(b.combined), (b.gap > 0 ? '+' : '') + (100 * b.gap).toFixed(1)]})));
 
+export function foot(g, href) { const f = el('p', 'gl-foot'); f.append(link('Full game report ›', href), el('small', '', `Run ${time(g.evaluated_utc)}`)); return f; }
 function game(g) {
-  const s = card(g.matchup), n = g.goals.numbers, c = g.goals.combined, row = el('div', 'gl-goals');
-  const team = (code, now, was) => { const d = el('div'); d.append(logo(code), el('b', '', now.toFixed(2)), el('small', '', `${code}, was ${was.toFixed(2)}`)); return d; };
+  const [s, p] = panel(g, [logo(g.away), logo(g.home)], time(g.start_utc)), n = g.goals.numbers, c = g.goals.combined, row = el('div', 'gl-goals');
+  const team = (code, now, was) => { const d = el('div'); d.append(el('small', '', code), el('b', '', now.toFixed(2)), el('small', '', `was ${was.toFixed(2)}`)); return d; };
   row.append(team(g.away, c[1], n[1]), el('i', '', 'expected goals'), team(g.home, c[0], n[0]));
-  s.append(el('p', 'gx-note', [time(g.start_utc), g.verdict && `your verdict: ${g.verdict}`, `run ${time(g.evaluated_utc)}`].filter(Boolean).join(' · ')), row);
+  p.append(row);
   if (g.facts.length) {
-    s.append(el('h3', '', 'What your research changed'), factList(g.facts, f => [null, f.goals && Math.abs(f.goals[1]) >= .005 ? `${f.goals[1] > 0 ? '+' : ''}${f.goals[1].toFixed(2)} goals for ${f.goals[0]}. ` : ''], KIND));
-  } else s.append(el('p', 'gx-note', 'No goalie or lineup news in the package was clear enough to use, so the numbers stand as they were.'));
-  s.append(betTable(g.bets));
-  s.append(link('Full game report ›', `nhl-pregame.html?game=${encodeURIComponent(g.game_id)}`));
+    p.append(el('h3', '', 'What your research changed'), factList(g.facts, f => [null, f.goals && Math.abs(f.goals[1]) >= .005 ? `${f.goals[1] > 0 ? '+' : ''}${f.goals[1].toFixed(2)} goals for ${f.goals[0]}. ` : ''], KIND));
+  } else p.append(el('p', 'gx-note', 'No goalie or lineup news in the package was clear enough to use, so the numbers stand as they were.'));
+  p.append(betTable(g.bets), foot(g, `nhl-pregame.html?game=${encodeURIComponent(g.game_id)}`));
   return s;
 }
 
 export function record(d, engine = 'S1-R', begins = 'puck drop') {
-  const r = d.record, s = card('The record'), tiles = (title, list) => { const x = el('div', 'gl-rec'); for (const m of list) { const t = el('div'); t.append(el('small', '', m.market), el('b', '', wl(m)), el('small', '', m.wins + m.losses ? units(m.units) : 'none yet')); x.append(t); } s.append(el('h3', '', title), x); };
+  const r = d.record, s = card('The record'), prof = el('img', 'gl-prof'), tiles = (title, list) => { const x = el('div', 'gl-rec'); for (const m of list) { const t = el('div'); t.append(el('small', '', m.market), el('b', '', wl(m)), el('small', '', m.wins + m.losses ? units(m.units) : 'none yet')); x.append(t); } s.append(el('h3', '', title), x); };
+  prof.src = './assets/game-lab-prof.webp'; prof.alt = ''; s.append(prof);
   if (!r.games) { s.append(el('p', '', `Nothing graded yet. The first results show the morning after the first package is sent before ${begins}.`)); return s; }
   s.append(el('p', '', `${r.games} researched game${r.games === 1 ? '' : 's'} graded.${r.games < 100 ? ' Too few to judge. About 100 gives a first read.' : ''}`));
   tiles('Best-priced side in every game', r.best_sides); s.append(el('p', 'gx-note', '1 unit each at the saved price, whether you bet it or not.'));
@@ -78,7 +92,8 @@ export function frame(root, key, title, line, [back, href]) {
   top.setAttribute('aria-label', 'Site navigation'); top.append(link('Home', 'homepage-v14.html'), link(back, href), link('The Run Down', `rundown.html?sport=${key}`));
   tabs.setAttribute('aria-label', 'Choose a lab');
   for (const [k, name] of [['nfl', 'NFL'], ['ncaaf', 'NCAA FB'], ['nhl', 'NHL']]) { const a = link(name, k === 'nhl' ? 'game-lab.html' : `game-lab.html?sport=${k}`); if (k === key) a.setAttribute('aria-current', 'page'); tabs.append(a); }
-  hero.append(el('h1', '', title), el('p', '', line), el('p', '', 'Tracking only. These are not picks.'));
+  const mark = el('img', 'gl-logo'); mark.src = './assets/game-lab-logo.webp'; mark.alt = ''; mark.width = 1000; mark.height = 470;
+  hero.append(mark, el('h1', '', title), el('p', '', line), el('p', '', 'Tracking only. These are not picks.'));
   root.classList.add('gl'); root.replaceChildren(top, tabs, hero);
 }
 

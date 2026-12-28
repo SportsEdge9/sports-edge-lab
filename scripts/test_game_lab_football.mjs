@@ -19,11 +19,11 @@ const NOW = Date.parse('2026-12-28T23:00:00Z'), show = (d, key = 'nfl', now = NO
 test('a margin names the winner', () => assert.deepEqual([by(3.2, G()), by(-9.2, G()), by(0, G()), by(null, G())], ['PHI by 3.2', 'HOU by 9.2', 'Even', '—']));
 test('a game: four views, what changed, who has no QB named, the bets', () => {
   const t = show(D()).textContent;
-  for (const x of ['NFL Game Lab', 'These are not picks', 'your verdict: CAUTION', 'NFL-G1 alone', 'HOU by 6.1', 'With your research', 'HOU by 9.2', '37.8', 'Starting QB: Tanner McKee (PHI, confirmed)', '-0.3 points for PHI. Card had Joe Milton III', 'Moved nothing: no reliable effect', 'named in your research for HOU.', '+2.6', 'Nothing graded yet', 'before kickoff', '5% NFL-G1 and 95% sportsbooks']) assert.ok(t.includes(x), x);
+  for (const x of ['NFL Game Lab', 'These are not picks', 'Your verdict: ', 'NFL-G1 5%', 'Sportsbooks 95%', 'Both together', 'HOU by 6.1', 'With your research', 'HOU by 9.2', 'Total 37.8', 'Starting QB: Tanner McKee (PHI, confirmed)', '-0.3 points for PHI Card had Joe Milton III', 'Moved nothing: no reliable effect', 'named in your research for HOU.', '+2.6', 'Nothing graded yet', 'before kickoff', '5% NFL-G1 and 95% sportsbooks']) assert.ok(t.includes(x), x);
   assert.ok(!t.includes('shown no edge') && !t.includes('puck drop') && !t.includes('S1-R'));
 });
 test('college: no total column, and a warning far from the line', () => {
-  const r = show(D({engine:'MATRIX', share:.2, games:[G({total:null, far:true})]}), 'ncaaf'), t = r.textContent; assert.ok(t.includes('NCAA Football Game Lab') && t.includes('MATRIX is 10 or more points off') && !r.all('th').some(x => x.textContent === 'Total'));
+  const r = show(D({engine:'MATRIX', share:.2, games:[G({total:null, far:true})]}), 'ncaaf'), t = r.textContent; assert.ok(t.includes('NCAA Football Game Lab') && t.includes('MATRIX is 10 or more points off') && !/Total \d/.test(t));
 });
 test('played games fold away, and never read as upcoming', () => {
   assert.equal(upcoming(D(), NOW).length, 1); const r = show(D(), 'nfl', NOW + 864e5); assert.ok(r.textContent.includes('Nothing yet.') && r.textContent.includes('Show 1 game already played')); assert.equal(r.all('details').length, 1);
