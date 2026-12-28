@@ -97,7 +97,7 @@ function moves(g) {
 
 function gamePage(root, feed, g, board, writeups, lists, art) {
   const c = call(g, feed.plays), r = research(writeups, g), list = gameProps(board, feed, g, writeups, lists);
-  const top = el('nav', undefined, 'gx-top'); top.append(link("‹ Today's NHL games", 'nhl-pregame.html'), link('Home', 'homepage-v14.html'));
+  const top = el('nav', undefined, 'gx-top'); top.append(link("‹ Today's NHL games", 'nhl-pregame.html'), link('Game Lab', 'game-lab.html'), link('Home', 'homepage-v14.html'));
   const hero = el('header', undefined, 'gx-hero'), teams = el('div', undefined, 'gx-teams');
   for (const s of ['away', 'home']) { const d = el('div'); d.append(logo(g[s]), el('strong', g[s])); teams.append(d); if (s === 'away') teams.append(el('span', '@')); }
   hero.append(el('h1', 'NHL Pregame'), teams, el('p', clock(g.puck_drop_utc)));
@@ -126,7 +126,7 @@ function gamePage(root, feed, g, board, writeups, lists, art) {
 }
 
 function listPage(root, feed, today, started = [], past = false) {
-  const top = el('nav', undefined, 'gx-top'); top.append(link('‹ Home', 'homepage-v14.html'), link('Full schedule', 'nhl-schedule.html'));
+  const top = el('nav', undefined, 'gx-top'); top.append(link('‹ Home', 'homepage-v14.html'), link('Game Lab', 'game-lab.html'), link('Full schedule', 'nhl-schedule.html'));
   const hero = el('header', undefined, 'gx-hero'); hero.append(el('h1', 'NHL Pregame Center'), el('p', feed.date === today ? "Today's games. Tap one to open it." : past ? 'Games from ' + feed.date + '.' : 'Latest card: ' + feed.date + ". Today's card isn't out yet."));
   const ul = el('ul', undefined, 'gx-list');
   for (const g of [...feed.games].sort((a, b) => Date.parse(a.puck_drop_utc) - Date.parse(b.puck_drop_utc))) {
