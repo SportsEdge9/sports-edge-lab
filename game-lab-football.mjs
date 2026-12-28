@@ -41,6 +41,17 @@ export function render(root, d, key, now = Date.now(), ids = {}) {
   root.append(el('p', 'gx-foot', `The numbers are ${Math.round(100 * d.share)}% ${S.engine} and ${Math.round(100 * (1 - d.share))}% sportsbooks, the mix that did best on past games. The gain over the books alone was small and isn't proven. Starting QBs move them most${key === 'nfl' ? '; most other news is already in the line' : '. Other injuries are listed but not counted, since there is no free data to size them'}. Your verdicts are graded but don't move them yet. This record is separate from The Run Down and The Boss's Card.`));
 }
 
+/* the homepage button: the lab whose next game starts soonest, so it never lands on an empty tab while another has games */
+export function pick(feeds, now = Date.now()) {
+  const next = key => Math.min(...(feeds[key]?.games || []).map(g => Date.parse(g.start_utc)).filter(t => t > now)), keys = ['nfl', 'ncaaf', 'nhl'];
+  const best = keys.reduce((a, b) => next(b) < next(a) ? b : a); if (Number.isFinite(next(best))) return best;
+  return keys.reduce((a, b) => (feeds[b]?.date || '') > (feeds[a]?.date || '') ? b : a);
+}
+export async function current() {
+  const one = (key, schema) => get(`./data/sel/game-lab/${key}.json`, schema).catch(() => null), F = 'SEL_SITE_FOOTBALL_LAB_V1';
+  const [nfl, ncaaf, nhl] = await Promise.all([one('nfl', F), one('ncaaf', F), one('nhl', 'SEL_SITE_GAME_LAB_V1')]); return pick({nfl, ncaaf, nhl});
+}
+
 export async function start(root, key) {
   const [d, latest] = await Promise.all([get(`./data/sel/game-lab/${key}.json`, 'SEL_SITE_FOOTBALL_LAB_V1'), fetch(`./data/sel/${key}/latest.json?v=${Date.now()}`, {cache:'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null)]);
   render(root, d, key, Date.now(), Object.fromEntries((latest?.games || []).map(g => [g.game_id, {home:g.home_team_id, away:g.away_team_id}])));

@@ -6,7 +6,7 @@ class Node { constructor(tag) { this.tag = tag; this.kids = []; this._t = ''; th
   append(...k) { this.kids.push(...k); } replaceChildren(...k) { this.kids = k; } setAttribute() {} addEventListener() {} remove() {}
   all(tag) { return this.kids.flatMap(k => typeof k === 'string' ? [] : [...(k.tag === tag ? [k] : []), ...k.all(tag)]); } }
 globalThis.document = {createElement:t => new Node(t)};
-const {by, render, upcoming} = await import('../game-lab-football.mjs');
+const {by, pick, render, upcoming} = await import('../game-lab-football.mjs');
 
 const four = (engine, books, numbers, combined) => ({engine, books, numbers, combined});
 const G = (x = {}) => ({game_id:'g1', home:'PHI', away:'HOU', matchup:'HOU @ PHI', start_utc:'2026-12-29T01:15:00Z', evaluated_utc:'2026-12-28T22:00:00Z', verdict:'CAUTION', margin:four(-6.1, -9.2, -9.1, -9.2), total:four(41.7, 37.6, 37.8, 37.8), far:false, qb_checked:['PHI'],
@@ -33,4 +33,9 @@ test('results carry the forecast', () => {
   const t = show(D({record:{...D().record, games:1, verdicts:[{verdict:'CAUTION', games:1, won:1, expected:.7}]}, results:[{date:'2026-12-28', matchup:'HOU @ PHI', score:'HOU 24, PHI 13', verdict:'CAUTION', margin:four(1, 1, 1, -9.2), total:four(1, 1, 1, 37.8), sides:[{bet:'PHI +8.5', odds:-110, outcome:'LOSS', look:true}]}]})).textContent;
   for (const x of ['1 researched game graded', 'forecast HOU by 9.2, total 37.8', "Your verdicts on NFL-G1's pick", 'LOSS']) assert.ok(t.includes(x), x);
 });
-test('the site links to it', () => { for (const [f, s] of [['homepage-v14.html', 'nfl'], ['rundown.html', 'nfl'], ['nfl-game.mjs', 'nfl'], ['ncaa-game.mjs', 'ncaaf']]) assert.ok(readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes('game-lab.html?sport=' + s), f); });
+test('the homepage button opens the lab with the next game', () => {
+  const at = (h, date = '2026-12-28') => ({date, games:[{start_utc:new Date(NOW + h * 36e5).toISOString()}]});
+  assert.equal(pick({nfl:null, ncaaf:at(20), nhl:at(2)}, NOW), 'nhl'); assert.equal(pick({nfl:null, ncaaf:at(20), nhl:at(-1)}, NOW), 'ncaaf');
+  assert.equal(pick({nfl:at(-90, '2026-12-24'), ncaaf:at(-3), nhl:null}, NOW), 'ncaaf'); assert.equal(pick({nfl:null, ncaaf:null, nhl:null}, NOW), 'nfl');
+});
+test('the site links to it', () => { for (const [f, s] of [['homepage-v14.html', 'today'], ['rundown.html', 'nfl'], ['nfl-game.mjs', 'nfl'], ['ncaa-game.mjs', 'ncaaf']]) assert.ok(readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes('game-lab.html?sport=' + s), f); });
