@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-28T15:51:27+00:00",
+ "generated_utc": "2026-12-28T17:11:13+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -1238,13 +1238,13 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 324,
+     "bets": 323,
      "wins": 178,
-     "losses": 146,
+     "losses": 145,
      "pushes": 0,
-     "units": 6.64,
-     "roi": 0.0205,
-     "hit_rate": 0.5494
+     "units": 7.64,
+     "roi": 0.0237,
+     "hit_rate": 0.5511
     },
     {
      "group": "Every game - winner (engine)",
@@ -1278,13 +1278,13 @@
     },
     {
      "group": "LEAN",
-     "bets": 279,
+     "bets": 278,
      "wins": 155,
-     "losses": 124,
+     "losses": 123,
      "pushes": 0,
-     "units": 9.47,
-     "roi": 0.0339,
-     "hit_rate": 0.5556
+     "units": 10.47,
+     "roi": 0.0377,
+     "hit_rate": 0.5576
     },
     {
      "group": "EARLY (SNIPER)",
@@ -1318,13 +1318,13 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 323,
+     "bets": 322,
      "wins": 178,
-     "losses": 145,
+     "losses": 144,
      "pushes": 0,
-     "units": 7.64,
-     "roi": 0.0237,
-     "hit_rate": 0.5511
+     "units": 8.64,
+     "roi": 0.0268,
+     "hit_rate": 0.5528
     }
    ],
    "results": [
@@ -4045,22 +4045,6 @@
      "units": 0.86,
      "kind": "prop",
      "actual": 68.0,
-     "clv_pts": null,
-     "baseline": null
-    },
-    {
-     "sport": "nfl",
-     "date": "2026-12-20",
-     "matchup": null,
-     "away": null,
-     "home": null,
-     "market": "pass_att",
-     "tier": "LEAN",
-     "pick": "Andy Dalton pass_att under 32.5 -108",
-     "result": "LOSS",
-     "units": -1.0,
-     "kind": "prop",
-     "actual": 37.0,
      "clv_pts": null,
      "baseline": null
     },
