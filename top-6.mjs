@@ -2,7 +2,7 @@
    Read-only. No number is recalculated.
    Hit List: the owner's picks from the research chat, in the owner's order, whatever the engine graded them (my-hit-list.mjs).
    Prop Machine: plus-EV official props, highest engine probability first (same as the homepage Prop Finder top 3). */
-import {load, row as myRow} from './my-hit-list.mjs?v=20261218b';
+import {load, row as myRow} from './my-hit-list.mjs?v=20261228a';
 import {KIND, need} from './need.mjs?v=20261218b';
 
 const LABEL = {sog:'Shots on goal',points:'Points',goals:'Goals',assists:'Assists',saves:'Saves',anytime_td:'Anytime TD',pass_yds:'Pass yards',
@@ -48,7 +48,7 @@ function row(p, n, day) {
   const want = need(p.price, {prob:p.prob}); if (want) tags.append(badge(want.label, KIND[want.state]));
   info.append(node('span', p.player + (p.team ? ' (' + p.team + ')' : ''), 'hl-player'),
     node('span', p.side.toUpperCase() + ' ' + p.line + ' ' + (LABEL[p.market] || p.market) + ' · ' + odds(p.price) + ' ' + ({fanduel:'FanDuel',draftkings:'DraftKings'}[p.book] || p.book || ''), 'hl-selection'),
-    node('span', [p.matchup, 'Engine ' + pct(p.prob), 'EV ' + ev(p.ev)].filter(Boolean).join(' · '), 'hl-matchup'), tags);
+    node('span', [p.matchup, 'Blended ' + pct(p.prob), 'EV ' + ev(p.ev)].filter(Boolean).join(' · '), 'hl-matchup'), tags);
   r.append(node('span', String(n), 'hl-number'), pic, info); li.append(r); return li;
 }
 

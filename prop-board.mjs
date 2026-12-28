@@ -1,9 +1,10 @@
 /* Prop Finder: the day's best props from the full engine board (data/sel/prop-board/<sport>.json).
-   Listed: plus-EV props only, highest probability first, at most LIST_MAX. The rest of the board stays in the data file.
+   The searchable chart comes first. It opens on the best LIST_MAX (plus-EV, most likely first); "All props" or typing a name covers the whole board.
+   Implied = the break-even win chance of the price. Blended = the engine's final chance. Hit rate and role come from sel-daily (sel/prop_context.py).
    Display only. Numbers are shown exactly as the engine published them; only filtering and ordering happen here.
    A listed prop is not an official pick. Official picks and grading come from the WAGER/LEAN feeds, which this file never reads.
    To add a sport, add its line to SPORTS once sel-daily publishes site/board/<sport>.json. */
-import {need} from './need.mjs?v=20261218b';
+import {breakEven} from './need.mjs?v=20261218b';
 export const SPORTS = [['nhl', 'NHL'], ['nfl', 'NFL']];
 export const PAGE_SIZE = 30, LIST_MAX = 50;
 const TIERS = ['WAGER', 'LEAN', 'PASS', 'UNPRICED'];
@@ -30,12 +31,14 @@ export function rows(boards, now) {
 
 const desc = (a, b) => (num(b) ? b : -Infinity) - (num(a) ? a : -Infinity) || 0;
 const name = (a, b) => a.player.localeCompare(b.player) || a.market.localeCompare(b.market);
+const tenGames = r => r.hits?.l10?.[1] >= 5 ? r.hits.l10[0] / r.hits.l10[1] : null;
 const last = (a, b) => (a.tier === 'UNPRICED') - (b.tier === 'UNPRICED');
 /* combined = plus-EV props first, then by score (the average of a prop's probability rank and EV rank in its sport, 0-100) */
 export const ORDER = {
   combined: (a, b) => last(a, b) || (b.ev > 0) - (a.ev > 0) || desc(a.score, b.score) || desc(a.final_prob, b.final_prob) || name(a, b),
   prob: (a, b) => desc(a.final_prob, b.final_prob) || desc(a.ev, b.ev) || name(a, b),
   ev: (a, b) => last(a, b) || desc(a.ev, b.ev) || desc(a.final_prob, b.final_prob) || name(a, b),
+  hit: (a, b) => desc(tenGames(a), tenGames(b)) || desc(a.final_prob, b.final_prob) || name(a, b),      // under 5 games goes last
 };
 
 export function filter(list, f) {
@@ -46,6 +49,9 @@ export function filter(list, f) {
 
 /* what the page lists: plus-EV, most likely first, capped (per sport when one is chosen) */
 export const best = (list, sport = '') => list.filter(r => r.ev > 0 && (!sport || r.sport === sport)).sort(ORDER.prob).slice(0, LIST_MAX);
+
+/* what the chart searches: the best list, or every prop when asked for or when looking for a player */
+export const chart = (list, f) => f.show === 'all' || String(f.player || '').trim() ? list.filter(r => !f.sport || r.sport === f.sport) : best(list, f.sport);
 
 export const topFive = (list, now) => list.filter(r => r.tier !== 'UNPRICED' && !started(r, now)).sort(ORDER.combined).slice(0, 5);
 
@@ -60,6 +66,7 @@ export function targeted(feed, board, day) {
     return {sport:'NHL', game_id:r.game_id, player:q.player || 'Selection ' + r.selection_number, player_id:r.player_id, team:r.team || '', pos:b?.pos, opponent:b?.opponent, start_utc:r.commence_time,
       market:q.market, market_label:LABEL[q.market] || q.market || '', side:q.side || '', line:q.threshold ?? '', projection:r.projection, price:q.odds, book:q.sportsbook,
       final_prob:priced ? r.final_probability : r.calibrated_probability, prob_basis:priced ? 'final' : 'engine only', ev:r.ev, fair_odds:r.fair_odds, tier:priced ? r.tier : 'UNPRICED', min_lean:null, min_wager:null,
+      implied_prob:priced ? breakEven(q.odds) : null, market_prob:r.market_probability, role:b?.role, hits:b?.hits ? Object.fromEntries(Object.entries(b.hits).map(([k, v]) => [k, v && !same ? [v[1] - v[0], v[1]] : v])) : null,
       second_opinion:s ? {prob:same ? s.prob : 1 - s.prob, verdict:same ? s.verdict : {AGREES:'DISAGREES', DISAGREES:'AGREES'}[s.verdict] || s.verdict} : null,
       cautions:[...(held ? ['goal scorer, so the official card would not play it'] : []), ...(r.cautions || []).filter(c => !/^user-submitted quote/.test(c))]};
   }).sort(ORDER.ev);
@@ -81,37 +88,64 @@ function portrait(r) {
   return box;
 }
 
+const mins = m => { const t = Math.round(m * 60); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+export const rate = h => Array.isArray(h) && h[1] > 0 ? h[0] / h[1] : null;
+export const games = h => Array.isArray(h) && h[1] > 0 ? h[0] + ' of ' + h[1] : '—';
+
+/* the role as a big value and a small note. top_pp is the power play the points engine expects, not tonight's confirmed unit */
+export function role(r) {
+  const x = r.role; if (!x || !num(x.recent) || !num(x.season)) return null;
+  const [step, show, unit] = {toi:[1, mins, 'ice time'], shots_faced:[3, v => v.toFixed(1), 'shots faced'], share:[.04, v => Math.round(v * 100) + '%', 'of ' + (x.of || 'team')]}[x.kind] || [];
+  if (!step) return null;
+  const move = x.recent - x.season, arrow = move >= step ? ' ▲' : move <= -step ? ' ▼' : '';
+  const long = (x.top_pp ? 'Expected on the top power play. ' : x.top_pp === false ? 'Not expected on the top power play. ' : '')
+    + (x.kind === 'toi' ? 'Ice time ' + show(x.recent) + ' a game' : x.kind === 'share' ? show(x.recent) + ' of team ' + x.of : show(x.recent) + ' shots faced a start')
+    + ' over the last ' + x.recent_games + ', ' + show(x.season) + ' for the season';
+  return x.top_pp ? {value:'PP1', note:show(x.recent) + arrow, long} : {value:show(x.recent) + arrow, note:unit, long};
+}
+
 function cell(label, value, cls, sub) {
-  const c = el('div', undefined, 'pb-cell' + (cls ? ' ' + cls : '')); c.setAttribute('role', 'cell');
+  const c = el('span', undefined, 'pb-cell' + (cls ? ' ' + cls : ''));
   c.append(el('small', label), el('b', value)); if (sub) c.append(el('i', sub)); return c;
 }
+const implied = r => num(r.implied_prob) ? r.implied_prob : r.tier === 'UNPRICED' ? null : breakEven(r.price);
+const keyOf = r => [r.sport, r.game_id, r.player_id || r.player, r.market, r.side, r.line].join('|');
+const opened = new Set();                  // stays open when the page refreshes itself
 
 function propRow(r, now, rank) {
-  const li = el('div', undefined, 'pb-row tier-' + r.tier.toLowerCase()); li.setAttribute('role', 'row');
-  const who = el('div', undefined, 'pb-who'), txt = el('div', undefined, 'pb-txt'); who.setAttribute('role', 'cell');
+  const box = el('details', undefined, 'pb-item tier-' + r.tier.toLowerCase()), top = el('summary', undefined, 'pb-row'), key = keyOf(r) + (rank ? '|top' : '');
+  const who = el('span', undefined, 'pb-who'), txt = el('span', undefined, 'pb-txt');
   if (rank) who.append(el('span', '#' + rank, 'pb-rank'));
-  const title = el('div', undefined, 'pb-name'); title.append(el('strong', r.player), el('span', (r.pos ? r.pos + ' · ' : '') + r.team + (r.opponent ? ' vs ' + r.opponent : ''), 'pb-team'));
-  const line = el('div', undefined, 'pb-tags'); line.append(el('span', r.tier, 'pb-tier'));
+  const title = el('span', undefined, 'pb-name'); title.append(el('strong', r.player), el('span', r.team + (r.opponent ? ' vs ' + r.opponent : ''), 'pb-team'));
+  const line = el('span', undefined, 'pb-tags'); line.append(el('span', selection(r), 'pb-sel'), el('span', r.tier, 'pb-tier'));
   if (started(r, now)) line.append(el('span', 'STARTED', 'pb-flag'));
-  line.append(el('span', r.sport + ' · ' + clock(r.start_utc), 'pb-when'));
-  txt.append(title, el('div', selection(r), 'pb-sel'), line); who.append(portrait(r), txt);
-  const other = Object.entries(r.other_prices || {}).map(([b, o]) => (SHORT[b] || b) + ' ' + odds(o)).join(', ');
-  const s = r.second_opinion, n = r.tier === 'UNPRICED' ? null : need(r.price, {prob:r.final_prob});
-  li.append(who,
-    cell('Projection', num(r.projection) ? String(r.projection) : '—'),
-    cell('Probability', pct(r.final_prob), 'pb-prob', r.prob_basis === 'engine only' ? 'engine only' : ''),
-    cell('EV', ev(r.ev), num(r.ev) ? (r.ev > 0 ? 'pb-up' : 'pb-down') : ''),
-    cell('Odds', r.tier === 'UNPRICED' ? 'No price' : odds(r.price), '', r.tier === 'UNPRICED' ? '' : book(r.book) + (other ? ' (' + other + ')' : '')),
-    cell('Need', n ? n.needText : '—', n?.state ? 'pb-need-' + n.state : '', n?.state ? n.state.toUpperCase() : ''), cell('Fair odds', odds(r.fair_odds)),
-    cell('Min LEAN', odds(r.min_lean)), cell('Min WAGER', odds(r.min_wager)),
-    cell('New engine', s ? pct(s.prob) : '—', s ? 'pb-op-' + s.verdict.toLowerCase() : '', s ? s.verdict.toLowerCase() : 'no number'));
+  txt.append(title, line); who.append(portrait(r), txt);
+  const im = implied(r), bl = r.prob_basis === 'engine only' ? null : r.final_prob, h = r.hits, x = role(r), priced = r.tier !== 'UNPRICED';
+  top.append(who,
+    cell('Odds', priced ? odds(r.price) : 'None', '', priced ? SHORT[r.book] || book(r.book) : ''),
+    cell('Implied', pct(im), '', 'odds need'),
+    cell('Blended', pct(bl), num(bl) && num(im) ? (bl > im ? 'pb-up' : 'pb-down') : '', 'EV ' + ev(r.ev)),
+    cell('Last 10', games(h?.l10), '', num(rate(h?.season)) ? 'season ' + Math.round(rate(h.season) * 100) + '%' : ''),
+    cell('Role', x ? x.value : '—', x?.value === 'PP1' ? 'pb-pp' : '', x ? x.note : ''));
+  const more = el('div', undefined, 'pb-more'), facts = el('dl'), s = r.second_opinion;
+  const other = Object.entries(r.other_prices || {}).map(([b, o]) => book(b) + ' ' + odds(o)).join(', ');
+  const fact = (k, v) => { if (v) { const d = el('div'); d.append(el('dt', k), el('dd', v)); facts.append(d); } };
+  fact('Hit rate', h ? [['last 5', h.l5], ['last 10', h.l10], ['season', h.season]].filter(q => q[1]).map(([k, v]) => games(v) + ' (' + k + ')').join(' · ') : '');
+  fact('Role', x?.long); fact('Projection', num(r.projection) ? String(r.projection) : '');
+  fact('Sportsbooks alone', num(r.market_prob) ? pct(r.market_prob) : ''); fact(priced ? '' : 'Engine alone', !priced && num(r.final_prob) ? pct(r.final_prob) : '');
+  fact('Other price', other); fact('Fair odds', num(r.fair_odds) ? odds(r.fair_odds) : '');
+  fact('Still a LEAN down to', num(r.min_lean) ? odds(r.min_lean) : ''); fact('Still a WAGER down to', num(r.min_wager) ? odds(r.min_wager) : '');
+  fact('Second engine', s ? pct(s.prob) + ', ' + s.verdict.toLowerCase() : ''); fact('Game', r.sport + ' · ' + (r.matchup ? r.matchup + ' · ' : '') + clock(r.start_utc));
+  more.append(facts);
   const notes = (r.cautions || []).filter(c => !/goalie not confirmed/.test(c));
-  if (notes.length) li.append(el('p', 'Caution: ' + notes.join('; '), 'pb-notes'));
-  return li;
+  if (notes.length) more.append(el('p', 'Caution: ' + notes.join('; '), 'pb-notes'));
+  box.append(top, more); box.open = opened.has(key);
+  box.addEventListener('toggle', () => { if (box.isConnected) opened[box.open ? 'add' : 'delete'](key); });
+  return box;
 }
 
-const HEAD = ['Player / prop', 'Projection', 'Probability', 'EV', 'Odds', 'Need', 'Fair odds', 'Min LEAN', 'Min WAGER', 'New engine'];
-function header() { const h = el('div', undefined, 'pb-row pb-head'); h.setAttribute('role', 'row'); HEAD.forEach(t => { const c = el('div', t); c.setAttribute('role', 'columnheader'); h.append(c); }); return h; }
+const HEAD = ['Player / prop', 'Odds', 'Implied', 'Blended', 'Last 10', 'Role'];
+function header() { const h = el('div', undefined, 'pb-row pb-head'); h.setAttribute('aria-hidden', 'true'); HEAD.forEach(t => h.append(el('span', t))); return h; }
 
 function choose(select, first, entries) {
   const was = select.value; select.replaceChildren(new Option(first, ''), ...entries.map(([v, t]) => new Option(t, v)));
@@ -121,26 +155,26 @@ function choose(select, first, entries) {
 export function mount(root, getBoards, clockNow = Date.now) {
   const $ = k => root.querySelector('[data-pb="' + k + '"]');
   let list = [], boards = [], limit = PAGE_SIZE;
-  const form = () => ({sport:$('sport').value, game:$('game').value, market:$('market').value, book:$('book').value, tier:$('tier').value, player:$('player').value});
+  const form = () => ({sport:$('sport').value, game:$('game').value, market:$('market').value, book:$('book').value, tier:$('tier').value, show:$('show').value, player:$('player').value});
 
   function options() {       // menus only offer what today's board has for the chosen sport
-    const pool = best(list, $('sport').value), games = new Map(), markets = new Map();
-    [...pool].sort((a, b) => start(a) - start(b)).forEach(r => { games.set(r.sport + '|' + r.game_id, (r.matchup || r.team) + ' · ' + clock(r.start_utc)); markets.set(r.market, r.market_label); });
-    choose($('game'), 'All games', [...games]); choose($('market'), 'All markets', [...markets].sort((a, b) => a[1].localeCompare(b[1])));
+    const pool = chart(list, form()), slate = new Map(), markets = new Map();
+    [...pool].sort((a, b) => start(a) - start(b)).forEach(r => { slate.set(r.sport + '|' + r.game_id, (r.matchup || r.team) + ' · ' + clock(r.start_utc)); markets.set(r.market, r.market_label); });
+    choose($('game'), 'All games', [...slate]); choose($('market'), 'All markets', [...markets].sort((a, b) => a[1].localeCompare(b[1])));
     choose($('book'), 'All sportsbooks', [...new Set(pool.map(r => r.book).filter(Boolean))].sort().map(b => [b, book(b)]));
     choose($('tier'), 'All classes', TIERS.filter(t => pool.some(r => r.tier === t)).map(t => [t, t]));
   }
 
   function draw() {
-    const now = clockNow(), f = form(), pool = best(list, f.sport), found = filter(pool, f).sort(ORDER[$('sort').value]);
-    const top = topFive(pool, now), box = $('top');
+    const now = clockNow(), f = form(), pool = chart(list, f), found = filter(pool, f).sort(ORDER[$('sort').value]);
+    const top = topFive(best(list, f.sport), now), box = $('top');
     box.replaceChildren(...(top.length ? [header()] : []), ...top.map((r, i) => propRow(r, now, i + 1)));
     if (!top.length) box.append(el('p', list.length ? 'No positive-EV props left to start.' : 'No upcoming props right now. The board fills in when the next card runs.', 'pb-empty'));
     const body = $('rows'); body.replaceChildren(header(), ...found.slice(0, limit).map(r => propRow(r, now)));
-    if (!found.length) body.append(el('p', "Nothing in today's top props matches these filters.", 'pb-empty'));
+    if (!found.length) body.append(el('p', f.player.trim() ? 'No props for that name today.' : 'No props match these filters.', 'pb-empty'));
     const n = Math.min(limit, found.length), count = Object.fromEntries(TIERS.map(t => [t, found.filter(r => r.tier === t).length]));
-    $('count').textContent = 'Showing ' + n + ' of ' + found.length + ' props' + (found.length < pool.length ? ' (of today\'s top ' + pool.length + ')' : '')
-      + ' · ' + TIERS.filter(t => count[t]).map(t => count[t] + ' ' + t).join(' · ');
+    $('count').textContent = 'Showing ' + n + ' of ' + found.length + ' props' + (found.length < pool.length ? ' (of ' + pool.length + ')' : '')
+      + TIERS.filter(t => count[t]).map(t => ' · ' + count[t] + ' ' + t).join('');
     $('more').hidden = n >= found.length; $('more').textContent = 'Show ' + (found.length - n) + ' more';
   }
 
@@ -154,9 +188,10 @@ export function mount(root, getBoards, clockNow = Date.now) {
 
   for (const k of ['game', 'market', 'book', 'tier', 'sort']) $(k).addEventListener('change', () => { limit = PAGE_SIZE; draw(); });
   $('sport').addEventListener('change', () => { limit = PAGE_SIZE; options(); draw(); });
-  $('player').addEventListener('input', () => { limit = PAGE_SIZE; draw(); });
-  $('more').addEventListener('click', () => { const at = limit; limit += PAGE_SIZE; draw(); const next = $('rows').children[at + 1]; if (next) { next.tabIndex = -1; next.focus({preventScroll:true}); } });
-  $('reset').addEventListener('click', () => { for (const k of ['sport', 'game', 'market', 'book', 'tier', 'player']) $(k).value = ''; $('sort').value = 'prob'; limit = PAGE_SIZE; options(); draw(); });
+  $('show').addEventListener('change', () => { limit = PAGE_SIZE; options(); draw(); });
+  $('player').addEventListener('input', () => { limit = PAGE_SIZE; options(); draw(); });
+  $('more').addEventListener('click', () => { const at = limit; limit += PAGE_SIZE; draw(); const next = $('rows').children[at + 1]; next?.querySelector('summary')?.focus({preventScroll:true}); });
+  $('reset').addEventListener('click', () => { for (const k of ['sport', 'game', 'market', 'book', 'tier', 'player']) $(k).value = ''; $('sort').value = 'prob'; $('show').value = 'best'; limit = PAGE_SIZE; options(); draw(); });
   return {refresh};
 }
 

@@ -89,7 +89,7 @@ export function row(p, n, day, showReason = true) {
   const price = num(p.price) ? p.price : p.at, want = need(price, {prob:p.final});      // your price first, then the card's
   if (want) tags.append(badge(want.label, KIND[want.state]));
   info.append(node('span', name, 'hl-player'), node('span', selection(p), 'hl-selection'),
-    node('span', [p.matchup, clock(p.start), num(p.prob) ? 'Engine ' + pct(p.prob) : 'No engine number', num(p.second) ? 'New engine ' + pct(p.second) : null].filter(Boolean).join(' · '), 'hl-matchup'), tags);
+    node('span', [p.matchup, clock(p.start), num(p.prob) ? (num(p.final) && p.final === p.prob ? 'Blended ' : 'Engine ') + pct(p.prob) : 'No engine number', num(p.second) ? 'New engine ' + pct(p.second) : null].filter(Boolean).join(' · '), 'hl-matchup'), tags);
   r.append(node('span', String(n), 'hl-number'), pic, info); li.append(r);
   if (showReason && p.reason) li.append(node('p', p.reason, 'hl-mine-reason'));
   return li;

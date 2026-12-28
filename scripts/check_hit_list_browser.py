@@ -93,7 +93,7 @@ def main():
             assert page.locator("#sel-hit-list").evaluate("el => el.previousElementSibling.id") == "sel-prop-finder"
             assert page.locator("#sel-hit-list .hl-player").all_text_contents() == ["M. Michkov (PHI)", "Z. Two (PHI)", "COL"]
             first = page.locator("#sel-hit-list .hl-item").first.inner_text()
-            assert all(t in first for t in ["UNDER 2.5 Shots on goal · -196", "Engine 64.8%", "New engine 68.0%", "RESEARCH SUPPORT", "ENGINE PASS AT -175", "First reason."]), first
+            assert all(t in first for t in ["UNDER 2.5 Shots on goal · -196", "Blended 64.8%", "New engine 68.0%", "RESEARCH SUPPORT", "ENGINE PASS AT -175", "First reason."]), first
             assert "No engine number" in page.locator("#sel-hit-list .hl-item").nth(1).inner_text()
             assert "3 picks" in page.locator("#sel-hit-list [data-my-status]").inner_text()
             assert page.locator("[data-top6-rows] [data-hit-list-pick]").count() == 3
