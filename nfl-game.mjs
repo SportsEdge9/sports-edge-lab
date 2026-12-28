@@ -1,10 +1,11 @@
 /* NFL Pregame Center: this week's games, and one clear page per game. Every number is copied from the published feeds, never recalculated.
    Reads data/sel/nfl/ (game, odds, engine plays, SNIPER baselines), prop-board/nfl.json (props) and writeups/ (the owner's research).
    Engine selections and the research policy come from sel-engine-feed.js (nflSelections, nflResearchNote), the same ones every other NFL page uses. */
+import {extras} from './pregame-live.mjs?v=20261228p';
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, research as story, vchip} from './pregame-ui.mjs?v=20261228m';
+import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, research as story, vchip} from './pregame-ui.mjs?v=20261228p';
 
 const SEL = () => globalThis.SEL_ENGINE, DAY = 864e5;
 const num = v => typeof v === 'number' && Number.isFinite(v);
@@ -120,7 +121,6 @@ const link = (text, href, cls) => { const a = el('a', text, cls); a.href = href;
 const json = async path => { try { const r = await fetch(path + '?v=' + Date.now(), {cache:'no-store'}); return r.ok ? await r.json() : null; } catch { return null; } };
 const logo = t => { const i = el('img'); i.src = SEL().logoUrl('nfl', t); i.alt = ''; i.loading = 'lazy'; i.addEventListener('error', () => i.remove(), {once:true}); return i; };
 const url = g => 'nfl-game.html?game=' + encodeURIComponent(g.game_id) + '&date=' + day(g.kickoff_utc);
-const center = g => 'nfl-schedule.html?sport=NFL&selgame=' + encodeURIComponent(g.away + '-' + g.home) + '#games';
 const card = (title, ...kids) => { const s = el('section', undefined, 'gx-card'); if (title) s.append(el('h2', title)); s.append(...kids.filter(Boolean)); return s; };
 const say = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const when = t => new Date(t).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', hour:'numeric', minute:'2-digit'}).replace(',', '');
@@ -142,12 +142,13 @@ function gamePage(root, feed, g, board, writeups) {
       num(g.engine_total) && el('p', 'Projected total: ' + g.engine_total + ' points' + (num(g.market_total) ? ' (line ' + g.market_total + ')' : '') + '. For information only.')].filter(Boolean)));
   const res = banner('madden-effect', 'The Madden Effect: your research', 'research', '', ...(r ? story(r.verdict, r.why ? [r.why] : [], r.parts.map(p => [p.label, p.text]), 'Posted ' + clock(r.saved) + '.') : [NO_RESEARCH()]));
 
-  const pr = banner('prop-finder-logo', 'Prop Finder: props in this game', 'props', '', ...propList(list, Date.parse(g.kickoff_utc) - Date.now() > DAY ? "No props yet. They're priced on game day." : 'No positive-EV props in this game.'), link('Search every prop ›', 'prop-finder.html?sport=NFL', 'gx-more'));
+  const pr = banner('gridiron-prop-lab', 'Gridiron Prop Lab: props in this game', 'props', '', ...propList(list, Date.parse(g.kickoff_utc) - Date.now() > DAY ? "No props yet. They're priced on game day." : 'No positive-EV props in this game.'), link('Search every prop ›', 'prop-finder.html?sport=NFL', 'gx-more'));
+  const x = extras({sport:'nfl', away:g.away, home:g.home, kickoff:g.kickoff_utc, game_id:g.game_id, logo, dome:g.dome, cardWind:g.wind_mph});
   root.classList.add('pg');
   root.replaceChildren(nav(link('‹ NFL games', 'nfl-game.html'), link('Game Lab', 'game-lab.html?sport=nfl'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html')), hero,
-    jump([['call', 'CALL'], ['qbs', 'QBS'], ['odds', 'ODDS'], ['research', 'RESEARCH'], ['props', 'PROPS']]), box,
-    banner('qb-matchup', 'QB matchup', 'qbs', '', duel(['away', 'home'].map(s => { const x = qb(g, s); return {...x, logo:logo(g[s]), status:say(x.status)}; }))), odd, res, pr,
-    doors([['game-lab.html?sport=nfl', './assets/game-lab-logo.webp', 'Game Lab'], [center(g), null, 'Injuries, weather and live stats ›']]), el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
+    jump([['call', 'CALL'], ['qbs', 'QBS'], ['odds', 'ODDS'], ['injuries', 'INJURIES'], ['weather', 'WEATHER'], ['research', 'RESEARCH'], ['props', 'PROPS'], ['stats', 'STATS']]), ...(x.started ? [x.stats] : []), box,
+    banner('qb-matchup', 'QB matchup', 'qbs', '', duel(['away', 'home'].map(s => { const x = qb(g, s); return {...x, logo:logo(g[s]), status:say(x.status)}; }))), odd, x.injuries, x.weather, res, pr, ...(x.started ? [] : [x.stats]),
+    doors([['game-lab.html?sport=nfl', './assets/game-lab-logo.webp', 'Game Lab'], ['live-game-center.html?sport=NFL', './assets/live-game-center-button.webp', 'Live Game Center']]), el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
   document.title = g.matchup + ' | NFL Pregame | Sports Edge Lab';
 }
 /* the first five props, and a button for the rest */

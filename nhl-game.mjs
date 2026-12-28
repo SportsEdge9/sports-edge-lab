@@ -1,10 +1,11 @@
 /* NHL Pregame Center: today's games, and one clear page per game. Every number is copied from the published feeds, never recalculated.
    Reads data/sel/nhl/<date>.json (game, odds, goalies, engine plays), prop-board/nhl.json (props) and writeups/ (the owner's research).
    A game with no feed file (before Dec 10, 2026, or a hand-made import) falls back to the older view in nhl-pregame.html. */
+import {extras} from './pregame-live.mjs?v=20261228p';
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach, covers} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, banner, board, bookLogo, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228m';
+import {NICK, NO_RESEARCH, banner, board, bookLogo, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228p';
 
 const num = v => typeof v === 'number' && Number.isFinite(v);
 const pct = v => num(v) ? (v * 100).toFixed(1) + '%' : '—';
@@ -99,9 +100,10 @@ function gamePage(root, feed, g, board, writeups, lists, art) {
   const pb = el('div', undefined, 'pb'), all = el('button', 'Show all ' + list.length, 'gx-btn'), draw = n => pb.replaceChildren(header(), ...list.slice(0, n).map(x => propRow(x, Date.now())));
   if (list.length) { draw(5); all.type = 'button'; all.hidden = list.length <= 5; all.addEventListener('click', () => { draw(list.length); all.hidden = true; }); }
   const pr = panel(art('ice'), 'props', ...(list.length ? [el('p', 'Props with a positive EV or your research, highest blended % first. Tap one for the explanation.', 'gx-note'), pb, all] : [el('p', 'No positive-EV props in this game.', 'gx-note')]), link('Search every prop ›', 'prop-finder.html?sport=NHL', 'gx-more')); pr.setAttribute('aria-label', 'Ice Prop Lab: props in this game');
+  const x = extras({sport:'nhl', away:g.away, home:g.home, kickoff:g.puck_drop_utc, game_id:g.game_id, logo});
   root.classList.add('pg');
-  root.replaceChildren(nav(link('‹ NHL games', 'nhl-pregame.html'), link('Game Lab', 'game-lab.html'), link('Home', 'homepage-v14.html')), hero, jump([['call', 'CALL'], ['goalies', 'GOALIES'], ['odds', 'ODDS'], ['research', 'RESEARCH'], ['props', 'PROPS']]), box,
-    banner('goalie-matchup', 'Goalie matchup', 'goalies', '', duel(['away', 'home'].map(s => ({...goalie(g, s), logo:logo(g[s])})))), odd, res, pr, doors([['game-lab.html', './assets/game-lab-logo.webp', 'Game Lab'], ['live-game-center.html?sport=NHL', './assets/live-game-center-button.webp', 'Live Game Center']]),
+  root.replaceChildren(nav(link('‹ NHL games', 'nhl-pregame.html'), link('Game Lab', 'game-lab.html'), link('Home', 'homepage-v14.html')), hero, jump([['call', 'CALL'], ['goalies', 'GOALIES'], ['odds', 'ODDS'], ['injuries', 'INJURIES'], ['research', 'RESEARCH'], ['props', 'PROPS'], ['stats', 'STATS']]), ...(x.started ? [x.stats] : []), box,
+    banner('goalie-matchup', 'Goalie matchup', 'goalies', '', duel(['away', 'home'].map(s => ({...goalie(g, s), logo:logo(g[s])})))), odd, x.injuries, res, pr, ...(x.started ? [] : [x.stats]), doors([['game-lab.html', './assets/game-lab-logo.webp', 'Game Lab'], ['live-game-center.html?sport=NHL', './assets/live-game-center-button.webp', 'Live Game Center']]),
     el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
   document.title = g.matchup + ' | NHL Pregame | Sports Edge Lab';
 }

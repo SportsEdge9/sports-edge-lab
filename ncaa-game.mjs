@@ -1,8 +1,9 @@
 /* NCAA Football Pregame Center: the games on THE MATRIX's card, and one clear page per game. Same layout as nfl-game.html.
    Every number is copied from the published feeds, never recalculated. Reads data/sel/ncaaf/ (game, odds, plays, QB CHECK), sniper.json (early picks
    and Monday/Tuesday lines) and writeups/ (the owner's research; the long version is THE SYNDICATE REPORT). */
-import {call, parts, sniper as saved, table as rows, ui} from './nfl-game.mjs?v=20261228m';
-import {NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228m';
+import {extras} from './pregame-live.mjs?v=20261228p';
+import {call, parts, sniper as saved, table as rows, ui} from './nfl-game.mjs?v=20261228p';
+import {NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228p';
 const {DAY, clock, day, el, json, link, num, odds, pct, say, spread, when} = ui;
 
 const url = g => 'ncaa-game.html?game=' + g.game_id + '&date=' + day(g.kickoff_utc), P = './data/sel/ncaaf/';
@@ -83,9 +84,10 @@ function gamePage(root, feed, g, sn, writeups) {
   const on = d => new Date(d + 'T17:00:00Z').toLocaleDateString('en-US', {timeZone:'America/New_York', month:'short', day:'numeric'}), money = r && (r.from || !(r.why.length + r.take.length + r.scoop.length)) ? r.money : [];
   const res = banner('skinny-report', 'The Skinny Report: your research', 'research', '', ...(r ? story(r.verdict, r.why, [["THE BOSS'S TAKE", r.take], ['THE INSIDE SCOOP', r.scoop], ['FOLLOW THE MONEY', money], ...r.rest.map(p => [p.label, p.text])],
     (r.from ? 'Verdict and update from ' + on(r.date) + ', the rest from ' + on(r.from) : 'Written ' + on(r.date)) + '. Check its line and price against the ones above.') : [NO_RESEARCH()]), r && link('Open the full Syndicate Report ›', report(g), 'gx-more'));
+  const x = extras({sport:'ncaaf', away:g.away, home:g.home, kickoff:g.kickoff_utc, id:g.game_id, game_id:g.game_id, logo:t => logo(g, t === g.home ? 'home' : 'away'), venue:g.venue});
   root.classList.add('pg');
-  root.replaceChildren(nav(link('‹ NCAA games', 'ncaa-game.html'), link('Game Lab', 'game-lab.html?sport=ncaaf'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html')), hero, jump([['call', 'CALL'], ['qbs', 'QBS'], ['odds', 'ODDS'], ['research', 'RESEARCH']]), box, qc, odd, res,
-    doors([['game-lab.html?sport=ncaaf', './assets/game-lab-logo.webp', 'Game Lab'], ['nfl-schedule.html?sport=CFB&selgame=' + g.game_id + '#games', null, 'Injuries, weather and live stats ›']]), el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
+  root.replaceChildren(nav(link('‹ NCAA games', 'ncaa-game.html'), link('Game Lab', 'game-lab.html?sport=ncaaf'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html')), hero, jump([['call', 'CALL'], ['qbs', 'QBS'], ['odds', 'ODDS'], ['injuries', 'INJURIES'], ['weather', 'WEATHER'], ['research', 'RESEARCH'], ['stats', 'STATS']]), ...(x.started ? [x.stats] : []), box, qc, odd, x.injuries, x.weather, res, ...(x.started ? [] : [x.stats]),
+    doors([['game-lab.html?sport=ncaaf', './assets/game-lab-logo.webp', 'Game Lab'], ['live-game-center.html?sport=CFB', './assets/live-game-center-button.webp', 'Live Game Center']]), el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
   document.title = g.matchup + ' | NCAA Football Pregame | Sports Edge Lab';
 }
 

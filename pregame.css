@@ -51,3 +51,11 @@ body{background:#050b10 radial-gradient(circle at 50% -160px,#0f5a63 0,#050b10 6
 .pg-board .pg-pts i{margin-top:2px;font-size:13px}
 .pg-open>.pg-in>.gx-note{margin:10px 0}
 .pg-duel+.gx-warnbox{margin-top:12px!important}
+/* injuries, weather, live stats (pregame-live.mjs) */
+.pg-jump{overflow-x:auto;scrollbar-width:none}.pg-jump::-webkit-scrollbar{display:none}.gx .pg-jump a{padding:0 11px;white-space:nowrap}
+.pg-two{display:grid;gap:14px}.pg-two h3{display:flex;align-items:center;gap:9px;margin:0 0 2px;font:italic 900 20px/1.2 system-ui,sans-serif;color:#fff}.pg-two h3 img{width:30px;height:30px;object-fit:contain}
+.pg-hurts{margin:0;padding:0;list-style:none}.pg-hurt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #24535c}.pg-hurt b{font-size:16px}.pg-hurt small{font-size:13px;font-weight:700;color:#8fd9d6}.pg-hurt span{display:block;font-size:14px;line-height:1.35;color:#b9d2d9}
+.pg-hurt em{flex:none;padding:3px 9px;border:1px solid #c49a3c;border-radius:6px;font-style:normal;font-size:13px;font-weight:800;color:#ffe2a0}.pg-s-out em,.pg-s-injured-reserve em,.pg-s-likely-out em{border-color:#c46a6a;color:#ffb0b0}.pg-s-back-in em{border-color:#5fbf6b;color:#98fc9b}
+.pg-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:12px;padding:12px;border:1px solid #2c626a;border-radius:10px;background:#071f28;text-align:center}.pg-score b{font:italic 900 25px/1.1 system-ui,sans-serif}.pg-score span{font-size:14px;color:#c3dbe3}.pg-score.pg-on{border-color:#d5202f}.pg-score.pg-on span{padding:4px 8px;border-radius:6px;background:#d5202f;color:#fff;font-weight:800}
+.pg-board.pg-stats table:not(.pg-moves) th:first-child{width:50%}.pg-board.pg-stats tbody th[scope=row]{font-size:16px;line-height:1.25;white-space:normal}.pg-board.pg-stats td{font-size:19px}.pg-stats+.gx-note,.pg-stats+.gx-more{margin-top:10px}
+@media(min-width:620px){.pg-two{grid-template-columns:1fr 1fr;gap:20px}}
