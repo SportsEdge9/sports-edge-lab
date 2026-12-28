@@ -1,10 +1,11 @@
 /* NFL Pregame Center: this week's games, and one clear page per game. Every number is copied from the published feeds, never recalculated.
    Reads data/sel/nfl/ (game, odds, engine plays, SNIPER baselines), prop-board/nfl.json (props) and writeups/ (the owner's research).
    Engine selections and the research policy come from sel-engine-feed.js (nflSelections, nflResearchNote), the same ones every other NFL page uses. */
+import {extras} from './pregame-live.mjs?v=20261228r';
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228c';
+import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, research as story, vchip} from './pregame-ui.mjs?v=20261228r';
 
 const SEL = () => globalThis.SEL_ENGINE, DAY = 864e5;
 const num = v => typeof v === 'number' && Number.isFinite(v);
@@ -62,16 +63,12 @@ export function sniper(feed, g) {
     return (b?.games || []).filter(p => p.game_id === g.game_id && p.tier === 'EARLY').map(p => ({day:d, at:b.run_at, text:p.team + ' ' + spread(p.line) + ' ' + odds(p.price) + ' ' + (BOOK[p.book] || p.book || ''), gap:p.model_lean_pts, qb:p.qb})); });
 }
 
-/* where the spread was when SNIPER saved it, and where it is now */
-export function moves(feed, g) {
-  const now = g.market_home_spread, out = [];
-  for (const d of ['monday', 'tuesday']) {
-    const f = feed.sniper_baselines?.[d]?.fair?.find(x => x.game_id === g.game_id);
-    if (num(f?.spread_line)) out.push([d[0].toUpperCase() + d.slice(1), f.spread_line]);
-  }
-  if (!out.length || !num(now)) return '';
-  return [...out, ['now', now]].map(([k, v]) => k + ' ' + g.home + ' ' + spread(v)).join(', ') + '.';
+/* the home spread each time SNIPER saved it, then now: [[Monday, -7.5], [Now, -7.5]] */
+export function lines(feed, g) {
+  const out = ['monday', 'tuesday'].flatMap(d => { const v = feed.sniper_baselines?.[d]?.fair?.find(x => x.game_id === g.game_id)?.spread_line; return num(v) ? [[d[0].toUpperCase() + d.slice(1), v]] : []; });
+  return out.length && num(g.market_home_spread) ? [...out, ['Now', g.market_home_spread]] : [];
 }
+export const moves = (feed, g) => { const l = lines(feed, g); return l.length ? l.map(([k, v]) => (k === 'Now' ? 'now' : k) + ' ' + g.home + ' ' + spread(v)).join(', ') + '.' : ''; };
 
 export function qb(g, s) {
   const [a, h] = String(g.qb || '').split(' @ '), name = (s === 'away' ? a : h) || '';
@@ -124,25 +121,12 @@ const link = (text, href, cls) => { const a = el('a', text, cls); a.href = href;
 const json = async path => { try { const r = await fetch(path + '?v=' + Date.now(), {cache:'no-store'}); return r.ok ? await r.json() : null; } catch { return null; } };
 const logo = t => { const i = el('img'); i.src = SEL().logoUrl('nfl', t); i.alt = ''; i.loading = 'lazy'; i.addEventListener('error', () => i.remove(), {once:true}); return i; };
 const url = g => 'nfl-game.html?game=' + encodeURIComponent(g.game_id) + '&date=' + day(g.kickoff_utc);
-const center = g => 'nfl-schedule.html?sport=NFL&selgame=' + encodeURIComponent(g.away + '-' + g.home) + '#games';
 const card = (title, ...kids) => { const s = el('section', undefined, 'gx-card'); if (title) s.append(el('h2', title)); s.append(...kids.filter(Boolean)); return s; };
 const say = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const when = t => new Date(t).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', hour:'numeric', minute:'2-digit'}).replace(',', '');
 
-function linesTable(rows, kind, mark) {
-  const t = el('table', undefined, 'gx-table'), h = el('tr'), ml = kind === 'ml'; ['', 'Best odds', 'Implied', ml ? 'Blended' : 'Engine'].forEach(x => { const c = el('th', x); c.scope = 'col'; h.append(c); });
-  const body = el('tbody');
-  for (const r of rows) {
-    const tr = el('tr'), th = el('th', r.team + (ml ? '' : ' ' + spread(r.line))), o = el('td'); th.scope = 'row'; if (mark) th.prepend(mark(r.team));
-    o.append(el('b', r.price ? odds(r.price.odds) : '—'), el('i', r.price?.book || ''));
-    const last = ml ? el('td', pct(r.blended), num(r.blended) && num(r.implied) ? r.blended > r.implied ? 'gx-up' : 'gx-down' : '') : el('td', num(r.edge) ? (r.edge > 0 ? '+' : '') + r.edge + ' pts' : '—');
-    tr.append(th, o, el('td', pct(r.implied)), last); body.append(tr);
-  }
-  const head = el('thead'); head.append(h); t.append(el('caption', ml ? 'To win' : 'Spread'), head, body); return t;
-}
-
 function gamePage(root, feed, g, board, writeups) {
-  const c = call(g, feed), r = research(writeups, g), list = gameProps(board, feed, g, writeups), m = market(feed, g), early = sniper(feed, g), move = moves(feed, g), side = s => ({logo:logo(g[s]), name:NICK.nfl[g[s]] || g[s], sub:g[s]});
+  const c = call(g, feed), r = research(writeups, g), list = gameProps(board, feed, g, writeups), m = market(feed, g), early = sniper(feed, g), side = s => ({logo:logo(g[s]), name:NICK.nfl[g[s]] || g[s], sub:g[s]});
   const hero = gameHero('nfl', 'NFL Pregame', side('away'), side('home'), [clock(g.kickoff_utc), g.dome ? 'Indoors' : num(g.wind_mph) ? 'Wind ' + Math.round(g.wind_mph) + ' mph at kickoff' : 'No wind forecast yet'], g.final_home_win_prob, [g.away, g.home]);
 
   const box = callPanel(c.tier, c.title, [
@@ -151,18 +135,20 @@ function gamePage(root, feed, g, board, writeups) {
     r?.verdict && ['Your research', r.verdict, '', 'pg-full pg-v-' + r.verdict.toLowerCase()],
     ...early.map(e => ['SNIPER, ' + say(e.day), e.text, (num(e.gap) ? 'The engine was ' + e.gap.toFixed(1) + ' pts off that line.' : '') + (e.qb && g.qb && e.qb !== g.qb ? ' The projected QBs have changed since.' : ''), 'pg-full'])], []);
 
-  const odd = panel('Odds and win chance', 'odds', linesTable(table(g, m?.lines, 'ml'), 'ml', logo), linesTable(table(g, m?.lines, 'spread'), 'spread', logo),
-    !m && el('p', 'No DraftKings and FanDuel odds were saved with this card.', 'gx-note'), move && el('p', 'Spread: ' + move),
-    num(g.engine_total) && el('p', 'Projected total: ' + g.engine_total + ' points' + (num(g.market_total) ? ' (line ' + g.market_total + ')' : '') + '. For information only.', 'gx-note'),
-    fold('What these numbers mean', [el('p', "Implied is the win % the odds need. Blended is the sportsbooks' own fair number. Engine is how many points it likes that side by at that line. It isn't a win chance.")]));
-  const res = panel('Your research', 'research', ...(r ? story(r.verdict, r.why ? [r.why] : [], r.parts.map(p => [p.label, p.text]), 'Posted ' + clock(r.saved) + '.') : [NO_RESEARCH()]));
+  const odd = banner('odds-chance', 'Odds and chance to win', 'odds', 'pg-open', footballBoard(g, table(g, m?.lines, 'ml'), table(g, m?.lines, 'spread'), lines(feed, g), 'engine'), !m && el('p', 'No DraftKings and FanDuel odds were saved with this card.', 'gx-note'),
+    fold('What these numbers mean', [el('p', 'Implied is the win % the odds need.'), el('p', "Blended, to win: the sportsbooks' own fair number. NFL-G1's win % didn't beat it in testing, so it's shown on its own in the call above."),
+      el('p', "Engine pts, spread: how far NFL-G1's margin is from that line, in that side's favor. It isn't a win chance, because its cover % was no better than a coin flip."),
+      el('p', 'SNIPER saves a pick on Monday or Tuesday when NFL-G1 is 4 or more points off the line. Those covered 55.5% of 227 past games against the Tuesday line, and break-even is 52.4%. Not proven yet.'),
+      num(g.engine_total) && el('p', 'Projected total: ' + g.engine_total + ' points' + (num(g.market_total) ? ' (line ' + g.market_total + ')' : '') + '. For information only.')].filter(Boolean)));
+  const res = banner('madden-effect', 'The Madden Effect: your research', 'research', '', ...(r ? story(r.verdict, r.why ? [r.why] : [], r.parts.map(p => [p.label, p.text]), 'Posted ' + clock(r.saved) + '.') : [NO_RESEARCH()]));
 
-  const pr = panel('Props in this game', 'props', ...propList(list, Date.parse(g.kickoff_utc) - Date.now() > DAY ? "No props yet. They're priced on game day." : 'No positive-EV props in this game.'), link('Search every prop ›', 'prop-finder.html?sport=NFL', 'gx-more'));
+  const pr = banner('gridiron-prop-lab', 'Gridiron Prop Lab: props in this game', 'props', '', ...propList(list, Date.parse(g.kickoff_utc) - Date.now() > DAY ? "No props yet. They're priced on game day." : 'No positive-EV props in this game.'), link('Search every prop ›', 'prop-finder.html?sport=NFL', 'gx-more'));
+  const x = extras({sport:'nfl', away:g.away, home:g.home, kickoff:g.kickoff_utc, game_id:g.game_id, logo, dome:g.dome, cardWind:g.wind_mph});
   root.classList.add('pg');
   root.replaceChildren(nav(link('‹ NFL games', 'nfl-game.html'), link('Game Lab', 'game-lab.html?sport=nfl'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html')), hero,
-    jump([['call', 'CALL'], ['qbs', 'QBS'], ['odds', 'ODDS'], ['research', 'RESEARCH'], ['props', 'PROPS']]), box,
-    panel('Quarterbacks', 'qbs', duel(['away', 'home'].map(s => { const x = qb(g, s); return {...x, logo:logo(g[s]), status:say(x.status)}; }))), odd, res, pr,
-    doors([['game-lab.html?sport=nfl', './assets/game-lab-logo.webp', 'Game Lab'], [center(g), null, 'Injuries, weather and live stats ›']]), el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
+    jump([['call', 'CALL'], ['qbs', 'QBS'], ['odds', 'ODDS'], ['injuries', 'INJURIES'], ['weather', 'WEATHER'], ['research', 'RESEARCH'], ['props', 'PROPS'], ['stats', 'STATS']]), ...(x.started ? [x.stats] : []), box,
+    banner('qb-matchup', 'QB matchup', 'qbs', '', duel(['away', 'home'].map(s => { const x = qb(g, s); return {...x, logo:logo(g[s]), status:say(x.status)}; }))), odd, x.injuries, x.weather, res, pr, ...(x.started ? [] : [x.stats]),
+    doors([['game-lab.html?sport=nfl', './assets/game-lab-logo.webp', 'Game Lab'], ['live-game-center.html?sport=NFL', './assets/live-game-center-button.webp', 'Live Game Center']]), el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
   document.title = g.matchup + ' | NFL Pregame | Sports Edge Lab';
 }
 /* the first five props, and a button for the rest */
@@ -208,4 +194,4 @@ export function fail(root, name = 'NFL') {
   root.classList.add('pg'); root.replaceChildren(link('‹ Home', 'homepage-v14.html'), card(name + ' Pregame', p, b));
 }
 /* shared with ncaa-game.mjs */
-export const ui = {DAY, card, clock, day, el, fail, json, link, linesTable, num, odds, pct, say, spread, when};
+export const ui = {DAY, card, clock, day, el, fail, json, link, num, odds, pct, say, spread, when};

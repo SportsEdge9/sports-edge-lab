@@ -17,3 +17,8 @@ test('research: verdict open, sections folded, one button opens all', () => {
   r.find(x => x.tagName === 'BUTTON').on.click(); assert.ok(f.every(x => x.open));
 });
 test('all three pages load the shared look', () => { for (const f of ['nfl-game.html', 'ncaa-game.html', 'nhl-pregame.html']) assert.ok(readFileSync(new URL('../' + f, import.meta.url), 'utf8').includes('pregame.css'), f); });
+test('the football board: blended % to win, points for the spread, both sides of each saved line', async () => {
+  const {footballBoard, versus} = await import('../pregame-ui.mjs'), x = (team, line, edge, blended) => ({team, line, edge, blended, implied:.5, price:{odds:-110, book:'FanDuel'}});
+  const t = footballBoard({away:'A', home:'B'}, [x('A', null, null, .4), x('B', null, null, .6)], [x('A', 3, -1.5), x('B', -3, 1.5)], [['Monday', -3.5], ['Now', -3]], 'MATRIX').textContent; for (const s of ['60.0%', 'B −3', '+1.5 MATRIX pts', '+3.5', '−3.5', '−110']) assert.ok(t.includes(s), s);
+  assert.equal(footballBoard({away:'A', home:'B'}, [], [], [], 'x').textContent.includes('Line movement'), false); assert.deepEqual([versus('', .55, .5), versus('', .45, .5), versus('', .3451, .3449)].map(e => e.className || ''), ['pg-over', 'pg-under', '']);
+});

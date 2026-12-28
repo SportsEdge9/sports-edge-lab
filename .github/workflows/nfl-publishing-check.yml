@@ -8,6 +8,8 @@ on:
       - 'nfl-game.*'
       - 'ncaa-game.*'
       - 'pregame*'
+      - 'nhl-game.mjs'
+      - 'scripts/check_pregame_pages.py'
       - 'nhl-pregame.html'
       - 'scripts/test_pregame_ui.mjs'
       - 'syndicate-report.html'
@@ -34,10 +36,10 @@ jobs:
       - name: Check write-up headings and line lists
         run: python -m unittest discover -s scripts -p 'test_writeup_headings.py' -v
       - name: Check selection direction and source integrity
-        run: node scripts/nfl-publishing.test.mjs && node --test scripts/test_nfl_game.mjs scripts/test_ncaa_game.mjs scripts/test_pregame_ui.mjs
+        run: node scripts/nfl-publishing.test.mjs && node --test scripts/test_nfl_game.mjs scripts/test_ncaa_game.mjs scripts/test_pregame_ui.mjs scripts/test_pregame_live.mjs
       - name: Install browser checks
         run: |
           pip install playwright
           python -m playwright install --with-deps chromium
       - name: Check game picks and current slate
-        run: python scripts/check_nfl_publishing.py
+        run: python scripts/check_nfl_publishing.py && python scripts/check_pregame_pages.py

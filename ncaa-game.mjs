@@ -1,9 +1,10 @@
 /* NCAA Football Pregame Center: the games on THE MATRIX's card, and one clear page per game. Same layout as nfl-game.html.
    Every number is copied from the published feeds, never recalculated. Reads data/sel/ncaaf/ (game, odds, plays, QB CHECK), sniper.json (early picks
    and Monday/Tuesday lines) and writeups/ (the owner's research; the long version is THE SYNDICATE REPORT). */
-import {call, parts, sniper as saved, table as rows, ui} from './nfl-game.mjs?v=20261228e';
-import {NO_RESEARCH, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228c';
-const {DAY, clock, day, el, json, link, linesTable, num, odds, pct, say, spread, when} = ui;
+import {extras} from './pregame-live.mjs?v=20261228r';
+import {call, parts, sniper as saved, table as rows, ui} from './nfl-game.mjs?v=20261228r';
+import {NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228r';
+const {DAY, clock, day, el, json, link, num, odds, pct, say, spread, when} = ui;
 
 const url = g => 'ncaa-game.html?game=' + g.game_id + '&date=' + day(g.kickoff_utc), P = './data/sel/ncaaf/';
 export const books = t => t.replace(/\bDK(?: \(ESPN\))?(?=$|\.)/, 'DraftKings').replace(/\bFD(?=$|\.)/, 'FanDuel');
@@ -39,9 +40,10 @@ export function notes(g) {
 /* SNIPER's file holds one week: early picks, and the line at each save */
 const baselines = s => ({sniper_baselines:Object.fromEntries(Object.entries(s?.sniper_baselines || {}).map(([d, b]) => [d, {...b, games:(b.games || []).map(p => ({...p, model_lean_pts:p.gap}))}]))});
 export const early = (s, g) => saved(baselines(s), g);
-export function moves(s, g) {
-  const out = ['monday', 'tuesday'].flatMap(d => { const x = s?.sniper_baselines?.[d]?.all_games?.find(y => y.game_id === g.game_id); return num(x?.market_home_margin) ? [say(d) + ' ' + g.home + ' ' + spread(-x.market_home_margin)] : []; });
-  return out.length && num(g.market_home_spread) ? [...out, 'on this card ' + g.home + ' ' + spread(g.market_home_spread)].join(', ') + '.' : '';
+/* the home spread each time SNIPER saved it, then on this card: [[Monday, -10], [Card, -10]] */
+export function lines(s, g) {
+  const out = ['monday', 'tuesday'].flatMap(d => { const x = s?.sniper_baselines?.[d]?.all_games?.find(y => y.game_id === g.game_id); return num(x?.market_home_margin) ? [[say(d), -x.market_home_margin || 0]] : []; });
+  return out.length && num(g.market_home_spread) ? [...out, ['Card', g.market_home_spread]] : [];
 }
 
 /* the newest write-up on this game from the ten days before kickoff. Its own date is shown, since a bowl line can move a long way.
@@ -66,7 +68,7 @@ const logo = (g, s) => { const n = S().teamLogo('ncaaf', g[s], g[s + '_team_id']
 const title = (g, s) => (g[s + '_rank'] ? '#' + g[s + '_rank'] + ' ' : '') + (g[s + '_name'] || g[s]);
 
 function gamePage(root, feed, g, sn, writeups) {
-  const c = call(g, feed), r = research(writeups, g), picks = early(sn, g), move = moves(sn, g), over = Date.parse(g.kickoff_utc) <= Date.now(), mark = t => logo(g, t === g.home ? 'home' : 'away'), side = s => ({logo:logo(g, s), name:title(g, s), sub:g[s + '_record']});
+  const c = call(g, feed), r = research(writeups, g), picks = early(sn, g), over = Date.parse(g.kickoff_utc) <= Date.now(), side = s => ({logo:logo(g, s), name:title(g, s), sub:g[s + '_record']});
   const hero = gameHero('ncaaf', g.bowl || 'NCAA Football Pregame', side('away'), side('home'), [clock(g.kickoff_utc) + (over ? '. Started.' : ''), g.venue], g.final_home_win_prob, [g.away, g.home]);
   const more = (feed.plays || []).filter(p => p.game_id === g.game_id).map(p => p.tier + ': ' + p.team + ' ' + (p.market === 'ml' ? 'to win' : spread(p.line)) + ' ' + odds(p.price));
   const box = callPanel(c.tier, books(c.title) + (g.stars ? ' ' + '★'.repeat(g.stars) : ''), [
@@ -74,17 +76,18 @@ function gamePage(root, feed, g, sn, writeups) {
     ['Spread side', c.ats ? c.ats + ' ' + spread(c.line) : 'Not available', c.ats && num(c.margin) ? 'MATRIX has ' + c.ats + (c.margin > 0 ? ' winning by ' + c.margin : c.margin < 0 ? ' losing by ' + -c.margin : ' in a tie') + ': ' + spread(c.edge) + ' pts vs the line' : ''],
     r?.verdict && ['Your research', r.verdict, '', 'pg-full pg-v-' + r.verdict.toLowerCase()],
     ...picks.map(e => ['SNIPER, ' + say(e.day), books(e.text), num(e.gap) ? 'MATRIX was ' + e.gap.toFixed(1) + ' pts off that line.' : '', 'pg-full'])], [...(more.length > 1 ? ['Both plays: ' + more.join(', ') + '.'] : []), ...notes(g)]);
-  const qc = panel('QB check', 'qbs', el('p', "MATRIX rates each team as it last played. It can't see an opt-out, injury or transfer. If either starter changed, don't trust its number.", 'gx-warnbox'), duel(qbs(g).map((x, i) => ({...x, logo:logo(g, i ? 'home' : 'away')}))));
-  const odd = panel('Odds and win chance', 'odds', linesTable(table(g, 'ml'), 'ml', mark), linesTable(table(g, 'spread'), 'spread', mark), !g.market && num(g.market_home_ml) && el('p', 'This card saved the spread without its price.', 'gx-note'),
-    move && el('p', 'Spread: ' + move), num(g.engine_total) && el('p', 'Projected total: ' + g.engine_total + ' points. For information only.', 'gx-note'),
-    fold('What these numbers mean', [el('p', "Implied is the win % the odds need. Blended is the sportsbooks' own fair number. Engine is how many points MATRIX likes that side by at that line. It isn't a win chance.")]));
+  const qc = banner('ncaa-qb-matchup', 'QB matchup', 'qbs', '', duel(qbs(g).map((x, i) => ({...x, logo:logo(g, i ? 'home' : 'away')}))), el('p', "MATRIX rates each team as it last played. It can't see an opt-out, injury or transfer. If either starter changed, don't trust its number.", 'gx-warnbox'));
+  const odd = banner('odds-chance', 'Odds and chance to win', 'odds', 'pg-open', footballBoard(g, table(g, 'ml'), table(g, 'spread'), lines(sn, g), 'MATRIX'), !g.market && num(g.market_home_ml) && el('p', 'This card saved the spread without its price.', 'gx-note'),
+    fold('What these numbers mean', [el('p', 'Implied is the win % the odds need.'), el('p', "Blended, to win: the sportsbooks' own fair number. MATRIX's own win % runs high, so it's shown on its own in the call above."),
+      el('p', "MATRIX pts, spread: how far MATRIX's margin is from that line, in that side's favor. It isn't a win chance. Its best range is 7 to 10 points in the regular season. At 10 or more it has shown no edge, and it has trailed the market in bowls."),
+      el('p', 'SNIPER saves an early pick on Monday or Tuesday when MATRIX is 7 to 10 points off the line. Early picks have no proven record yet.'), num(g.engine_total) && el('p', 'Projected total: ' + g.engine_total + ' points. For information only.')].filter(Boolean)));
   const on = d => new Date(d + 'T17:00:00Z').toLocaleDateString('en-US', {timeZone:'America/New_York', month:'short', day:'numeric'}), money = r && (r.from || !(r.why.length + r.take.length + r.scoop.length)) ? r.money : [];
-  const syn = link('', report(g), 'gx-syn'), img = el('img'); img.src = './assets/syndicate/syndicate-button-compact.webp'; img.alt = 'Open The Syndicate Report'; syn.append(img);
-  const res = panel('Your research', 'research', ...(r ? story(r.verdict, r.why, [["THE BOSS'S TAKE", r.take], ['THE INSIDE SCOOP', r.scoop], ['FOLLOW THE MONEY', money], ...r.rest.map(p => [p.label, p.text])],
-    (r.from ? 'Verdict and update from ' + on(r.date) + ', the rest from ' + on(r.from) : 'Written ' + on(r.date)) + '. Check its line and price against the ones above.') : [NO_RESEARCH()]), syn);
+  const res = banner('skinny-report', 'The Skinny Report: your research', 'research', '', ...(r ? story(r.verdict, r.why, [["THE BOSS'S TAKE", r.take], ['THE INSIDE SCOOP', r.scoop], ['FOLLOW THE MONEY', money], ...r.rest.map(p => [p.label, p.text])],
+    (r.from ? 'Verdict and update from ' + on(r.date) + ', the rest from ' + on(r.from) : 'Written ' + on(r.date)) + '. Check its line and price against the ones above.') : [NO_RESEARCH()]), r && link('Open the full Syndicate Report ›', report(g), 'gx-more'));
+  const x = extras({sport:'ncaaf', away:g.away, home:g.home, kickoff:g.kickoff_utc, id:g.game_id, game_id:g.game_id, logo:t => logo(g, t === g.home ? 'home' : 'away'), venue:g.venue});
   root.classList.add('pg');
-  root.replaceChildren(nav(link('‹ NCAA games', 'ncaa-game.html'), link('Game Lab', 'game-lab.html?sport=ncaaf'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html')), hero, jump([['call', 'CALL'], ['qbs', 'QBS'], ['odds', 'ODDS'], ['research', 'RESEARCH']]), box, qc, odd, res,
-    doors([['game-lab.html?sport=ncaaf', './assets/game-lab-logo.webp', 'Game Lab'], ['nfl-schedule.html?sport=CFB&selgame=' + g.game_id + '#games', null, 'Injuries, weather and live stats ›']]), el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
+  root.replaceChildren(nav(link('‹ NCAA games', 'ncaa-game.html'), link('Game Lab', 'game-lab.html?sport=ncaaf'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html')), hero, jump([['call', 'CALL'], ['qbs', 'QBS'], ['odds', 'ODDS'], ['injuries', 'INJURIES'], ['weather', 'WEATHER'], ['research', 'RESEARCH'], ['stats', 'STATS']]), ...(x.started ? [x.stats] : []), box, qc, odd, x.injuries, x.weather, res, ...(x.started ? [] : [x.stats]),
+    doors([['game-lab.html?sport=ncaaf', './assets/game-lab-logo.webp', 'Game Lab'], ['live-game-center.html?sport=CFB', './assets/live-game-center-button.webp', 'Live Game Center']]), el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
   document.title = g.matchup + ' | NCAA Football Pregame | Sports Edge Lab';
 }
 

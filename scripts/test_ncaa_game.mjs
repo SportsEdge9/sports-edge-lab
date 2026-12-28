@@ -6,7 +6,7 @@ import vm from 'node:vm';
 const at = p => new URL('../' + p, import.meta.url), read = p => JSON.parse(readFileSync(at(p)));
 const c = vm.createContext({Intl, Date, URLSearchParams, setTimeout, location:{hash:''}, document:{getElementById:() => null, createElement:() => ({style:{}, append(){}})}, fetch:async () => ({ok:false})});
 c.window = c; vm.runInContext(readFileSync(at('sel-engine-feed.js'), 'utf8'), c); globalThis.SEL_ENGINE = c.SEL_ENGINE;
-const {call} = await import('../nfl-game.mjs'), {books, early, find, moves, notes, qbs, research, table} = await import('../ncaa-game.mjs');
+const {call} = await import('../nfl-game.mjs'), {books, early, find, lines, notes, qbs, research, table} = await import('../ncaa-game.mjs');
 
 const G = (x = {}) => ({game_id:7, away:'DUKE', home:'TA&M', matchup:'DUKE @ TA&M', kickoff_utc:'2026-12-28T22:00:00Z', bowl:'Holiday Bowl', engine_pick:'TA&M', home_win_prob:.84, final_home_win_prob:.75, engine_home_spread:-15.3, market_home_spread:-10,
   market_home_ml:-355, market_away_ml:280, qb:'QBs (led last game): Dan Mahan / Noah Fifita', flags:['BOWL'], stars:0,
@@ -39,12 +39,12 @@ test('a short market update keeps its verdict and brings back the fuller write-u
 });
 test('SNIPER picks and saved lines', () => {
   const s = {sniper_baselines:{monday:{run_at:'2026-12-28T11:50:56Z', games:[{game_id:7, tier:'EARLY', team:'TA&M', line:-8, price:-110, book:'DK (ESPN)', gap:7.3}], all_games:[{game_id:7, market_home_margin:8}]}}};
-  assert.deepEqual(early(s, G()).map(x => [x.day, x.text, x.gap]), [['monday', 'TA&M -8 -110 DK (ESPN)', 7.3]]); assert.equal(moves(s, G()), 'Monday TA&M -8, on this card TA&M -10.'); assert.equal(moves(null, G()), '');
+  assert.deepEqual(early(s, G()).map(x => [x.day, x.text, x.gap]), [['monday', 'TA&M -8 -110 DK (ESPN)', 7.3]]); assert.deepEqual(lines(s, G()), [['Monday', -8], ['Card', -10]]); assert.deepEqual(lines(null, G()), []);
 });
 test('every saved card opens, and its edge matches the card', () => {
   const papers = readdirSync(at('data/sel/ncaaf/writeups/')).map(x => read('data/sel/ncaaf/writeups/' + x)), sn = read('data/sel/ncaaf/sniper.json'); let n = 0, m = 0;
   for (const f of readdirSync(at('data/sel/ncaaf/')).filter(x => /^2026|^latest/.test(x))) { const feed = read('data/sel/ncaaf/' + f);
-    for (const g of feed.games) { const x = call(g, feed); assert.ok(x.title && ['WAGER', 'LEAN', 'PASS'].includes(x.tier), f); table(g, 'ml'); table(g, 'spread'); notes(g); moves(sn, g); assert.equal(qbs(g).length, 2); assert.equal(find(feed, String(g.game_id)), g);
+    for (const g of feed.games) { const x = call(g, feed); assert.ok(x.title && ['WAGER', 'LEAN', 'PASS'].includes(x.tier), f); table(g, 'ml'); table(g, 'spread'); notes(g); lines(sn, g); assert.equal(qbs(g).length, 2); assert.equal(find(feed, String(g.game_id)), g);
       if (g.edge != null && x.line === (x.ats === g.home ? g.market_home_spread : -g.market_home_spread)) assert.ok(Math.abs(Math.abs(x.edge) - g.edge) < .11, g.matchup + x.edge + g.edge); if (research(papers, g)) m++; n++; } }
   assert.ok(n > 60 && m > 20, n + ' games, ' + m + ' with research');
 });
