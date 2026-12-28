@@ -5,8 +5,8 @@
 <main class="gx" id="lab"><p class="gx-note">Loading the Game Lab…</p></main>
 <script src="./sel-engine-feed.js?v=20261228f"></script>
 <script type="module">
-import {start} from './game-lab.mjs?v=20261228b'; import {SPORTS, start as football} from './game-lab-football.mjs?v=20261228b';
-const root = document.getElementById('lab'), sport = new URLSearchParams(location.search).get('sport'), known = Object.hasOwn(SPORTS, sport || '');
+import {start} from './game-lab.mjs?v=20261228b'; import {SPORTS, current, start as football} from './game-lab-football.mjs?v=20261228c';
+const root = document.getElementById('lab'), asked = new URLSearchParams(location.search).get('sport'), sport = asked === 'today' ? await current() : asked, known = Object.hasOwn(SPORTS, sport || '');
 document.title = (known ? SPORTS[sport].name : 'NHL') + ' Game Lab | Sports Edge Lab';
 (known ? football(root, sport) : start(root)).catch(e => { console.error(e); const p = document.createElement('p'); p.textContent = "The Game Lab couldn't load. Check your connection and refresh."; root.replaceChildren(p); });
 </script></body></html>
