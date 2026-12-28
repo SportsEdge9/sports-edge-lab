@@ -1,0 +1,10 @@
+/* Homepage ticker (ticker.mjs) */
+.tk{display:flex;align-items:stretch;height:46px;margin:6px 0;border:1px solid #2f8f93;border-radius:9px;background:#04121b;overflow:hidden}.tk[hidden]{display:none}
+.tk-view{flex:1;min-width:0;overflow:hidden}.tk-track{display:flex;width:max-content;height:100%;animation:tk 60s linear infinite}.tk-set{display:flex}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tk-view:hover .tk-track,.tk-view:focus-within .tk-track,.tk-paused .tk-track{animation-play-state:paused}.tk-paused .tk-view{overflow-x:auto}
+.tk .tk-item{display:flex;align-items:center;gap:8px;padding:0 16px;border-right:1px solid #1d4a52;color:#eef8fa;font:15px/1 system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.tk-item small{font-size:12px;font-weight:800;color:#6ce9dc}.tk-item b{font-weight:800}.tk-item span{color:#b5ccd4}.tk-item em{font-style:normal;font-weight:800;color:#ffd34f}
+.tk-item i{padding:4px 7px;border-radius:5px;font-style:normal;font-size:12px;font-weight:900;background:#29424b;color:#fff}.tk-in i{background:#d5202f}
+.tk-item:focus-visible{outline:3px solid gold;outline-offset:-3px}.tk-stop{flex:none;width:46px;border:0;border-left:1px solid #2f8f93;background:#0a2a35;color:#ffd34f;font-size:13px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.tk-track{animation:none}.tk-view{overflow-x:auto}.tk-stop{display:none}.tk-set[aria-hidden]{display:none}}
