@@ -4,6 +4,7 @@
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach, covers} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header} from './prop-board.mjs?v=20261228e';
+import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228c';
 
 const num = v => typeof v === 'number' && Number.isFinite(v);
 const pct = v => num(v) ? (v * 100).toFixed(1) + '%' : '—';
@@ -76,72 +77,59 @@ const json = async path => { try { const r = await fetch(path + '?v=' + Date.now
 const logo = t => { const i = el('img'); i.src = 'https://assets.nhle.com/logos/nhl/svg/' + encodeURIComponent(t) + '_light.svg'; i.alt = ''; i.loading = 'lazy'; i.addEventListener('error', () => i.remove(), {once:true}); return i; };
 const url = g => 'nhl-pregame.html?game=' + encodeURIComponent(g.game_id) + '&date=' + day(g.puck_drop_utc);
 
-function card(title, ...kids) { const s = el('section', undefined, 'gx-card'); if (title) s.append(el('h2', title)); s.append(...kids.filter(Boolean)); return s; }
-
-function linesTable(g, kind) {
-  const t = el('table', undefined, 'gx-table'), h = el('tr'); ['', 'Best odds', 'Implied', 'Blended'].forEach(x => { const c = el('th', x); c.scope = 'col'; h.append(c); });
-  const body = el('tbody'); for (const r of table(g, kind)) {
-    const tr = el('tr'), th = el('th', r.team + (num(r.line) ? ' ' + (r.line > 0 ? '+' : '') + r.line : '')); th.scope = 'row';
-    const o = el('td'); o.append(el('b', r.price ? odds(r.price.odds) : '—'), el('i', r.price?.book || ''));
-    const bl = el('td', pct(r.blended), num(r.blended) && num(r.implied) ? r.blended > r.implied ? 'gx-up' : 'gx-down' : '');
-    tr.append(th, o, el('td', pct(r.implied)), bl); body.append(tr);
+const BOOKART = {DraftKings:'draftkings', FanDuel:'fanduel'}, sign = v => odds(v).replace('-', '−'), lined = v => (v > 0 ? '+' : '−') + Math.abs(v);
+const bookLogo = name => { if (!BOOKART[name]) return el('i', name || ''); const i = el('img', undefined, 'pg-book pg-' + BOOKART[name]); i.src = './assets/book-' + BOOKART[name] + '.webp'; i.alt = name; return i; };
+/* where each side opened at the book with the best price now */
+export function moves(g) { return ['away', 'home'].flatMap(s => { const p = best(g.market?.[s + '_ml']); return p && num(p.open) ? [{team:g[s], book:p.book, open:p.open, now:p.odds}] : []; }); }
+/* one board: to win, puck line, line movement */
+function oddsBoard(g) {
+  const box = el('div', undefined, 'pg-board'), head = (...l) => { const r = el('tr', undefined, 'pg-heads'); l.forEach(x => { const c = el('th', x); c.scope = 'col'; r.append(c); }); return r; };
+  const title = t => { const r = el('tr', undefined, 'pg-group'), c = el('th'); c.colSpan = 4; c.scope = 'colgroup'; c.append(el('span', t)); r.append(c); return r; }, row = (...c) => { const r = el('tr'); c.forEach((x, i) => { const d = el(i ? 'td' : 'th'); if (!i) d.scope = 'row'; d.append(x); r.append(d); }); return r; };
+  const t = el('table'), top = el('thead'); top.append(head('Team', 'Best odds', 'Implied', 'Blended')); t.append(top);
+  for (const [kind, name] of [['ml', 'To win'], ['pl', 'Puck line']]) {
+    const b = el('tbody'); b.append(title(name));
+    for (const r of table(g, kind)) { const o = el('span'); o.append(el('b', r.price ? sign(r.price.odds) : '—')); if (r.price) o.append(bookLogo(r.price.book)); b.append(row(r.team + (num(r.line) ? ' ' + lined(r.line) : ''), o, pct(r.implied), el('span', pct(r.blended), num(r.blended) && num(r.implied) ? r.blended > r.implied ? 'pg-over' : 'pg-under' : ''))); }
+    t.append(b);
   }
-  const head = el('thead'); head.append(h); t.append(el('caption', kind === 'ml' ? 'To win' : 'Puck line'), head, body); return t;
+  box.append(t); const m = moves(g);
+  if (m.length) { const t2 = el('table', undefined, 'pg-moves'), b = el('tbody'); b.append(title('Line movement'), head('Team', 'Book', 'Open', 'Now'), ...m.map(x => row(x.team, bookLogo(x.book), sign(x.open), sign(x.now)))); t2.append(b); box.append(t2); }
+  return box;
 }
 
-function moves(g) {
-  const out = [];
-  for (const s of ['away', 'home']) { const p = best(g.market?.[s + '_ml']); if (p && num(p.open) && p.open !== p.odds) out.push(g[s] + ' opened ' + odds(p.open) + ', now ' + odds(p.odds) + ' (' + p.book + ')'); }
-  return out;
-}
-
+const when = t => new Date(t).toLocaleTimeString('en-US', {timeZone:'America/New_York', hour:'numeric', minute:'2-digit'}) + ' ET';
 function gamePage(root, feed, g, board, writeups, lists, art) {
-  const c = call(g, feed.plays), r = research(writeups, g), list = gameProps(board, feed, g, writeups, lists);
-  const top = el('nav', undefined, 'gx-top'); top.append(link("‹ Today's NHL games", 'nhl-pregame.html'), link('Game Lab', 'game-lab.html'), link('Home', 'homepage-v14.html'));
-  const hero = el('header', undefined, 'gx-hero'), teams = el('div', undefined, 'gx-teams');
-  for (const s of ['away', 'home']) { const d = el('div'); d.append(logo(g[s]), el('strong', g[s])); teams.append(d); if (s === 'away') teams.append(el('span', '@')); }
-  hero.append(el('h1', 'NHL Pregame'), teams, el('p', clock(g.puck_drop_utc)));
-  const say = el('section', undefined, 'gx-call gx-' + c.tier.toLowerCase());
-  say.append(el('strong', c.title), el('p', c.view + (c.more ? ' It has ' + c.more + ' more play' + (c.more > 1 ? 's' : '') + ' in this game.' : '')));
-  if (r?.verdict) { const p = el('p'); p.append(el('span', 'Your research: ', ''), el('b', r.verdict, 'gx-v-' + r.verdict.toLowerCase())); say.append(p); }
-
-  const g2 = el('div', undefined, 'gx-goalies'); for (const s of ['away', 'home']) { const x = goalie(g, s), d = el('div'); d.append(el('small', x.team), el('b', x.name), el('i', x.status)); g2.append(d); }
-  const m = moves(g), odd = card('Odds and win chance', linesTable(g, 'ml'), linesTable(g, 'pl'),
-    el('p', "Implied is the win % the odds need. Blended is SEL's win %, green when it's higher. To win, blended is the sportsbooks' own fair number, because the engine didn't beat it in testing.", 'gx-note'),
-    m.length && el('p', 'Line movement: ' + m.join('; ') + '.'), num(g.projected_total) && el('p', 'Projected total: ' + g.projected_total + ' goals' + (best(g.market?.total_over)?.line ? ' (line ' + best(g.market.total_over).line + ')' : '') + '. For information only.', 'gx-note'));
-
-  const res = card('', art('bowman')); res.id = 'research'; res.setAttribute('aria-label', "Bowman's Best: your research");
-  if (r) { if (r.why) res.append(el('h3', 'Verdict: ' + r.verdict), el('p', r.why)); for (const p of r.parts) { if (p.label) res.append(el('h3', p.label.charAt(0) + p.label.slice(1).toLowerCase())); p.text.split('\n').forEach(t => res.append(el('p', t))); } }
-  else res.append(el('p', 'No research posted for this game yet. It shows here after you post WEBSITE COPY.', 'gx-note'));
-
-  const pr = card('', art('ice')); pr.id = 'props'; pr.setAttribute('aria-label', 'Ice Prop Lab: props in this game');
-  if (list.length) {
-    const box = el('div', undefined, 'pb'), all = el('button', 'Show all ' + list.length, 'gx-btn'), draw = n => box.replaceChildren(header(), ...list.slice(0, n).map(x => propRow(x, Date.now())));
-    draw(5); all.type = 'button'; all.hidden = list.length <= 5; all.addEventListener('click', () => { draw(list.length); all.hidden = true; });
-    pr.append(el('p', "Props with a positive EV or your research, highest blended % first. Tap one for the explanation.", 'gx-note'), box, all);
-  } else pr.append(el('p', 'No positive-EV props in this game.', 'gx-note'));
-  pr.append(link('Search every prop ›', 'prop-finder.html?sport=NHL'));
-  root.replaceChildren(top, hero, say, card('Goalies', g2), odd, res, pr, el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
+  const c = call(g, feed.plays), r = research(writeups, g), list = gameProps(board, feed, g, writeups, lists), h = g.ml_win_prob?.home, side = s => ({logo:logo(g[s]), name:NICK.nhl[g[s]] || g[s], sub:g[s]});
+  const hero = gameHero('nhl', 'NHL Pregame', side('away'), side('home'), [clock(g.puck_drop_utc)], h, [g.away, g.home]), k = g.engine_pick === g.away ? 'away' : 'home', pl = num(g.puckline?.away?.cover_prob) && num(g.puckline?.home?.cover_prob) ? g.puckline.away.cover_prob > g.puckline.home.cover_prob ? 'away' : 'home' : null;
+  const box = callPanel(c.tier, c.title, [g.engine_pick && ['To win', g.engine_pick, pct(g.ml_win_prob?.[k]) + ' blended, engine alone ' + pct(g.engine_win_prob?.[k])], pl && ['Likelier puck line', g[pl] + ' ' + (g.puckline[pl].line > 0 ? '+' : '') + g.puckline[pl].line, pct(g.puckline[pl].cover_prob) + ' blended'],
+    r?.verdict && ['Your research', r.verdict, '', 'pg-full pg-v-' + r.verdict.toLowerCase()]], [c.view + (c.more ? ' It has ' + c.more + ' more play' + (c.more > 1 ? 's' : '') + ' in this game.' : '')].filter(Boolean));
+  const odd = banner('odds-chance', 'Odds and chance to win', 'odds', 'pg-open', oddsBoard(g), fold('What these numbers mean', [el('p', "Implied is the win % the odds need. Blended is SEL's win %, green when it's higher. To win, blended is the sportsbooks' own fair number, because the engine didn't beat it in testing."),
+    num(g.projected_total) && el('p', 'Projected total: ' + g.projected_total + ' goals' + (best(g.market?.total_over)?.line ? ' (line ' + best(g.market.total_over).line + ')' : '') + '. For information only.')].filter(Boolean)));
+  const res = banner('bowmans-best', "Bowman's Best", 'research', '', ...(r ? story(r.verdict, r.why ? r.why.split('\n') : [], r.parts.map(p => [p.label, p.text.split('\n')])) : [NO_RESEARCH()])); res.setAttribute('aria-label', "Bowman's Best: your research");
+  const pb = el('div', undefined, 'pb'), all = el('button', 'Show all ' + list.length, 'gx-btn'), draw = n => pb.replaceChildren(header(), ...list.slice(0, n).map(x => propRow(x, Date.now())));
+  if (list.length) { draw(5); all.type = 'button'; all.hidden = list.length <= 5; all.addEventListener('click', () => { draw(list.length); all.hidden = true; }); }
+  const pr = panel(art('ice'), 'props', ...(list.length ? [el('p', 'Props with a positive EV or your research, highest blended % first. Tap one for the explanation.', 'gx-note'), pb, all] : [el('p', 'No positive-EV props in this game.', 'gx-note')]), link('Search every prop ›', 'prop-finder.html?sport=NHL', 'gx-more')); pr.setAttribute('aria-label', 'Ice Prop Lab: props in this game');
+  root.classList.add('pg');
+  root.replaceChildren(nav(link('‹ NHL games', 'nhl-pregame.html'), link('Game Lab', 'game-lab.html'), link('Home', 'homepage-v14.html')), hero, jump([['call', 'CALL'], ['goalies', 'GOALIES'], ['odds', 'ODDS'], ['research', 'RESEARCH'], ['props', 'PROPS']]), box,
+    banner('goalie-matchup', 'Goalie matchup', 'goalies', '', duel(['away', 'home'].map(s => ({...goalie(g, s), logo:logo(g[s])})))), odd, res, pr, doors([['game-lab.html', './assets/game-lab-logo.webp', 'Game Lab'], ['live-game-center.html?sport=NHL', './assets/live-game-center-button.webp', 'Live Game Center']]),
+    el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
   document.title = g.matchup + ' | NHL Pregame | Sports Edge Lab';
 }
 
-function listPage(root, feed, today, started = [], past = false) {
-  const top = el('nav', undefined, 'gx-top'); top.append(link('‹ Home', 'homepage-v14.html'), link('Game Lab', 'game-lab.html'), link('Full schedule', 'nhl-schedule.html'));
-  const hero = el('header', undefined, 'gx-hero'); hero.append(el('h1', 'NHL Pregame Center'), el('p', feed.date === today ? "Today's games. Tap one to open it." : past ? 'Games from ' + feed.date + '.' : 'Latest card: ' + feed.date + ". Today's card isn't out yet."));
-  const ul = el('ul', undefined, 'gx-list');
-  for (const g of [...feed.games].sort((a, b) => Date.parse(a.puck_drop_utc) - Date.parse(b.puck_drop_utc))) {
-    const c = call(g, feed.plays), li = el('li'), a = link('', url(g)), t = el('span', undefined, 'gx-pair'); t.append(logo(g.away), el('b', g.away), el('i', '@'), logo(g.home), el('b', g.home));
-    const p = ['away', 'home'].map(s => g[s] + ' ' + pct(g.ml_win_prob?.[s])).join(' · ');
-    a.append(t, el('span', c.tier, 'gx-tag gx-' + c.tier.toLowerCase()), el('span', clock(g.puck_drop_utc), 'gx-when'), el('span', 'Win chance: ' + p, 'gx-when')); li.append(a); ul.append(li);
-  }
-  for (const r of started) {                    // the latest card leaves out games that began before it ran; their report is still here
-    const li = el('li'), a = link('', 'nhl-pregame.html?game=' + encodeURIComponent(r.game_id)), t = el('span', undefined, 'gx-pair'); t.append(logo(r.away), el('b', r.away), el('i', '@'), logo(r.home), el('b', r.home));
-    a.append(t, el('span', 'STARTED', 'gx-tag'), el('span', clock(r.kickoff) + '. Began before the latest card ran.', 'gx-when')); li.append(a); ul.append(li);
-  }
-  const jump = el('label', 'Earlier games ', 'gx-date'), pick = el('input'); pick.type = 'date'; pick.max = today; pick.min = '2026-12-10'; pick.value = feed.date;
-  pick.addEventListener('change', () => { if (pick.value) location.href = 'nhl-pregame.html?date=' + pick.value; }); jump.append(pick);
-  root.replaceChildren(top, hero, ul, jump);
+function listPage(root, feed, today, started = [], past = false, papers = []) {
+  const items = feed.games.map(g => {
+    const c = call(g, feed.plays), begun = !past && Date.parse(g.puck_drop_utc) <= Date.now(), play = c.tier === 'WAGER' || c.tier === 'LEAN';
+    return {at:g.puck_drop_utc, begun, play, node:match({href:url(g), away:g.away, home:g.home, logos:[logo(g.away), logo(g.home)], names:[NICK.nhl[g.away], NICK.nhl[g.home]], when:when(g.puck_drop_utc), line:moneyline(g), p:g.ml_win_prob?.home, tier:begun ? '' : c.tier,
+      chips:[play ? [c.title, 'pg-c-play'] : ['Engine: ' + (g.engine_pick || '—') + ', no bet'], vchip(research(papers, g)?.verdict)]})};
+  });
+  // the latest card leaves out games that began before it ran; their report is still here
+  for (const r of started) items.push({at:r.kickoff, begun:true, node:match({href:'nhl-pregame.html?game=' + encodeURIComponent(r.game_id), away:r.away, home:r.home, logos:[logo(r.away), logo(r.home)], names:[NICK.nhl[r.away], NICK.nhl[r.home]], when:when(r.kickoff), chips:[['Began before the latest card ran']]})});
+  const old = el('label', 'Earlier games ', 'gx-date'), pick = el('input'); pick.type = 'date'; pick.max = today; pick.min = '2026-12-10'; pick.value = feed.date;
+  pick.addEventListener('change', () => { if (pick.value) location.href = 'nhl-pregame.html?date=' + pick.value; }); old.append(pick);
+  root.classList.add('pg');
+  root.replaceChildren(nav(link('‹ Home', 'homepage-v14.html'), link('Game Lab', 'game-lab.html'), link('Full schedule', 'nhl-schedule.html')), ...listHero('nhl', 'NHL Pregame Center', feed.date === today ? "Today's games. Tap one to open it." : past ? 'Games from ' + feed.date + '.' : 'Latest card: ' + feed.date + ". Today's card isn't out yet."), ...groups(items), old);
 }
+/* the favorite's best price */
+function moneyline(g) { const a = best(g.market?.away_ml), h = best(g.market?.home_ml); if (!a || !h) return ''; return breakEven(h.odds) >= breakEven(a.odds) ? g.home + ' ' + odds(h.odds) : g.away + ' ' + odds(a.odds); }
 
 export async function boot(root, art) {
   const q = new URLSearchParams(location.search), id = q.get('game'), today = day(Date.now()), latest = await json('./data/sel/nhl/latest.json');
@@ -149,7 +137,7 @@ export async function boot(root, art) {
   const feeds = [latest]; if (date && date !== latest?.date) feeds.unshift(await json('./data/sel/nhl/' + date + '.json'));
   if (!id) { const f = date ? feeds.find(x => x?.date === date) : latest; if (!f?.games) return false;
     const have = new Set(f.games.map(g => String(g.game_id))), all = (await json('./nhl-public-reports.json'))?.reports || [];
-    listPage(root, f, today, all.filter(r => r.game_date === f.date && r.kickoff && !have.has(String(r.game_id))).sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff)), !!date); return true; }
+    listPage(root, f, today, all.filter(r => r.game_date === f.date && r.kickoff && !have.has(String(r.game_id))).sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff)), !!date, (await Promise.all([f.date, day(Date.parse(f.date + 'T17:00:00Z') + 864e5)].map(x => json('./data/sel/nhl/writeups/' + x + '.json')))).filter(Boolean).map(w => ({...w, sport:w.sport || 'NHL'}))); return true; }
   let feed = feeds.find(f => f?.games?.some(g => String(g.game_id) === id));
   if (!feed) {                                   // a link without a date: the old schedule file knows when it was played
     const t = globalThis.SEL_NHL_PUBLIC && (await json('./nhl-public-reports.json'))?.reports?.find(r => String(r.game_id) === id)?.game_date;

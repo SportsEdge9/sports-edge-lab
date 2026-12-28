@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync} from 'node:fs';
-import {best, call, gameProps, goalie, parts, research, table} from '../nhl-game.mjs';
+import {best, call, gameProps, goalie, parts, research, table, moves} from '../nhl-game.mjs';
 
 const g = (x = {}) => ({game_id:'1', away:'SJS', home:'WPG', matchup:'SJS @ WPG', puck_drop_utc:'2026-12-29T00:00:00Z', engine_pick:'SJS', rating:'Slight Edge', ml_win_prob:{away:.434, home:.566},
   puckline:{away:{line:1.5, cover_prob:.686}, home:{line:-1.5, cover_prob:.314}}, probable_goalies:{away:'A. A', home:'B. B', away_basis:'books', home_basis:'guess'},
@@ -32,4 +32,7 @@ test('every saved card opens without an error', () => {
     const feed = JSON.parse(readFileSync(new URL('../data/sel/nhl/' + f, import.meta.url)));
     for (const x of feed.games) { table(x, 'ml'); table(x, 'pl'); assert.ok(call(x, feed.plays).title); gameProps(null, feed, x, [], []).forEach(p => assert.ok(p.ev > 0)); }
   }
+});
+test('line movement: the opening price at the book with the best price now', () => {
+  const r = (o, b, open) => [{odds:o, book:b, open_odds:open}]; assert.deepEqual(moves({away:'DET', home:'BUF', market:{away_ml:r(120, 'draftkings', 124), home_ml:r(-138, 'fanduel', null)}}), [{team:'DET', book:'DraftKings', open:124, now:120}]); assert.deepEqual(moves({away:'A', home:'B'}), []);
 });
