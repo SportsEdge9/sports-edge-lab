@@ -65,6 +65,9 @@ A **SNIPER market import** (first line `SEL NFL SNIPER MARKET IMPORT`) is a list
 ## NFL Mondays: `data/sel/nfl/current-week.json`
 On Mondays `latest.json` is already next week's card. That night's game is in this file (same schema). `SEL_ENGINE.load('nfl')` adds it, unchanged, until the game is over.
 
+## NFL Pregame Center: `nfl-game.html`
+`nfl-game.html` lists the week; `?game=<game_id or AWAY-HOME>&date=<kickoff day>` opens one game. Homepage, Top 5, Market Movers and the schedule's GAME REPORT links go here. It reads `data/sel/nfl/`, `prop-board/nfl.json` and `writeups/`, and uses `nflSelections` and `nflResearchNote` from `sel-engine-feed.js`. `games[].market` holds the card's DK/FD odds; without it only odds SNIPER saved in the same run are shown. The spread has no blended %: no cover % beat a coin flip in testing.
+
 ## Retired
 ChatGPT's IMPORT NHL / IMPORT PROPS are no longer needed for the new engines (S1-R and Prop Machine v1.2.1). The older files (`nhl-public-reports.json`, `prop-machine-public.json`) are left as they are for the existing pages until the layout is moved to `data/sel/`.
 

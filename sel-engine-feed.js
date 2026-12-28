@@ -14,7 +14,7 @@
     ncaab: { label: 'NCAA Basketball', spread: 'Spread', daily: true },
   };
   const pageOf = s => './sel-sport.html?sport=' + s;
-  const nflCenter = m => './nfl-schedule.html?sport=NFL&selgame=' + encodeURIComponent(m.replace(' @ ', '-')) + '#games';
+  const nflCenter = m => './nfl-game.html?game=' + encodeURIComponent(m.replace(' @ ', '-'));
   const MARKETS = { sog: 'Shots on goal', points: 'Points', goals: 'Goals', assists: 'Assists', saves: 'Saves',
     ml: 'ML', puckline: 'Puck line', spread: 'Spread', total: 'Total', anytime_td: 'Anytime TD', pass_yds: 'Pass yards',
     pass_att: 'Pass attempts', pass_comp: 'Completions', rush_yds: 'Rush yards', rush_att: 'Rush attempts',
@@ -651,8 +651,10 @@
         const x = cardGame(card); seen[card.dataset.gameId] = x;
         if (!x || card.querySelector('.sel-eng-line')) return;
         const line = el('div', 'sel-eng-line', short(x)); line.style.cssText = 'margin:6px 10px 0;font-size:12px;font-weight:800;color:#ffd34c';
+        const report = el('a', '', 'GAME REPORT ›'); report.href = nflCenter(x.matchup); report.style.cssText = 'display:flex;align-items:center;min-height:44px;color:#74d9dd;font-size:14px;text-decoration:none'; report.addEventListener('click', e => e.stopPropagation());
         const pl = sortPlays(playsFor(x)); if (pl.length) line.textContent += ' · ' + pl[0].tier + ' ' + playLabel(pl[0]);
         const w = d.writeupFor(x.matchup); if (w && w.verdict) line.textContent += ' · research ' + w.verdict;
+        line.append(report);
         const foot = card.querySelector('.tile-footer'); foot ? foot.before(line) : card.append(line);
       });
       document.querySelectorAll('.sel-eng-nfl').forEach(n => n.remove());   // engine numbers live in the Game Center's own fields now

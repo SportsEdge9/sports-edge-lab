@@ -77,6 +77,7 @@ export function targeted(feed, board, day) {
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; return e; };
 const clock = iso => num(Date.parse(iso)) ? new Date(iso).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', hour:'numeric', minute:'2-digit'}) + ' ET' : 'Time TBD';
 let nflPhotos = null;
+export const loadPhotos = async () => { nflPhotos = (await json('./data/nfl-portrait-map.json'))?.players || null; };
 
 function portrait(r) {
   const box = el('span', undefined, 'pb-pic'); box.append(el('span', r.player.split(/[\s.]+/).filter(Boolean).map(x => x[0]).slice(0, 2).join('')));
@@ -231,7 +232,7 @@ if (typeof document !== 'undefined' && document.querySelector('[data-prop-board]
   if (SPORTS.some(([, l]) => l === q.get('sport'))) sport.value = q.get('sport');
   if (q.get('player')) root.querySelector('[data-pb="player"]').value = q.get('player');
   const view = mount(root, get, Date.now, research);
-  nflPhotos = (await json('./data/nfl-portrait-map.json'))?.players || null;
+  await loadPhotos();
   if (await view.refresh()) { root.hidden = false; if (old) old.open = false; }
   else if (old) old.open = true;               // no board file: fall back to the earlier Prop Finder
   const mine = root.querySelector('[data-targeted]'); if (mine) refreshTargeted(mine);

@@ -22,3 +22,6 @@
 .gx-date{display:flex;align-items:center;gap:10px;font-weight:700}.gx-date input{min-height:44px;padding:8px;font:16px system-ui;border:1px solid #57b5be;border-radius:8px;background:#0a2835;color:#fff;color-scheme:dark}
 body.gx-on main,body.gx-wait main{display:none!important}
 .gx .pb-item>summary{color:#eef8fa;font-weight:400;font-size:16px}
+/* NFL Pregame Center (nfl-game.html) */
+.gx-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 0}.gx-facts dt{font-size:14px;color:#aac3cc}.gx-facts dd{margin:0;font-size:18px;font-weight:800}.gx-facts dd.gx-sub{font-size:14px;font-weight:400;color:#c3dbe3}
+.gx-goalies i.gx-warn{color:#ffe2a0;font-weight:700}.gx a.gx-more{display:flex;align-items:center;min-height:48px;font-weight:700;text-decoration:none}
