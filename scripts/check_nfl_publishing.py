@@ -32,6 +32,8 @@ def main():
             context = browser.new_context(viewport={"width": 393, "height": 852})
             context.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
             context.route("**/data/sel/nfl/latest.json?*", lambda r: r.fulfill(json=feed))
+            # Mondays add that night's game from its own file (tested in nfl-publishing.test.mjs); here only the main card is counted.
+            context.route("**/data/sel/nfl/current-week.json?*", lambda r: r.fulfill(status=404))
             context.route("**/data/sel/nfl/writeups/latest.json?*", lambda r: r.fulfill(json=notes))
             page = context.new_page()
             page.on("pageerror", lambda e: errors.append(str(e)))
