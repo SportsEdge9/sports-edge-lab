@@ -14,7 +14,7 @@ class Element {
 let feed = {date:'2000-01-01',week:14,engines:{games:'NFL-G1'},games:[],plays:[],early:[],props:[]};
 const context = vm.createContext({Intl,Date,URLSearchParams,setTimeout,location:{hash:''},
   document:{createElement:tag=>new Element(tag),getElementById:()=>null},
-  fetch:async path=>({ok:true,json:async()=>path.includes('team-logos')?{}:path.includes('writeups')?{date:feed.date,games:[],market_movers:[],prop_notes:[]}:feed})});
+  fetch:async path=>({ok:true,json:async()=>path.includes('team-logos')?{}:path.includes('writeups')?{date:feed.date,games:[],market_movers:[],prop_notes:[]}:JSON.parse(JSON.stringify(feed))})});   // a fresh copy, as a real download gives
 context.window = context;
 vm.runInContext(readFileSync(new URL('../sel-engine-feed.js',import.meta.url),'utf8'),context);
 const api = context.SEL_ENGINE;
@@ -42,4 +42,9 @@ const before=JSON.stringify(feed);await api.page(root,'nfl');
 assert.equal(root.children.filter(n=>n.className==='sel-game').length,feed.games.length);
 assert.equal(root.textContent.split('SEL ENGINE — ATS PICK').length-1,feed.games.length);
 assert.equal(JSON.stringify(feed),before,'Rendering must not mutate forecasts, plays, props or SNIPER baselines');
+// Mondays: tonight's game joins next week's card until it is over; its old EARLY picks do not.
+const soon=new Date(Date.now()+36e5).toISOString(),night={season:2026,week:16,games:[{...game,game_id:'n',kickoff_utc:soon},{...game,game_id:'done'}],plays:[{game_id:'n'},{game_id:'done'}],props:[{game_id:'n'}],early:[{game_id:'n'}]};
+const next=()=>({season:2026,week:17,games:[{game_id:'w17'}],plays:[],props:[],early:[]}),ids=a=>Array.from(a,x=>x.game_id).join();
+const both=api.addTonight(next(),night);assert.equal(ids(both.games),'n,w17');assert.equal(ids(both.plays),'n');assert.equal(ids(both.props),'n');assert.equal(both.early.length,0);
+assert.equal(ids(api.addTonight(next(),{...night,week:17}).games),'w17');assert.equal(ids(api.addTonight(next(),null).games),'w17');
 console.log(`NFL publishing checks passed for the requested example, ATS signs, classifications, legacy research and all ${feed.games.length} current games.`);

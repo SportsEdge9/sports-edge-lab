@@ -37,6 +37,19 @@ class BoardImport(unittest.TestCase):
             with self.assertRaises(ValueError):
                 imp.save_research({**feed, "schema": "x"}, Path(tmp))
 
+    def test_mondays_night_game_is_kept_beside_next_weeks_card(self):
+        nfl = {**self.board, "sport": "NFL", "props": [{"start_utc": "2999-01-01T01:15Z"}]}
+        empty = {**nfl, "date": "2026-12-17", "count": 0, "props": []}
+        card = {"schema": "SEL_SITE_NFL_V1", "date": "2026-12-28", "generated_utc": "2026-12-28T21:00", "week": 16, "games": [], "plays": [], "props": []}
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            self.assertTrue(imp.save_board("nfl", nfl, out))
+            self.assertFalse(imp.save_board("nfl", empty, out))          # tonight's props stay until kickoff
+            (out / "prop-board/nfl.json").write_text(json.dumps({**nfl, "props": [{"start_utc": "2020-01-01T01:15Z"}]}))
+            self.assertTrue(imp.save_board("nfl", empty, out))
+            self.assertTrue(imp.save_current_week(card, out))
+            self.assertFalse(imp.save_current_week({**card, "generated_utc": "2026-12-21T21:00"}, out))      # never goes back
+
     def test_nan_in_a_feed_is_saved_as_null(self):
         with mock.patch.object(imp.urllib.request, "urlopen", return_value=io.BytesIO(b'{"away_rank": NaN, "home_rank": 13.0}')):
             self.assertEqual(imp.fetch("https://example.test/x.json"), {"away_rank": None, "home_rank": 13.0})

@@ -1,0 +1,108 @@
+{
+ "schema": "SEL_SITE_LINE_IMPORT_V1",
+ "sport": "NFL",
+ "date": "2026-12-27",
+ "week": "17",
+ "baseline": "SUNDAY",
+ "source": "DraftKings (reported opening lines)",
+ "lines": [
+  {
+   "matchup": "BAL @ CIN",
+   "favorite": "CIN",
+   "spread": -7.0,
+   "total": 50.5
+  },
+  {
+   "matchup": "WAS @ JAX",
+   "favorite": "JAX",
+   "spread": -7.5,
+   "total": 46.5
+  },
+  {
+   "matchup": "KC @ LAC",
+   "favorite": "KC",
+   "spread": -7.5,
+   "total": 45.5
+  },
+  {
+   "matchup": "NO @ ATL",
+   "favorite": "NO",
+   "spread": -2.5,
+   "total": 44.5
+  },
+  {
+   "matchup": "IND @ CLE",
+   "favorite": "CLE",
+   "spread": -6.0,
+   "total": 40.5
+  },
+  {
+   "matchup": "NYG @ DAL",
+   "favorite": "DAL",
+   "spread": -2.5,
+   "total": 52.5
+  },
+  {
+   "matchup": "PIT @ TEN",
+   "favorite": "PIT",
+   "spread": -2.5,
+   "total": 38.5
+  },
+  {
+   "matchup": "BUF @ MIA",
+   "favorite": "BUF",
+   "spread": -15.5,
+   "total": 46.5
+  },
+  {
+   "matchup": "MIN @ NYJ",
+   "favorite": "MIN",
+   "spread": -4.5,
+   "total": 39.5
+  },
+  {
+   "matchup": "LA @ TB",
+   "favorite": "LA",
+   "spread": -3.5,
+   "total": 40.5
+  },
+  {
+   "matchup": "SEA @ CAR",
+   "favorite": "SEA",
+   "spread": -3.5,
+   "total": 46.5
+  },
+  {
+   "matchup": "LV @ ARI",
+   "favorite": "LV",
+   "spread": -4.5,
+   "total": 45.5
+  },
+  {
+   "matchup": "DET @ CHI",
+   "favorite": "CHI",
+   "spread": -3.5,
+   "total": 51.5
+  },
+  {
+   "matchup": "PHI @ SF",
+   "favorite": "SF",
+   "spread": -17.5,
+   "total": 46.5
+  },
+  {
+   "matchup": "DEN @ NE",
+   "favorite": "DEN",
+   "spread": -3.5,
+   "total": 38.5
+  },
+  {
+   "matchup": "HOU @ GB",
+   "favorite": "GB",
+   "spread": -4.5,
+   "total": 45.5
+  }
+ ],
+ "saved_utc": "2026-12-28T17:17:12+00:00",
+ "raw_text": "SEL NFL SNIPER MARKET IMPORT\nDATE: 2026-12-27\nWEEK: 17\nBASELINE: SUNDAY\nSOURCE: DraftKings (reported opening lines)\nMODE: PRESERVE ORIGINAL BASELINE\nGAMES: 16/16\n\nGAME | FAVORITE | SPREAD | TOTAL\nBAL @ CIN | CIN | -7 | 50.5\nWAS @ JAX | JAX | -7.5 | 46.5\nKC @ LAC | KC | -7.5 | 45.5\nNO @ ATL | NO | -2.5 | 44.5\nIND @ CLE | CLE | -6 | 40.5\nNYG @ DAL | DAL | -2.5 | 52.5\nPIT @ TEN | PIT | -2.5 | 38.5\nBUF @ MIA | BUF | -15.5 | 46.5\nMIN @ NYJ | MIN | -4.5 | 39.5\nLA @ TB | LA | -3.5 | 40.5\nSEA @ CAR | SEA | -3.5 | 46.5\nLV @ ARI | LV | -4.5 | 45.5\nDET @ CHI | CHI | -3.5 | 51.5\nPHI @ SF | SF | -17.5 | 46.5\nDEN @ NE | DEN | -3.5 | 38.5\nHOU @ GB | GB | -4.5 | 45.5\n\nMARKET WATCH\nNO @ ATL: 4-point cross-book difference\nLV @ ARI: 1.5-point cross-book difference\nMIN @ NYJ: 1-point cross-book difference\nPIT @ TEN: 1-point cross-book difference\nBUF @ MIA: 1-point cross-book difference\nKC @ LAC: 1-point cross-book difference\n\nPRESERVATION RULES\n\n- Freeze Sunday baseline.\n- Record Monday baseline separately.\n- Record Tuesday baseline separately.\n- Never overwrite original spreads.\n- Track closing lines and CLV independently.\n- Preserve NFL-G1 engine numbers.\n- Tuesday backtest remains Tuesday-specific.\n- Sunday and Monday are experimental.\n- No official selections manufactured.\n\nVERIFICATION\nLive DK/FD prices: pending\nWeek 17 engine projections: pending\nOfficial EARLY picks: not evaluated\nEND IMPORT"
+}

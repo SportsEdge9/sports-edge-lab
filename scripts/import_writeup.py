@@ -30,13 +30,60 @@ MATCHUP_NCAA = re.compile(r"^\W*([A-Z][A-Z&\-]{1,5})\s*@\s*([A-Z][A-Z&\-]{1,5})(
 DIRS = {"ncaa": "ncaaf"}   # NCAA write-ups sit next to the NCAA football engine feed (data/sel/ncaaf/)
 SECTION = re.compile(r"^\W*(GAME REPORTS|MARKET MOVERS|PROP NOTES)\b[^@]*$", re.I)   # extra words allowed, e.g. "PROP NOTES — HIT CITY"
 VERDICT = re.compile(r"\bverdict\W*(SUPPORT|CAUTION|AGAINST)\b", re.I)
-VERDICT_WORD = re.compile(r"\b(SUPPORT|CAUTION|AGAINST)\b")
+VERDICT_WORD = re.compile(r"\b(SUPPORT|CAUTION(?!\s*10\+)|AGAINST)\b")   # CAUTION 10+ is one of MATRIX's flags, not a verdict
 NFL_AUTHORITY = "SEL NFL-G1"
 NFL_GAME_PICK = re.compile(
     r"^(?:(?:SEL\s+ENGINE|ENGINE|SYNDICATE|CHET(?:\s+FINAL)?|SCOUT)\s*[-—:]?\s*)?"
     r"(?:(?:ATS|ML|MONEYLINE|SPREAD)\s*(?:DIRECTION|PICK|SELECTION|LEAN)?|"
     r"PREFERRED\s+(?:RESEARCH\s+)?NUMBER|(?:OFFICIAL\s+)?(?:WAGER\s+CLASSIFICATION|GAME\s+PICK)|ENGINE\s+EV)\s*[:—|]", re.I)
 NFL_PROP_HEAD = re.compile(r"^(?:(?:THE\s+)?HIT LIST|(?:COMPLETE\s+)?SYNDICATE PROP (?:DEEP DIVE|TRACKER)|PROP NOTES)\s*(?:[—–-].*)?$", re.I)
+
+
+LINE_IMPORT = re.compile(r"^\W*SEL\s+(?:NFL|NCAA)\s+SNIPER\s+MARKET\s+IMPORT\b", re.I)
+LINE_ROW = re.compile(r"^\s*([A-Z][A-Z&\-]{1,5}\s*@\s*[A-Z][A-Z&\-]{1,5})\s*\|\s*([A-Z][A-Z&\-]{1,5})\s*\|\s*([+-]?\d+(?:\.\d+)?|PK)\s*\|\s*(\d+(?:\.\d+)?)\s*$")
+
+
+def parse_line_import(text: str) -> dict | None:
+    """A SNIPER line list is market data, not research: it must never replace the write-ups. None when the text isn't one."""
+    first = next((x for x in text.splitlines() if x.strip()), "")
+    if not LINE_IMPORT.match(first):
+        return None
+    about = {k.lower(): v.strip() for k, v in re.findall(r"^(DATE|WEEK|BASELINE|SOURCE):\s*(.+)$", text, re.M)}
+    rows = [m.groups() for m in map(LINE_ROW.match, text.splitlines()) if m]
+    return {**about, "lines": [{"matchup": re.sub(r"\s*@\s*", " @ ", g), "favorite": f, "spread": 0.0 if s == "PK" else float(s), "total": float(t)}
+                               for g, f, s, t in rows]}
+
+
+def _fold(name: str) -> str:
+    return re.sub(r"[^a-z0-9&]+", " ", name.lower().replace("\u2019", "").replace("'", "")).strip()
+
+
+def college_names(sport: str) -> dict:
+    """School name -> the code on the engine card, from the cards already on the site. A name used by two codes is left out."""
+    found: dict = {}
+    for f in (OUT / DIRS.get(sport, sport)).glob("*.json"):
+        try:
+            games = json.loads(f.read_text()).get("games") or []
+        except (OSError, ValueError, AttributeError):
+            continue
+        for g in games:
+            for side in ("away", "home"):
+                if g.get(side) and g.get(f"{side}_name"):
+                    found.setdefault(_fold(g[f"{side}_name"]), set()).add(g[side])
+    return {k: next(iter(v)) for k, v in found.items() if len(v) == 1}
+
+
+def name_heading(line: str, names: dict, unknown: bool = False):
+    """'DUKE @ ARIZONA' or 'Duke @ Arizona | Holiday Bowl' -> ("DUKE @ ARIZ", "Holiday Bowl"). None when it isn't a game heading."""
+    m = re.match(r"^[#>*\s\d.)]*([^@|:]{2,40}?)\s+@\s+([^@|:]{2,40}?)\s*\**\s*(?:[|:\u2014\u2013]\s*(.*))?$", line)
+    if not m or m.group(2).endswith("."):
+        return None
+    away, home = (names.get(_fold(x)) for x in m.group(1, 2))
+    if away and home:
+        return f"{away} @ {home}", m.group(3) or ""
+    if unknown and m.group(1)[0].isalpha() and m.group(1).isupper() and m.group(2).isupper():       # a heading for a game no card has: kept apart, never added to the game above it
+        return f"{away or m.group(1).strip()} @ {home or m.group(2).strip()}", m.group(3) or ""
+    return None
 
 
 def parse_nfl_copy(text: str) -> dict:
@@ -55,17 +102,28 @@ def parse_nfl_copy(text: str) -> dict:
         "San Francisco 49ers": "SF", "Seattle Seahawks": "SEA", "Tampa Bay Buccaneers": "TB",
         "Tennessee Titans": "TEN", "Washington Commanders": "WAS",
     }
-    lines, props = [], False
+    nick = {_fold(n.split()[-1]): c for n, c in teams.items()}
+    city = {_fold(n.rsplit(" ", 1)[0]): c for n, c in teams.items() if not n.startswith(("New York", "Los Angeles"))}
+    names = {**{_fold(n): c for n, c in teams.items()}, **nick, **city, **{_fold(c): c for c in teams.values()}}
+    lines, props, recap = [], False, False
     for line in text.splitlines():
         heading = line.strip().strip("#* ")
         if NFL_PROP_HEAD.match(heading):
             lines.append("PROP NOTES")
-            props = True
+            props, recap = True, False
+        elif not props and re.match(r"^OFFICIAL PICKS\b", heading, re.I):
+            recap = True        # the card's picks repeated after the last game: their verdicts belong to props, not to that game
         if not props and " @ " in heading:
             for name, code in teams.items():
                 heading = re.sub(re.escape(name), code, heading, flags=re.I)
             line = heading
-        lines.append(line)
+            short = None if MATCHUP.match(line) else name_heading(line, names)       # "Steelers @ Jaguars", "PITTSBURGH @ JACKSONVILLE"
+            if short:
+                line = short[0] + (" | " + short[1] if short[1] else "")
+        if recap and MATCHUP.match(line):
+            recap = False
+        if not recap:
+            lines.append(line)
     parsed = parse_copy("\n".join(lines))
     for game in parsed["games"]:
         kept = [line for line in game["text"].splitlines()
@@ -93,7 +151,7 @@ REPORT_SECTIONS = [
     ("follow_money", "FOLLOW THE MONEY", r"FOLLOW\s+THE\s+MONEY"),
     ("matrix", "THE MATRIX", r"(?:THE\s+)?MATRIX"),
     ("second_deep_dive", "SECOND DEEP DIVE", r"(?:THE\s+)?SECOND\s+DEEP\s+DIVE"),
-    ("final_verdict", "THE FINAL VERDICT", r"(?:THE\s+)?FINAL\s+VERDICT"),
+    ("final_verdict", "THE FINAL VERDICT", r"(?:THE\s+)?FINAL\s+VERDICT|THE\s+SKINNY"),
 ]
 REPORT_HEAD = re.compile(r"^[#>\s\d.)\-•*_]*(" + "|".join(f"(?P<{i}>{rx})" for i, _, rx in REPORT_SECTIONS) + r")\b[\s*_]*(?:[:\-—|]\s*(?P<rest>.*))?$", re.I)
 SOURCES = re.compile(r"^(?:sources?|cites?|references?)\s*[:\-—]\s*(.*)$", re.I)
@@ -145,8 +203,9 @@ def form_fields(body: str) -> dict:
     return {k: ("" if v == "_No response_" else v) for k, v in fields.items()}
 
 
-def parse_copy(text: str, matchup=MATCHUP) -> dict:
-    """Split WEBSITE COPY into game reports (keyed by 'AWAY @ HOME'), market movers and prop notes."""
+def parse_copy(text: str, matchup=MATCHUP, names: dict | None = None) -> dict:
+    """Split WEBSITE COPY into game reports (keyed by 'AWAY @ HOME'), market movers and prop notes.
+    names (college): full school names also work as headings."""
     games, movers, props = {}, [], []
     section, current = "GAME REPORTS", None
     for raw in text.replace("\r\n", "\n").split("\n"):
@@ -162,8 +221,16 @@ def parse_copy(text: str, matchup=MATCHUP) -> dict:
             section, current = s.group(1).upper(), None
             continue
         if section == "GAME REPORTS":
-            m = matchup.match(line)
-            if m:
+            full = name_heading(line, names) if names else None
+            m = None if full else matchup.match(line)
+            if names and not full and not m:
+                full = name_heading(line, names, unknown=True)
+            if full:
+                current = full[0]
+                games.setdefault(current, [])
+                if full[1].strip(" *"):
+                    games[current].append(full[1].strip(" *"))
+            elif m:
                 current = f"{m.group(1)} @ {m.group(2)}"
                 games.setdefault(current, [])
                 rest = line[m.end():].strip(" *:-—|")
@@ -195,7 +262,17 @@ def main() -> int:
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
         date = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)).date().isoformat()
     text = f.get("website copy") or body
-    parsed = parse_nfl_copy(text) if sport == "nfl" else parse_copy(text, MATCHUP_NCAA if sport in ("ncaa", "ncaab") else MATCHUP)
+    lines = parse_line_import(text)
+    if lines is not None:
+        d = OUT / DIRS.get(sport, sport) / "line-imports"
+        d.mkdir(parents=True, exist_ok=True)
+        base = re.sub(r"[^a-z]", "", lines.get("baseline", "").lower()) or "lines"
+        (d / f"{date}-{base}.json").write_text(json.dumps({"schema": "SEL_SITE_LINE_IMPORT_V1", "sport": sport.upper(), **lines, "date": date,
+            "saved_utc": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(), "raw_text": text.strip()}, indent=1, ensure_ascii=False) + "\n")
+        print(f"{sport.upper()} {date}: SNIPER line list saved on its own ({len(lines['lines'])} games). Your research write-ups are unchanged.")
+        return 0
+    college = college_names(sport) if sport in ("ncaa", "ncaab") else None
+    parsed = parse_nfl_copy(text) if sport == "nfl" else parse_copy(text, MATCHUP_NCAA, college) if college is not None else parse_copy(text)
     if sport == "ncaa":   # SYNDICATE REPORT sections; the final verdict section decides the research verdict
         for g in parsed["games"]:
             rep = split_sections(g["text"])
@@ -224,8 +301,9 @@ def main() -> int:
     out = json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
     (d / f"{date}.json").write_text(out)
     latest = d / "latest.json"
-    keep_latest = False
-    if latest.exists():
+    empty = not (doc["games"] or doc["market_movers"] or doc["prop_notes"])
+    keep_latest = empty      # nothing readable: the last good write-up stays on the pages
+    if latest.exists() and not empty:
         try:
             keep_latest = json.loads(latest.read_text()).get("date", "") > date
         except ValueError:
@@ -234,6 +312,8 @@ def main() -> int:
         latest.write_text(out)
     print(f"{sport.upper()} {date}: games={len(doc['games'])} movers={len(doc['market_movers'])} "
           f"props={len(doc['prop_notes'])}")
+    if empty:
+        print("NO GAMES FOUND, so the website still shows the last write-up. Each game needs its own heading line, AWAY @ HOME. Edit this issue with the fixed copy.")
     # which write-up headings match a game in the engine feed (the site joins them by AWAY @ HOME)
     try:
         feed = json.loads((OUT / DIRS.get(sport, sport) / "latest.json").read_text())

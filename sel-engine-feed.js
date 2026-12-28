@@ -54,12 +54,24 @@
   const winText = g => g.matrix_home_win_prob == null ? 'win ' + g.home + ' ' + pct(g.home_win_prob)
     : pct(pickSide(g, g.home_win_prob)) + " to win (" + (g.engine_own || "MATRIX's") + ' own ' + pct(pickSide(g, g.matrix_home_win_prob)) + ')';
 
+  /* NFL Mondays: the main card is already next week's. Tonight's game is copied in, exactly as published, until it's over.
+     Its old EARLY picks are left out: SNIPER shows one week at a time. */
+  function addTonight(feed, tonight) {
+    if (!tonight || !(tonight.season < feed.season || (tonight.season === feed.season && tonight.week < feed.week))) return feed;
+    const have = new Set(feed.games.map(g => g.game_id)), live = (tonight.games || []).filter(g => !have.has(g.game_id) && Date.parse(start(g)) > Date.now() - 4 * 3600000);
+    const ids = new Set(live.map(g => g.game_id)), mine = rows => (rows || []).filter(r => ids.has(r.game_id));
+    feed.games = [...live, ...feed.games];
+    for (const k of ['plays', 'props', 'totals_audit']) feed[k] = [...mine(tonight[k]), ...(feed[k] || [])];
+    return feed;
+  }
+
   async function load(sport) {
     const cfg = SPORTS[sport] || SPORTS.nhl;
     const [feed, writeups] = await Promise.all([getJSON('./data/sel/' + sport + '/latest.json'), getJSON('./data/sel/' + sport + '/writeups/latest.json'), logosReady, needReady]);
     if (sport === 'ncaaf' || sport === 'nfl') finalChance(feed);
     (feed?.games || []).forEach(g => { const m = LOGO_IDS[sport] = LOGO_IDS[sport] || {};
       if (g.home_team_id) m[g.home] = g.home_team_id; if (g.away_team_id) m[g.away] = g.away_team_id; });
+    if (sport === 'nfl' && feed) addTonight(feed, finalChance(await getJSON('./data/sel/nfl/current-week.json')));
     const now = Date.now(), today = ymd(new Date());
     let fresh = null;
     if (feed) {
@@ -723,5 +735,5 @@
     }
   }
 
-  window.SEL_ENGINE = { load, home, page, propsPage, nflSchedule, cfbSchedule, sniper, SPORTS, logoUrl, teamLogo, top5, playLabel, nflSelections, nflPickBlock, nflCardFor, nflResearchText, nflResearchNote };
+  window.SEL_ENGINE = { load, addTonight, home, page, propsPage, nflSchedule, cfbSchedule, sniper, SPORTS, logoUrl, teamLogo, top5, playLabel, nflSelections, nflPickBlock, nflCardFor, nflResearchText, nflResearchNote };
 })();
