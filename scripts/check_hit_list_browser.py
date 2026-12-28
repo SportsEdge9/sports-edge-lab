@@ -188,7 +188,6 @@ def main():
                 route.fulfill(status=503, body="unavailable")
             page.route("**/data/sel/targeted-props/nhl/latest.json*", unavailable)
             page.goto(base + "/hit-list.html?v=unavailable-check")
-            page.locator("[data-hl-old]").click()
             page.get_by_text("Targeted evaluations unavailable. Try again shortly.").wait_for()
             assert len(failures) == 2
             assert page.locator(".hl-item").count() == 0
