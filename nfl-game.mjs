@@ -4,7 +4,7 @@
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, banner, board as oddsBoard, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228e';
+import {NICK, NO_RESEARCH, banner, board as oddsBoard, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228e';
 
 const SEL = () => globalThis.SEL_ENGINE, DAY = 864e5;
 const num = v => typeof v === 'number' && Number.isFinite(v);
@@ -155,7 +155,7 @@ function gamePage(root, feed, g, board, writeups) {
       num(g.engine_total) && el('p', 'Projected total: ' + g.engine_total + ' points' + (num(g.market_total) ? ' (line ' + g.market_total + ')' : '') + '. For information only.')].filter(Boolean)));
   const res = banner('madden-effect', 'The Madden Effect: your research', 'research', '', ...(r ? story(r.verdict, r.why ? [r.why] : [], r.parts.map(p => [p.label, p.text]), 'Posted ' + clock(r.saved) + '.') : [NO_RESEARCH()]));
 
-  const pr = panel('Props in this game', 'props', ...propList(list, Date.parse(g.kickoff_utc) - Date.now() > DAY ? "No props yet. They're priced on game day." : 'No positive-EV props in this game.'), link('Search every prop ›', 'prop-finder.html?sport=NFL', 'gx-more'));
+  const pr = banner('prop-finder-logo', 'Prop Finder: props in this game', 'props', '', ...propList(list, Date.parse(g.kickoff_utc) - Date.now() > DAY ? "No props yet. They're priced on game day." : 'No positive-EV props in this game.'), link('Search every prop ›', 'prop-finder.html?sport=NFL', 'gx-more'));
   root.classList.add('pg');
   root.replaceChildren(nav(link('‹ NFL games', 'nfl-game.html'), link('Game Lab', 'game-lab.html?sport=nfl'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html')), hero,
     jump([['call', 'CALL'], ['qbs', 'QBS'], ['odds', 'ODDS'], ['research', 'RESEARCH'], ['props', 'PROPS']]), box,

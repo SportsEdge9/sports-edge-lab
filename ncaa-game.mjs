@@ -1,7 +1,7 @@
 /* NCAA Football Pregame Center: the games on THE MATRIX's card, and one clear page per game. Same layout as nfl-game.html.
    Every number is copied from the published feeds, never recalculated. Reads data/sel/ncaaf/ (game, odds, plays, QB CHECK), sniper.json (early picks
    and Monday/Tuesday lines) and writeups/ (the owner's research; the long version is THE SYNDICATE REPORT). */
-import {call, parts, sniper as saved, table as rows, ui} from './nfl-game.mjs?v=20261228f';
+import {call, parts, sniper as saved, table as rows, ui} from './nfl-game.mjs?v=20261228g';
 import {NO_RESEARCH, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228e';
 const {DAY, clock, day, el, json, link, linesTable, num, odds, pct, say, spread, when} = ui;
 
