@@ -3,7 +3,7 @@
    A game with no feed file (before Dec 10, 2026, or a hand-made import) falls back to the older view in nhl-pregame.html. */
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach, covers} from './prop-notes.mjs?v=20261228b';
-import {ORDER, propRow, header} from './prop-board.mjs?v=20261228c';
+import {ORDER, propRow, header} from './prop-board.mjs?v=20261228e';
 
 const num = v => typeof v === 'number' && Number.isFinite(v);
 const pct = v => num(v) ? (v * 100).toFixed(1) + '%' : '—';

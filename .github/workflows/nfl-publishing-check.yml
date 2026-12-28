@@ -5,6 +5,8 @@ on:
       - 'sel-engine-feed.js'
       - 'sel-nfl-unified-import.js'
       - 'nfl-schedule.html'
+      - 'nfl-game.*'
+      - 'scripts/test_nfl_game.mjs'
       - 'live-game-center.html'
       - 'scripts/import_writeup.py'
       - 'scripts/*nfl*'
@@ -26,7 +28,7 @@ jobs:
       - name: Check write-up headings and line lists
         run: python -m unittest discover -s scripts -p 'test_writeup_headings.py' -v
       - name: Check selection direction and source integrity
-        run: node scripts/nfl-publishing.test.mjs
+        run: node scripts/nfl-publishing.test.mjs && node --test scripts/test_nfl_game.mjs
       - name: Install browser checks
         run: |
           pip install playwright
