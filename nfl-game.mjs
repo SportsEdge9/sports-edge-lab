@@ -141,7 +141,7 @@ function linesTable(rows, kind) {
 
 function gamePage(root, feed, g, board, writeups) {
   const c = call(g, feed), r = research(writeups, g), list = gameProps(board, feed, g, writeups), m = market(feed, g), early = sniper(feed, g), move = moves(feed, g);
-  const top = el('nav', undefined, 'gx-top'); top.append(link("‹ This week's NFL games", 'nfl-game.html'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html'));
+  const top = el('nav', undefined, 'gx-top'); top.append(link("‹ NFL games", 'nfl-game.html'), link('Game Lab', 'game-lab.html?sport=nfl'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html'));
   const hero = el('header', undefined, 'gx-hero'), teams = el('div', undefined, 'gx-teams');
   for (const s of ['away', 'home']) { const d = el('div'); d.append(logo(g[s]), el('strong', g[s])); teams.append(d); if (s === 'away') teams.append(el('span', '@')); }
   hero.append(el('h1', 'NFL Pregame'), teams, el('p', clock(g.kickoff_utc)), el('p', g.dome ? 'Indoors' : num(g.wind_mph) ? 'Wind ' + Math.round(g.wind_mph) + ' mph at kickoff' : 'No wind forecast yet'));
@@ -180,7 +180,7 @@ function gamePage(root, feed, g, board, writeups) {
 }
 
 function listPage(root, feed, note) {
-  const top = el('nav', undefined, 'gx-top'); top.append(link('‹ Home', 'homepage-v14.html'), link('SNIPER', 'sniper.html'), link('Full schedule', 'nfl-schedule.html?sport=NFL#games'));
+  const top = el('nav', undefined, 'gx-top'); top.append(link('‹ Home', 'homepage-v14.html'), link('Game Lab', 'game-lab.html?sport=nfl'), link('SNIPER', 'sniper.html'), link('Full schedule', 'nfl-schedule.html?sport=NFL#games'));
   const hero = el('header', undefined, 'gx-hero'); hero.append(el('h1', 'NFL Pregame Center'), el('p', 'Week ' + feed.week + '. Tap a game to open it.')); if (note) hero.append(el('p', note));
   const ul = el('ul', undefined, 'gx-list');
   for (const g of [...feed.games].sort((a, b) => Date.parse(a.kickoff_utc) - Date.parse(b.kickoff_utc))) {

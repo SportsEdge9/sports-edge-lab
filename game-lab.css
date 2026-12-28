@@ -1,10 +1,14 @@
-/* NHL Game Lab page. Builds on nhl-game.css. */
+/* Game Lab pages (NHL, NFL, NCAA football). Builds on nhl-game.css. */
 .gl .gx-hero{margin:0 0 12px}
 .gl-goals{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;margin:4px 0 8px}
 .gl-goals img{width:46px;height:46px;display:block;margin:0 auto}.gl-goals b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}.gl-goals small{display:block;font-size:13px;color:#aac3cc}.gl-goals i{font-style:normal;font-size:14px;color:#aac3cc}
 .gl-facts{margin:0 0 10px;padding:0;list-style:none}.gl-facts li{padding:7px 0;border-top:1px solid #24434d}.gl-facts small{display:block;font-size:13px;color:#aac3cc}
 .gl-look th,.gl-look td{color:var(--gold)}
-.gl-rec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.gl-rec div{padding:10px 6px;border:1px solid #2b4c57;border-radius:9px;text-align:center;background:#0a1a22}.gl-rec small{display:block;font-size:13px;color:#aac3cc}.gl-rec b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.gl-rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:8px 0}.gl-rec div{padding:10px 6px;border:1px solid #2b4c57;border-radius:9px;text-align:center;background:#0a1a22}.gl-rec small{display:block;font-size:13px;color:#aac3cc}.gl-rec b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
 .gl-res{margin:0;padding:0;list-style:none}.gl-res>li{padding:11px 0;border-top:1px solid #24434d}.gl-res strong{display:block}.gl-res small{display:block;font-size:13px;color:#aac3cc}
 .gl-res ul{margin:6px 0 0;padding:0;list-style:none}.gl-res ul li{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:3px 0;font-variant-numeric:tabular-nums}
 .gl-WIN{color:#98fc9b;font-weight:800}.gl-LOSS{color:#ffb0b0;font-weight:800}.gl-PUSH{color:#aac3cc;font-weight:800}
+.gl-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.gl-tabs a{display:grid;place-items:center;min-height:44px;border:1px solid #2b4c57;border-radius:9px;background:#0a1a22;color:#cfe3ea;font-weight:800;text-decoration:none}.gl-tabs a[aria-current]{border-color:var(--gold);color:var(--gold)}
+.gl-pair{display:flex;align-items:center;gap:10px}.gl-pair h2{margin:0}.gl-pair img{width:36px;height:36px;object-fit:contain}
+.gl td{white-space:nowrap}
+.gl-final th,.gl-final td{color:#fff;font-weight:800;border-top:2px solid var(--gold)}

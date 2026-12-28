@@ -27,6 +27,16 @@ class GameLabImport(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     save_lab(bad, pathlib.Path(d))
 
+    def test_each_sport_keeps_its_own_file(self):
+        nfl = {**FEED, "schema": "SEL_SITE_FOOTBALL_LAB_V1", "sport": "NFL"}
+        with tempfile.TemporaryDirectory() as d:
+            out = pathlib.Path(d)
+            self.assertTrue(save_lab(nfl, out, "nfl"))
+            self.assertEqual([p.name for p in (out / "game-lab").iterdir()], ["nfl.json"])
+            for feed, sport in ((nfl, "ncaaf"), (nfl, "nhl"), (FEED, "nfl")):
+                with self.assertRaises(ValueError):
+                    save_lab(feed, out, sport)
+
 
 if __name__ == "__main__":
     unittest.main()

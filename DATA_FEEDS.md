@@ -48,6 +48,11 @@ Schema `SEL_SITE_PROP_BOARD_V1`, imported with the other feeds after every card 
 - **Display only.** Being on the board doesn't make a prop a pick. Grading, THE RUN DOWN, the homepage top props, The Hit List and The Boss's Card don't read it. Don't use it to count results.
 - Restyle freely in `prop-board.css`; keep the `data-pb` attributes. The earlier Prop Finder view and Paper Test are in the folded section below the board.
 
+## 1f. Game Lab: `data/sel/game-lab/nhl.json`, `nfl.json` and `ncaaf.json`
+**Tracking only, never picks.** Shown by `game-lab.html` (`?sport=nfl`, `?sport=ncaaf`, NHL without it). Don't mix it into official results, THE RUN DOWN or The Boss's Card. sel-daily combines the engine, the sportsbooks and the owner's research; this site only displays it.
+Football schema `SEL_SITE_FOOTBALL_LAB_V1`: `games[]` with `margin` and `total` (each `engine`, `books`, `numbers`, `combined`; margin is home minus away; `total` is null for NCAA), `far` (engine 10+ points off the line, never marked), `qb_checked[]`, `facts[]` (`points` is [team, change] or null) and `bets[]` (`need` is the break-even chance, `combined`, `gap`, `look`). Also `record` and `results[]`.
+A write-up can carry an `ENGINE FACTS` block. The lab reads it from `raw_text`; pages never show it.
+
 ## 2. ChatGPT write-ups: `data/sel/nhl/writeups/latest.json`
 Created when the owner pastes ChatGPT's WEBSITE COPY into a **"SEL write-up"** GitHub issue. The issue closes automatically when it's saved. Daily history is in `writeups/YYYY-MM-DD.json`. Schema `SEL_SITE_WRITEUP_V1`:
 

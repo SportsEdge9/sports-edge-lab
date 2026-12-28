@@ -6,7 +6,7 @@ and writes:
   data/sel/<sport>/latest.json        latest engine results (what pages should read)
   data/sel/<sport>/<YYYY-MM-DD>.json  one file per run day, kept as history
   data/sel/ncaaf/sniper.json          NCAA football SNIPER's early-week picks, for sniper.html
-  data/sel/game-lab/nhl.json          NHL Game Lab: numbers + research, tracking only, for game-lab.html
+  data/sel/game-lab/<sport>.json      Game Lab (nhl, nfl, ncaaf): numbers + research, tracking only, for game-lab.html
   data/sel/prop-board/<sport>.json    every evaluated prop, for the Prop Finder board (display only, latest run only)
 
 Only data/sel/ is written. Existing pages and feeds are never touched.
@@ -125,11 +125,14 @@ def save_research(feed: dict, out: pathlib.Path = OUT) -> bool:
     return True
 
 
-def save_lab(feed: dict, out: pathlib.Path = OUT) -> bool:
-    """NHL Game Lab (tracking only): newest slate, record and graded games. Never goes back to an older day."""
-    if feed.get("schema") != "SEL_SITE_GAME_LAB_V1" or not isinstance(feed.get("record"), dict) or any(not isinstance(feed.get(k), list) for k in ("games", "results")) or len(str(feed.get("date"))) != 10:
+LABS = {"nhl": ("SEL_SITE_GAME_LAB_V1", "game-lab.json"), "nfl": ("SEL_SITE_FOOTBALL_LAB_V1", "game-lab-nfl.json"), "ncaaf": ("SEL_SITE_FOOTBALL_LAB_V1", "game-lab-ncaaf.json")}
+
+
+def save_lab(feed: dict, out: pathlib.Path = OUT, sport: str = "nhl") -> bool:
+    """A Game Lab (tracking only): newest slate, record and graded games. Never goes back to an older day."""
+    if feed.get("schema") != LABS[sport][0] or (sport != "nhl" and feed.get("sport") != sport.upper()) or not isinstance(feed.get("record"), dict) or any(not isinstance(feed.get(k), list) for k in ("games", "results")) or len(str(feed.get("date"))) != 10:
         raise ValueError("not a game lab feed")
-    f = out / "game-lab" / "nhl.json"
+    f = out / "game-lab" / f"{sport}.json"
     text = json.dumps(feed, ensure_ascii=False, separators=(",", ":")) + "\n"
     if f.exists() and (f.read_text(encoding="utf-8") == text or json.loads(f.read_text(encoding="utf-8")).get("date", "") > feed["date"]):
         return False
@@ -218,11 +221,12 @@ def main(argv=None) -> int:
         print(f"research props: {mine.get('date')} -> {'updated' if save_research(mine) else 'no change'}")
     except Exception as exc:
         print(f"research props: skipped ({exc})")
-    try:      # there is none until the first research package is run
-        lab = fetch("https://sel-daily.jyburns9.workers.dev/site/game-lab.json")
-        print(f"NHL Game Lab: {lab.get('date')} -> {'updated' if save_lab(lab) else 'no change'}")
-    except Exception as exc:
-        print(f"NHL Game Lab: skipped ({exc})")
+    for sport, (_, name) in LABS.items():
+        try:      # there is none until the first research package is run
+            lab = fetch(f"https://sel-daily.jyburns9.workers.dev/site/{name}")
+            print(f"{sport} Game Lab: {lab.get('date')} -> {'updated' if save_lab(lab, sport=sport) else 'no change'}")
+        except Exception as exc:
+            print(f"{sport} Game Lab: skipped ({exc})")
     for sport, url in BOARDS.items():
         try:
             board = fetch(url)
