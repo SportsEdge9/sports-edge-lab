@@ -27,6 +27,16 @@ class BoardImport(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     imp.save_board("nhl", bad, Path(tmp))
 
+    def test_research_list_is_saved_and_never_goes_back(self):
+        feed = {"schema": "SEL_SITE_RESEARCH_PROPS_V1", "sport": "NHL", "date": "2026-12-28", "generated_utc": "x", "props": []}
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertTrue(imp.save_research(feed, Path(tmp)))
+            self.assertFalse(imp.save_research(feed, Path(tmp)))
+            self.assertFalse(imp.save_research({**feed, "date": "2026-12-27"}, Path(tmp)))
+            self.assertEqual([str(p.relative_to(tmp)) for p in Path(tmp).rglob("*.json")], ["research-props/nhl.json"])
+            with self.assertRaises(ValueError):
+                imp.save_research({**feed, "schema": "x"}, Path(tmp))
+
     def test_nan_in_a_feed_is_saved_as_null(self):
         with mock.patch.object(imp.urllib.request, "urlopen", return_value=io.BytesIO(b'{"away_rank": NaN, "home_rank": 13.0}')):
             self.assertEqual(imp.fetch("https://example.test/x.json"), {"away_rank": None, "home_rank": 13.0})

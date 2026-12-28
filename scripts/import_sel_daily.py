@@ -93,6 +93,19 @@ def save_board(sport: str, board: dict, out: pathlib.Path = OUT) -> bool:
     return True
 
 
+def save_research(feed: dict, out: pathlib.Path = OUT) -> bool:
+    """The owner's pasted NHL prop list with its reasons, for the Prop Chart. Never goes back to an older day."""
+    if feed.get("schema") != "SEL_SITE_RESEARCH_PROPS_V1" or feed.get("sport") != "NHL" or not isinstance(feed.get("props"), list) or len(str(feed.get("date"))) != 10:
+        raise ValueError("not a research prop list")
+    f = out / "research-props" / "nhl.json"
+    text = json.dumps(feed, ensure_ascii=False, separators=(",", ":")) + "\n"
+    if f.exists() and (f.read_text(encoding="utf-8") == text or json.loads(f.read_text(encoding="utf-8")).get("date", "") > feed["date"]):
+        return False
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text, encoding="utf-8")
+    return True
+
+
 def save_prices(feed, out=OUT):
     if feed.get("schema") != "SEL_NCAAB_PRICES_V1" or not isinstance(feed.get("quotes"), dict):
         raise ValueError("Invalid NCAAB price feed")
@@ -163,6 +176,11 @@ def main(argv=None) -> int:
         print(f"NCAA SNIPER: week of {early.get('week_of')} -> {'updated' if save_sniper(early) else 'no change'}")
     except Exception as exc:
         print(f"NCAA SNIPER: skipped ({exc})")
+    try:      # there is none until the first list is pasted
+        mine = fetch("https://sel-daily.jyburns9.workers.dev/research-props/nhl/notes.json")
+        print(f"research props: {mine.get('date')} -> {'updated' if save_research(mine) else 'no change'}")
+    except Exception as exc:
+        print(f"research props: skipped ({exc})")
     for sport, url in BOARDS.items():
         try:
             board = fetch(url)
