@@ -5,6 +5,7 @@
    A listed prop is not an official pick. Official picks and grading come from the WAGER/LEAN feeds, which this file never reads.
    To add a sport, add its line to SPORTS once sel-daily publishes site/board/<sport>.json. */
 import {breakEven} from './need.mjs?v=20261218b';
+import {TAGS, attach, explain} from './prop-notes.mjs?v=20261228b';
 export const SPORTS = [['nhl', 'NHL'], ['nfl', 'NFL']];
 export const PAGE_SIZE = 30, LIST_MAX = 50;
 const TIERS = ['WAGER', 'LEAN', 'PASS', 'UNPRICED'];
@@ -51,7 +52,7 @@ export function filter(list, f) {
 export const best = (list, sport = '') => list.filter(r => r.ev > 0 && (!sport || r.sport === sport)).sort(ORDER.prob).slice(0, LIST_MAX);
 
 /* what the chart searches: the best list, or every prop when asked for or when looking for a player */
-export const chart = (list, f) => f.show === 'all' || String(f.player || '').trim() ? list.filter(r => !f.sport || r.sport === f.sport) : best(list, f.sport);
+export const chart = (list, f) => f.show === 'mine' ? list.filter(r => r.research && (!f.sport || r.sport === f.sport)) : f.show === 'all' || String(f.player || '').trim() ? list.filter(r => !f.sport || r.sport === f.sport) : best(list, f.sport);
 
 export const topFive = (list, now) => list.filter(r => r.tier !== 'UNPRICED' && !started(r, now)).sort(ORDER.combined).slice(0, 5);
 
@@ -118,6 +119,8 @@ function propRow(r, now, rank) {
   if (rank) who.append(el('span', '#' + rank, 'pb-rank'));
   const title = el('span', undefined, 'pb-name'); title.append(el('strong', r.player), el('span', r.team + (r.opponent ? ' vs ' + r.opponent : ''), 'pb-team'));
   const line = el('span', undefined, 'pb-tags'); line.append(el('span', selection(r), 'pb-sel'), el('span', r.tier, 'pb-tier'));
+  const q = r.research;
+  if (q) line.append(el('span', (q.verdict || 'RESEARCHED') + (q.side !== r.side ? ' ' + q.side.toUpperCase() : ''), 'pb-mine pb-' + (q.verdict || 'none').toLowerCase()));
   if (started(r, now)) line.append(el('span', 'STARTED', 'pb-flag'));
   txt.append(title, line); who.append(portrait(r), txt);
   const im = implied(r), bl = r.prob_basis === 'engine only' ? null : r.final_prob, h = r.hits, x = role(r), priced = r.tier !== 'UNPRICED';
@@ -127,7 +130,12 @@ function propRow(r, now, rank) {
     cell('Blended', pct(bl), num(bl) && num(im) ? (bl > im ? 'pb-up' : 'pb-down') : '', 'EV ' + ev(r.ev)),
     cell('Last 10', games(h?.l10), '', num(rate(h?.season)) ? 'season ' + Math.round(rate(h.season) * 100) + '%' : ''),
     cell('Role', x ? x.value : '—', x?.value === 'PP1' ? 'pb-pp' : '', x ? x.note : ''));
-  const more = el('div', undefined, 'pb-more'), facts = el('dl'), s = r.second_opinion;
+  const more = el('div', undefined, 'pb-more'), facts = el('dl'), s = r.second_opinion, e = explain(r);
+  const part = (title, ...kids) => { const d = el('section', undefined, 'pb-part'); d.append(el('h3', title), ...kids.filter(Boolean)); more.append(d); };
+  if (e.why || e.watch) part('What the numbers say', e.why && el('p', e.why), e.watch && el('p', e.watch, 'pb-watch'));
+  part('Your research', ...(q ? [q.verdict && el('p', q.verdict + (q.side !== r.side ? ' on the ' + q.side.toUpperCase() : '') + (q.reason ? ': ' + q.reason : ''), 'pb-say pb-' + q.verdict.toLowerCase()),
+    q.tags.length && el('p', 'Reasons: ' + q.tags.map(t => TAGS[t] + (t === 'HIT' && q.hit ? ' (' + q.hit[0] + ' of ' + q.hit[1] + ')' : '')).join(', ')),
+    q.hitList && el('p', 'On your Hit List' + (q.rank ? ', number ' + q.rank : '') + '.'), !q.verdict && !q.tags.length && el('p', 'On your prop list, with no reasons given.')] : [el('p', 'No research yet.', 'pb-none')]));
   const other = Object.entries(r.other_prices || {}).map(([b, o]) => book(b) + ' ' + odds(o)).join(', ');
   const fact = (k, v) => { if (v) { const d = el('div'); d.append(el('dt', k), el('dd', v)); facts.append(d); } };
   fact('Hit rate', h ? [['last 5', h.l5], ['last 10', h.l10], ['season', h.season]].filter(q => q[1]).map(([k, v]) => games(v) + ' (' + k + ')').join(' · ') : '');
@@ -137,7 +145,7 @@ function propRow(r, now, rank) {
   fact('Still a LEAN down to', num(r.min_lean) ? odds(r.min_lean) : ''); fact('Still a WAGER down to', num(r.min_wager) ? odds(r.min_wager) : '');
   fact('Second engine', s ? pct(s.prob) + ', ' + s.verdict.toLowerCase() : ''); fact('Game', r.sport + ' · ' + (r.matchup ? r.matchup + ' · ' : '') + clock(r.start_utc));
   more.append(facts);
-  const notes = (r.cautions || []).filter(c => !/goalie not confirmed/.test(c));
+  const notes = (r.cautions || []).filter(c => !/goalie not confirmed|^engine .*check news\/role/.test(c));
   if (notes.length) more.append(el('p', 'Caution: ' + notes.join('; '), 'pb-notes'));
   box.append(top, more); box.open = opened.has(key);
   box.addEventListener('toggle', () => { if (box.isConnected) opened[box.open ? 'add' : 'delete'](key); });
@@ -152,7 +160,7 @@ function choose(select, first, entries) {
   select.value = entries.some(([v]) => v === was) ? was : '';
 }
 
-export function mount(root, getBoards, clockNow = Date.now) {
+export function mount(root, getBoards, clockNow = Date.now, getResearch = async () => ({})) {
   const $ = k => root.querySelector('[data-pb="' + k + '"]');
   let list = [], boards = [], limit = PAGE_SIZE;
   const form = () => ({sport:$('sport').value, game:$('game').value, market:$('market').value, book:$('book').value, tier:$('tier').value, show:$('show').value, player:$('player').value});
@@ -171,7 +179,7 @@ export function mount(root, getBoards, clockNow = Date.now) {
     box.replaceChildren(...(top.length ? [header()] : []), ...top.map((r, i) => propRow(r, now, i + 1)));
     if (!top.length) box.append(el('p', list.length ? 'No positive-EV props left to start.' : 'No upcoming props right now. The board fills in when the next card runs.', 'pb-empty'));
     const body = $('rows'); body.replaceChildren(header(), ...found.slice(0, limit).map(r => propRow(r, now)));
-    if (!found.length) body.append(el('p', f.player.trim() ? 'No props for that name today.' : 'No props match these filters.', 'pb-empty'));
+    if (!found.length) body.append(el('p', f.player.trim() ? 'No props for that name today.' : f.show === 'mine' ? 'No researched props on today\'s board yet. They show up after you paste a prop list or post WEBSITE COPY.' : 'No props match these filters.', 'pb-empty'));
     const n = Math.min(limit, found.length), count = Object.fromEntries(TIERS.map(t => [t, found.filter(r => r.tier === t).length]));
     $('count').textContent = 'Showing ' + n + ' of ' + found.length + ' props' + (found.length < pool.length ? ' (of ' + pool.length + ')' : '')
       + TIERS.filter(t => count[t]).map(t => ' · ' + count[t] + ' ' + t).join('');
@@ -179,8 +187,8 @@ export function mount(root, getBoards, clockNow = Date.now) {
   }
 
   async function refresh() {
-    const got = await getBoards(); if (!got.some(Boolean)) return false;
-    boards = got.filter(Boolean); list = rows(boards, clockNow()); options(); draw();
+    const [got, mine] = await Promise.all([getBoards(), getResearch()]); if (!got.some(Boolean)) return false;
+    boards = got.filter(Boolean); list = attach(rows(boards, clockNow()), mine); options(); draw();
     $('updated').textContent = boards.map(b => { const n = list.filter(r => r.sport === b.sport).length;
       return b.sport + ': ' + (n ? n + ' props checked, prices from ' + clock(b.generated_utc) : 'no upcoming props'); }).join(' · ');
     return true;
@@ -203,6 +211,10 @@ export function showTargeted(root, list, now) {
   $('more').hidden = n >= list.length; $('more').textContent = 'Show all ' + list.length;
   $('more').onclick = () => { root.dataset.all = '1'; showTargeted(root, list, now); };
 }
+async function research() {         // each file is optional: without it a prop just says "No research yet"
+  const [writeups, lists] = await Promise.all([Promise.all(SPORTS.map(([k]) => json('./data/sel/' + k + '/writeups/latest.json'))), Promise.all([json('./data/sel/research-props/nhl.json')])]);
+  return {writeups:writeups.filter(Boolean), lists:lists.filter(Boolean)};
+}
 async function refreshTargeted(root) {
   const day = new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
   const [feed, board] = await Promise.all([json('./data/sel/targeted-props/nhl/latest.json'), json('./data/sel/prop-board/nhl.json')]);
@@ -218,7 +230,7 @@ if (typeof document !== 'undefined' && document.querySelector('[data-prop-board]
   SPORTS.forEach(([, label]) => sport.append(new Option(label, label)));
   if (SPORTS.some(([, l]) => l === q.get('sport'))) sport.value = q.get('sport');
   if (q.get('player')) root.querySelector('[data-pb="player"]').value = q.get('player');
-  const view = mount(root, get);
+  const view = mount(root, get, Date.now, research);
   nflPhotos = (await json('./data/nfl-portrait-map.json'))?.players || null;
   if (await view.refresh()) { root.hidden = false; if (old) old.open = false; }
   else if (old) old.open = true;               // no board file: fall back to the earlier Prop Finder
