@@ -8,6 +8,8 @@ on:
       - 'nfl-game.*'
       - 'ncaa-game.*'
       - 'pregame*'
+      - 'nhl-game.mjs'
+      - 'scripts/check_pregame_pages.py'
       - 'nhl-pregame.html'
       - 'scripts/test_pregame_ui.mjs'
       - 'syndicate-report.html'
@@ -40,4 +42,4 @@ jobs:
           pip install playwright
           python -m playwright install --with-deps chromium
       - name: Check game picks and current slate
-        run: python scripts/check_nfl_publishing.py
+        run: python scripts/check_nfl_publishing.py && python scripts/check_pregame_pages.py

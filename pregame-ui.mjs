@@ -55,6 +55,20 @@ export function panel(title, id, ...body) { const s = el('section', undefined, '
 export function banner(art, name, id, cls, ...body) {
   const s = el('section', undefined, 'pg-banner ' + cls), h = el('h2'), b = el('div', undefined, 'pg-in'); s.id = id; s.setAttribute('aria-label', name); h.append(picture('./assets/' + art + '.webp', name)); b.append(...kids(body)); s.append(h, b); return s;
 }
+/* ---- the odds board: one table with gold group titles, then line movement ---- */
+const BOOKART = {DraftKings:'draftkings', FanDuel:'fanduel'};
+export const bookLogo = name => BOOKART[name] ? picture('./assets/book-' + BOOKART[name] + '.webp', name, 'pg-book pg-' + BOOKART[name]) : el('i', name || '');
+export function price(odds, book) { const o = el('span'); o.append(el('b', odds || '—')); if (odds && book) o.append(bookLogo(book)); return o; }
+/* green when the first number beats the second, red when it doesn't */
+export const versus = (text, a, b) => el('span', text, ok(a) && ok(b) ? a > b ? 'pg-over' : 'pg-under' : '');
+/* heads: column names. groups: [[title, [[cell, ...], ...]]]. moves: [title, column names, rows] or null */
+export function board(heads, groups, moves) {
+  const box = el('div', undefined, 'pg-board'), head = l => { const r = el('tr', undefined, 'pg-heads'); l.forEach(x => { const c = el('th', x); c.scope = 'col'; r.append(c); }); return r; };
+  const title = (t, n) => { const r = el('tr', undefined, 'pg-group'), c = el('th'); c.colSpan = n; c.scope = 'colgroup'; c.append(el('span', t)); r.append(c); return r; }, row = cells => { const r = el('tr'); cells.forEach((x, i) => { const d = el(i ? 'td' : 'th'); if (!i) d.scope = 'row'; d.append(x); r.append(d); }); return r; };
+  const t = el('table'), top = el('thead'); top.append(head(heads)); t.append(top); for (const [name, rows] of groups) { const b = el('tbody'); b.append(title(name, heads.length), ...rows.map(row)); t.append(b); } box.append(t);
+  if (moves) { const m = el('table', undefined, 'pg-moves' + (moves[1][1] === 'Book' ? ' pg-books' : '')), b = el('tbody'); b.append(title(moves[0], moves[1].length), head(moves[1]), ...moves[2].map(row)); m.append(b); box.append(m); }
+  return box;
+}
 /* tiles: [[label, value, note, cls]] */
 export function callPanel(tier, title, tiles, notes) {
   const g = el('div', undefined, 'pg-tiles'); for (const [k, v, n, cls] of tiles.filter(Boolean)) { const d = el('div', undefined, 'pg-tile ' + (cls || '')); d.append(el('small', k), el('b', v)); if (n) d.append(el('span', n)); g.append(d); }

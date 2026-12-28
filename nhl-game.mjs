@@ -4,7 +4,7 @@
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach, covers} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228c';
+import {NICK, NO_RESEARCH, banner, board, bookLogo, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228e';
 
 const num = v => typeof v === 'number' && Number.isFinite(v);
 const pct = v => num(v) ? (v * 100).toFixed(1) + '%' : '—';
@@ -77,23 +77,13 @@ const json = async path => { try { const r = await fetch(path + '?v=' + Date.now
 const logo = t => { const i = el('img'); i.src = 'https://assets.nhle.com/logos/nhl/svg/' + encodeURIComponent(t) + '_light.svg'; i.alt = ''; i.loading = 'lazy'; i.addEventListener('error', () => i.remove(), {once:true}); return i; };
 const url = g => 'nhl-pregame.html?game=' + encodeURIComponent(g.game_id) + '&date=' + day(g.puck_drop_utc);
 
-const BOOKART = {DraftKings:'draftkings', FanDuel:'fanduel'}, sign = v => odds(v).replace('-', '−'), lined = v => (v > 0 ? '+' : '−') + Math.abs(v);
-const bookLogo = name => { if (!BOOKART[name]) return el('i', name || ''); const i = el('img', undefined, 'pg-book pg-' + BOOKART[name]); i.src = './assets/book-' + BOOKART[name] + '.webp'; i.alt = name; return i; };
 /* where each side opened at the book with the best price now */
 export function moves(g) { return ['away', 'home'].flatMap(s => { const p = best(g.market?.[s + '_ml']); return p && num(p.open) ? [{team:g[s], book:p.book, open:p.open, now:p.odds}] : []; }); }
+const signed = v => odds(v).replace('-', '−'), lined = v => (v > 0 ? '+' : '−') + Math.abs(v);
 /* one board: to win, puck line, line movement */
 function oddsBoard(g) {
-  const box = el('div', undefined, 'pg-board'), head = (...l) => { const r = el('tr', undefined, 'pg-heads'); l.forEach(x => { const c = el('th', x); c.scope = 'col'; r.append(c); }); return r; };
-  const title = t => { const r = el('tr', undefined, 'pg-group'), c = el('th'); c.colSpan = 4; c.scope = 'colgroup'; c.append(el('span', t)); r.append(c); return r; }, row = (...c) => { const r = el('tr'); c.forEach((x, i) => { const d = el(i ? 'td' : 'th'); if (!i) d.scope = 'row'; d.append(x); r.append(d); }); return r; };
-  const t = el('table'), top = el('thead'); top.append(head('Team', 'Best odds', 'Implied', 'Blended')); t.append(top);
-  for (const [kind, name] of [['ml', 'To win'], ['pl', 'Puck line']]) {
-    const b = el('tbody'); b.append(title(name));
-    for (const r of table(g, kind)) { const o = el('span'); o.append(el('b', r.price ? sign(r.price.odds) : '—')); if (r.price) o.append(bookLogo(r.price.book)); b.append(row(r.team + (num(r.line) ? ' ' + lined(r.line) : ''), o, pct(r.implied), el('span', pct(r.blended), num(r.blended) && num(r.implied) ? r.blended > r.implied ? 'pg-over' : 'pg-under' : ''))); }
-    t.append(b);
-  }
-  box.append(t); const m = moves(g);
-  if (m.length) { const t2 = el('table', undefined, 'pg-moves'), b = el('tbody'); b.append(title('Line movement'), head('Team', 'Book', 'Open', 'Now'), ...m.map(x => row(x.team, bookLogo(x.book), sign(x.open), sign(x.now)))); t2.append(b); box.append(t2); }
-  return box;
+  const rows = kind => table(g, kind).map(r => [r.team + (num(r.line) ? ' ' + lined(r.line) : ''), price(r.price && signed(r.price.odds), r.price?.book), pct(r.implied), versus(pct(r.blended), r.blended, r.implied)]), m = moves(g);
+  return board(['Team', 'Best odds', 'Implied', 'Blended'], [['To win', rows('ml')], ['Puck line', rows('pl')]], m.length ? ['Line movement', ['Team', 'Book', 'Open', 'Now'], m.map(x => [x.team, bookLogo(x.book), signed(x.open), signed(x.now)])] : null);
 }
 
 const when = t => new Date(t).toLocaleTimeString('en-US', {timeZone:'America/New_York', hour:'numeric', minute:'2-digit'}) + ' ET';
