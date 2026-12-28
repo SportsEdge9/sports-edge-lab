@@ -51,6 +51,10 @@ export function gameHero(sport, title, away, home, lines, p, codes) {
 }
 export function jump(list) { const n = el('nav', undefined, 'pg-jump'); n.setAttribute('aria-label', 'Jump to a section'); n.append(...list.filter(Boolean).map(([id, t]) => link(t, '#' + id))); return n; }
 export function panel(title, id, ...body) { const s = el('section', undefined, 'pg-panel'); if (id) s.id = id; if (title) s.append(typeof title === 'string' ? el('h2', title) : title); const b = el('div', undefined, 'pg-in'); b.append(...kids(body)); s.append(b); return s; }
+/* a section under its own artwork: assets/<art>.webp, with the frame hanging from it. 'pg-open' leaves the frame off */
+export function banner(art, name, id, cls, ...body) {
+  const s = el('section', undefined, 'pg-banner ' + cls), h = el('h2'), b = el('div', undefined, 'pg-in'); s.id = id; s.setAttribute('aria-label', name); h.append(picture('./assets/' + art + '.webp', name)); b.append(...kids(body)); s.append(h, b); return s;
+}
 /* tiles: [[label, value, note, cls]] */
 export function callPanel(tier, title, tiles, notes) {
   const g = el('div', undefined, 'pg-tiles'); for (const [k, v, n, cls] of tiles.filter(Boolean)) { const d = el('div', undefined, 'pg-tile ' + (cls || '')); d.append(el('small', k), el('b', v)); if (n) d.append(el('span', n)); g.append(d); }

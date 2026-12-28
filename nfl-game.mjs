@@ -4,7 +4,7 @@
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228a';
+import {NICK, NO_RESEARCH, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228c';
 
 const SEL = () => globalThis.SEL_ENGINE, DAY = 864e5;
 const num = v => typeof v === 'number' && Number.isFinite(v);

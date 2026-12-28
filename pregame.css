@@ -33,3 +33,18 @@ body{background:#050b10 radial-gradient(circle at 50% -160px,#0f5a63 0,#050b10 6
 @media(min-width:760px){.pg-list{grid-template-columns:1fr 1fr}.pg-title h1{font-size:34px}}
 /* nhl-pregame.html still carries the older view's page-wide styles */
 .pg header.pg-hero{margin:0;padding:0;width:auto;max-width:none}.pg header.pg-hero,.pg section.pg-panel{text-align:inherit}.pg nav.pg-jump{padding:0}.pg nav.pg-tabs,.pg nav.pg-doors{padding:0;background:none;border:0}.pg .gx-date{margin-top:20px}
+/* sections under their own artwork */
+.pg section.pg-banner{margin:18px 0 0;padding:0;border:0;background:none;box-shadow:none}.pg .pg-banner>h2{position:relative;z-index:1;margin:0;padding:0;border:0;background:none;line-height:0}.pg-banner>h2 img{display:block;width:100%;height:auto}
+.pg-banner>.pg-in{margin:-7px 5px 0;padding:18px 9px 12px;border:2px solid #23e4ea;border-top:0;border-radius:0 0 14px 14px;background:#04161e}.pg-open>.pg-in{margin:4px 0 0;padding:0;border:0;background:none}
+/* the odds board */
+.pg-board{border:2px solid #23e4ea;border-radius:12px;background:#020b18;overflow:hidden;padding:0 8px 10px}.pg-board table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.pg-board th,.pg-board td{padding:7px 2px;border-bottom:2px solid #18c9d2;text-align:center;font:800 22px/1.05 system-ui,sans-serif;color:#fff;vertical-align:middle;white-space:nowrap}.pg-board tbody th[scope=row],.pg-board .pg-heads th:first-child{text-align:left}
+.pg-board .pg-heads th{padding:11px 2px;font-size:16px;font-weight:700;color:#7ff5ee}.pg-board thead .pg-heads th{border-width:1px}.pg-board table:not(.pg-moves) th:first-child{width:29%}.pg-board td b{display:block}.pg-board td>*{vertical-align:middle}
+.pg-board .pg-group th{padding:11px 0 5px;border:0;text-align:left}.pg-board .pg-group span{display:flex;align-items:center;gap:12px;font:italic 900 20px/1 system-ui,sans-serif;text-transform:uppercase;color:#ffd92e}.pg-board .pg-group span:after{content:"";flex:1;height:2px;background:#ffd34f}
+.pg-board .pg-moves .pg-group th{padding-bottom:9px;border-bottom:2px solid #18c9d2}.pg-board tr:last-child>*{border-bottom:0}.pg-board tbody:not(:last-child) tr:last-child>*,.pg-board table:not(.pg-moves) tbody:last-child tr:last-child>*{border-bottom:2px solid #18c9d2}
+.pg-board .pg-moves th:first-child{width:22%}.pg-board .pg-moves tr>:nth-child(2){width:34%}.pg-board .pg-moves tr>:last-child{text-align:right}.pg-board .pg-moves .pg-group>th{text-align:left}
+.pg-book{display:block;height:auto;width:76px;margin:3px auto 0}.pg-moves .pg-book{width:96px;margin:0 auto}.pg-fanduel{width:70px}.pg-moves .pg-fanduel{width:90px}.pg-board i{display:block;font-size:14px;font-style:normal;font-weight:600;color:#c3dbe3}
+.pg-over{color:#98fc9b}.pg-under{color:#ff9c88}
+@media(max-width:380px){.pg-board th,.pg-board td{font-size:19px}.pg-board .pg-heads th{font-size:14px}}
+@media(max-width:380px){.pg-board td .pg-book{width:64px}.pg-board .pg-moves td .pg-book{width:78px}}
+.pg-verdict b{white-space:nowrap}.pg-call .pg-in>p{text-align:center}

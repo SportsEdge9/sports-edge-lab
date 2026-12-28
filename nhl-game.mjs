@@ -4,7 +4,7 @@
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach, covers} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228a';
+import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228c';
 
 const num = v => typeof v === 'number' && Number.isFinite(v);
 const pct = v => num(v) ? (v * 100).toFixed(1) + '%' : '—';
@@ -77,21 +77,23 @@ const json = async path => { try { const r = await fetch(path + '?v=' + Date.now
 const logo = t => { const i = el('img'); i.src = 'https://assets.nhle.com/logos/nhl/svg/' + encodeURIComponent(t) + '_light.svg'; i.alt = ''; i.loading = 'lazy'; i.addEventListener('error', () => i.remove(), {once:true}); return i; };
 const url = g => 'nhl-pregame.html?game=' + encodeURIComponent(g.game_id) + '&date=' + day(g.puck_drop_utc);
 
-function linesTable(g, kind) {
-  const t = el('table', undefined, 'gx-table'), h = el('tr'); ['', 'Best odds', 'Implied', 'Blended'].forEach(x => { const c = el('th', x); c.scope = 'col'; h.append(c); });
-  const body = el('tbody'); for (const r of table(g, kind)) {
-    const tr = el('tr'), th = el('th', r.team + (num(r.line) ? ' ' + (r.line > 0 ? '+' : '') + r.line : '')); th.scope = 'row'; th.prepend(logo(r.team));
-    const o = el('td'); o.append(el('b', r.price ? odds(r.price.odds) : '—'), el('i', r.price?.book || ''));
-    const bl = el('td', pct(r.blended), num(r.blended) && num(r.implied) ? r.blended > r.implied ? 'gx-up' : 'gx-down' : '');
-    tr.append(th, o, el('td', pct(r.implied)), bl); body.append(tr);
+const BOOKART = {DraftKings:'draftkings', FanDuel:'fanduel'}, sign = v => odds(v).replace('-', '−'), lined = v => (v > 0 ? '+' : '−') + Math.abs(v);
+const bookLogo = name => { if (!BOOKART[name]) return el('i', name || ''); const i = el('img', undefined, 'pg-book pg-' + BOOKART[name]); i.src = './assets/book-' + BOOKART[name] + '.webp'; i.alt = name; return i; };
+/* where each side opened at the book with the best price now */
+export function moves(g) { return ['away', 'home'].flatMap(s => { const p = best(g.market?.[s + '_ml']); return p && num(p.open) ? [{team:g[s], book:p.book, open:p.open, now:p.odds}] : []; }); }
+/* one board: to win, puck line, line movement */
+function oddsBoard(g) {
+  const box = el('div', undefined, 'pg-board'), head = (...l) => { const r = el('tr', undefined, 'pg-heads'); l.forEach(x => { const c = el('th', x); c.scope = 'col'; r.append(c); }); return r; };
+  const title = t => { const r = el('tr', undefined, 'pg-group'), c = el('th'); c.colSpan = 4; c.scope = 'colgroup'; c.append(el('span', t)); r.append(c); return r; }, row = (...c) => { const r = el('tr'); c.forEach((x, i) => { const d = el(i ? 'td' : 'th'); if (!i) d.scope = 'row'; d.append(x); r.append(d); }); return r; };
+  const t = el('table'), top = el('thead'); top.append(head('Team', 'Best odds', 'Implied', 'Blended')); t.append(top);
+  for (const [kind, name] of [['ml', 'To win'], ['pl', 'Puck line']]) {
+    const b = el('tbody'); b.append(title(name));
+    for (const r of table(g, kind)) { const o = el('span'); o.append(el('b', r.price ? sign(r.price.odds) : '—')); if (r.price) o.append(bookLogo(r.price.book)); b.append(row(r.team + (num(r.line) ? ' ' + lined(r.line) : ''), o, pct(r.implied), el('span', pct(r.blended), num(r.blended) && num(r.implied) ? r.blended > r.implied ? 'pg-over' : 'pg-under' : ''))); }
+    t.append(b);
   }
-  const head = el('thead'); head.append(h); t.append(el('caption', kind === 'ml' ? 'To win' : 'Puck line'), head, body); return t;
-}
-
-function moves(g) {
-  const out = [];
-  for (const s of ['away', 'home']) { const p = best(g.market?.[s + '_ml']); if (p && num(p.open) && p.open !== p.odds) out.push(g[s] + ' opened ' + odds(p.open) + ', now ' + odds(p.odds) + ' (' + p.book + ')'); }
-  return out;
+  box.append(t); const m = moves(g);
+  if (m.length) { const t2 = el('table', undefined, 'pg-moves'), b = el('tbody'); b.append(title('Line movement'), head('Team', 'Book', 'Open', 'Now'), ...m.map(x => row(x.team, bookLogo(x.book), sign(x.open), sign(x.now)))); t2.append(b); box.append(t2); }
+  return box;
 }
 
 const when = t => new Date(t).toLocaleTimeString('en-US', {timeZone:'America/New_York', hour:'numeric', minute:'2-digit'}) + ' ET';
@@ -100,16 +102,15 @@ function gamePage(root, feed, g, board, writeups, lists, art) {
   const hero = gameHero('nhl', 'NHL Pregame', side('away'), side('home'), [clock(g.puck_drop_utc)], h, [g.away, g.home]), k = g.engine_pick === g.away ? 'away' : 'home', pl = num(g.puckline?.away?.cover_prob) && num(g.puckline?.home?.cover_prob) ? g.puckline.away.cover_prob > g.puckline.home.cover_prob ? 'away' : 'home' : null;
   const box = callPanel(c.tier, c.title, [g.engine_pick && ['To win', g.engine_pick, pct(g.ml_win_prob?.[k]) + ' blended, engine alone ' + pct(g.engine_win_prob?.[k])], pl && ['Likelier puck line', g[pl] + ' ' + (g.puckline[pl].line > 0 ? '+' : '') + g.puckline[pl].line, pct(g.puckline[pl].cover_prob) + ' blended'],
     r?.verdict && ['Your research', r.verdict, '', 'pg-full pg-v-' + r.verdict.toLowerCase()]], [c.view + (c.more ? ' It has ' + c.more + ' more play' + (c.more > 1 ? 's' : '') + ' in this game.' : '')].filter(Boolean));
-  const m = moves(g), odd = panel('Odds and win chance', 'odds', linesTable(g, 'ml'), linesTable(g, 'pl'), m.length && el('p', 'Line movement: ' + m.join('; ') + '.'),
-    num(g.projected_total) && el('p', 'Projected total: ' + g.projected_total + ' goals' + (best(g.market?.total_over)?.line ? ' (line ' + best(g.market.total_over).line + ')' : '') + '. For information only.', 'gx-note'),
-    fold('What these numbers mean', [el('p', "Implied is the win % the odds need. Blended is SEL's win %, green when it's higher. To win, blended is the sportsbooks' own fair number, because the engine didn't beat it in testing.")]));
-  const res = panel(art('bowman'), 'research', ...(r ? story(r.verdict, r.why ? r.why.split('\n') : [], r.parts.map(p => [p.label, p.text.split('\n')])) : [NO_RESEARCH()])); res.setAttribute('aria-label', "Bowman's Best: your research");
+  const odd = banner('odds-chance', 'Odds and chance to win', 'odds', 'pg-open', oddsBoard(g), fold('What these numbers mean', [el('p', "Implied is the win % the odds need. Blended is SEL's win %, green when it's higher. To win, blended is the sportsbooks' own fair number, because the engine didn't beat it in testing."),
+    num(g.projected_total) && el('p', 'Projected total: ' + g.projected_total + ' goals' + (best(g.market?.total_over)?.line ? ' (line ' + best(g.market.total_over).line + ')' : '') + '. For information only.')].filter(Boolean)));
+  const res = banner('bowmans-best', "Bowman's Best", 'research', '', ...(r ? story(r.verdict, r.why ? r.why.split('\n') : [], r.parts.map(p => [p.label, p.text.split('\n')])) : [NO_RESEARCH()])); res.setAttribute('aria-label', "Bowman's Best: your research");
   const pb = el('div', undefined, 'pb'), all = el('button', 'Show all ' + list.length, 'gx-btn'), draw = n => pb.replaceChildren(header(), ...list.slice(0, n).map(x => propRow(x, Date.now())));
   if (list.length) { draw(5); all.type = 'button'; all.hidden = list.length <= 5; all.addEventListener('click', () => { draw(list.length); all.hidden = true; }); }
   const pr = panel(art('ice'), 'props', ...(list.length ? [el('p', 'Props with a positive EV or your research, highest blended % first. Tap one for the explanation.', 'gx-note'), pb, all] : [el('p', 'No positive-EV props in this game.', 'gx-note')]), link('Search every prop ›', 'prop-finder.html?sport=NHL', 'gx-more')); pr.setAttribute('aria-label', 'Ice Prop Lab: props in this game');
   root.classList.add('pg');
   root.replaceChildren(nav(link('‹ NHL games', 'nhl-pregame.html'), link('Game Lab', 'game-lab.html'), link('Home', 'homepage-v14.html')), hero, jump([['call', 'CALL'], ['goalies', 'GOALIES'], ['odds', 'ODDS'], ['research', 'RESEARCH'], ['props', 'PROPS']]), box,
-    panel('Goalies', 'goalies', duel(['away', 'home'].map(s => ({...goalie(g, s), logo:logo(g[s])})))), odd, res, pr, doors([['game-lab.html', './assets/game-lab-logo.webp', 'Game Lab'], ['live-game-center.html?sport=NHL', './assets/live-game-center-button.webp', 'Live Game Center']]),
+    banner('goalie-matchup', 'Goalie matchup', 'goalies', '', duel(['away', 'home'].map(s => ({...goalie(g, s), logo:logo(g[s])})))), odd, res, pr, doors([['game-lab.html', './assets/game-lab-logo.webp', 'Game Lab'], ['live-game-center.html?sport=NHL', './assets/live-game-center-button.webp', 'Live Game Center']]),
     el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
   document.title = g.matchup + ' | NHL Pregame | Sports Edge Lab';
 }
