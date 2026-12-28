@@ -4,7 +4,7 @@
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, banner, board as oddsBoard, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228e';
+import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, research as story, vchip} from './pregame-ui.mjs?v=20261228m';
 
 const SEL = () => globalThis.SEL_ENGINE, DAY = 864e5;
 const num = v => typeof v === 'number' && Number.isFinite(v);
@@ -125,18 +125,6 @@ const card = (title, ...kids) => { const s = el('section', undefined, 'gx-card')
 const say = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const when = t => new Date(t).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', hour:'numeric', minute:'2-digit'}).replace(',', '');
 
-function linesTable(rows, kind, mark) {
-  const t = el('table', undefined, 'gx-table'), h = el('tr'), ml = kind === 'ml'; ['', 'Best odds', 'Implied', ml ? 'Blended' : 'Engine'].forEach(x => { const c = el('th', x); c.scope = 'col'; h.append(c); });
-  const body = el('tbody');
-  for (const r of rows) {
-    const tr = el('tr'), th = el('th', r.team + (ml ? '' : ' ' + spread(r.line))), o = el('td'); th.scope = 'row'; if (mark) th.prepend(mark(r.team));
-    o.append(el('b', r.price ? odds(r.price.odds) : '—'), el('i', r.price?.book || ''));
-    const last = ml ? el('td', pct(r.blended), num(r.blended) && num(r.implied) ? r.blended > r.implied ? 'gx-up' : 'gx-down' : '') : el('td', num(r.edge) ? (r.edge > 0 ? '+' : '') + r.edge + ' pts' : '—');
-    tr.append(th, o, el('td', pct(r.implied)), last); body.append(tr);
-  }
-  const head = el('thead'); head.append(h); t.append(el('caption', ml ? 'To win' : 'Spread'), head, body); return t;
-}
-
 function gamePage(root, feed, g, board, writeups) {
   const c = call(g, feed), r = research(writeups, g), list = gameProps(board, feed, g, writeups), m = market(feed, g), early = sniper(feed, g), side = s => ({logo:logo(g[s]), name:NICK.nfl[g[s]] || g[s], sub:g[s]});
   const hero = gameHero('nfl', 'NFL Pregame', side('away'), side('home'), [clock(g.kickoff_utc), g.dome ? 'Indoors' : num(g.wind_mph) ? 'Wind ' + Math.round(g.wind_mph) + ' mph at kickoff' : 'No wind forecast yet'], g.final_home_win_prob, [g.away, g.home]);
@@ -147,11 +135,10 @@ function gamePage(root, feed, g, board, writeups) {
     r?.verdict && ['Your research', r.verdict, '', 'pg-full pg-v-' + r.verdict.toLowerCase()],
     ...early.map(e => ['SNIPER, ' + say(e.day), e.text, (num(e.gap) ? 'The engine was ' + e.gap.toFixed(1) + ' pts off that line.' : '') + (e.qb && g.qb && e.qb !== g.qb ? ' The projected QBs have changed since.' : ''), 'pg-full'])], []);
 
-  const minus = t => String(t).replace('-', '−'), rows = kind => table(g, m?.lines, kind).map(x => [x.team + (kind === 'ml' ? '' : ' ' + minus(spread(x.line))), price(x.price && minus(odds(x.price.odds)), x.price?.book), pct(x.implied), kind === 'ml' ? versus(pct(x.blended), x.blended, x.implied) : points(x.edge)]);
-  const points = v => { const d = el('span', undefined, 'pg-pts'); d.append(el('b', num(v) ? minus((v > 0 ? '+' : '') + v) : '—'), el('i', 'engine pts')); return d; }, l = lines(feed, g);
-  const odd = banner('odds-chance', 'Odds and chance to win', 'odds', 'pg-open', oddsBoard(['Team', 'Best odds', 'Implied', 'Blended'], [['To win', rows('ml')], ['Spread', rows('spread')]],
-    l.length ? ['Line movement', ['Team', ...l.map(x => x[0])], ['away', 'home'].map(s => [g[s], ...l.map(([, v]) => minus(spread(s === 'home' ? v : v ? -v : v)))])] : null), !m && el('p', 'No DraftKings and FanDuel odds were saved with this card.', 'gx-note'),
-    fold('What these numbers mean', [el('p', "Implied is the win % the odds need. Blended is the sportsbooks' own fair number. Engine pts is how many points the engine likes that side by at that line. It isn't a win chance."),
+  const odd = banner('odds-chance', 'Odds and chance to win', 'odds', 'pg-open', footballBoard(g, table(g, m?.lines, 'ml'), table(g, m?.lines, 'spread'), lines(feed, g), 'engine'), !m && el('p', 'No DraftKings and FanDuel odds were saved with this card.', 'gx-note'),
+    fold('What these numbers mean', [el('p', 'Implied is the win % the odds need.'), el('p', "Blended, to win: the sportsbooks' own fair number. NFL-G1's win % didn't beat it in testing, so it's shown on its own in the call above."),
+      el('p', "Engine pts, spread: how far NFL-G1's margin is from that line, in that side's favor. It isn't a win chance, because its cover % was no better than a coin flip."),
+      el('p', 'SNIPER saves a pick on Monday or Tuesday when NFL-G1 is 4 or more points off the line. Those covered 55.5% of 227 past games against the Tuesday line, and break-even is 52.4%. Not proven yet.'),
       num(g.engine_total) && el('p', 'Projected total: ' + g.engine_total + ' points' + (num(g.market_total) ? ' (line ' + g.market_total + ')' : '') + '. For information only.')].filter(Boolean)));
   const res = banner('madden-effect', 'The Madden Effect: your research', 'research', '', ...(r ? story(r.verdict, r.why ? [r.why] : [], r.parts.map(p => [p.label, p.text]), 'Posted ' + clock(r.saved) + '.') : [NO_RESEARCH()]));
 
@@ -206,4 +193,4 @@ export function fail(root, name = 'NFL') {
   root.classList.add('pg'); root.replaceChildren(link('‹ Home', 'homepage-v14.html'), card(name + ' Pregame', p, b));
 }
 /* shared with ncaa-game.mjs */
-export const ui = {DAY, card, clock, day, el, fail, json, link, linesTable, num, odds, pct, say, spread, when};
+export const ui = {DAY, card, clock, day, el, fail, json, link, num, odds, pct, say, spread, when};

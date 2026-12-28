@@ -59,8 +59,8 @@ export function banner(art, name, id, cls, ...body) {
 const BOOKART = {DraftKings:'draftkings', FanDuel:'fanduel'};
 export const bookLogo = name => BOOKART[name] ? picture('./assets/book-' + BOOKART[name] + '.webp', name, 'pg-book pg-' + BOOKART[name]) : el('i', name || '');
 export function price(odds, book) { const o = el('span'); o.append(el('b', odds || '—')); if (odds && book) o.append(bookLogo(book)); return o; }
-/* green when the first number beats the second, red when it doesn't */
-export const versus = (text, a, b) => el('span', text, ok(a) && ok(b) ? a > b ? 'pg-over' : 'pg-under' : '');
+/* green when the first number beats the second, red when it doesn't, plain when they read the same */
+export const versus = (text, a, b) => { const d = ok(a) && ok(b) ? Math.round(1000 * a) - Math.round(1000 * b) : 0; return el('span', text, d > 0 ? 'pg-over' : d < 0 ? 'pg-under' : ''); };
 /* heads: column names. groups: [[title, [[cell, ...], ...]]]. moves: [title, column names, rows] or null */
 export function board(heads, groups, moves) {
   const box = el('div', undefined, 'pg-board'), head = l => { const r = el('tr', undefined, 'pg-heads'); l.forEach(x => { const c = el('th', x); c.scope = 'col'; r.append(c); }); return r; };
@@ -68,6 +68,12 @@ export function board(heads, groups, moves) {
   const t = el('table'), top = el('thead'); top.append(head(heads)); t.append(top); for (const [name, rows] of groups) { const b = el('tbody'); b.append(title(name, heads.length), ...rows.map(row)); t.append(b); } box.append(t);
   if (moves) { const m = el('table', undefined, 'pg-moves' + (moves[1][1] === 'Book' ? ' pg-books' : '')), b = el('tbody'); b.append(title(moves[0], moves[1].length), head(moves[1]), ...moves[2].map(row)); m.append(b); box.append(m); }
   return box;
+}
+/* the football board. ml, spread: rows of {team, line, price, implied, blended, edge}. lines: [[when, home spread], ...]. who: whose points the spread column shows */
+export function footballBoard(g, ml, spread, lines, who) {
+  const t = v => ok(v) ? v === 0 ? 'PK' : (v > 0 ? '+' : '−') + Math.abs(v) : '—', pct = v => ok(v) ? pc(v) : '—', cost = x => price(x.price && t(x.price.odds), x.price?.book), points = v => { const d = el('span', undefined, 'pg-pts'); d.append(el('b', v === 0 ? '0' : t(v)), el('i', who + ' pts')); return d; };
+  return board(['Team', 'Best odds', 'Implied', 'Blended'], [['To win', ml.map(x => [x.team, cost(x), pct(x.implied), versus(pct(x.blended), x.blended, x.implied)])], ['Spread', spread.map(x => [x.team + ' ' + t(x.line), cost(x), pct(x.implied), points(x.edge)])]],
+    lines.length > 1 ? ['Line movement', ['Team', ...lines.map(x => x[0])], ['away', 'home'].map(s => [g[s], ...lines.map(([, v]) => t(s === 'home' ? v : v ? -v : v))])] : null);
 }
 /* tiles: [[label, value, note, cls]] */
 export function callPanel(tier, title, tiles, notes) {

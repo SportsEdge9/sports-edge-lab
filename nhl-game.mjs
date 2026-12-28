@@ -4,7 +4,7 @@
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach, covers} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, banner, board, bookLogo, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228e';
+import {NICK, NO_RESEARCH, banner, board, bookLogo, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228m';
 
 const num = v => typeof v === 'number' && Number.isFinite(v);
 const pct = v => num(v) ? (v * 100).toFixed(1) + '%' : '—';
@@ -92,7 +92,8 @@ function gamePage(root, feed, g, board, writeups, lists, art) {
   const hero = gameHero('nhl', 'NHL Pregame', side('away'), side('home'), [clock(g.puck_drop_utc)], h, [g.away, g.home]), k = g.engine_pick === g.away ? 'away' : 'home', pl = num(g.puckline?.away?.cover_prob) && num(g.puckline?.home?.cover_prob) ? g.puckline.away.cover_prob > g.puckline.home.cover_prob ? 'away' : 'home' : null;
   const box = callPanel(c.tier, c.title, [g.engine_pick && ['To win', g.engine_pick, pct(g.ml_win_prob?.[k]) + ' blended, engine alone ' + pct(g.engine_win_prob?.[k])], pl && ['Likelier puck line', g[pl] + ' ' + (g.puckline[pl].line > 0 ? '+' : '') + g.puckline[pl].line, pct(g.puckline[pl].cover_prob) + ' blended'],
     r?.verdict && ['Your research', r.verdict, '', 'pg-full pg-v-' + r.verdict.toLowerCase()]], [c.view + (c.more ? ' It has ' + c.more + ' more play' + (c.more > 1 ? 's' : '') + ' in this game.' : '')].filter(Boolean));
-  const odd = banner('odds-chance', 'Odds and chance to win', 'odds', 'pg-open', oddsBoard(g), fold('What these numbers mean', [el('p', "Implied is the win % the odds need. Blended is SEL's win %, green when it's higher. To win, blended is the sportsbooks' own fair number, because the engine didn't beat it in testing."),
+  const odd = banner('odds-chance', 'Odds and chance to win', 'odds', 'pg-open', oddsBoard(g), fold('What these numbers mean', [el('p', "Implied is the win % the odds need. Blended is SEL's win %, green when it's higher."), el('p', "Blended, to win: the sportsbooks' own fair number. S1-R's win % didn't beat it in testing, so it's shown on its own in the call above."),
+    el('p', "Blended, puck line: half S1-R, half the sportsbooks' fair number, the mix that tested best."),
     num(g.projected_total) && el('p', 'Projected total: ' + g.projected_total + ' goals' + (best(g.market?.total_over)?.line ? ' (line ' + best(g.market.total_over).line + ')' : '') + '. For information only.')].filter(Boolean)));
   const res = banner('bowmans-best', "Bowman's Best", 'research', '', ...(r ? story(r.verdict, r.why ? r.why.split('\n') : [], r.parts.map(p => [p.label, p.text.split('\n')])) : [NO_RESEARCH()])); res.setAttribute('aria-label', "Bowman's Best: your research");
   const pb = el('div', undefined, 'pb'), all = el('button', 'Show all ' + list.length, 'gx-btn'), draw = n => pb.replaceChildren(header(), ...list.slice(0, n).map(x => propRow(x, Date.now())));
