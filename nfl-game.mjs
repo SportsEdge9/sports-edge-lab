@@ -4,6 +4,7 @@
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228e';
+import {NICK, NO_RESEARCH, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228a';
 
 const SEL = () => globalThis.SEL_ENGINE, DAY = 864e5;
 const num = v => typeof v === 'number' && Number.isFinite(v);
@@ -126,12 +127,13 @@ const url = g => 'nfl-game.html?game=' + encodeURIComponent(g.game_id) + '&date=
 const center = g => 'nfl-schedule.html?sport=NFL&selgame=' + encodeURIComponent(g.away + '-' + g.home) + '#games';
 const card = (title, ...kids) => { const s = el('section', undefined, 'gx-card'); if (title) s.append(el('h2', title)); s.append(...kids.filter(Boolean)); return s; };
 const say = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const when = t => new Date(t).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', hour:'numeric', minute:'2-digit'}).replace(',', '');
 
-function linesTable(rows, kind) {
+function linesTable(rows, kind, mark) {
   const t = el('table', undefined, 'gx-table'), h = el('tr'), ml = kind === 'ml'; ['', 'Best odds', 'Implied', ml ? 'Blended' : 'Engine'].forEach(x => { const c = el('th', x); c.scope = 'col'; h.append(c); });
   const body = el('tbody');
   for (const r of rows) {
-    const tr = el('tr'), th = el('th', r.team + (ml ? '' : ' ' + spread(r.line))), o = el('td'); th.scope = 'row';
+    const tr = el('tr'), th = el('th', r.team + (ml ? '' : ' ' + spread(r.line))), o = el('td'); th.scope = 'row'; if (mark) th.prepend(mark(r.team));
     o.append(el('b', r.price ? odds(r.price.odds) : '—'), el('i', r.price?.book || ''));
     const last = ml ? el('td', pct(r.blended), num(r.blended) && num(r.implied) ? r.blended > r.implied ? 'gx-up' : 'gx-down' : '') : el('td', num(r.edge) ? (r.edge > 0 ? '+' : '') + r.edge + ' pts' : '—');
     tr.append(th, o, el('td', pct(r.implied)), last); body.append(tr);
@@ -140,72 +142,62 @@ function linesTable(rows, kind) {
 }
 
 function gamePage(root, feed, g, board, writeups) {
-  const c = call(g, feed), r = research(writeups, g), list = gameProps(board, feed, g, writeups), m = market(feed, g), early = sniper(feed, g), move = moves(feed, g);
-  const top = el('nav', undefined, 'gx-top'); top.append(link("‹ NFL games", 'nfl-game.html'), link('Game Lab', 'game-lab.html?sport=nfl'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html'));
-  const hero = el('header', undefined, 'gx-hero'), teams = el('div', undefined, 'gx-teams');
-  for (const s of ['away', 'home']) { const d = el('div'); d.append(logo(g[s]), el('strong', g[s])); teams.append(d); if (s === 'away') teams.append(el('span', '@')); }
-  hero.append(el('h1', 'NFL Pregame'), teams, el('p', clock(g.kickoff_utc)), el('p', g.dome ? 'Indoors' : num(g.wind_mph) ? 'Wind ' + Math.round(g.wind_mph) + ' mph at kickoff' : 'No wind forecast yet'));
+  const c = call(g, feed), r = research(writeups, g), list = gameProps(board, feed, g, writeups), m = market(feed, g), early = sniper(feed, g), move = moves(feed, g), side = s => ({logo:logo(g[s]), name:NICK.nfl[g[s]] || g[s], sub:g[s]});
+  const hero = gameHero('nfl', 'NFL Pregame', side('away'), side('home'), [clock(g.kickoff_utc), g.dome ? 'Indoors' : num(g.wind_mph) ? 'Wind ' + Math.round(g.wind_mph) + ' mph at kickoff' : 'No wind forecast yet'], g.final_home_win_prob, [g.away, g.home]);
 
-  const box = el('section', undefined, 'gx-call gx-' + c.tier.toLowerCase()), facts = el('dl', undefined, 'gx-facts');
-  const fact = (k, v, note) => { const d = el('div'); d.append(el('dt', k), el('dd', v)); if (note) d.append(el('dd', note, 'gx-sub')); facts.append(d); };
-  fact('To win', c.ml || '—', (c.winProb < .5 ? 'Sportsbooks favor ' + (c.ml === g.home ? g.away : g.home) + '. ' : '') + pct(c.winProb) + ' blended' + (num(c.own) ? ', engine alone ' + pct(c.own) : ''));
-  fact('Spread side', c.ats ? c.ats + ' ' + spread(c.line) : c.atsLabel === 'NO EDGE' ? 'No edge' : 'Unavailable', c.ats && num(c.margin) ? 'Engine has ' + c.ats + (c.margin > 0 ? ' winning by ' + c.margin : c.margin < 0 ? ' losing by ' + -c.margin : ' in a tie') + ': ' + spread(c.edge) + ' pts vs the line' : '');
-  box.append(el('strong', c.title), facts);
-  for (const e of early) box.append(el('p', 'SNIPER, ' + say(e.day) + ': ' + e.text + (num(e.gap) ? '. The engine was ' + e.gap.toFixed(1) + ' pts off that line' : '') + '.' + (e.qb && g.qb && e.qb !== g.qb ? ' The projected QBs have changed since.' : '')));
-  if (r?.verdict) { const p = el('p'); p.append(el('span', 'Your research: '), el('b', r.verdict, 'gx-v-' + r.verdict.toLowerCase())); box.append(p); }
+  const box = callPanel(c.tier, c.title, [
+    ['To win', c.ml || '—', (c.winProb < .5 ? 'Sportsbooks favor ' + (c.ml === g.home ? g.away : g.home) + '. ' : '') + pct(c.winProb) + ' blended' + (num(c.own) ? ', engine alone ' + pct(c.own) : '')],
+    ['Spread side', c.ats ? c.ats + ' ' + spread(c.line) : c.atsLabel === 'NO EDGE' ? 'No edge' : 'Unavailable', c.ats && num(c.margin) ? 'Engine has ' + c.ats + (c.margin > 0 ? ' winning by ' + c.margin : c.margin < 0 ? ' losing by ' + -c.margin : ' in a tie') + ': ' + spread(c.edge) + ' pts vs the line' : ''],
+    r?.verdict && ['Your research', r.verdict, '', 'pg-full pg-v-' + r.verdict.toLowerCase()],
+    ...early.map(e => ['SNIPER, ' + say(e.day), e.text, (num(e.gap) ? 'The engine was ' + e.gap.toFixed(1) + ' pts off that line.' : '') + (e.qb && g.qb && e.qb !== g.qb ? ' The projected QBs have changed since.' : ''), 'pg-full'])], []);
 
-  const g2 = el('div', undefined, 'gx-goalies'); for (const s of ['away', 'home']) { const x = qb(g, s), d = el('div'); d.append(el('small', x.team), el('b', x.name), el('i', say(x.status), x.flag ? 'gx-warn' : '')); g2.append(d); }
-  const odd = card('Odds and win chance', linesTable(table(g, m?.lines, 'ml'), 'ml'), linesTable(table(g, m?.lines, 'spread'), 'spread'),
-    !m && el('p', 'No DraftKings and FanDuel odds were saved with this card.', 'gx-note'),
-    el('p', "Implied is the win % the odds need. Blended is the sportsbooks' own fair number. Engine is how many points it likes that side by at that line. It isn't a win chance.", 'gx-note'),
-    move && el('p', 'Spread: ' + move),
-    num(g.engine_total) && el('p', 'Projected total: ' + g.engine_total + ' points' + (num(g.market_total) ? ' (line ' + g.market_total + ')' : '') + '. For information only.', 'gx-note'));
+  const odd = panel('Odds and win chance', 'odds', linesTable(table(g, m?.lines, 'ml'), 'ml', logo), linesTable(table(g, m?.lines, 'spread'), 'spread', logo),
+    !m && el('p', 'No DraftKings and FanDuel odds were saved with this card.', 'gx-note'), move && el('p', 'Spread: ' + move),
+    num(g.engine_total) && el('p', 'Projected total: ' + g.engine_total + ' points' + (num(g.market_total) ? ' (line ' + g.market_total + ')' : '') + '. For information only.', 'gx-note'),
+    fold('What these numbers mean', [el('p', "Implied is the win % the odds need. Blended is the sportsbooks' own fair number. Engine is how many points it likes that side by at that line. It isn't a win chance.")]));
+  const res = panel('Your research', 'research', ...(r ? story(r.verdict, r.why ? [r.why] : [], r.parts.map(p => [p.label, p.text]), 'Posted ' + clock(r.saved) + '.') : [NO_RESEARCH()]));
 
-  const res = card('Your research'); res.id = 'research';
-  if (r) {
-    if (r.verdict) res.append(el('h3', 'Verdict: ' + r.verdict)); if (r.why) res.append(el('p', r.why));
-    for (const p of r.parts) { if (p.label) res.append(el('h3', (p.label.charAt(0) + p.label.slice(1).toLowerCase()).replace(/^Qb/, 'QB').replace(/\bqb(s?)\b/g, 'QB$1'))); p.text.forEach(t => res.append(el('p', t))); }
-    res.append(el('p', 'Posted ' + clock(r.saved) + '.', 'gx-note'));
-  } else res.append(el('p', 'No research posted for this game yet. It shows here after you post WEBSITE COPY.', 'gx-note'));
-
-  const pr = card('Props in this game'); pr.id = 'props';
-  if (list.length) {
-    const pb = el('div', undefined, 'pb'), all = el('button', 'Show all ' + list.length, 'gx-btn'), draw = n => pb.replaceChildren(header(), ...list.slice(0, n).map(x => propRow(x, Date.now())));
-    draw(5); all.type = 'button'; all.hidden = list.length <= 5; all.addEventListener('click', () => { draw(list.length); all.hidden = true; });
-    pr.append(el('p', 'Props with a positive EV or your research, highest blended % first. Tap one for the explanation.', 'gx-note'), pb, all);
-  } else pr.append(el('p', Date.parse(g.kickoff_utc) - Date.now() > DAY ? "No props yet. They're priced on game day." : 'No positive-EV props in this game.', 'gx-note'));
-  pr.append(link('Search every prop ›', 'prop-finder.html?sport=NFL'));
-  root.replaceChildren(top, hero, box, card('Quarterbacks', g2), odd, res, pr, link('Injuries, weather and live stats ›', center(g), 'gx-more'), el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
+  const pr = panel('Props in this game', 'props', ...propList(list, Date.parse(g.kickoff_utc) - Date.now() > DAY ? "No props yet. They're priced on game day." : 'No positive-EV props in this game.'), link('Search every prop ›', 'prop-finder.html?sport=NFL', 'gx-more'));
+  root.classList.add('pg');
+  root.replaceChildren(nav(link('‹ NFL games', 'nfl-game.html'), link('Game Lab', 'game-lab.html?sport=nfl'), link('SNIPER', 'sniper.html'), link('Home', 'homepage-v14.html')), hero,
+    jump([['call', 'CALL'], ['qbs', 'QBS'], ['odds', 'ODDS'], ['research', 'RESEARCH'], ['props', 'PROPS']]), box,
+    panel('Quarterbacks', 'qbs', duel(['away', 'home'].map(s => { const x = qb(g, s); return {...x, logo:logo(g[s]), status:say(x.status)}; }))), odd, res, pr,
+    doors([['game-lab.html?sport=nfl', './assets/game-lab-logo.webp', 'Game Lab'], [center(g), null, 'Injuries, weather and live stats ›']]), el('p', 'Card run ' + clock(feed.generated_utc) + '. Prices are from that run, not live.', 'gx-foot'));
   document.title = g.matchup + ' | NFL Pregame | Sports Edge Lab';
 }
+/* the first five props, and a button for the rest */
+export function propList(list, none) {
+  if (!list.length) return [el('p', none, 'gx-note')];
+  const pb = el('div', undefined, 'pb'), all = el('button', 'Show all ' + list.length, 'gx-btn'), draw = n => pb.replaceChildren(header(), ...list.slice(0, n).map(x => propRow(x, Date.now())));
+  draw(5); all.type = 'button'; all.hidden = list.length <= 5; all.addEventListener('click', () => { draw(list.length); all.hidden = true; });
+  return [el('p', 'Props with a positive EV or your research, highest blended % first. Tap one for the explanation.', 'gx-note'), pb, all];
+}
 
-function listPage(root, feed, note) {
-  const top = el('nav', undefined, 'gx-top'); top.append(link('‹ Home', 'homepage-v14.html'), link('Game Lab', 'game-lab.html?sport=nfl'), link('SNIPER', 'sniper.html'), link('Full schedule', 'nfl-schedule.html?sport=NFL#games'));
-  const hero = el('header', undefined, 'gx-hero'); hero.append(el('h1', 'NFL Pregame Center'), el('p', 'Week ' + feed.week + '. Tap a game to open it.')); if (note) hero.append(el('p', note));
-  const ul = el('ul', undefined, 'gx-list');
-  for (const g of [...feed.games].sort((a, b) => Date.parse(a.kickoff_utc) - Date.parse(b.kickoff_utc))) {
-    const c = call(g, feed), li = el('li'), a = link('', url(g)), t = el('span', undefined, 'gx-pair'), begun = Date.parse(g.kickoff_utc) <= Date.now(); t.append(logo(g.away), el('b', g.away), el('i', '@'), logo(g.home), el('b', g.home));
-    const h = g.final_home_win_prob, n = sniper(feed, g).length;
-    a.append(t, el('span', begun ? 'STARTED' : c.tier, 'gx-tag gx-' + (begun ? 'pass' : c.tier.toLowerCase())), el('span', clock(g.kickoff_utc) + (num(g.market_home_spread) ? ' · ' + g.home + ' ' + spread(g.market_home_spread) : ''), 'gx-when'),
-      el('span', (num(h) ? 'Blended: ' + g.away + ' ' + pct(1 - h) + ' · ' + g.home + ' ' + pct(h) : 'No blended % yet') + (n ? ' · SNIPER pick' : ''), 'gx-when')); li.append(a); ul.append(li);
-  }
-  const jump = el('label', 'Earlier cards ', 'gx-date'), pick = el('input'); pick.type = 'date'; pick.max = day(Date.now()); pick.min = '2026-12-10'; pick.value = feed.date;
-  pick.addEventListener('change', () => { if (pick.value) location.href = 'nfl-game.html?date=' + pick.value; }); jump.append(pick);
-  root.replaceChildren(top, hero, ul, jump);
+function listPage(root, feed, note, papers = []) {
+  const past = feed.games.every(g => Date.parse(g.kickoff_utc) <= Date.now()), items = feed.games.map(g => {
+    const c = call(g, feed), begun = !past && Date.parse(g.kickoff_utc) <= Date.now(), snipe = sniper(feed, g).length > 0, play = c.tier === 'WAGER' || c.tier === 'LEAN';
+    return {at:g.kickoff_utc, begun, play, node:match({href:url(g), away:g.away, home:g.home, logos:[logo(g.away), logo(g.home)], names:[NICK.nfl[g.away], NICK.nfl[g.home]], when:when(g.kickoff_utc), line:num(g.market_home_spread) ? g.home + ' ' + spread(g.market_home_spread) : '', p:g.final_home_win_prob, tier:begun ? '' : c.tier,
+      chips:[play ? [c.title, 'pg-c-play'] : ['Engine: ' + (c.ats ? c.ats + ' ' + spread(c.line) : c.ml || '—') + ', no bet'], snipe && ['SNIPER pick', 'pg-c-snipe'], vchip(research(papers, g)?.verdict)]})};
+  });
+  const pick = el('input'), old = el('label', 'Earlier cards ', 'gx-date'); pick.type = 'date'; pick.max = day(Date.now()); pick.min = '2026-12-10'; pick.value = feed.date;
+  pick.addEventListener('change', () => { if (pick.value) location.href = 'nfl-game.html?date=' + pick.value; }); old.append(pick);
+  root.classList.add('pg');
+  root.replaceChildren(nav(link('‹ Home', 'homepage-v14.html'), link('Game Lab', 'game-lab.html?sport=nfl'), link('SNIPER', 'sniper.html'), link('Full schedule', 'nfl-schedule.html?sport=NFL#games')), ...listHero('nfl', 'NFL Pregame Center', 'Week ' + feed.week + '. Tap a game to open it.', note), ...groups(items), old);
 }
 
 export async function boot(root) {
   const q = new URLSearchParams(location.search), id = q.get('game'), date = /^\d{4}-\d{2}-\d{2}$/.test(q.get('date') || '') ? q.get('date') : null, P = './data/sel/nfl/';
   const back = (from, n) => Array.from({length:n}, (_, i) => day(Date.parse(from + 'T17:00:00Z') - i * DAY));
+  const papers = async () => (await Promise.all(back(day(Date.now()), 8).map(d => json(P + 'writeups/' + d + '.json')))).filter(Boolean);
   const [latest, tonight] = await Promise.all([json(P + 'latest.json'), json(P + 'current-week.json')]);
   if (!id) {
-    if (!date) { if (!latest?.games) return fail(root); listPage(root, SEL().addTonight(latest, tonight)); return; }
+    if (!date) { if (!latest?.games) return fail(root); listPage(root, SEL().addTonight(latest, tonight), '', await papers()); return; }
     const old = (await Promise.all(back(date, 7).map(d => json(P + d + '.json')))).find(f => f?.games?.length);        // football cards aren't daily: the last one on or before that day
     listPage(root, old || latest, !old ? 'No card saved for that week.' : old.date === date ? '' : 'Last card before ' + date + ': ' + old.date + '.'); return;
   }
   let feed = [latest, tonight].find(f => find(f, id) && (!date || Math.abs(Date.parse(find(f, id).kickoff_utc) - Date.parse(date + 'T17:00:00Z')) < 2 * DAY));
   if (!feed && date) feed = (await Promise.all(back(date, 8).map(d => json(P + d + '.json')))).find(f => find(f, id));
-  const g = find(feed, id); if (!g) { if (!latest?.games) return fail(root); listPage(root, SEL().addTonight(latest, tonight), "That game isn't on a saved card. Here is this week."); return; }
+  const g = find(feed, id); if (!g) { if (!latest?.games) return fail(root); listPage(root, SEL().addTonight(latest, tonight), "That game isn't on a saved card. Here is this week.", await papers()); return; }
   const from = day(Date.parse(g.kickoff_utc) + DAY), days = back(from, 9).filter(d => d <= day(Date.now() + DAY));
   const [board, , ...writeups] = await Promise.all([json('./data/sel/prop-board/nfl.json'), loadPhotos(), ...days.map(d => json(P + 'writeups/' + d + '.json'))]);
   gamePage(root, feed, g, board, writeups.filter(Boolean).map(w => ({...w, sport:'NFL'})));
@@ -213,7 +205,7 @@ export async function boot(root) {
 }
 export function fail(root, name = 'NFL') {
   const p = el('p', 'The ' + name + ' card could not be loaded. Check your connection and try again.'), b = el('button', 'Try again', 'gx-btn'); b.type = 'button'; b.addEventListener('click', () => location.reload());
-  root.replaceChildren(link('‹ Home', 'homepage-v14.html'), card(name + ' Pregame', p, b));
+  root.classList.add('pg'); root.replaceChildren(link('‹ Home', 'homepage-v14.html'), card(name + ' Pregame', p, b));
 }
 /* shared with ncaa-game.mjs */
-export const ui = {DAY, card, clock, day, el, fail, json, link, linesTable, num, odds, pct, say, spread};
+export const ui = {DAY, card, clock, day, el, fail, json, link, linesTable, num, odds, pct, say, spread, when};
