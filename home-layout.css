@@ -1,0 +1,17 @@
+/* Homepage layout: tool tiles, jump bar, section headings, and featured games you swipe through */
+html{scroll-behavior:smooth}
+.hm-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.hm-tile{display:grid!important;place-items:center;align-content:center;box-sizing:border-box;height:92px;padding:6px;border:1px solid #2f8f93;border-radius:12px;background:radial-gradient(ellipse at top,#12404d,#06131c 75%);overflow:hidden;text-align:center;text-decoration:none}
+.hm-tile img{display:block;width:100%;height:78px;object-fit:contain}
+.hm-lab{border-color:#b9f000;background:radial-gradient(ellipse at top,#2a3c86,#0b1540 75%)}.hm-boss{border-color:#e4ba52;background:linear-gradient(100deg,#071226,#183867,#071226)}main .hm-black{background:#000!important;padding:0!important}main .hm-black img{width:100%!important;height:90px;object-fit:contain}
+.hm-wide{height:auto;padding:0;border:0;background:none;border-radius:8px}.hm-wide img{height:auto}
+.hm-long,.hm-full{grid-column:1/-1}.hm-long{height:auto;padding:2px 0;border:0;background:none}.hm-long img{height:auto;max-width:560px;margin:auto}
+.hm-tile:focus-visible,.hm-jump a:focus-visible{outline:3px solid gold;outline-offset:2px}
+.hm-jump{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin:10px 0 0;padding:0;border:1px solid #2f8f93;border-radius:10px;background:#2f8f93;overflow:hidden;box-shadow:0 4px 12px #000a}
+.hm-jump a{display:grid;place-items:center;min-height:44px;border-radius:0;background:#082029;color:#ffd34f;font:900 14px system-ui,sans-serif;letter-spacing:.05em;text-decoration:none}
+.hm-group{display:flex;align-items:center;gap:12px;margin:22px 0 10px;scroll-margin-top:58px;font:italic 900 22px/1.1 system-ui,sans-serif;text-transform:uppercase;color:#fff}.hm-group:after{content:"";flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#6ce9dc,#6ce9dc00)}
+@media(min-width:700px){.hm-tiles{grid-template-columns:repeat(4,1fr)}.hm-long{grid-column:span 2;order:-1}.hm-full{order:1}.hm-wide{align-self:center}}
+@media(max-width:699px){
+main section.sel-fg-panel{display:flex;gap:26px;margin:0 -8px;padding:12px 16px 14px;overflow-x:auto;overflow-y:hidden;scroll-padding:0 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+main section.sel-fg-panel>article{flex:0 0 88%;min-width:0;scroll-snap-align:center;align-self:flex-start}}
+#sel-board-status{display:none}
