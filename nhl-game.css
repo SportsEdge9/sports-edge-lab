@@ -1,0 +1,24 @@
+/* NHL Pregame Center. Same black, teal and gold as the rest of the site. */
+.gx{--cyan:#55f4fa;--gold:#ffd34f;--condensed:"Barlow Condensed","Roboto Condensed","Arial Narrow",Arial,sans-serif;max-width:820px;margin:0 auto;padding:0 12px 32px;color:#eef8fa;font:16px/1.5 system-ui,sans-serif}
+.gx a{color:#74e9e4}.gx-top{display:flex;justify-content:space-between;padding:6px 0}.gx-top a,.gx-card>a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+.gx :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gx-hero{text-align:center;padding:14px 12px;border:1px solid #2a6b78;border-radius:12px;background:radial-gradient(ellipse at top,#123c50,#06131c 75%)}
+.gx-hero h1{margin:0;font:italic 900 24px/1.2 var(--condensed);text-transform:uppercase;color:var(--gold)}.gx-hero p{margin:4px 0 0;color:#c3dbe3}
+.gx-teams{display:flex;justify-content:center;align-items:center;gap:22px;margin:10px 0 4px}.gx-teams div{display:grid;justify-items:center;min-width:76px}.gx-teams img{width:68px;height:68px}.gx-teams strong{font-size:22px}.gx-teams span{color:#9fbcc6;font-size:20px}
+.gx-call{margin:12px 0;padding:12px 14px;border:1px solid #47636d;border-left:5px solid #7d98a2;border-radius:10px;background:#0a1a22}.gx-call strong{font-size:19px;line-height:1.25}.gx-call p{margin:4px 0 0}
+.gx-call.gx-lean{border-left-color:var(--cyan)}.gx-call.gx-wager{border-left-color:var(--gold)}
+.gx-v-support,.gx-up{color:#98fc9b}.gx-v-caution{color:#ffe2a0}.gx-v-against,.gx-down{color:#ffb0b0}
+.gx-card{margin:12px 0;padding:14px;border:1px solid #275964;border-radius:12px;background:#08161e}.gx-card h2{margin:0 0 8px;font:italic 900 20px/1.2 var(--condensed);text-transform:uppercase;color:var(--gold)}
+.gx-card h3{margin:16px 0 2px;font-size:15px;color:#83e6e0}.gx-card p{margin:0 0 8px;overflow-wrap:anywhere}.gx-card .gx-note,.gx-foot{font-size:14px;color:#aac3cc}
+.gx-goalies{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gx-goalies small,.gx-goalies i{display:block;font-size:14px;font-style:normal;color:#aac3cc}.gx-goalies b{font-size:18px}
+.gx-table{width:100%;border-collapse:collapse;margin:0 0 14px;font-variant-numeric:tabular-nums}.gx-table caption{text-align:left;font-weight:800;padding:4px 0}
+.gx-table th,.gx-table td{padding:7px 4px;border-top:1px solid #24434d;text-align:right;font-size:16px;vertical-align:top}.gx-table thead th{border:0;font-size:13px;font-weight:600;color:#aac3cc}.gx-table tbody th,.gx-table thead th:first-child{text-align:left}
+.gx-table i{display:block;font-size:13px;font-style:normal;color:#aac3cc}.gx-table td.gx-up,.gx-table td.gx-down{font-weight:800}
+.gx-art{position:relative;overflow:hidden;border-radius:9px;margin:0 0 12px}.gx-art img{position:absolute;width:103.7%;max-width:none;left:-1.9%;height:auto}.gx-art-bowman{aspect-ratio:675/153}.gx-art-bowman img{top:-564.7%}.gx-art-ice{aspect-ratio:675/207}.gx-art-ice img{top:-496.1%}
+.gx-btn{display:block;width:100%;min-height:48px;margin:10px 0;border:1px solid #57b5be;border-radius:8px;background:#0c2c38;color:#eefcff;font:700 16px system-ui,sans-serif;cursor:pointer}.gx-btn[hidden]{display:none}
+.gx-list{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px}.gx-list a{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px;border:1px solid #275964;border-radius:10px;background:#08161e;color:#eef8fa;text-decoration:none}
+.gx-pair{display:flex;align-items:center;gap:7px;font-size:19px}.gx-pair img{width:30px;height:30px}.gx-pair i{font-style:normal;color:#9fbcc6}.gx-when{grid-column:1/-1;font-size:14px;color:#c3dbe3}
+.gx-tag{align-self:center;padding:2px 8px;border:1px solid #7d98a2;border-radius:5px;font-size:13px;font-weight:800;color:#dbe8ed}.gx-tag.gx-lean{border-color:var(--cyan);color:#eaffff;background:#0d4a55}.gx-tag.gx-wager{background:var(--gold);color:#151006;border-color:var(--gold)}
+.gx-date{display:flex;align-items:center;gap:10px;font-weight:700}.gx-date input{min-height:44px;padding:8px;font:16px system-ui;border:1px solid #57b5be;border-radius:8px;background:#0a2835;color:#fff;color-scheme:dark}
+body.gx-on main,body.gx-wait main{display:none!important}
+.gx .pb-item>summary{color:#eef8fa;font-weight:400;font-size:16px}

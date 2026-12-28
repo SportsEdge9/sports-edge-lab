@@ -1,5 +1,5 @@
 // Read-only view of the published card. Never infer a tier from rounded numbers.
-import { need } from './need.mjs?v=20261218b';
+import { need } from './need.mjs?v=20261228c';
 const valid = p => Number.isFinite(p) && p >= 0 && p <= 1;
 const pct = p => valid(p) ? (100*p).toFixed(1)+'%' : '—';
 export function atsView(g) {

@@ -196,7 +196,7 @@ let need = (odds, {prob} = {}) => { if (typeof odds !== 'number' || Math.abs(odd
   const even = odds > 0 ? 100 / (odds + 100) : -odds / (100 - odds), min = even + 0.03, r = v => Math.round(v * 1000);
   const state = typeof prob !== 'number' ? null : r(prob) >= r(min) ? 'clears' : r(prob) > r(even) ? 'thin' : 'short';
   return {need: min, state, label: 'NEED ' + (min * 100).toFixed(1) + '%' + (state ? ' · ' + state.toUpperCase() : '')}; };
-const atsReady = import('./ncaab-ats.mjs?v=2').catch(() => null);
+const atsReady = import('./ncaab-ats.mjs?v=20261228c').catch(() => null);
 const needReady = import('./need.mjs').then(m => { need = m.need; }).catch(() => {});
 const $ = id => document.getElementById(id);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };

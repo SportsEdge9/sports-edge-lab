@@ -13,5 +13,5 @@ test('need depends only on the price', () => {
 test('state', () => {
   const s = (o, prob) => need(o, {prob}).state;
   assert.deepEqual([s(-150, .63), s(-150, .629), s(-150, .6), s(-150, .5), s(150, .43), s(150, .42)], ['clears', 'thin', 'short', 'short', 'clears', 'thin']);
-  assert.equal(need(-150).state, null); assert.equal(need(-150).label, 'NEED 63.0%');      // no final chance in the feed: no verdict
+  assert.equal(need(-150).state, null); assert.equal(need(-150).label, 'IMPLIED 60.0%');      // no final chance in the feed: no verdict
 });

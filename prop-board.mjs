@@ -4,7 +4,7 @@
    Display only. Numbers are shown exactly as the engine published them; only filtering and ordering happen here.
    A listed prop is not an official pick. Official picks and grading come from the WAGER/LEAN feeds, which this file never reads.
    To add a sport, add its line to SPORTS once sel-daily publishes site/board/<sport>.json. */
-import {breakEven} from './need.mjs?v=20261218b';
+import {breakEven} from './need.mjs?v=20261228c';
 import {TAGS, attach, explain} from './prop-notes.mjs?v=20261228b';
 export const SPORTS = [['nhl', 'NHL'], ['nfl', 'NFL']];
 export const PAGE_SIZE = 30, LIST_MAX = 50;
@@ -109,11 +109,11 @@ function cell(label, value, cls, sub) {
   const c = el('span', undefined, 'pb-cell' + (cls ? ' ' + cls : ''));
   c.append(el('small', label), el('b', value)); if (sub) c.append(el('i', sub)); return c;
 }
-const implied = r => num(r.implied_prob) ? r.implied_prob : r.tier === 'UNPRICED' ? null : breakEven(r.price);
+const implied = r => r.tier === 'UNPRICED' ? null : breakEven(r.price) ?? r.implied_prob ?? null;
 const keyOf = r => [r.sport, r.game_id, r.player_id || r.player, r.market, r.side, r.line].join('|');
 const opened = new Set();                  // stays open when the page refreshes itself
 
-function propRow(r, now, rank) {
+export function propRow(r, now, rank) {
   const box = el('details', undefined, 'pb-item tier-' + r.tier.toLowerCase()), top = el('summary', undefined, 'pb-row'), key = keyOf(r) + (rank ? '|top' : '');
   const who = el('span', undefined, 'pb-who'), txt = el('span', undefined, 'pb-txt');
   if (rank) who.append(el('span', '#' + rank, 'pb-rank'));
@@ -153,7 +153,7 @@ function propRow(r, now, rank) {
 }
 
 const HEAD = ['Player / prop', 'Odds', 'Implied', 'Blended', 'Last 10', 'Role'];
-function header() { const h = el('div', undefined, 'pb-row pb-head'); h.setAttribute('aria-hidden', 'true'); HEAD.forEach(t => h.append(el('span', t))); return h; }
+export function header() { const h = el('div', undefined, 'pb-row pb-head'); h.setAttribute('aria-hidden', 'true'); HEAD.forEach(t => h.append(el('span', t))); return h; }
 
 function choose(select, first, entries) {
   const was = select.value; select.replaceChildren(new Option(first, ''), ...entries.map(([v, t]) => new Option(t, v)));

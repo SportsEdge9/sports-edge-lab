@@ -41,6 +41,8 @@ def main():
             page = context.new_page()
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(base + "/hit-list.html?v=browser-check")
+            assert not page.locator(".hl-item").first.is_visible()        # an old run stays closed until asked for
+            page.locator("[data-hl-old]").click()
             page.locator(".hl-item").nth(7).wait_for()
             assert page.locator(".hl-item").count() == 8
             assert page.locator(".hl-number").all_text_contents() == [str(i) for i in range(1, 9)]

@@ -198,7 +198,8 @@ def main() -> int:
         w = json.loads(NOTES.read_text())
         if w.get("date") == feed["date"]:
             notes = {x["matchup"]: x for x in w.get("games", [])}
-            prop_notes = w.get("prop_notes", [])
+            if not notes or any(g["matchup"] in notes for g in feed["games"]):     # a write-up saved after midnight can be dated today but cover last night
+                prop_notes = w.get("prop_notes", [])
     games = [g for g in feed["games"] if g["away"] in TEAMS and g["home"] in TEAMS and g.get("puck_drop_utc")]
 
     # 1. schedule snapshot read by nhl-schedule.html and nhl-pregame.html
