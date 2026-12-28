@@ -31,6 +31,12 @@ test('research: this game only, its own date, verdict word not repeated', () => 
   const r = research([w('2026-12-28', 'A @ B'), w('2026-12-26'), w('2026-12-20')], G()); assert.deepEqual([r.date, r.verdict, r.why, r.take], ['2026-12-26', 'CAUTION', ['TA&M -5.5', 'Wait on the QB.'], ['Good team.']]);
   assert.equal(research([w('2026-11-20')], G()), null); assert.equal(research([], G()), null);
 });
+test('a short market update keeps its verdict and brings back the fuller write-up', () => {
+  const full = {date:'2026-12-26', saved_utc:'2026-12-26T20:00:00Z', games:[{matchup:'DUKE @ TA&M', verdict:'CAUTION', text:'x', sections:{final_verdict:{text:'CAUTION. Old reason.'}, boss_take:{text:'Good team.'}, inside_scoop:{text:'QB news.'}}}]};
+  const short = verdict => ({date:'2026-12-28', saved_utc:'2026-12-28T19:00:00Z', games:[{matchup:'DUKE @ TA&M', verdict, text:'x', sections:{follow_money:{text:'Line moved.'}}}]});
+  const r = research([full, short('SUPPORT')], G()); assert.deepEqual([r.verdict, r.why, r.take, r.scoop, r.money, r.date, r.from], ['SUPPORT', [], ['Good team.'], ['QB news.'], ['Line moved.'], '2026-12-28', '2026-12-26']);
+  const same = research([full, short(null)], G()); assert.deepEqual([same.verdict, same.why], ['CAUTION', ['Old reason.']]); assert.equal(research([full], G()).from, null);
+});
 test('SNIPER picks and saved lines', () => {
   const s = {sniper_baselines:{monday:{run_at:'2026-12-28T11:50:56Z', games:[{game_id:7, tier:'EARLY', team:'TA&M', line:-8, price:-110, book:'DK (ESPN)', gap:7.3}], all_games:[{game_id:7, market_home_margin:8}]}}};
   assert.deepEqual(early(s, G()).map(x => [x.day, x.text, x.gap]), [['monday', 'TA&M -8 -110 DK (ESPN)', 7.3]]); assert.equal(moves(s, G()), 'Monday TA&M -8, on this card TA&M -10.'); assert.equal(moves(null, G()), '');

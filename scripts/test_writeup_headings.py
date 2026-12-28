@@ -71,5 +71,13 @@ class Site(unittest.TestCase):
         self.assertEqual(self.latest("nfl")["date"], "2026-12-24")
 
 
+class EngineFacts(unittest.TestCase):
+    def test_lab_lines_are_kept_raw_but_never_shown(self):
+        body = "DUKE @ ARIZ\nVERDICT: CAUTION\nWait.\n\nENGINE FACTS\nQB | DUKE | Dan Mahan | CONFIRMED | EARLIER | ESPN\n\nPROP NOTES\n- none"
+        p = w.parse_copy(body, w.MATCHUP_NCAA)
+        self.assertNotIn("Mahan", json.dumps(p))
+        self.assertEqual(p["prop_notes"], ["none"])
+
+
 if __name__ == "__main__":
     unittest.main()

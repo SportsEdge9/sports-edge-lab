@@ -28,7 +28,7 @@ MATCHUP = re.compile(r"^\W*([A-Z]{2,3})\s*@\s*([A-Z]{2,3})\b")
 # college codes are longer and can hold & or - (ESPN: NAVY, TA&M, M-OH); used for NCAA write-ups only
 MATCHUP_NCAA = re.compile(r"^\W*([A-Z][A-Z&\-]{1,5})\s*@\s*([A-Z][A-Z&\-]{1,5})(?![A-Za-z&\-])")
 DIRS = {"ncaa": "ncaaf"}   # NCAA write-ups sit next to the NCAA football engine feed (data/sel/ncaaf/)
-SECTION = re.compile(r"^\W*(GAME REPORTS|MARKET MOVERS|PROP NOTES)\b[^@]*$", re.I)   # extra words allowed, e.g. "PROP NOTES — HIT CITY"
+SECTION = re.compile(r"^\W*(GAME REPORTS|MARKET MOVERS|PROP NOTES|ENGINE FACTS)\b[^@]*$", re.I)   # extra words allowed, e.g. "PROP NOTES — HIT CITY"
 VERDICT = re.compile(r"\bverdict\W*(SUPPORT|CAUTION|AGAINST)\b", re.I)
 VERDICT_WORD = re.compile(r"\b(SUPPORT|CAUTION(?!\s*10\+)|AGAINST)\b")   # CAUTION 10+ is one of MATRIX's flags, not a verdict
 NFL_AUTHORITY = "SEL NFL-G1"
@@ -240,7 +240,7 @@ def parse_copy(text: str, matchup=MATCHUP, names: dict | None = None) -> dict:
                 games[current].append(line)
         elif section == "MARKET MOVERS":
             movers.append(line.lstrip("-• ").strip())
-        else:
+        elif section == "PROP NOTES":      # ENGINE FACTS are read by the Game Lab from raw_text and never shown
             props.append(line.lstrip("-• ").strip())
     out_games = []
     for k, lines in games.items():

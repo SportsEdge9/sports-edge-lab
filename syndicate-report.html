@@ -119,12 +119,18 @@ a{color:var(--teal)}
     document.getElementById('synBack').href = './ncaa-game.html?game=' + encodeURIComponent(gameId) + '&date=' + ymdET(g.kickoff_utc);
     document.title = g.matchup + ' — The Syndicate Report';
     // research: latest write-up, or the dated one, matched by matchup and only if written for this slate
-    let w = null;
+    let w = null; const old = [], seen = new Set();   // a short update keeps its verdict; sections it left out come from the write-up before it
     const earlier = Array.from({ length: 10 }, (_, i) => './data/sel/ncaaf/writeups/' + ymdET(new Date(Date.parse(g.kickoff_utc) - (i + 1) * 86400000).toISOString()) + '.json');   // a newer write-up on other games must not hide this one
     for (const path of ['./data/sel/ncaaf/writeups/latest.json', './data/sel/ncaaf/writeups/' + ymdET(g.kickoff_utc) + '.json', './data/sel/ncaaf/writeups/' + feed.date + '.json', ...earlier]) {
       const doc = await getJSON(path); if (!doc) continue;
       const x = (doc.games || []).find(y => y.matchup === g.matchup);
-      if (x && Date.parse(doc.date) >= Date.parse(feed.date) - 7 * 86400000 && Date.parse(doc.date) <= Date.parse(g.kickoff_utc) + 86400000) { w = Object.assign({ _date: doc.date, _saved: doc.saved_utc }, x); break; }
+      if (x && Date.parse(doc.date) >= Date.parse(feed.date) - 7 * 86400000 && Date.parse(doc.date) <= Date.parse(g.kickoff_utc) + 86400000) { if (!seen.has(doc.date)) { seen.add(doc.date); old.push(Object.assign({ _date: doc.date, _saved: doc.saved_utc }, x)); } if (Object.keys(x.sections || {}).length >= 5) break; }
+    }
+    old.sort((a, b) => String(b._date).localeCompare(a._date)); w = old[0] || null;
+    if (w && w.sections) {
+      w.sections = Object.assign({}, w.sections);
+      for (const x of old.slice(1)) for (const [k, s] of Object.entries(x.sections || {})) if (s.text && !(w.sections[k] && w.sections[k].text) && !(k === 'final_verdict' && w.verdict)) w.sections[k] = Object.assign({ _from: x._date }, s);
+      if (!w.verdict) w.verdict = (old.find(x => x.verdict) || {}).verdict || null;
     }
     if (window.SEL_ENGINE) { try { await SEL_ENGINE.load('ncaaf'); } catch (e) { /* logos fall back to ESPN */ } }   // waits for team-logos.json overrides
     render(feed, g, w);
@@ -180,6 +186,7 @@ a{color:var(--teal)}
       const s = sec[id];
       const d = document.createElement('details'); d.className = 'syn-sec'; d.id = 'sec-' + id;
       let body = s && s.text ? para(s.text) : '';
+      if (s && s._from && body) body = '<p class="syn-na">Written ' + esc(s._from) + '. Not in the latest update.</p>' + body;
       if (id === 'matrix') body = matrixFacts(g, feed) + (s && s.text ? '<p><strong>Research notes</strong></p>' + body : '');
       if (id === 'final_verdict' && w && w.verdict) body = '<p><strong>Research verdict: <span class="v-' + w.verdict.toLowerCase() + '">' + esc(w.verdict) + '</span></strong></p>' + body;
       if (!body) body = '<p class="syn-na">Research not yet available.</p>';
