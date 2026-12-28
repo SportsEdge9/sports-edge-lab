@@ -298,7 +298,7 @@
   }
   /* featured NCAA football game (homepage CFB feature): the top play's game, else most stars, else biggest gap */
   const cfbLogo = (id, t) => teamLogo('ncaaf', t, id);
-  const cfbCenter = g => './nfl-schedule.html?sport=CFB&selgame=' + encodeURIComponent(g.game_id) + '#games';
+  const cfbCenter = g => './ncaa-game.html?game=' + encodeURIComponent(g.game_id) + '&date=' + ymd(new Date(g.kickoff_utc));
   function featureCFB(d) {
     const e = document.getElementById('sel-feature-cfb-teams');
     if (!e || !d || !d.feed) return;
@@ -557,6 +557,7 @@
         const x = byId(card.dataset.gameId);
         if (!x || card.querySelector('.sel-eng-line')) return;
         const line = el('div', 'sel-eng-line', short(x)); line.style.cssText = 'margin:6px 10px 0;font-size:12px;font-weight:800;color:#ffd34c';
+        const report = el('a', '', 'GAME REPORT ›'); report.href = cfbCenter(x); report.style.cssText = 'display:flex;align-items:center;min-height:44px;color:#74d9dd;font-size:14px;text-decoration:none'; report.addEventListener('click', e => e.stopPropagation()); line.append(report);
         const foot = card.querySelector('.tile-footer'); foot ? foot.before(line) : card.append(line);
       });
     }

@@ -211,7 +211,9 @@ export async function boot(root) {
   gamePage(root, feed, g, board, writeups.filter(Boolean).map(w => ({...w, sport:'NFL'})));
   if (['research', 'props'].includes(q.get('view'))) document.getElementById(q.get('view'))?.scrollIntoView();
 }
-export function fail(root) {
-  const p = el('p', 'The NFL card could not be loaded. Check your connection and try again.'), b = el('button', 'Try again', 'gx-btn'); b.type = 'button'; b.addEventListener('click', () => location.reload());
-  root.replaceChildren(link('‹ Home', 'homepage-v14.html'), card('NFL Pregame', p, b));
+export function fail(root, name = 'NFL') {
+  const p = el('p', 'The ' + name + ' card could not be loaded. Check your connection and try again.'), b = el('button', 'Try again', 'gx-btn'); b.type = 'button'; b.addEventListener('click', () => location.reload());
+  root.replaceChildren(link('‹ Home', 'homepage-v14.html'), card(name + ' Pregame', p, b));
 }
+/* shared with ncaa-game.mjs */
+export const ui = {DAY, card, clock, day, el, fail, json, link, linesTable, num, odds, pct, say, spread};

@@ -93,7 +93,7 @@ const TABS = [['all', 'ALL MOVERS'], ['nfl', 'NFL'], ['nhl', 'NHL'], ['ncaaf', '
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const when = (t, o) => new Date(t).toLocaleString('en-US', { timeZone: 'America/New_York', ...o });
 const linkFor = m => (m.sport === 'nfl' ? './nfl-game.html?game=' + encodeURIComponent(m.away + '-' + m.home)
-  : m.sport === 'ncaaf' ? './nfl-schedule.html?sport=CFB&selgame=' + encodeURIComponent(m.id) + '#games'
+  : m.sport === 'ncaaf' ? m.inFeed ? './ncaa-game.html?game=' + encodeURIComponent(m.id) : './nfl-schedule.html?sport=CFB&selgame=' + encodeURIComponent(m.id) + '#games'
   : m.sport === 'nhl' ? (m.inFeed ? './nhl-pregame.html?game=' + encodeURIComponent(m.id) : './nhl-schedule.html') : './sel-sport.html?sport=ncaab');
 
 async function json(url) {

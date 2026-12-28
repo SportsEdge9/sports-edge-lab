@@ -25,3 +25,6 @@ body.gx-on main,body.gx-wait main{display:none!important}
 /* NFL Pregame Center (nfl-game.html) */
 .gx-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 0}.gx-facts dt{font-size:14px;color:#aac3cc}.gx-facts dd{margin:0;font-size:18px;font-weight:800}.gx-facts dd.gx-sub{font-size:14px;font-weight:400;color:#c3dbe3}
 .gx-goalies i.gx-warn{color:#ffe2a0;font-weight:700}.gx a.gx-more{display:flex;align-items:center;min-height:48px;font-weight:700;text-decoration:none}
+/* NCAA football (ncaa-game.html) */
+.gx-college{align-items:flex-start;gap:12px}.gx-college div{flex:1;min-width:0;text-align:center}.gx-college strong{font-size:19px;line-height:1.2;overflow-wrap:anywhere}.gx-college>span{margin-top:22px}.gx-college small{font-size:14px;color:#c3dbe3}
+.gx-warnbox{padding:10px 12px;border-left:4px solid var(--gold);background:#1c1a0c;border-radius:6px}.gx-when.gx-warn{color:#ffe2a0}.gx-syn{display:block;margin-top:14px}.gx-syn img{display:block;width:100%;max-width:420px;height:auto}.gx-call .gx-note{font-size:14px;color:#c3dbe3}

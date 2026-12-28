@@ -51,13 +51,13 @@ a{color:var(--teal)}
 .syn-msg{padding:16px;border:2px solid var(--gold);border-radius:10px;background:var(--panel);margin:12px 0}
 .syn-foot{font-size:12px;color:var(--mut);margin-top:14px}
 </style></head><body><main>
-<nav class="syn-nav" aria-label="Report navigation"><a id="synBack" href="./nfl-schedule.html?sport=CFB#games">‹ GAME CENTER</a><a href="./homepage-v14.html">HOME</a></nav>
+<nav class="syn-nav" aria-label="Report navigation"><a id="synBack" href="./ncaa-game.html">‹ GAME REPORT</a><a href="./homepage-v14.html">HOME</a></nav>
 <header class="syn-hero"><img src="./assets/syndicate/syndicate-header.webp" width="1200" height="800" alt="The Syndicate Report — Sports Edge Lab"></header>
 <p class="syn-tag">NCAA FOOTBALL MATCHUP BREAKDOWN</p>
 <div id="synRoot" aria-live="polite"><p class="syn-msg">Loading report…</p></div>
 <p class="syn-foot">Engine numbers come from THE MATRIX exactly as published; the research verdict is separate and never changes the engine pick. Totals are audit-only.</p>
 </main>
-<script src="./sel-engine-feed.js?v=20261228e"></script>
+<script src="./sel-engine-feed.js?v=20261228f"></script>
 <script>
 (function () {
   'use strict';
@@ -110,16 +110,18 @@ a{color:var(--teal)}
     // engine feed: latest, then the dated file if the link carried a date
     let feed = await getJSON('./data/sel/ncaaf/latest.json');
     let g = feed && (feed.games || []).find(x => String(x.game_id) === gameId);
-    if (!g && dateHint) { const f2 = await getJSON('./data/sel/ncaaf/' + dateHint + '.json'); const g2 = f2 && (f2.games || []).find(x => String(x.game_id) === gameId); if (g2) { feed = f2; g = g2; } }
+    // a new card leaves out started games, and replaces that day's file: look back a few days for the last card that had this one
+    for (let i = 0; !g && dateHint && i < 5; i++) { const f2 = await getJSON('./data/sel/ncaaf/' + ymdET(new Date(Date.parse(dateHint + 'T17:00:00Z') - i * 86400000).toISOString()) + '.json'); const g2 = f2 && (f2.games || []).find(x => String(x.game_id) === gameId); if (g2) { feed = f2; g = g2; } }
     if (!g) {
       message('<strong>No SEL report for this game.</strong><p>THE MATRIX only covers FBS games on the current NCAA card (game ' + esc(gameId) + ' is not on it).</p><p><a href="./nfl-schedule.html?sport=CFB#games">Back to the NCAA Game Center</a></p>');
       return;
     }
-    document.getElementById('synBack').href = './nfl-schedule.html?sport=CFB&game=' + encodeURIComponent(gameId) + '&date=' + ymdET(g.kickoff_utc) + '#games';
+    document.getElementById('synBack').href = './ncaa-game.html?game=' + encodeURIComponent(gameId) + '&date=' + ymdET(g.kickoff_utc);
     document.title = g.matchup + ' — The Syndicate Report';
     // research: latest write-up, or the dated one, matched by matchup and only if written for this slate
     let w = null;
-    for (const path of ['./data/sel/ncaaf/writeups/latest.json', './data/sel/ncaaf/writeups/' + ymdET(g.kickoff_utc) + '.json', './data/sel/ncaaf/writeups/' + feed.date + '.json']) {
+    const earlier = Array.from({ length: 10 }, (_, i) => './data/sel/ncaaf/writeups/' + ymdET(new Date(Date.parse(g.kickoff_utc) - (i + 1) * 86400000).toISOString()) + '.json');   // a newer write-up on other games must not hide this one
+    for (const path of ['./data/sel/ncaaf/writeups/latest.json', './data/sel/ncaaf/writeups/' + ymdET(g.kickoff_utc) + '.json', './data/sel/ncaaf/writeups/' + feed.date + '.json', ...earlier]) {
       const doc = await getJSON(path); if (!doc) continue;
       const x = (doc.games || []).find(y => y.matchup === g.matchup);
       if (x && Date.parse(doc.date) >= Date.parse(feed.date) - 7 * 86400000 && Date.parse(doc.date) <= Date.parse(g.kickoff_utc) + 86400000) { w = Object.assign({ _date: doc.date, _saved: doc.saved_utc }, x); break; }
