@@ -1,11 +1,11 @@
 /* NFL Pregame Center: this week's games, and one clear page per game. Every number is copied from the published feeds, never recalculated.
    Reads data/sel/nfl/ (game, odds, engine plays, SNIPER baselines), prop-board/nfl.json (props) and writeups/ (the owner's research).
    Engine selections and the research policy come from sel-engine-feed.js (nflSelections, nflResearchNote), the same ones every other NFL page uses. */
-import {extras} from './pregame-live.mjs?v=20261228q';
+import {extras} from './pregame-live.mjs?v=20261228r';
 import {breakEven} from './need.mjs?v=20261228c';
 import {attach} from './prop-notes.mjs?v=20261228b';
 import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228e';
-import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, research as story, vchip} from './pregame-ui.mjs?v=20261228q';
+import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, research as story, vchip} from './pregame-ui.mjs?v=20261228r';
 
 const SEL = () => globalThis.SEL_ENGINE, DAY = 864e5;
 const num = v => typeof v === 'number' && Number.isFinite(v);

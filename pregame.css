@@ -60,3 +60,5 @@ body{background:#050b10 radial-gradient(circle at 50% -160px,#0f5a63 0,#050b10 6
 .pg-board.pg-stats table:not(.pg-moves) th:first-child{width:50%}.pg-board.pg-stats tbody th[scope=row]{font-size:16px;line-height:1.25;white-space:normal}.pg-board.pg-stats td{font-size:19px}.pg-stats+.gx-note,.pg-stats+.gx-more{margin-top:10px}
 @media(min-width:620px){.pg-two{grid-template-columns:1fr 1fr;gap:20px}}
 .pg-blended{display:inline-block;width:84px;height:auto;vertical-align:middle}.pg-pcts{align-items:center}.pg-board .pg-heads .pg-blended{width:100%;max-width:96px}
+.pg-board .pg-heads th:has(.pg-blended){padding-inline:3px}
+@media(max-width:380px){.pg-board .pg-heads th{font-size:11px}.pg-board .pg-heads th:has(.pg-blended){padding-left:7px}}
