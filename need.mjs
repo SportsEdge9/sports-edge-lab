@@ -14,7 +14,9 @@ export function need(odds, {prob} = {}) {
   const even = breakEven(odds); if (even === null) return null;
   const min = even + CUSHION, r = v => Math.round(v * 1000);      // compare what the page shows
   const state = !num(prob) ? null : r(prob) >= r(min) ? 'clears' : r(prob) > r(even) ? 'thin' : 'short';
-  return {even, need:min, state, label:'NEED ' + pct(min) + (state ? ' · ' + state.toUpperCase() : ''), needText:pct(min), evenText:pct(even)};
+  return {even, need:min, state, label:'IMPLIED ' + pct(even), needText:pct(min), evenText:pct(even)};
 }
-export const KIND = {clears:'support', thin:'caution', short:'against'};       // badge colours in hit-list.css
+/* Beside a bet the site shows IMPLIED (break-even), green when blended is higher and red when it isn't. Need and CLEARS / THIN / SHORT are for the cheat sheet only. */
+export const KIND = {clears:'support', thin:'support', short:'against'};       // badge colours in hit-list.css
+export const SHOWN = {clears:'#74f2b8', thin:'#74f2b8', short:'#ff9d9d'};
 export const COLOR = {clears:'#74f2b8', thin:'#ffd76a', short:'#ff9d9d'};

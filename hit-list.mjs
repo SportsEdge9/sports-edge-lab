@@ -1,5 +1,5 @@
 /* Read-only presentation of published targeted evaluations. No engine calculations. */
-import {KIND, need} from './need.mjs?v=20261218b';
+import {KIND, need} from './need.mjs?v=20261228c';
 const DATA = './data/sel/targeted-props/nhl/latest.json';
 const markets = {sog:'Shots on goal',points:'Points',assists:'Assists',goals:'Goals',saves:'Saves'};
 const books = {fanduel:'FanDuel',draftkings:'DraftKings',betmgm:'BetMGM'};
@@ -81,7 +81,7 @@ function entry(result,index,feed,card,writeup,ranked=false) {
   const want=need(q.odds,{prob:result.final_probability}); if(want)tags.append(badge(want.label,KIND[want.state]));
   info.append(tags); summary.append(info);
   const metrics=node('span',undefined,'hl-summary-metrics');
-  metrics.append(metric('Projection',number(result.projection)),metric('Final probability',pct(result.final_probability)),metric('EV',signedPct(result.ev),finite(result.ev)?result.ev>=0?'hl-positive':'hl-negative':''),node('span','Expand evaluation','hl-toggle'));
+  metrics.append(metric('Projection',number(result.projection)),metric('Blended',pct(result.final_probability)),metric('EV',signedPct(result.ev),finite(result.ev)?result.ev>=0?'hl-positive':'hl-negative':''),node('span','Expand evaluation','hl-toggle'));
   summary.append(metrics); details.append(summary);
   const analysis=node('div',undefined,'hl-analysis'); analysis.append(node('h3','Targeted engine evaluation'),node('p','Original request #'+selectionNumber+' · '+feed.date));
   const fields=node('dl',undefined,'hl-fields');
@@ -127,6 +127,16 @@ export function render(root,feed,card=null,writeup=null) {
   rows.replaceChildren(...shown.map((r,i)=>entry(r,i,feed,card,writeup,ranked)));
   if(!shown.length)rows.append(node('li',ranked?'No WAGER or LEAN evaluations are currently published.':'No targeted evaluations have been published.','hl-empty'));
   root.dataset.runId=feed.run_id || '';
+  fold(root,feed,rows);
+}
+
+/* an old run stays closed behind a button, so it can't be taken for today's props */
+function fold(root,feed,rows) {
+  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  root.querySelector('[data-hl-old]')?.remove(); rows.hidden=false;
+  if(feed.date===today || root.dataset.old==='open')return;
+  const when=new Date(feed.date+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric'}), b=node('button','No run today. Show the last one, from '+when,'hl-old');
+  b.type='button'; b.dataset.hlOld=''; b.addEventListener('click',()=>{root.dataset.old='open';rows.hidden=false;b.remove();}); rows.hidden=true; rows.before(b);
 }
 
 async function start(root) {

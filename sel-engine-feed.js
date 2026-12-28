@@ -39,10 +39,10 @@
      are still upcoming. Write-ups attach when they are for the same slate. */
   /* win % each price needs (need.mjs, the site's one rule); without it the pages show everything else as before */
   let NEED = null;
-  const needReady = (async () => { try { NEED = await import('./need.mjs?v=20261218b'); } catch (e) { NEED = null; } })();
+  const needReady = (async () => { try { NEED = await import('./need.mjs?v=20261228c'); } catch (e) { NEED = null; } })();
   function needTag(p, prob, cls) {
     const n = NEED && NEED.need(p.price, { prob }); if (!n) return '';
-    const t = el('span', cls || 'sel-need', n.label); t.style.cssText = 'display:block;font-weight:900;color:' + (NEED.COLOR[n.state] || '#d6e2ef'); return t;
+    const t = el('span', cls || 'sel-need', n.label); t.style.cssText = 'display:block;font-weight:900;color:' + (NEED.SHOWN[n.state] || '#d6e2ef'); return t;
   }
 
   /* NFL and NCAA football: the win % shown is the card's final % (the books' fair %). The engine's own % stays beside it as matrix_home_win_prob. */
@@ -220,6 +220,15 @@
     rowsBox.before(box);
   }
 
+  /* the featured artwork has "SEL FINAL ENGINE PICK" and "ML LEAN" drawn into it. These two labels sit on top and say what is true for today's game */
+  const plays0 = (d, g) => (sortPlays((d.feed.plays || []).filter(p => p.game_id === g.game_id && ['WAGER', 'LEAN'].includes(p.tier)))[0] || {}).tier || 'PASS';
+  function banner(teams, tier) {
+    const card = teams.closest('.sel-fg'); if (!card) return;
+    let b = card.querySelector('.sel-fg-call'), m = card.querySelector('.sel-fg-mlt');
+    if (!b) { b = el('span', 'sel-fg-call'); m = el('span', 'sel-fg-mlt', 'TO WIN'); card.append(b, m); }
+    b.replaceChildren(el('b', '', tier === 'PASS' || tier === 'UNAVAILABLE' ? 'ENGINE SIDE' : 'ENGINE ' + tier), ...(tier === 'PASS' ? [el('b', '', 'NO BET')] : []));
+  }
+
   /* featured NHL game: the top play's game, otherwise the engine's strongest pick */
   const logo = t => teamLogo('nhl', t);
   function featureNHL(d) {
@@ -235,6 +244,7 @@
     const pl = g.puckline || {}, ps = Object.keys(pl).sort((a, b) => (pl[b].cover_prob || 0) - (pl[a].cover_prob || 0))[0];
     const set = (id, t) => { const n = document.getElementById(id); if (n) { n.textContent = t; n.removeAttribute('aria-disabled'); } };
     set('sel-feature-nhl-score', 'Total ' + (g.projected_total ?? '—'));
+    banner(e, plays0(d, g));
     set('sel-feature-nhl-ats', ps ? (ps === 'away' ? g.away : g.home) + ' ' + sgn(pl[ps].line) + ' · ' + pct(pl[ps].cover_prob) : 'Line pending');
     set('sel-feature-nhl-ml', g.engine_pick + ' · ' + pct(g.ml_win_prob[side]));
     const plays = d.feed.plays.filter(p => p.game_id === g.game_id);
@@ -251,7 +261,7 @@
     const e = document.getElementById('sel-feature-teams');
     if (!e) return;
     if (!d?.feed) {
-      for (const [id, text] of [['sel-feature-ats', 'SEL ENGINE — ATS PICK: UNAVAILABLE'], ['sel-feature-ml', 'SEL ENGINE — ML PICK: UNAVAILABLE']]) {
+      for (const [id, text] of [['sel-feature-ats', 'Not available'], ['sel-feature-ml', 'Not available']]) {
         const n = document.getElementById(id); if (n) n.textContent = text;
       }
       return;
@@ -266,9 +276,10 @@
     const set = (id, t) => { const n = document.getElementById(id); if (n) { n.textContent = t; n.removeAttribute('aria-disabled'); } };
     set('sel-feature-score', 'Total ' + (g.engine_total ?? '—'));
     const picks = nflSelections(g, d.feed);
-    set('sel-feature-ats', 'SEL ENGINE — ATS PICK: ' + picks.atsLabel);
+    banner(e, picks.classification);
+    set('sel-feature-ats', picks.atsLabel);
     const pw = g.engine_pick === g.home ? g.home_win_prob : (g.home_win_prob != null ? 1 - g.home_win_prob : null);
-    set('sel-feature-ml', 'SEL ENGINE — ML PICK: ' + nflCity(picks.ml) + ' · ' + pct(pw) + ' · ' + picks.classification);
+    set('sel-feature-ml', nflCity(picks.ml) + ' · ' + pct(pw));
     const w = d.writeupFor(g.matchup);
     set('sel-feature-tier', top && top.game_id === g.game_id ? top.tier + ': ' + playLabel(top) : (w && w.verdict ? 'RESEARCH ' + w.verdict : 'ENGINE PICK'));
     const act = document.getElementById('sel-feature-action'); if (act) { act.textContent = 'GAME REPORT ›'; act.href = nflCenter(g.matchup); act.removeAttribute('aria-disabled'); }
@@ -289,6 +300,7 @@
     e.classList.add('has-match'); e.removeAttribute('aria-disabled'); e.href = cfbCenter(g);
     const set = (id, t) => { const n = document.getElementById(id); if (n) { n.textContent = t; n.removeAttribute('aria-disabled'); } };
     set('sel-feature-cfb-score', 'Total ' + (g.engine_total ?? '—'));
+    banner(e, plays0(d, g));
     set('sel-feature-cfb-ats', 'MATRIX ' + g.home + ' ' + sgn(g.engine_home_spread) + ' · mkt ' + sgn(g.market_home_spread));
     const pw = g.engine_pick === g.home ? g.home_win_prob : (g.home_win_prob != null ? 1 - g.home_win_prob : null);
     set('sel-feature-cfb-ml', g.engine_pick + ' · ' + pct(pw) + (g.stars ? ' · ' + stars(g.stars) : ''));

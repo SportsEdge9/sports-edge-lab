@@ -2,7 +2,7 @@
    Display only. The order comes from SEL_ENGINE.top5 and every number from the engine's published card. */
 import { atsView, liveATS, watchPrices } from './ncaab-ats.mjs?v=2';
 import { ICONS } from './board-icons.mjs?v=20261217';
-import { need } from './need.mjs?v=20261218b';
+import { need } from './need.mjs?v=20261228c';
 const SPORTS = [['nfl', 'NFL'], ['nhl', 'NHL'], ['ncaaf', 'NCAAF'], ['ncaab', 'NCAAB']];
 const ok = Number.isFinite, pct = p => (ok(p) ? (p * 100).toFixed(1) + '%' : '—'), signed = n => (n === 0 ? 'PK' : (n > 0 ? '+' : '') + n);
 const spread = n => (n === 0 ? 'PK' : (n > 0 ? '+' : '-') + Math.abs(n).toFixed(1));
@@ -57,7 +57,7 @@ export function rowOf(d, { g, play }, E) {
   }
   if (play) {
     fact('Price', signed(play.price) + (play.book ? ' ' + (BOOK[play.book] || play.book) : '')); if (ok(play.ev)) fact('EV', (play.ev >= 0 ? '+' : '') + (play.ev * 100).toFixed(1) + '%');
-    const n = need(play.price, { prob: play.blended_prob ?? play.market_prob }); if (n) fact('Win % needed', n.needText);
+    const n = need(play.price, { prob: play.blended_prob ?? play.market_prob }); if (n) fact('Implied win %', n.evenText);
   }
   const w = d.writeupFor?.(g.matchup); if (w?.verdict) notes.push('Research: ' + w.verdict);
   out.tone = tier === 'WAGER' ? 'wager' : tier === 'LEAN' || tier === 'EARLY' ? 'lean' : 'pass';

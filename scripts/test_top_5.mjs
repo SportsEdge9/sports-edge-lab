@@ -18,9 +18,9 @@ test('football row: ATS side, ML chance, margin, edge, PASS', () => {
   assert.equal(q.pick, 'A +6.5'); assert.equal(q.also, 'B ML 70.0%'); assert.equal(facts(q)['Projected margin'], 'B by 3.0');
   const none = d('nfl', [g(1, 'A', 'B', -3, null)]), n = rowOf(none, E.top5(none)[0], E); assert.deepEqual([n.pick, n.big, n.unit], ['LINE PENDING', '—', '']);
 });
-test('a moneyline play shows its price and the win % that price needs', () => {
+test('a moneyline play shows its price and its implied win %', () => {
   const c = d('ncaaf', [g(1, 'A', 'B', 1, 3, { stars: 2 })], [{ game_id: 1, market: 'ml', team: 'A', price: 150, book: 'draftkings', tier: 'WAGER', ev: .05, market_prob: .41 }]), r = rowOf(c, E.top5(c)[0], E);
-  assert.deepEqual([r.pick, r.also, r.tag, r.tone], ['A ML +150', 'B +3.0', 'WAGER', 'wager']); assert.equal(facts(r)['Win % needed'], '43.0%'); assert.equal(facts(r).Price, '+150 DraftKings');
+  assert.deepEqual([r.pick, r.also, r.tag, r.tone], ['A ML +150', 'B +3.0', 'WAGER', 'wager']); assert.equal(facts(r)['Implied win %'], '40.0%'); assert.equal(facts(r).Price, '+150 DraftKings');
 });
 test('hockey row', () => {
   const h = { game_id: 9, away: 'SJS', home: 'VGK', matchup: 'SJS @ VGK', puck_drop_utc: soon, engine_pick: 'VGK', rating: 'Clear Favourite', stars: 1, ml_win_prob: { away: .4378, home: .5622 }, puckline: { away: { line: 1.5, cover_prob: .6507 }, home: { line: -1.5, cover_prob: .3493 } } };
