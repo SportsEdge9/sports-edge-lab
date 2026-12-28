@@ -59,6 +59,12 @@ Created when the owner pastes ChatGPT's WEBSITE COPY into a **"SEL write-up"** G
 | `prop_notes[]` | one line of text each |
 | `raw_text` | the full pasted text |
 
+A heading can be the card's codes (`DUKE @ ARIZ`) or full names (`DUKE @ ARIZONA`, `Steelers @ Jaguars`). Names come from the engine cards. If no game can be read, `latest.json` keeps the last good write-up.
+A **SNIPER market import** (first line `SEL NFL SNIPER MARKET IMPORT`) is a list of lines, not research. It is saved to `data/sel/<sport>/line-imports/<date>-<baseline>.json` and never touches the write-ups. No page shows it yet.
+
+## NFL Mondays: `data/sel/nfl/current-week.json`
+On Mondays `latest.json` is already next week's card. That night's game is in this file (same schema). `SEL_ENGINE.load('nfl')` adds it, unchanged, until the game is over.
+
 ## Retired
 ChatGPT's IMPORT NHL / IMPORT PROPS are no longer needed for the new engines (S1-R and Prop Machine v1.2.1). The older files (`nhl-public-reports.json`, `prop-machine-public.json`) are left as they are for the existing pages until the layout is moved to `data/sel/`.
 

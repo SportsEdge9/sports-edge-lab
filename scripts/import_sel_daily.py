@@ -15,7 +15,7 @@ Exit code 0 with "no change" when the feed hasn't changed.
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import datetime, timezone
 import pathlib
 import sys
 import urllib.request
@@ -75,6 +75,22 @@ def save(sport: str, feed: dict, out: pathlib.Path = OUT) -> bool:
     return True
 
 
+def kickoff_left(rows: list, now: datetime, key: str) -> bool:
+    return any(datetime.fromisoformat(str(r.get(key)).replace("Z", "+00:00")) > now for r in rows if r.get(key))
+
+
+def save_current_week(feed: dict, out: pathlib.Path = OUT) -> bool:
+    """NFL Mondays: the main card has moved to next week, so that night's game has its own small file. The pages show both."""
+    check("nfl", feed)
+    f = out / "nfl" / "current-week.json"
+    text = json.dumps(feed, indent=1) + "\n"
+    if f.exists() and (f.read_text() == text or json.loads(f.read_text()).get("generated_utc", "") >= feed["generated_utc"]):
+        return False
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text)
+    return True
+
+
 def save_board(sport: str, board: dict, out: pathlib.Path = OUT) -> bool:
     """The full Prop Finder board. Kept apart from the WAGER/LEAN feeds; the full history stays in sel-daily."""
     if board.get("schema") != BOARD_SCHEMA:
@@ -87,6 +103,8 @@ def save_board(sport: str, board: dict, out: pathlib.Path = OUT) -> bool:
     text = json.dumps(board, separators=(",", ":")) + "\n"
     if f.exists():
         old = f.read_text()
+        if not board["props"] and kickoff_left(json.loads(old)["props"], datetime.now(timezone.utc), "start_utc"):
+            return False       # next week's card has no props yet; tonight's stay up until kickoff
         if old == text or json.loads(old).get("date", "") > board["date"]:
             return False
     f.parent.mkdir(parents=True, exist_ok=True)
@@ -190,6 +208,11 @@ def main(argv=None) -> int:
         print(f"NCAA SNIPER: week of {early.get('week_of')} -> {'updated' if save_sniper(early) else 'no change'}")
     except Exception as exc:
         print(f"NCAA SNIPER: skipped ({exc})")
+    try:
+        week = fetch("https://sel-daily.jyburns9.workers.dev/site/nfl-current-week.json")
+        print(f"NFL tonight: {week.get('date')} -> {'updated' if save_current_week(week) else 'no change'}")
+    except Exception as exc:
+        print(f"NFL tonight: skipped ({exc})")
     try:      # there is none until the first list is pasted
         mine = fetch("https://sel-daily.jyburns9.workers.dev/research-props/nhl/notes.json")
         print(f"research props: {mine.get('date')} -> {'updated' if save_research(mine) else 'no change'}")
@@ -203,6 +226,12 @@ def main(argv=None) -> int:
     for sport, url in BOARDS.items():
         try:
             board = fetch(url)
+            if sport == "nfl" and not board.get("props"):       # Monday: the night game's board is published beside next week's
+                try:
+                    tonight = fetch(url.replace("/nfl.json", "/nfl-current-week.json"))
+                    board = tonight if kickoff_left(tonight.get("props") or [], datetime.now(timezone.utc), "start_utc") else board
+                except Exception:
+                    pass
             did = save_board(sport, board)
         except Exception as e:  # a missing board must not stop the other feeds
             print(f"{sport} prop board: skipped ({e})")
