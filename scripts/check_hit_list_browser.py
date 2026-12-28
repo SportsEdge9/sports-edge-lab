@@ -121,6 +121,7 @@ def main():
             fixture["selections_requested"] = 9
             page.route("**/data/sel/targeted-props/nhl/latest.json*", lambda route: route.fulfill(json=fixture))
             page.goto(base + "/hit-list.html?v=rejected-check")
+            page.locator("[data-hl-old]").click()
             page.locator(".hl-item").nth(8).wait_for()
             assert page.locator(".hl-number").last.inner_text() == "9"
             assert "ENGINE REJECTED" in page.locator(".hl-item").last.inner_text()
@@ -150,6 +151,7 @@ def main():
             graded["summary"]["hit_list"].update(record="1-0-0", units=.9524, roi=.9524)
             page.route("**/data/sel/hit-list/ledger.json*", lambda route: route.fulfill(json=graded))
             page.goto(base + "/hit-list.html?v=grading-check")
+            page.locator("[data-hl-old]").click()
             page.locator(".hl-item[data-selection-number='3'] .hl-grade-win").wait_for()
             assert "1-0-0" in page.locator("[data-hl-results]").inner_text()
             assert "+0.95u" in page.locator("[data-hl-results]").inner_text()
@@ -169,11 +171,13 @@ def main():
             page.unroute("**/data/sel/hit-list/ledger.json*")
             page.route("**/data/sel/hit-list/ledger.json*", lambda route: route.fulfill(status=503, body="unavailable"))
             page.goto(base + "/hit-list.html?v=grading-outage-check")
+            page.locator("[data-hl-old]").click()
             page.get_by_text("Results are not available yet. Prop evaluations remain unchanged.").wait_for()
             assert page.locator(".hl-item").count() == 9
 
             fixture["date"] = "2025-01-01"
             page.goto(base + "/hit-list.html?v=older-slate-check")
+            page.locator("[data-hl-old]").click()
             page.locator(".hl-item").nth(8).wait_for()
             assert "2025-01-01" in page.locator("[data-hl-status]").inner_text()
 
@@ -184,6 +188,7 @@ def main():
                 route.fulfill(status=503, body="unavailable")
             page.route("**/data/sel/targeted-props/nhl/latest.json*", unavailable)
             page.goto(base + "/hit-list.html?v=unavailable-check")
+            page.locator("[data-hl-old]").click()
             page.get_by_text("Targeted evaluations unavailable. Try again shortly.").wait_for()
             assert len(failures) == 2
             assert page.locator(".hl-item").count() == 0

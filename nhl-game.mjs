@@ -125,14 +125,18 @@ function gamePage(root, feed, g, board, writeups, lists, art) {
   document.title = g.matchup + ' | NHL Pregame | Sports Edge Lab';
 }
 
-function listPage(root, feed, today) {
+function listPage(root, feed, today, started = [], past = false) {
   const top = el('nav', undefined, 'gx-top'); top.append(link('‹ Home', 'homepage-v14.html'), link('Full schedule', 'nhl-schedule.html'));
-  const hero = el('header', undefined, 'gx-hero'); hero.append(el('h1', 'NHL Pregame Center'), el('p', feed.date === today ? "Today's games. Tap one to open it." : 'Latest card: ' + feed.date + ". Today's card isn't out yet."));
+  const hero = el('header', undefined, 'gx-hero'); hero.append(el('h1', 'NHL Pregame Center'), el('p', feed.date === today ? "Today's games. Tap one to open it." : past ? 'Games from ' + feed.date + '.' : 'Latest card: ' + feed.date + ". Today's card isn't out yet."));
   const ul = el('ul', undefined, 'gx-list');
   for (const g of [...feed.games].sort((a, b) => Date.parse(a.puck_drop_utc) - Date.parse(b.puck_drop_utc))) {
     const c = call(g, feed.plays), li = el('li'), a = link('', url(g)), t = el('span', undefined, 'gx-pair'); t.append(logo(g.away), el('b', g.away), el('i', '@'), logo(g.home), el('b', g.home));
     const p = ['away', 'home'].map(s => g[s] + ' ' + pct(g.ml_win_prob?.[s])).join(' · ');
     a.append(t, el('span', c.tier, 'gx-tag gx-' + c.tier.toLowerCase()), el('span', clock(g.puck_drop_utc), 'gx-when'), el('span', 'Win chance: ' + p, 'gx-when')); li.append(a); ul.append(li);
+  }
+  for (const r of started) {                    // the latest card leaves out games that began before it ran; their report is still here
+    const li = el('li'), a = link('', 'nhl-pregame.html?game=' + encodeURIComponent(r.game_id)), t = el('span', undefined, 'gx-pair'); t.append(logo(r.away), el('b', r.away), el('i', '@'), logo(r.home), el('b', r.home));
+    a.append(t, el('span', 'STARTED', 'gx-tag'), el('span', clock(r.kickoff) + '. Began before the latest card ran.', 'gx-when')); li.append(a); ul.append(li);
   }
   const jump = el('label', 'Earlier games ', 'gx-date'), pick = el('input'); pick.type = 'date'; pick.max = today; pick.min = '2026-12-10'; pick.value = feed.date;
   pick.addEventListener('change', () => { if (pick.value) location.href = 'nhl-pregame.html?date=' + pick.value; }); jump.append(pick);
@@ -143,7 +147,9 @@ export async function boot(root, art) {
   const q = new URLSearchParams(location.search), id = q.get('game'), today = day(Date.now()), latest = await json('./data/sel/nhl/latest.json');
   const date = /^\d{4}-\d{2}-\d{2}$/.test(q.get('date') || '') ? q.get('date') : null;
   const feeds = [latest]; if (date && date !== latest?.date) feeds.unshift(await json('./data/sel/nhl/' + date + '.json'));
-  if (!id) { const f = date ? feeds.find(x => x?.date === date) : latest; if (!f?.games) return false; listPage(root, f, today); return true; }
+  if (!id) { const f = date ? feeds.find(x => x?.date === date) : latest; if (!f?.games) return false;
+    const have = new Set(f.games.map(g => String(g.game_id))), all = (await json('./nhl-public-reports.json'))?.reports || [];
+    listPage(root, f, today, all.filter(r => r.game_date === f.date && r.kickoff && !have.has(String(r.game_id))).sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff)), !!date); return true; }
   let feed = feeds.find(f => f?.games?.some(g => String(g.game_id) === id));
   if (!feed) {                                   // a link without a date: the old schedule file knows when it was played
     const t = globalThis.SEL_NHL_PUBLIC && (await json('./nhl-public-reports.json'))?.reports?.find(r => String(r.game_id) === id)?.game_date;
