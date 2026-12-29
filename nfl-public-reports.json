@@ -10436,6 +10436,4095 @@
         ]
       },
       "sniper_reviews": []
+    },
+    {
+      "date": "2026-12-28",
+      "report_date": "2026-12-28",
+      "season": 2026,
+      "nfl_week": 17,
+      "research_only": true,
+      "sniper": {
+        "week": "2026-12-28",
+        "season": 2026,
+        "nfl_week": 17,
+        "baseline": "monday",
+        "research_only": true,
+        "full_slate_count": 16,
+        "early_count": 1,
+        "games": [
+          {
+            "game_id": "2026_17_MIN_NYJ",
+            "away_team": "MIN",
+            "home_team": "NYJ",
+            "matchup": "MIN @ NYJ",
+            "kickoff_utc": "2027-01-03T18:00Z",
+            "side": "NYJ",
+            "line": 4.5,
+            "price": -110,
+            "book": "FanDuel",
+            "fanduel_line": 4.5,
+            "fanduel_price": -110,
+            "draftkings_line": 4.5,
+            "draftkings_price": -112,
+            "opener_line": 4.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": -0.96,
+            "model_lean_pts": 6.09,
+            "classification": "RESEARCH",
+            "tier": "EARLY",
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "CAUTION",
+            "research_verdict": "CAUTION",
+            "reason": "CAUTION. Geno Smith remains unconfirmed. Both books show NYJ +4.5. Recheck the knee injury before kickoff.",
+            "action": "WAIT",
+            "monday_action": null,
+            "action_reason": "CAUTION. Geno Smith remains unconfirmed. Both books show NYJ +4.5. Recheck the knee injury before kickoff.",
+            "expected_market_movement": "Potential movement toward NYJ if Smith is available. A replacement starter would invalidate the projection.",
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Kirk Cousins @ Geno Smith",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_MIN_NYJ",
+                "game": "MIN @ NYJ",
+                "home": "NYJ",
+                "away": "MIN",
+                "kickoff": "2027-01-03T18:00",
+                "fair_margin": 0.96,
+                "fair_total": 40.1,
+                "market_margin": -5.13,
+                "market_total": 38.3,
+                "total_line": 37.5,
+                "spread_line": 4.5,
+                "gap": 6.09,
+                "p_home_win": 0.533,
+                "qb": "Kirk Cousins @ Geno Smith",
+                "qb_flags": [],
+                "qb_values": "Kirk Cousins +0.007 | Geno Smith -0.031",
+                "wind": 8.3,
+                "dome": false,
+                "final_p_home": 0.3478
+              },
+              "market_lines": {
+                "game_id": "2026_17_MIN_NYJ",
+                "kickoff": "2027-01-03T18:00",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 173,
+                      "line": null,
+                      "open_odds": 154,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 180,
+                      "line": null,
+                      "open_odds": 164,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -207,
+                      "line": null,
+                      "open_odds": -185,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -215,
+                      "line": null,
+                      "open_odds": -196,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -112,
+                      "line": 37.5,
+                      "open_odds": -110,
+                      "open_line": 39.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -112,
+                      "line": 37.5,
+                      "open_odds": -115,
+                      "open_line": 42.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -107,
+                      "line": 37.5,
+                      "open_odds": -110,
+                      "open_line": 39.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -108,
+                      "line": 37.5,
+                      "open_odds": -105,
+                      "open_line": 42.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -112,
+                      "line": 4.5,
+                      "open_odds": -110,
+                      "open_line": 3.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": 4.5,
+                      "open_odds": -110,
+                      "open_line": 3.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -107,
+                      "line": -4.5,
+                      "open_odds": -110,
+                      "open_line": -3.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": -4.5,
+                      "open_odds": -110,
+                      "open_line": -3.5
+                    }
+                  ]
+                }
+              },
+              "pick": {
+                "game_id": "2026_17_MIN_NYJ",
+                "game": "MIN @ NYJ",
+                "kickoff": "2027-01-03T18:00",
+                "market_margin_at_pick": -5.130000000021937,
+                "market_total_at_pick": 38.309999999992215,
+                "fair_margin": 0.9598763992590649,
+                "fair_total": 40.06818230638956,
+                "market": "spread",
+                "side": "home",
+                "team": "NYJ",
+                "line": 4.5,
+                "price": -110,
+                "book": "fanduel",
+                "tier": "EARLY",
+                "ev": 0.30192605723949684,
+                "model_p": 0.6819612680778316,
+                "market_p": null,
+                "model_lean_pts": 6.09,
+                "qb": "Kirk Cousins @ Geno Smith"
+              }
+            },
+            "public_review_line": 4.5,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": 0,
+            "current_fanduel_line": 4.5,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 4.5,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": 4,
+            "current_pinnacle_price": 102,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-28 21:59 ET",
+            "current_projected_edge": 5.46,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • MIN DK -4.5 (-111), FD -4.5 (-110). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference MIN -4.5. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-28 21:59 ET Pinnacle NYJ +4 (+102)",
+                "evidence_ref": "CypherOdds"
+              },
+              {
+                "text": "Earlier DK +3.5 conflicted with the full board and is excluded from movement.",
+                "evidence_ref": "Commonball / One Tab Sports"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 1
+          },
+          {
+            "game_id": "2026_17_DET_CHI",
+            "away_team": "DET",
+            "home_team": "CHI",
+            "matchup": "DET @ CHI",
+            "kickoff_utc": "2027-01-03T21:25Z",
+            "side": "DET",
+            "line": 4.5,
+            "price": -115,
+            "book": "FanDuel",
+            "fanduel_line": 4.5,
+            "fanduel_price": -115,
+            "draftkings_line": 4.5,
+            "draftkings_price": -112,
+            "opener_line": 3.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": 1.2,
+            "model_lean_pts": 3.89,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. CHI -4.5 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. CHI -4.5 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Jared Goff @ Caleb Williams",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_DET_CHI",
+                "game": "DET @ CHI",
+                "home": "CHI",
+                "away": "DET",
+                "kickoff": "2027-01-03T21:25",
+                "fair_margin": 1.2,
+                "fair_total": 46.9,
+                "market_margin": 5.1,
+                "market_total": 52.1,
+                "total_line": 51.5,
+                "spread_line": -4.5,
+                "gap": -3.89,
+                "p_home_win": 0.541,
+                "qb": "Jared Goff @ Caleb Williams",
+                "qb_flags": [],
+                "qb_values": "Jared Goff +0.085 | Caleb Williams +0.040",
+                "wind": 10.8,
+                "dome": false,
+                "final_p_home": 0.652
+              },
+              "market_lines": {
+                "game_id": "2026_17_DET_CHI",
+                "kickoff": "2027-01-03T21:25",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -202,
+                      "line": null,
+                      "open_odds": -122,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -220,
+                      "line": null,
+                      "open_odds": -210,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 169,
+                      "line": null,
+                      "open_odds": 102,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 184,
+                      "line": null,
+                      "open_odds": 176,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -115,
+                      "line": 50.5,
+                      "open_odds": -110,
+                      "open_line": 49.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -108,
+                      "line": 51.5,
+                      "open_odds": -110,
+                      "open_line": 53.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -105,
+                      "line": 50.5,
+                      "open_odds": -110,
+                      "open_line": 49.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -112,
+                      "line": 51.5,
+                      "open_odds": -110,
+                      "open_line": 53.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -107,
+                      "line": -4.5,
+                      "open_odds": -110,
+                      "open_line": -1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": -4.5,
+                      "open_odds": -115,
+                      "open_line": -3.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -112,
+                      "line": 4.5,
+                      "open_odds": -110,
+                      "open_line": 1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 4.5,
+                      "open_odds": -105,
+                      "open_line": 3.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 4.5,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": -1,
+            "current_fanduel_line": 4.5,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 4.5,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": null,
+            "current_projected_edge": 3.3,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • CHI DK -4.5 (-107), FD -4.5 (-105). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference CHI -3.5. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 2
+          },
+          {
+            "game_id": "2026_17_LA_TB",
+            "away_team": "LA",
+            "home_team": "TB",
+            "matchup": "LA @ TB",
+            "kickoff_utc": "2027-01-03T18:00Z",
+            "side": "TB",
+            "line": 3.5,
+            "price": 100,
+            "book": "FanDuel",
+            "fanduel_line": 3.5,
+            "fanduel_price": 100,
+            "draftkings_line": 3.5,
+            "draftkings_price": -103,
+            "opener_line": 3.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": 1.04,
+            "model_lean_pts": 3.83,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. LA -3.5 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. LA -3.5 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Matthew Stafford @ Baker Mayfield",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_LA_TB",
+                "game": "LA @ TB",
+                "home": "TB",
+                "away": "LA",
+                "kickoff": "2027-01-03T18:00",
+                "fair_margin": -1.04,
+                "fair_total": 42.7,
+                "market_margin": -4.86,
+                "market_total": 41.2,
+                "total_line": 40.5,
+                "spread_line": 3.5,
+                "gap": 3.83,
+                "p_home_win": 0.464,
+                "qb": "Matthew Stafford @ Baker Mayfield",
+                "qb_flags": [],
+                "qb_values": "Matthew Stafford +0.035 | Baker Mayfield +0.003",
+                "wind": 7.6,
+                "dome": false,
+                "final_p_home": 0.3565
+              },
+              "market_lines": {
+                "game_id": "2026_17_LA_TB",
+                "kickoff": "2027-01-03T18:00",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 160,
+                      "line": null,
+                      "open_odds": 180,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 180,
+                      "line": null,
+                      "open_odds": 190,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -191,
+                      "line": null,
+                      "open_odds": -216,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -215,
+                      "line": null,
+                      "open_odds": -230,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 40.5,
+                      "open_odds": -115,
+                      "open_line": 42.5
+                    },
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 40.5,
+                      "open_odds": -110,
+                      "open_line": 42.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 40.5,
+                      "open_odds": -105,
+                      "open_line": 42.5
+                    },
+                    {
+                      "book": "draftkings",
+                      "odds": -109,
+                      "line": 40.5,
+                      "open_odds": -110,
+                      "open_line": 42.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "fanduel",
+                      "odds": 100,
+                      "line": 3.5,
+                      "open_odds": -110,
+                      "open_line": 4.5
+                    },
+                    {
+                      "book": "draftkings",
+                      "odds": -103,
+                      "line": 3.5,
+                      "open_odds": -110,
+                      "open_line": 4.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "fanduel",
+                      "odds": -120,
+                      "line": -3.5,
+                      "open_odds": -110,
+                      "open_line": -4.5
+                    },
+                    {
+                      "book": "draftkings",
+                      "odds": -117,
+                      "line": -3.5,
+                      "open_odds": -110,
+                      "open_line": -4.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 3.5,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": 0,
+            "current_fanduel_line": 3.5,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 3.5,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": 3.5,
+            "current_pinnacle_price": -101,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-28 19:19 ET",
+            "current_projected_edge": 2.46,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • LA DK -3.5 (-117), FD -3.5 (-112). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference LA -3.5. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-28 19:19 ET Pinnacle TB +3.5 (-101)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 3
+          },
+          {
+            "game_id": "2026_17_NYG_DAL",
+            "away_team": "NYG",
+            "home_team": "DAL",
+            "matchup": "NYG @ DAL",
+            "kickoff_utc": "2027-01-03T18:00Z",
+            "side": "DAL",
+            "line": -2.5,
+            "price": -116,
+            "book": "FanDuel",
+            "fanduel_line": -2.5,
+            "fanduel_price": -116,
+            "draftkings_line": -2.5,
+            "draftkings_price": -110,
+            "opener_line": -2.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": -5.26,
+            "model_lean_pts": 3.4,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "STALE",
+            "research_verdict": null,
+            "reason": "STALE. NYG Jameis Winston expected for J.J. McCarthy. Await updated engine input.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "STALE. NYG Jameis Winston expected for J.J. McCarthy. Await updated engine input.",
+            "expected_market_movement": null,
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "J.J. McCarthy @ Dak Prescott",
+            "qb_flags": [],
+            "qb_check": "NYG Jameis Winston expected for J.J. McCarthy",
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_NYG_DAL",
+                "game": "NYG @ DAL",
+                "home": "DAL",
+                "away": "NYG",
+                "kickoff": "2027-01-03T18:00",
+                "fair_margin": 5.26,
+                "fair_total": 49.7,
+                "market_margin": 1.86,
+                "market_total": 53.6,
+                "total_line": 52.5,
+                "spread_line": -2.5,
+                "gap": 3.4,
+                "p_home_win": 0.662,
+                "qb": "J.J. McCarthy @ Dak Prescott",
+                "qb_flags": [],
+                "qb_values": "J.J. McCarthy -0.035 | Dak Prescott +0.084",
+                "wind": 15.4,
+                "dome": false,
+                "final_p_home": 0.5639
+              },
+              "market_lines": {
+                "game_id": "2026_17_NYG_DAL",
+                "kickoff": "2027-01-03T18:00",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -138,
+                      "line": null,
+                      "open_odds": -218,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -146,
+                      "line": null,
+                      "open_odds": -134,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 117,
+                      "line": null,
+                      "open_odds": 180,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 124,
+                      "line": null,
+                      "open_odds": 114,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 52.5,
+                      "open_odds": -110,
+                      "open_line": 49.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 52.5,
+                      "open_odds": -110,
+                      "open_line": 52.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 52.5,
+                      "open_odds": -110,
+                      "open_line": 49.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 52.5,
+                      "open_odds": -110,
+                      "open_line": 52.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": -2.5,
+                      "open_odds": -110,
+                      "open_line": -4.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -116,
+                      "line": -2.5,
+                      "open_odds": -110,
+                      "open_line": -2.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 2.5,
+                      "open_odds": -110,
+                      "open_line": 4.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -104,
+                      "line": 2.5,
+                      "open_odds": -110,
+                      "open_line": 2.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": -2.5,
+            "public_review_price": -120,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": 0,
+            "current_fanduel_line": -2.5,
+            "current_fanduel_price": -120,
+            "current_draftkings_line": -3,
+            "current_draftkings_price": -107,
+            "current_pinnacle_line": -3,
+            "current_pinnacle_price": -108,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-29 11:59 ET",
+            "current_projected_edge": null,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • DAL DK -3 (-107), FD -2.5 (-120). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference DAL -2.5. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-29 11:59 ET Pinnacle DAL -3 (-108)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 4
+          },
+          {
+            "game_id": "2026_17_PIT_TEN",
+            "away_team": "PIT",
+            "home_team": "TEN",
+            "matchup": "PIT @ TEN",
+            "kickoff_utc": "2027-01-03T18:00Z",
+            "side": "TEN",
+            "line": 1.5,
+            "price": -112,
+            "book": "FanDuel",
+            "fanduel_line": 1.5,
+            "fanduel_price": -112,
+            "draftkings_line": 1.5,
+            "draftkings_price": -112,
+            "opener_line": 2.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": -2.65,
+            "model_lean_pts": 3.26,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "STALE",
+            "research_verdict": null,
+            "reason": "STALE. PIT Drew Allar replaces Will Howard. Await updated engine input.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "STALE. PIT Drew Allar replaces Will Howard. Await updated engine input.",
+            "expected_market_movement": null,
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Will Howard @ Cam Ward",
+            "qb_flags": [
+              "PIT QB downgrade"
+            ],
+            "qb_check": "PIT Drew Allar replaces Will Howard",
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_PIT_TEN",
+                "game": "PIT @ TEN",
+                "home": "TEN",
+                "away": "PIT",
+                "kickoff": "2027-01-03T18:00",
+                "fair_margin": 2.65,
+                "fair_total": 41.9,
+                "market_margin": -0.61,
+                "market_total": 38.5,
+                "total_line": 38.5,
+                "spread_line": 1.5,
+                "gap": 3.26,
+                "p_home_win": 0.585,
+                "qb": "Will Howard @ Cam Ward",
+                "qb_flags": [
+                  "PIT QB downgrade"
+                ],
+                "qb_values": "Will Howard -0.138 | Cam Ward -0.033",
+                "wind": 7.1,
+                "dome": false,
+                "final_p_home": 0.4753
+              },
+              "market_lines": {
+                "game_id": "2026_17_PIT_TEN",
+                "kickoff": "2027-01-03T18:00",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 102,
+                      "line": null,
+                      "open_odds": 105,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 102,
+                      "line": null,
+                      "open_odds": -104,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -121,
+                      "line": null,
+                      "open_odds": -125,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -120,
+                      "line": null,
+                      "open_odds": -112,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -114,
+                      "line": 37.5,
+                      "open_odds": -110,
+                      "open_line": 42.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 38.5,
+                      "open_odds": -115,
+                      "open_line": 40.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -105,
+                      "line": 37.5,
+                      "open_odds": -110,
+                      "open_line": 42.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 38.5,
+                      "open_odds": -105,
+                      "open_line": 40.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -112,
+                      "line": 1.5,
+                      "open_odds": -110,
+                      "open_line": 1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -112,
+                      "line": 1.5,
+                      "open_odds": -120,
+                      "open_line": 1.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -107,
+                      "line": -1.5,
+                      "open_odds": -110,
+                      "open_line": -1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -108,
+                      "line": -1.5,
+                      "open_odds": 100,
+                      "open_line": -1.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 1.5,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": 1,
+            "current_fanduel_line": 1.5,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 1.5,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": 1,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-29 00:19 ET",
+            "current_projected_edge": null,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • PIT DK -1.5 (-107), FD -1.5 (-108). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference PIT -2.5. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-29 00:19 ET Pinnacle PIT -1 (-114)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 5
+          },
+          {
+            "game_id": "2026_17_SEA_CAR",
+            "away_team": "SEA",
+            "home_team": "CAR",
+            "matchup": "SEA @ CAR",
+            "kickoff_utc": "2027-01-03T18:00Z",
+            "side": "CAR",
+            "line": 3.5,
+            "price": -120,
+            "book": "FanDuel",
+            "fanduel_line": 3.5,
+            "fanduel_price": -120,
+            "draftkings_line": 3,
+            "draftkings_price": -104,
+            "opener_line": 3.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": 0.19,
+            "model_lean_pts": 3.25,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. SEA -3.5 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. SEA -3.5 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Sam Darnold @ Bryce Young",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_SEA_CAR",
+                "game": "SEA @ CAR",
+                "home": "CAR",
+                "away": "SEA",
+                "kickoff": "2027-01-03T18:00",
+                "fair_margin": -0.19,
+                "fair_total": 47.4,
+                "market_margin": -3.44,
+                "market_total": 46.1,
+                "total_line": 45.5,
+                "spread_line": 3.5,
+                "gap": 3.25,
+                "p_home_win": 0.493,
+                "qb": "Sam Darnold @ Bryce Young",
+                "qb_flags": [],
+                "qb_values": "Sam Darnold +0.028 | Bryce Young +0.029",
+                "wind": 4.3,
+                "dome": false,
+                "final_p_home": 0.3901
+              },
+              "market_lines": {
+                "game_id": "2026_17_SEA_CAR",
+                "kickoff": "2027-01-03T18:00",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 143,
+                      "line": null,
+                      "open_odds": 195,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 150,
+                      "line": null,
+                      "open_odds": 172,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -169,
+                      "line": null,
+                      "open_odds": -238,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -178,
+                      "line": null,
+                      "open_odds": -205,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -109,
+                      "line": 45.5,
+                      "open_odds": -110,
+                      "open_line": 42.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 45.5,
+                      "open_odds": -115,
+                      "open_line": 44.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 45.5,
+                      "open_odds": -110,
+                      "open_line": 42.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 45.5,
+                      "open_odds": -105,
+                      "open_line": 44.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -104,
+                      "line": 3,
+                      "open_odds": -110,
+                      "open_line": 5.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -120,
+                      "line": 3.5,
+                      "open_odds": -105,
+                      "open_line": 3.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -115,
+                      "line": -3,
+                      "open_odds": -110,
+                      "open_line": -5.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 100,
+                      "line": -3.5,
+                      "open_odds": -115,
+                      "open_line": -3.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 3.5,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": 0,
+            "current_fanduel_line": 3.5,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 3,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": 3.5,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-29 02:59 ET",
+            "current_projected_edge": 3.31,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • SEA DK -3 (-116), FD -3.5 (+100). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference SEA -3.5. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-29 02:59 ET Pinnacle SEA -3.5 (+107)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 6
+          },
+          {
+            "game_id": "2026_17_LV_ARI",
+            "away_team": "LV",
+            "home_team": "ARI",
+            "matchup": "LV @ ARI",
+            "kickoff_utc": "2027-01-03T21:05Z",
+            "side": "ARI",
+            "line": 5.5,
+            "price": 100,
+            "book": "FanDuel",
+            "fanduel_line": 5.5,
+            "fanduel_price": 100,
+            "draftkings_line": 6,
+            "draftkings_price": -112,
+            "opener_line": 4.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": 3.85,
+            "model_lean_pts": 2.97,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "STALE",
+            "research_verdict": null,
+            "reason": "STALE. ARI Carson Beck replaces Kedon Slovis. Await updated engine input.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "STALE. ARI Carson Beck replaces Kedon Slovis. Await updated engine input.",
+            "expected_market_movement": null,
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Fernando Mendoza @ Kedon Slovis",
+            "qb_flags": [],
+            "qb_check": "ARI Carson Beck replaces Kedon Slovis",
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_LV_ARI",
+                "game": "LV @ ARI",
+                "home": "ARI",
+                "away": "LV",
+                "kickoff": "2027-01-03T21:05",
+                "fair_margin": -3.85,
+                "fair_total": 50.7,
+                "market_margin": -6.82,
+                "market_total": 47.1,
+                "total_line": 46.5,
+                "spread_line": 6,
+                "gap": 2.97,
+                "p_home_win": 0.38,
+                "qb": "Fernando Mendoza @ Kedon Slovis",
+                "qb_flags": [],
+                "qb_values": "Fernando Mendoza -0.046 | Kedon Slovis -0.108",
+                "wind": 1,
+                "dome": false,
+                "final_p_home": 0.2846
+              },
+              "market_lines": {
+                "game_id": "2026_17_LV_ARI",
+                "kickoff": "2027-01-03T21:05",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 231,
+                      "line": null,
+                      "open_odds": 105,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 245,
+                      "line": null,
+                      "open_odds": 130,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -282,
+                      "line": null,
+                      "open_odds": -125,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -300,
+                      "line": null,
+                      "open_odds": -154,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 46.5,
+                      "open_odds": -110,
+                      "open_line": 42.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -108,
+                      "line": 46.5,
+                      "open_odds": -110,
+                      "open_line": 45.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 46.5,
+                      "open_odds": -110,
+                      "open_line": 42.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -112,
+                      "line": 46.5,
+                      "open_odds": -110,
+                      "open_line": 45.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -112,
+                      "line": 6,
+                      "open_odds": -110,
+                      "open_line": 1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 100,
+                      "line": 5.5,
+                      "open_odds": -115,
+                      "open_line": 3
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -107,
+                      "line": -6,
+                      "open_odds": -110,
+                      "open_line": -1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -120,
+                      "line": -5.5,
+                      "open_odds": -105,
+                      "open_line": -3
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 5.5,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": -1,
+            "current_fanduel_line": 5.5,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 5.5,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": 5.5,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-28 21:59 ET",
+            "current_projected_edge": null,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • LV DK -5.5 (-112), FD -5.5 (-110). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference LV -4.5. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-28 21:59 ET Pinnacle LV -5.5 (-105)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 7
+          },
+          {
+            "game_id": "2026_17_IND_CLE",
+            "away_team": "IND",
+            "home_team": "CLE",
+            "matchup": "IND @ CLE",
+            "kickoff_utc": "2027-01-03T18:00Z",
+            "side": "IND",
+            "line": 4.5,
+            "price": -105,
+            "book": "FanDuel",
+            "fanduel_line": 4.5,
+            "fanduel_price": -105,
+            "draftkings_line": 4.5,
+            "draftkings_price": -108,
+            "opener_line": 6,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": 3.31,
+            "model_lean_pts": 2.24,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. CLE -4.5 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. CLE -4.5 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Anthony Richardson @ Shedeur Sanders",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_IND_CLE",
+                "game": "IND @ CLE",
+                "home": "CLE",
+                "away": "IND",
+                "kickoff": "2027-01-03T18:00",
+                "fair_margin": 3.31,
+                "fair_total": 42.7,
+                "market_margin": 5.55,
+                "market_total": 39.9,
+                "total_line": 39.5,
+                "spread_line": -4.5,
+                "gap": -2.24,
+                "p_home_win": 0.604,
+                "qb": "Anthony Richardson @ Shedeur Sanders",
+                "qb_flags": [],
+                "qb_values": "Anthony Richardson -0.032 | Shedeur Sanders -0.071",
+                "wind": 3.9,
+                "dome": false,
+                "final_p_home": 0.6681
+              },
+              "market_lines": {
+                "game_id": "2026_17_IND_CLE",
+                "kickoff": "2027-01-03T18:00",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -222,
+                      "line": null,
+                      "open_odds": 114,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -235,
+                      "line": null,
+                      "open_odds": -240,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 185,
+                      "line": null,
+                      "open_odds": -135,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 194,
+                      "line": null,
+                      "open_odds": 194,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -113,
+                      "line": 39.5,
+                      "open_odds": -110,
+                      "open_line": 43.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -112,
+                      "line": 39.5,
+                      "open_odds": -110,
+                      "open_line": 40.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -106,
+                      "line": 39.5,
+                      "open_odds": -110,
+                      "open_line": 43.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -108,
+                      "line": 39.5,
+                      "open_odds": -110,
+                      "open_line": 40.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -111,
+                      "line": -4.5,
+                      "open_odds": -110,
+                      "open_line": 2.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": -4.5,
+                      "open_odds": -115,
+                      "open_line": -4.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -108,
+                      "line": 4.5,
+                      "open_odds": -110,
+                      "open_line": -2.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 4.5,
+                      "open_odds": -105,
+                      "open_line": 4.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 4.5,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": 1.5,
+            "current_fanduel_line": 4.5,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 4.5,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": 4.5,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-28 19:19 ET",
+            "current_projected_edge": 1.19,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • CLE DK -4.5 (-111), FD -4.5 (-115). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference CLE -6. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-28 19:19 ET Pinnacle CLE -4.5 (-106)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 8
+          },
+          {
+            "game_id": "2026_17_DEN_NE",
+            "away_team": "DEN",
+            "home_team": "NE",
+            "matchup": "DEN @ NE",
+            "kickoff_utc": "2027-01-04T01:20Z",
+            "side": "DEN",
+            "line": -3,
+            "price": -115,
+            "book": "FanDuel",
+            "fanduel_line": -3,
+            "fanduel_price": -115,
+            "draftkings_line": -3,
+            "draftkings_price": -107,
+            "opener_line": -3.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": -4.79,
+            "model_lean_pts": 1.78,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. DEN -3 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. DEN -3 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "Landed on 3",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Bo Nix @ Tommy DeVito",
+            "qb_flags": [
+              "NE QB downgrade"
+            ],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_DEN_NE",
+                "game": "DEN @ NE",
+                "home": "NE",
+                "away": "DEN",
+                "kickoff": "2027-01-04T01:20",
+                "fair_margin": -4.79,
+                "fair_total": 44.8,
+                "market_margin": -3.02,
+                "market_total": 39.1,
+                "total_line": 38.5,
+                "spread_line": 3,
+                "gap": -1.78,
+                "p_home_win": 0.352,
+                "qb": "Bo Nix @ Tommy DeVito",
+                "qb_flags": [
+                  "NE QB downgrade"
+                ],
+                "qb_values": "Bo Nix +0.024 | Tommy DeVito -0.104",
+                "wind": 9.5,
+                "dome": false,
+                "final_p_home": 0.4023
+              },
+              "market_lines": {
+                "game_id": "2026_17_DEN_NE",
+                "kickoff": "2027-01-04T01:20",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 132,
+                      "line": null,
+                      "open_odds": 145,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 146,
+                      "line": null,
+                      "open_odds": 148,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -156,
+                      "line": null,
+                      "open_odds": -172,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -174,
+                      "line": null,
+                      "open_odds": -176,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 38.5,
+                      "open_odds": -110,
+                      "open_line": 39.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 38.5,
+                      "open_odds": -110,
+                      "open_line": 38.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 38.5,
+                      "open_odds": -110,
+                      "open_line": 39.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 38.5,
+                      "open_odds": -110,
+                      "open_line": 38.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -112,
+                      "line": 3,
+                      "open_odds": -115,
+                      "open_line": 3.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 3,
+                      "open_odds": -120,
+                      "open_line": 3.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -107,
+                      "line": -3,
+                      "open_odds": -104,
+                      "open_line": -3.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": -3,
+                      "open_odds": 100,
+                      "open_line": -3.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": -3,
+            "public_review_price": -115,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": -0.5,
+            "current_fanduel_line": -3,
+            "current_fanduel_price": -115,
+            "current_draftkings_line": -3,
+            "current_draftkings_price": -109,
+            "current_pinnacle_line": -3,
+            "current_pinnacle_price": -102,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-29 00:39 ET",
+            "current_projected_edge": 1.79,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • DEN DK -3 (-109), FD -3 (-115). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference DEN -3.5. Landed on 3.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-29 00:39 ET Pinnacle DEN -3 (-102)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 9
+          },
+          {
+            "game_id": "2026_17_BUF_MIA",
+            "away_team": "BUF",
+            "home_team": "MIA",
+            "matchup": "BUF @ MIA",
+            "kickoff_utc": "2027-01-03T18:00Z",
+            "side": "BUF",
+            "line": -14.5,
+            "price": -105,
+            "book": "FanDuel",
+            "fanduel_line": -14.5,
+            "fanduel_price": -105,
+            "draftkings_line": -14,
+            "draftkings_price": -109,
+            "opener_line": -15.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": -15.66,
+            "model_lean_pts": 1.24,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. BUF -17.5 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. BUF -17.5 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Josh Allen @ Kyle McCord",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_BUF_MIA",
+                "game": "BUF @ MIA",
+                "home": "MIA",
+                "away": "BUF",
+                "kickoff": "2027-01-03T18:00",
+                "fair_margin": -15.66,
+                "fair_total": 44.8,
+                "market_margin": -14.42,
+                "market_total": 47.1,
+                "total_line": 46.5,
+                "spread_line": 14.5,
+                "gap": -1.24,
+                "p_home_win": 0.087,
+                "qb": "Josh Allen @ Kyle McCord",
+                "qb_flags": [],
+                "qb_values": "Josh Allen +0.124 | Kyle McCord -0.128",
+                "wind": 10.4,
+                "dome": false,
+                "final_p_home": 0.1111
+              },
+              "market_lines": {
+                "game_id": "2026_17_BUF_MIA",
+                "kickoff": "2027-01-03T18:00",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 780,
+                      "line": null,
+                      "open_odds": 270,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 750,
+                      "line": null,
+                      "open_odds": 1040,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -1280,
+                      "line": null,
+                      "open_odds": -340,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -1200,
+                      "line": null,
+                      "open_odds": -2000,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 46.5,
+                      "open_odds": -110,
+                      "open_line": 47.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -108,
+                      "line": 46.5,
+                      "open_odds": -110,
+                      "open_line": 47.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 46.5,
+                      "open_odds": -110,
+                      "open_line": 47.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -112,
+                      "line": 46.5,
+                      "open_odds": -110,
+                      "open_line": 47.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 14,
+                      "open_odds": -110,
+                      "open_line": 7.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 14.5,
+                      "open_odds": -110,
+                      "open_line": 16.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -109,
+                      "line": -14,
+                      "open_odds": -110,
+                      "open_line": -7.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": -14.5,
+                      "open_odds": -110,
+                      "open_line": -16.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": -17.5,
+            "public_review_price": 100,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 3,
+            "move_since_open": 2,
+            "current_fanduel_line": -17.5,
+            "current_fanduel_price": 100,
+            "current_draftkings_line": -16.5,
+            "current_draftkings_price": -117,
+            "current_pinnacle_line": -17,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-28 18:39 ET",
+            "current_projected_edge": -1.84,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • BUF DK -16.5 (-117), FD -17.5 (+100). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference BUF -15.5. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-28 18:39 ET Pinnacle MIA +17 (-109)",
+                "evidence_ref": "CypherOdds"
+              },
+              {
+                "text": "Saved Monday FD BUF -14.5. Pasted card BUF -17.5.",
+                "evidence_ref": "SEL Monday baseline and supplied card"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 10
+          },
+          {
+            "game_id": "2026_17_HOU_GB",
+            "away_team": "HOU",
+            "home_team": "GB",
+            "matchup": "HOU @ GB",
+            "kickoff_utc": "2027-01-05T01:15Z",
+            "side": "GB",
+            "line": -3.5,
+            "price": -110,
+            "book": "FanDuel",
+            "fanduel_line": -3.5,
+            "fanduel_price": -110,
+            "draftkings_line": -3.5,
+            "draftkings_price": -111,
+            "opener_line": -4.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": -5.25,
+            "model_lean_pts": 1.15,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. GB -3.5 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. GB -3.5 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "C.J. Stroud @ Jordan Love",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_HOU_GB",
+                "game": "HOU @ GB",
+                "home": "GB",
+                "away": "HOU",
+                "kickoff": "2027-01-05T01:15",
+                "fair_margin": 5.25,
+                "fair_total": 43.6,
+                "market_margin": 4.1,
+                "market_total": 44,
+                "total_line": 43.5,
+                "spread_line": -3.5,
+                "gap": 1.15,
+                "p_home_win": 0.662,
+                "qb": "C.J. Stroud @ Jordan Love",
+                "qb_flags": [],
+                "qb_values": "C.J. Stroud +0.012 | Jordan Love +0.106",
+                "wind": 10.1,
+                "dome": false,
+                "final_p_home": 0.6188
+              },
+              "market_lines": {
+                "game_id": "2026_17_HOU_GB",
+                "kickoff": "2027-01-05T01:15",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -178,
+                      "line": null,
+                      "open_odds": -135,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -184,
+                      "line": null,
+                      "open_odds": -215,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 150,
+                      "line": null,
+                      "open_odds": 114,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 154,
+                      "line": null,
+                      "open_odds": 180,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -105,
+                      "line": 43.5,
+                      "open_odds": -110,
+                      "open_line": 42.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -108,
+                      "line": 43.5,
+                      "open_odds": -110,
+                      "open_line": 45.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -114,
+                      "line": 43.5,
+                      "open_odds": -110,
+                      "open_line": 42.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -112,
+                      "line": 43.5,
+                      "open_odds": -110,
+                      "open_line": 45.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -111,
+                      "line": -3.5,
+                      "open_odds": -110,
+                      "open_line": -2.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": -3.5,
+                      "open_odds": -110,
+                      "open_line": -4.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -108,
+                      "line": 3.5,
+                      "open_odds": -110,
+                      "open_line": 2.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": 3.5,
+                      "open_odds": -110,
+                      "open_line": 4.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": -3.5,
+            "public_review_price": -110,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": -1,
+            "current_fanduel_line": -3.5,
+            "current_fanduel_price": -110,
+            "current_draftkings_line": -3.5,
+            "current_draftkings_price": -111,
+            "current_pinnacle_line": -3.5,
+            "current_pinnacle_price": -102,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-29 03:39 ET",
+            "current_projected_edge": 1.75,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • GB DK -3.5 (-111), FD -3.5 (-110). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference GB -4.5. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-29 03:39 ET Pinnacle GB -3.5 (-102)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 11
+          },
+          {
+            "game_id": "2026_17_NO_ATL",
+            "away_team": "NO",
+            "home_team": "ATL",
+            "matchup": "NO @ ATL",
+            "kickoff_utc": "2027-01-03T18:00Z",
+            "side": "ATL",
+            "line": 3,
+            "price": -112,
+            "book": "FanDuel",
+            "fanduel_line": 3,
+            "fanduel_price": -112,
+            "draftkings_line": 3,
+            "draftkings_price": -110,
+            "opener_line": 2.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": 1.99,
+            "model_lean_pts": 0.89,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. NO -3 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. NO -3 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "Landed on 3",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Spencer Rattler @ Daniel Jones",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_NO_ATL",
+                "game": "NO @ ATL",
+                "home": "ATL",
+                "away": "NO",
+                "kickoff": "2027-01-03T18:00",
+                "fair_margin": -1.99,
+                "fair_total": 43.3,
+                "market_margin": -2.88,
+                "market_total": 45.4,
+                "total_line": 44.5,
+                "spread_line": 3,
+                "gap": 0.89,
+                "p_home_win": 0.434,
+                "qb": "Spencer Rattler @ Daniel Jones",
+                "qb_flags": [],
+                "qb_values": "Spencer Rattler -0.054 | Daniel Jones -0.073",
+                "wind": 8.3,
+                "dome": false,
+                "final_p_home": 0.4046
+              },
+              "market_lines": {
+                "game_id": "2026_17_NO_ATL",
+                "kickoff": "2027-01-03T18:00",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 135,
+                      "line": null,
+                      "open_odds": -125,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 140,
+                      "line": null,
+                      "open_odds": -124,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -160,
+                      "line": null,
+                      "open_odds": 105,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -166,
+                      "line": null,
+                      "open_odds": 106,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 44.5,
+                      "open_odds": -110,
+                      "open_line": 44.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": 44.5,
+                      "open_odds": -115,
+                      "open_line": 44.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 44.5,
+                      "open_odds": -110,
+                      "open_line": 44.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": 44.5,
+                      "open_odds": -105,
+                      "open_line": 44.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -110,
+                      "line": 3,
+                      "open_odds": -110,
+                      "open_line": -1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -112,
+                      "line": 3,
+                      "open_odds": -110,
+                      "open_line": -1.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -109,
+                      "line": -3,
+                      "open_odds": -110,
+                      "open_line": 1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -108,
+                      "line": -3,
+                      "open_odds": -110,
+                      "open_line": 1.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 3,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": -0.5,
+            "current_fanduel_line": 3,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 3,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": 2.5,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-29 07:59 ET",
+            "current_projected_edge": 1.01,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • NO DK -3 (-109), FD -3 (-108). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference NO -2.5. Landed on 3.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-29 07:59 ET Pinnacle NO -2.5 (-123)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 12
+          },
+          {
+            "game_id": "2026_17_PHI_SF",
+            "away_team": "PHI",
+            "home_team": "SF",
+            "matchup": "PHI @ SF",
+            "kickoff_utc": "2027-01-03T21:25Z",
+            "side": "PHI",
+            "line": 17.5,
+            "price": -115,
+            "book": "FanDuel",
+            "fanduel_line": 17.5,
+            "fanduel_price": -115,
+            "draftkings_line": 17.5,
+            "draftkings_price": -112,
+            "opener_line": 17.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": 16.66,
+            "model_lean_pts": 0.59,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "STALE",
+            "research_verdict": null,
+            "reason": "STALE. PHI Tanner McKee replaces Joe Milton III. Await updated engine input.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "STALE. PHI Tanner McKee replaces Joe Milton III. Await updated engine input.",
+            "expected_market_movement": null,
+            "key_number_impact": "No crossing of 3 or 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Joe Milton III @ Brock Purdy",
+            "qb_flags": [],
+            "qb_check": "PHI Tanner McKee replaces Joe Milton III",
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_PHI_SF",
+                "game": "PHI @ SF",
+                "home": "SF",
+                "away": "PHI",
+                "kickoff": "2027-01-03T21:25",
+                "fair_margin": 16.66,
+                "fair_total": 46.4,
+                "market_margin": 17.25,
+                "market_total": 45.6,
+                "total_line": 44.5,
+                "spread_line": -17.5,
+                "gap": -0.59,
+                "p_home_win": 0.924,
+                "qb": "Joe Milton III @ Brock Purdy",
+                "qb_flags": [],
+                "qb_values": "Joe Milton III -0.066 | Brock Purdy +0.126",
+                "wind": 9.3,
+                "dome": false,
+                "final_p_home": 0.923
+              },
+              "market_lines": {
+                "game_id": "2026_17_PHI_SF",
+                "kickoff": "2027-01-03T21:25",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -2300,
+                      "line": null,
+                      "open_odds": -125,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -2500,
+                      "line": null,
+                      "open_odds": -1800,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 1100,
+                      "line": null,
+                      "open_odds": 105,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 1200,
+                      "line": null,
+                      "open_odds": 980,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -112,
+                      "line": 44.5,
+                      "open_odds": -110,
+                      "open_line": 45.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 44.5,
+                      "open_odds": -110,
+                      "open_line": 45.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -107,
+                      "line": 44.5,
+                      "open_odds": -110,
+                      "open_line": 45.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 44.5,
+                      "open_odds": -110,
+                      "open_line": 45.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -107,
+                      "line": -17.5,
+                      "open_odds": -110,
+                      "open_line": -1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": -17.5,
+                      "open_odds": -120,
+                      "open_line": -15.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -112,
+                      "line": 17.5,
+                      "open_odds": -110,
+                      "open_line": 1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 17.5,
+                      "open_odds": 100,
+                      "open_line": 15.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 17.5,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": 0,
+            "current_fanduel_line": 17.5,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 17.5,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": 17.5,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-29 07:59 ET",
+            "current_projected_edge": null,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • SF DK -17.5 (-103), FD -17.5 (+100). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference SF -17.5. No crossing of 3 or 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-29 07:59 ET Pinnacle SF -17.5 (+103)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 13
+          },
+          {
+            "game_id": "2026_17_KC_LAC",
+            "away_team": "KC",
+            "home_team": "LAC",
+            "matchup": "KC @ LAC",
+            "kickoff_utc": "2027-01-03T01:00Z",
+            "side": "LAC",
+            "line": 7,
+            "price": -108,
+            "book": "FanDuel",
+            "fanduel_line": 7,
+            "fanduel_price": -108,
+            "draftkings_line": 7,
+            "draftkings_price": -114,
+            "opener_line": 7.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": 7.68,
+            "model_lean_pts": 0.52,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. KC -7 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. KC -7 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "Landed on 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Patrick Mahomes @ Justin Herbert",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_KC_LAC",
+                "game": "KC @ LAC",
+                "home": "LAC",
+                "away": "KC",
+                "kickoff": "2027-01-03T01:00",
+                "fair_margin": -7.68,
+                "fair_total": 42.6,
+                "market_margin": -8.2,
+                "market_total": 44.7,
+                "total_line": 44.5,
+                "spread_line": 7,
+                "gap": 0.52,
+                "p_home_win": 0.268,
+                "qb": "Patrick Mahomes @ Justin Herbert",
+                "qb_flags": [],
+                "qb_values": "Patrick Mahomes +0.055 | Justin Herbert -0.023",
+                "wind": null,
+                "dome": true,
+                "final_p_home": 0.2448
+              },
+              "market_lines": {
+                "game_id": "2026_17_KC_LAC",
+                "kickoff": "2027-01-03T01:00",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 277,
+                      "line": null,
+                      "open_odds": 344,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 310,
+                      "line": null,
+                      "open_odds": 410,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -344,
+                      "line": null,
+                      "open_odds": -440,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -390,
+                      "line": null,
+                      "open_odds": -550,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -113,
+                      "line": 43.5,
+                      "open_odds": -110,
+                      "open_line": 45.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 44.5,
+                      "open_odds": -105,
+                      "open_line": 46.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -106,
+                      "line": 43.5,
+                      "open_odds": -110,
+                      "open_line": 45.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 44.5,
+                      "open_odds": -115,
+                      "open_line": 46.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -114,
+                      "line": 7,
+                      "open_odds": -110,
+                      "open_line": 7.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -108,
+                      "line": 7,
+                      "open_odds": -110,
+                      "open_line": 8.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -105,
+                      "line": -7,
+                      "open_odds": -110,
+                      "open_line": -7.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -112,
+                      "line": -7,
+                      "open_odds": -110,
+                      "open_line": -8.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 7,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": 0.5,
+            "current_fanduel_line": 7,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 7,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": 7,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-29 07:39 ET",
+            "current_projected_edge": -0.68,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • KC DK -7 (-109), FD -7 (-112). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference KC -7.5. Landed on 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-29 07:39 ET Pinnacle KC -7 (-101)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 14
+          },
+          {
+            "game_id": "2026_17_BAL_CIN",
+            "away_team": "BAL",
+            "home_team": "CIN",
+            "matchup": "BAL @ CIN",
+            "kickoff_utc": "2027-01-01T01:15Z",
+            "side": "BAL",
+            "line": 7.5,
+            "price": -110,
+            "book": "FanDuel",
+            "fanduel_line": 7.5,
+            "fanduel_price": -110,
+            "draftkings_line": 7.5,
+            "draftkings_price": -104,
+            "opener_line": 7,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": 8.97,
+            "model_lean_pts": 0.44,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. CIN -7.5 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. CIN -7.5 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "Off 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Jacoby Brissett @ Joe Burrow",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_BAL_CIN",
+                "game": "BAL @ CIN",
+                "home": "CIN",
+                "away": "BAL",
+                "kickoff": "2027-01-01T01:15",
+                "fair_margin": 8.97,
+                "fair_total": 48.8,
+                "market_margin": 9.41,
+                "market_total": 53.3,
+                "total_line": 51.5,
+                "spread_line": -7.5,
+                "gap": -0.44,
+                "p_home_win": 0.768,
+                "qb": "Jacoby Brissett @ Joe Burrow",
+                "qb_flags": [],
+                "qb_values": "Jacoby Brissett -0.027 | Joe Burrow +0.092",
+                "wind": 5.1,
+                "dome": false,
+                "final_p_home": 0.7831
+              },
+              "market_lines": {
+                "game_id": "2026_17_BAL_CIN",
+                "kickoff": "2027-01-01T01:15",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -445,
+                      "line": null,
+                      "open_odds": -130,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -430,
+                      "line": null,
+                      "open_odds": -390,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 347,
+                      "line": null,
+                      "open_odds": 110,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 340,
+                      "line": null,
+                      "open_odds": 310,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -119,
+                      "line": 51.5,
+                      "open_odds": -110,
+                      "open_line": 51.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 51.5,
+                      "open_odds": -110,
+                      "open_line": 51.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -101,
+                      "line": 51.5,
+                      "open_odds": -110,
+                      "open_line": 51.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 51.5,
+                      "open_odds": -110,
+                      "open_line": 51.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -115,
+                      "line": -7.5,
+                      "open_odds": -115,
+                      "open_line": -1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": -7.5,
+                      "open_odds": -115,
+                      "open_line": -7
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -104,
+                      "line": 7.5,
+                      "open_odds": -105,
+                      "open_line": 1.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -110,
+                      "line": 7.5,
+                      "open_odds": -105,
+                      "open_line": 7
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 7.5,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": -0.5,
+            "current_fanduel_line": 7.5,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 7.5,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": null,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-29 00:59 ET",
+            "current_projected_edge": -1.47,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • CIN DK -7.5 (-115), FD -7.5 (-115). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference CIN -7. Off 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-29 00:59 ET Pinnacle CIN -10 (+110) • Outlier excluded from grading",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 15
+          },
+          {
+            "game_id": "2026_17_WAS_JAX",
+            "away_team": "WAS",
+            "home_team": "JAX",
+            "matchup": "WAS @ JAX",
+            "kickoff_utc": "2027-01-02T21:30Z",
+            "side": "WAS",
+            "line": 7,
+            "price": -105,
+            "book": "FanDuel",
+            "fanduel_line": 7,
+            "fanduel_price": -105,
+            "draftkings_line": 7,
+            "draftkings_price": -107,
+            "opener_line": 7.5,
+            "opener_source": "Yahoo Sports Dec 27 DraftKings",
+            "model_spread": 8.24,
+            "model_lean_pts": 0.06,
+            "classification": "TRACKING",
+            "tier": null,
+            "research_only": true,
+            "official_wager": false,
+            "research_status": "TRACKING",
+            "research_verdict": null,
+            "reason": "Tracking only. JAX -7 at FanDuel. No EARLY selection.",
+            "action": "PASS",
+            "monday_action": null,
+            "action_reason": "Tracking only. JAX -7 at FanDuel. No EARLY selection.",
+            "expected_market_movement": null,
+            "key_number_impact": "Landed on 7",
+            "baseline": "monday",
+            "season": 2026,
+            "nfl_week": 17,
+            "qb": "Jayden Daniels @ Trevor Lawrence",
+            "qb_flags": [],
+            "qb_check": null,
+            "freeze_time": "2026-12-28T17:11:11+00:00",
+            "settlement": null,
+            "closing_line": null,
+            "clv": null,
+            "engine_source": {
+              "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+              "engine": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+              "baseline": "monday",
+              "run_at": "2026-12-28T17:11:11+00:00",
+              "source_blob_sha": "838c5614a10cae73ab9e547b1c730f5e7a987802",
+              "fair": {
+                "game_id": "2026_17_WAS_JAX",
+                "game": "WAS @ JAX",
+                "home": "JAX",
+                "away": "WAS",
+                "kickoff": "2027-01-02T21:30",
+                "fair_margin": 8.24,
+                "fair_total": 44.2,
+                "market_margin": 8.3,
+                "market_total": 46.6,
+                "total_line": 45.5,
+                "spread_line": -7,
+                "gap": -0.06,
+                "p_home_win": 0.748,
+                "qb": "Jayden Daniels @ Trevor Lawrence",
+                "qb_flags": [],
+                "qb_values": "Jayden Daniels +0.029 | Trevor Lawrence +0.058",
+                "wind": 4.7,
+                "dome": false,
+                "final_p_home": 0.7438
+              },
+              "market_lines": {
+                "game_id": "2026_17_WAS_JAX",
+                "kickoff": "2027-01-02T21:30",
+                "lines": {
+                  "home_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": -330,
+                      "line": null,
+                      "open_odds": -424,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -355,
+                      "line": null,
+                      "open_odds": -460,
+                      "open_line": null
+                    }
+                  ],
+                  "away_ml": [
+                    {
+                      "book": "draftkings",
+                      "odds": 266,
+                      "line": null,
+                      "open_odds": 333,
+                      "open_line": null
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": 285,
+                      "line": null,
+                      "open_odds": 360,
+                      "open_line": null
+                    }
+                  ],
+                  "total_over": [
+                    {
+                      "book": "draftkings",
+                      "odds": -112,
+                      "line": 45.5,
+                      "open_odds": -110,
+                      "open_line": 46.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": 45.5,
+                      "open_odds": -110,
+                      "open_line": 46.5
+                    }
+                  ],
+                  "total_under": [
+                    {
+                      "book": "draftkings",
+                      "odds": -107,
+                      "line": 45.5,
+                      "open_odds": -110,
+                      "open_line": 46.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 45.5,
+                      "open_odds": -110,
+                      "open_line": 46.5
+                    }
+                  ],
+                  "home_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -112,
+                      "line": -7,
+                      "open_odds": -114,
+                      "open_line": -7.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -115,
+                      "line": -7,
+                      "open_odds": -115,
+                      "open_line": -7.5
+                    }
+                  ],
+                  "away_sp": [
+                    {
+                      "book": "draftkings",
+                      "odds": -107,
+                      "line": 7,
+                      "open_odds": -105,
+                      "open_line": 7.5
+                    },
+                    {
+                      "book": "fanduel",
+                      "odds": -105,
+                      "line": 7,
+                      "open_odds": -105,
+                      "open_line": 7.5
+                    }
+                  ]
+                }
+              },
+              "pick": null
+            },
+            "public_review_line": 7,
+            "public_review_price": null,
+            "public_review_at_utc": "2026-12-29T19:45:57.187Z",
+            "public_review_evidence_ref": "https://onetabsports.com/slate/nfl/",
+            "market_movement": 0,
+            "move_since_open": 0.5,
+            "current_fanduel_line": 7,
+            "current_fanduel_price": null,
+            "current_draftkings_line": 7,
+            "current_draftkings_price": null,
+            "current_pinnacle_line": 7,
+            "current_pinnacle_price": null,
+            "current_pinnacle_price_snapshot_time_et": "2026-12-28 17:39 ET",
+            "current_projected_edge": -1.24,
+            "market_context": [
+              {
+                "text": "Dec 29 favorites • JAX DK -7 (-104), FD -7 (-110). Underdog prices unavailable.",
+                "evidence_ref": "https://onetabsports.com/slate/nfl/"
+              },
+              {
+                "text": "Dec 27 DraftKings reference JAX -7.5. Landed on 7.",
+                "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+              },
+              {
+                "text": "2026-12-28 17:39 ET Pinnacle JAX -7 (+103)",
+                "evidence_ref": "CypherOdds"
+              }
+            ],
+            "market_coverage": "PUBLIC_SNAPSHOT",
+            "market_coverage_reason": "Import time only. Exact DK/FD quote time unavailable.",
+            "imported_at_utc": "2026-12-29T19:45:57.187Z",
+            "rank": 16
+          }
+        ]
+      },
+      "sniper_reviews": [
+        {
+          "game_id": "2026_17_BAL_CIN",
+          "team": "BAL",
+          "book": "FanDuel",
+          "line": 7.5,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. CIN -7.5 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "Off 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • CIN DK -7.5 (-115), FD -7.5 (-115). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference CIN -7. Off 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-29 00:59 ET Pinnacle CIN -10 (+110) • Outlier excluded from grading",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": -0.5,
+          "draftkings_line": 7.5,
+          "draftkings_price": null,
+          "favorite": "CIN",
+          "favorite_fanduel_price": -115,
+          "favorite_draftkings_price": -115,
+          "pinnacle_snapshot": {
+            "team": "CIN",
+            "line": -10,
+            "price": 110,
+            "time_et": "2026-12-29 00:59 ET",
+            "source": "CypherOdds",
+            "outlier": true
+          }
+        },
+        {
+          "game_id": "2026_17_WAS_JAX",
+          "team": "WAS",
+          "book": "FanDuel",
+          "line": 7,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. JAX -7 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "Landed on 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • JAX DK -7 (-104), FD -7 (-110). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference JAX -7.5. Landed on 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-28 17:39 ET Pinnacle JAX -7 (+103)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": 0.5,
+          "draftkings_line": 7,
+          "draftkings_price": null,
+          "favorite": "JAX",
+          "favorite_fanduel_price": -110,
+          "favorite_draftkings_price": -104,
+          "pinnacle_snapshot": {
+            "team": "JAX",
+            "line": -7,
+            "price": 103,
+            "time_et": "2026-12-28 17:39 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_KC_LAC",
+          "team": "LAC",
+          "book": "FanDuel",
+          "line": 7,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. KC -7 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "Landed on 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • KC DK -7 (-109), FD -7 (-112). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference KC -7.5. Landed on 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-29 07:39 ET Pinnacle KC -7 (-101)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": 0.5,
+          "draftkings_line": 7,
+          "draftkings_price": null,
+          "favorite": "KC",
+          "favorite_fanduel_price": -112,
+          "favorite_draftkings_price": -109,
+          "pinnacle_snapshot": {
+            "team": "KC",
+            "line": -7,
+            "price": -101,
+            "time_et": "2026-12-29 07:39 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_NO_ATL",
+          "team": "ATL",
+          "book": "FanDuel",
+          "line": 3,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. NO -3 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "Landed on 3",
+          "context": [
+            {
+              "text": "Dec 29 favorites • NO DK -3 (-109), FD -3 (-108). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference NO -2.5. Landed on 3.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-29 07:59 ET Pinnacle NO -2.5 (-123)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": -0.5,
+          "draftkings_line": 3,
+          "draftkings_price": null,
+          "favorite": "NO",
+          "favorite_fanduel_price": -108,
+          "favorite_draftkings_price": -109,
+          "pinnacle_snapshot": {
+            "team": "NO",
+            "line": -2.5,
+            "price": -123,
+            "time_et": "2026-12-29 07:59 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_SEA_CAR",
+          "team": "CAR",
+          "book": "FanDuel",
+          "line": 3.5,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. SEA -3.5 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • SEA DK -3 (-116), FD -3.5 (+100). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference SEA -3.5. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-29 02:59 ET Pinnacle SEA -3.5 (+107)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": 0,
+          "draftkings_line": 3,
+          "draftkings_price": null,
+          "favorite": "SEA",
+          "favorite_fanduel_price": 100,
+          "favorite_draftkings_price": -116,
+          "pinnacle_snapshot": {
+            "team": "SEA",
+            "line": -3.5,
+            "price": 107,
+            "time_et": "2026-12-29 02:59 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_IND_CLE",
+          "team": "IND",
+          "book": "FanDuel",
+          "line": 4.5,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. CLE -4.5 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • CLE DK -4.5 (-111), FD -4.5 (-115). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference CLE -6. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-28 19:19 ET Pinnacle CLE -4.5 (-106)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": 1.5,
+          "draftkings_line": 4.5,
+          "draftkings_price": null,
+          "favorite": "CLE",
+          "favorite_fanduel_price": -115,
+          "favorite_draftkings_price": -111,
+          "pinnacle_snapshot": {
+            "team": "CLE",
+            "line": -4.5,
+            "price": -106,
+            "time_et": "2026-12-28 19:19 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_NYG_DAL",
+          "team": "DAL",
+          "book": "FanDuel",
+          "line": -2.5,
+          "price": -120,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "STALE. NYG Jameis Winston expected for J.J. McCarthy. Await updated engine input.",
+          "expected_market_movement": null,
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • DAL DK -3 (-107), FD -2.5 (-120). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference DAL -2.5. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-29 11:59 ET Pinnacle DAL -3 (-108)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": 0,
+          "draftkings_line": -3,
+          "draftkings_price": -107,
+          "favorite": "DAL",
+          "favorite_fanduel_price": -120,
+          "favorite_draftkings_price": -107,
+          "pinnacle_snapshot": {
+            "team": "DAL",
+            "line": -3,
+            "price": -108,
+            "time_et": "2026-12-29 11:59 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_BUF_MIA",
+          "team": "BUF",
+          "book": "FanDuel",
+          "line": -17.5,
+          "price": 100,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. BUF -17.5 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • BUF DK -16.5 (-117), FD -17.5 (+100). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference BUF -15.5. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-28 18:39 ET Pinnacle MIA +17 (-109)",
+              "evidence_ref": "CypherOdds"
+            },
+            {
+              "text": "Saved Monday FD BUF -14.5. Pasted card BUF -17.5.",
+              "evidence_ref": "SEL Monday baseline and supplied card"
+            }
+          ],
+          "move_since_open": 2,
+          "draftkings_line": -16.5,
+          "draftkings_price": -117,
+          "favorite": "BUF",
+          "favorite_fanduel_price": 100,
+          "favorite_draftkings_price": -117,
+          "pinnacle_snapshot": {
+            "team": "MIA",
+            "line": 17,
+            "price": -109,
+            "time_et": "2026-12-28 18:39 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_MIN_NYJ",
+          "team": "NYJ",
+          "book": "FanDuel",
+          "line": 4.5,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "WAIT",
+          "action_reason": "CAUTION. Geno Smith remains unconfirmed. Both books show NYJ +4.5. Recheck the knee injury before kickoff.",
+          "expected_market_movement": "Potential movement toward NYJ if Smith is available. A replacement starter would invalidate the projection.",
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • MIN DK -4.5 (-111), FD -4.5 (-110). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference MIN -4.5. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-28 21:59 ET Pinnacle NYJ +4 (+102)",
+              "evidence_ref": "CypherOdds"
+            },
+            {
+              "text": "Earlier DK +3.5 conflicted with the full board and is excluded from movement.",
+              "evidence_ref": "Commonball / One Tab Sports"
+            }
+          ],
+          "move_since_open": 0,
+          "draftkings_line": 4.5,
+          "draftkings_price": null,
+          "favorite": "MIN",
+          "favorite_fanduel_price": -110,
+          "favorite_draftkings_price": -111,
+          "pinnacle_snapshot": {
+            "team": "NYJ",
+            "line": 4,
+            "price": 102,
+            "time_et": "2026-12-28 21:59 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_LA_TB",
+          "team": "TB",
+          "book": "FanDuel",
+          "line": 3.5,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. LA -3.5 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • LA DK -3.5 (-117), FD -3.5 (-112). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference LA -3.5. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-28 19:19 ET Pinnacle TB +3.5 (-101)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": 0,
+          "draftkings_line": 3.5,
+          "draftkings_price": null,
+          "favorite": "LA",
+          "favorite_fanduel_price": -112,
+          "favorite_draftkings_price": -117,
+          "pinnacle_snapshot": {
+            "team": "TB",
+            "line": 3.5,
+            "price": -101,
+            "time_et": "2026-12-28 19:19 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_PIT_TEN",
+          "team": "TEN",
+          "book": "FanDuel",
+          "line": 1.5,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "STALE. PIT Drew Allar replaces Will Howard. Await updated engine input.",
+          "expected_market_movement": null,
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • PIT DK -1.5 (-107), FD -1.5 (-108). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference PIT -2.5. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-29 00:19 ET Pinnacle PIT -1 (-114)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": 1,
+          "draftkings_line": 1.5,
+          "draftkings_price": null,
+          "favorite": "PIT",
+          "favorite_fanduel_price": -108,
+          "favorite_draftkings_price": -107,
+          "pinnacle_snapshot": {
+            "team": "PIT",
+            "line": -1,
+            "price": -114,
+            "time_et": "2026-12-29 00:19 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_LV_ARI",
+          "team": "ARI",
+          "book": "FanDuel",
+          "line": 5.5,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "STALE. ARI Carson Beck replaces Kedon Slovis. Await updated engine input.",
+          "expected_market_movement": null,
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • LV DK -5.5 (-112), FD -5.5 (-110). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference LV -4.5. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-28 21:59 ET Pinnacle LV -5.5 (-105)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": -1,
+          "draftkings_line": 5.5,
+          "draftkings_price": null,
+          "favorite": "LV",
+          "favorite_fanduel_price": -110,
+          "favorite_draftkings_price": -112,
+          "pinnacle_snapshot": {
+            "team": "LV",
+            "line": -5.5,
+            "price": -105,
+            "time_et": "2026-12-28 21:59 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_DET_CHI",
+          "team": "DET",
+          "book": "FanDuel",
+          "line": 4.5,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. CHI -4.5 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • CHI DK -4.5 (-107), FD -4.5 (-105). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference CHI -3.5. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            }
+          ],
+          "move_since_open": -1,
+          "draftkings_line": 4.5,
+          "draftkings_price": null,
+          "favorite": "CHI",
+          "favorite_fanduel_price": -105,
+          "favorite_draftkings_price": -107,
+          "pinnacle_snapshot": null
+        },
+        {
+          "game_id": "2026_17_PHI_SF",
+          "team": "PHI",
+          "book": "FanDuel",
+          "line": 17.5,
+          "price": null,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "STALE. PHI Tanner McKee replaces Joe Milton III. Await updated engine input.",
+          "expected_market_movement": null,
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • SF DK -17.5 (-103), FD -17.5 (+100). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference SF -17.5. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-29 07:59 ET Pinnacle SF -17.5 (+103)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": 0,
+          "draftkings_line": 17.5,
+          "draftkings_price": null,
+          "favorite": "SF",
+          "favorite_fanduel_price": 100,
+          "favorite_draftkings_price": -103,
+          "pinnacle_snapshot": {
+            "team": "SF",
+            "line": -17.5,
+            "price": 103,
+            "time_et": "2026-12-29 07:59 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_DEN_NE",
+          "team": "DEN",
+          "book": "FanDuel",
+          "line": -3,
+          "price": -115,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. DEN -3 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "Landed on 3",
+          "context": [
+            {
+              "text": "Dec 29 favorites • DEN DK -3 (-109), FD -3 (-115). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference DEN -3.5. Landed on 3.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-29 00:39 ET Pinnacle DEN -3 (-102)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": -0.5,
+          "draftkings_line": -3,
+          "draftkings_price": -109,
+          "favorite": "DEN",
+          "favorite_fanduel_price": -115,
+          "favorite_draftkings_price": -109,
+          "pinnacle_snapshot": {
+            "team": "DEN",
+            "line": -3,
+            "price": -102,
+            "time_et": "2026-12-29 00:39 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        },
+        {
+          "game_id": "2026_17_HOU_GB",
+          "team": "GB",
+          "book": "FanDuel",
+          "line": -3.5,
+          "price": -110,
+          "observed_at": "2026-12-29T19:45:57.187Z",
+          "evidence_ref": "https://onetabsports.com/slate/nfl/",
+          "source_date": "2026-12-29",
+          "timestamp_basis": "Import time only. Exact DK/FD quote time unavailable.",
+          "action": "PASS",
+          "action_reason": "Tracking only. GB -3.5 at FanDuel. No EARLY selection.",
+          "expected_market_movement": null,
+          "key_number_impact": "No crossing of 3 or 7",
+          "context": [
+            {
+              "text": "Dec 29 favorites • GB DK -3.5 (-111), FD -3.5 (-110). Underdog prices unavailable.",
+              "evidence_ref": "https://onetabsports.com/slate/nfl/"
+            },
+            {
+              "text": "Dec 27 DraftKings reference GB -4.5. No crossing of 3 or 7.",
+              "evidence_ref": "Yahoo Sports, Ben Fawkes, Dec 27"
+            },
+            {
+              "text": "2026-12-29 03:39 ET Pinnacle GB -3.5 (-102)",
+              "evidence_ref": "CypherOdds"
+            }
+          ],
+          "move_since_open": -1,
+          "draftkings_line": -3.5,
+          "draftkings_price": -111,
+          "favorite": "GB",
+          "favorite_fanduel_price": -110,
+          "favorite_draftkings_price": -111,
+          "pinnacle_snapshot": {
+            "team": "GB",
+            "line": -3.5,
+            "price": -102,
+            "time_et": "2026-12-29 03:39 ET",
+            "source": "CypherOdds",
+            "outlier": false
+          }
+        }
+      ],
+      "sniper_market_snapshots": [
+        {
+          "review_time": "2026-12-29T19:45:57.187Z",
+          "source_date": "2026-12-29",
+          "coverage": [
+            {
+              "game_id": "2026_17_MIN_NYJ",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_DET_CHI",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_LA_TB",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_NYG_DAL",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_PIT_TEN",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_SEA_CAR",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_LV_ARI",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_IND_CLE",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_DEN_NE",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_BUF_MIA",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_HOU_GB",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_NO_ATL",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_PHI_SF",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_KC_LAC",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_BAL_CIN",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            },
+            {
+              "game_id": "2026_17_WAS_JAX",
+              "status": "PUBLIC_SNAPSHOT",
+              "reason": "Import time only. Exact DK/FD quote time unavailable."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
