@@ -2,7 +2,7 @@
  "schema": "SEL_SITE_NCAAF_V1",
  "sport": "NCAAF",
  "date": "2026-12-28",
- "generated_utc": "2026-12-29T00:28:23+00:00",
+ "generated_utc": "2026-12-29T04:17:12+00:00",
  "engines": {
   "games": "THE MATRIX (A92/C63/D, original)",
   "props": null
@@ -20,8 +20,8 @@
    "kickoff_utc": "2026-12-29T19:00:00Z",
    "bowl": "JLab Birmingham Bowl",
    "engine_pick": "SC",
-   "home_win_prob": 0.797,
-   "final_home_win_prob": 0.8248,
+   "home_win_prob": 0.798,
+   "final_home_win_prob": 0.8245,
    "engine_home_spread": -13.0,
    "market_home_spread": -14.0,
    "engine_total": 49.5,
@@ -85,7 +85,7 @@
    "home_rank": null,
    "edge": 1.0,
    "e1_vs_line": "agrees",
-   "e1_margin": 11.85,
+   "e1_margin": 12.03,
    "projected_score": "South Carolina 31-18 East Carolina",
    "pick_text": "South Carolina by 13.0",
    "rating": "Strong Favourite",
@@ -111,9 +111,9 @@
    "kickoff_utc": "2026-12-29T22:30:00Z",
    "bowl": "Pop-Tarts Bowl",
    "engine_pick": "OKST",
-   "home_win_prob": 0.184,
-   "final_home_win_prob": 0.5741,
-   "engine_home_spread": 14.1,
+   "home_win_prob": 0.178,
+   "final_home_win_prob": 0.5798,
+   "engine_home_spread": 14.4,
    "market_home_spread": -3.0,
    "engine_total": 55.4,
    "market_total": null,
@@ -122,63 +122,63 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -148
+      "odds": -155
      },
      {
       "book": "FD",
       "line": null,
-      "odds": -140
+      "odds": -146
      }
     ],
     "away_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 124
+      "odds": 130
      },
      {
       "book": "FD",
       "line": null,
-      "odds": 116
+      "odds": 122
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
       "line": -3.0,
-      "odds": -110
+      "odds": -108
      },
      {
       "book": "FD",
       "line": -2.5,
-      "odds": -115
+      "odds": -120
      }
     ],
     "away_sp": [
      {
       "book": "DK (ESPN)",
       "line": 3.0,
-      "odds": -110
+      "odds": -112
      },
      {
       "book": "FD",
       "line": 2.5,
-      "odds": -105
+      "odds": 100
      }
     ]
    },
-   "market_home_ml": -140,
-   "market_away_ml": 124,
+   "market_home_ml": -146,
+   "market_away_ml": 130,
    "venue": "Camping World Stadium, Orlando, FL",
    "away_record": "8-4",
    "home_record": "8-4",
    "away_rank": null,
    "home_rank": null,
-   "edge": 17.1,
+   "edge": 17.4,
    "e1_vs_line": "agrees",
-   "e1_margin": -6.77,
+   "e1_margin": -6.93,
    "projected_score": "Clemson 21-35 Oklahoma State",
-   "pick_text": "Oklahoma State by 14.1",
+   "pick_text": "Oklahoma State by 14.4",
    "rating": "Strong Favourite",
    "stars": 1,
    "strength": [
@@ -208,11 +208,11 @@
    "kickoff_utc": "2026-12-30T02:00:00Z",
    "bowl": "Valero Alamo Bowl",
    "engine_pick": "ORE",
-   "home_win_prob": 0.573,
-   "final_home_win_prob": 0.6092,
+   "home_win_prob": 0.574,
+   "final_home_win_prob": 0.6169,
    "engine_home_spread": -2.9,
    "market_home_spread": -3.5,
-   "engine_total": 54.8,
+   "engine_total": 54.9,
    "market_total": null,
    "market": {
     "home_ml": [
@@ -224,7 +224,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -184
+      "odds": -188
      }
     ],
     "away_ml": [
@@ -236,14 +236,14 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 152
+      "odds": 155
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
       "line": -3.5,
-      "odds": -102
+      "odds": -108
      },
      {
       "book": "FD",
@@ -255,7 +255,7 @@
      {
       "book": "DK (ESPN)",
       "line": 3.5,
-      "odds": -118
+      "odds": -112
      },
      {
       "book": "FD",
@@ -265,7 +265,7 @@
     ]
    },
    "market_home_ml": -175,
-   "market_away_ml": 152,
+   "market_away_ml": 155,
    "venue": "Alamodome, San Antonio, TX",
    "away_record": "9-3",
    "home_record": "8-4",
@@ -273,7 +273,7 @@
    "home_rank": 17.0,
    "edge": 0.6,
    "e1_vs_line": "disagrees",
-   "e1_margin": 3.67,
+   "e1_margin": 4.07,
    "projected_score": "Oregon 29-26 Houston",
    "pick_text": "Oregon by 2.9",
    "rating": "Slight Edge",
@@ -299,11 +299,11 @@
    "kickoff_utc": "2026-12-30T16:30:00Z",
    "bowl": "TaxSlayer Gator Bowl",
    "engine_pick": "LOU",
-   "home_win_prob": 0.386,
-   "final_home_win_prob": 0.7632,
-   "engine_home_spread": 4.5,
-   "market_home_spread": -10.5,
-   "engine_total": 51.7,
+   "home_win_prob": 0.389,
+   "final_home_win_prob": 0.7691,
+   "engine_home_spread": 4.4,
+   "market_home_spread": -11.5,
+   "engine_total": 51.8,
    "market_total": null,
    "market": {
     "home_ml": [
@@ -315,7 +315,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -430
+      "odds": -450
      }
     ],
     "away_ml": [
@@ -327,46 +327,46 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 330
+      "odds": 340
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
-      "line": -10.5,
-      "odds": -115
+      "line": -11.5,
+      "odds": -108
      },
      {
       "book": "FD",
       "line": -10.5,
-      "odds": -110
+      "odds": -115
      }
     ],
     "away_sp": [
      {
       "book": "DK (ESPN)",
-      "line": 10.5,
-      "odds": -105
+      "line": 11.5,
+      "odds": -112
      },
      {
       "book": "FD",
       "line": 10.5,
-      "odds": -110
+      "odds": -105
      }
     ]
    },
    "market_home_ml": -380,
-   "market_away_ml": 330,
+   "market_away_ml": 340,
    "venue": "EverBank Stadium, Jacksonville, FL",
    "away_record": "8-4",
    "home_record": "8-4",
    "away_rank": null,
    "home_rank": 23.0,
-   "edge": 15.0,
+   "edge": 15.9,
    "e1_vs_line": "agrees",
-   "e1_margin": -2.05,
+   "e1_margin": -1.79,
    "projected_score": "Auburn 24-28 Louisville",
-   "pick_text": "Louisville by 4.5",
+   "pick_text": "Louisville by 4.4",
    "rating": "Slight Edge",
    "stars": 0,
    "strength": [],
@@ -391,9 +391,9 @@
    "kickoff_utc": "2026-12-30T20:00:00Z",
    "bowl": "Liberty Mutual Music City Bowl",
    "engine_pick": "UK",
-   "home_win_prob": 0.6,
+   "home_win_prob": 0.605,
    "final_home_win_prob": 0.6455,
-   "engine_home_spread": -4.0,
+   "engine_home_spread": -4.2,
    "market_home_spread": -4.5,
    "engine_total": 47.9,
    "market_total": null,
@@ -454,11 +454,11 @@
    "home_record": "8-4",
    "away_rank": null,
    "home_rank": 24.0,
-   "edge": 0.6,
+   "edge": 0.3,
    "e1_vs_line": "disagrees",
-   "e1_margin": 5.14,
+   "e1_margin": 4.91,
    "projected_score": "Kentucky 26-22 Penn State",
-   "pick_text": "Kentucky by 3.9",
+   "pick_text": "Kentucky by 4.2",
    "rating": "Slight Edge",
    "stars": 0,
    "strength": [],
@@ -482,11 +482,11 @@
    "kickoff_utc": "2026-12-31T00:30:00Z",
    "bowl": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
    "engine_pick": "MIA",
-   "home_win_prob": 0.457,
+   "home_win_prob": 0.441,
    "final_home_win_prob": 0.4957,
-   "engine_home_spread": 1.7,
+   "engine_home_spread": 2.3,
    "market_home_spread": 1.5,
-   "engine_total": 58.9,
+   "engine_total": 59.0,
    "market_total": null,
    "market": {
     "home_ml": [
@@ -545,11 +545,11 @@
    "home_record": "13-0",
    "away_rank": 7.0,
    "home_rank": 2.0,
-   "edge": 0.2,
+   "edge": 0.8,
    "e1_vs_line": "disagrees",
-   "e1_margin": 5.0,
-   "projected_score": "Utah 29-30 Miami",
-   "pick_text": "Miami by 1.7",
+   "e1_margin": 4.61,
+   "projected_score": "Utah 28-31 Miami",
+   "pick_text": "Miami by 2.3",
    "rating": "Slight Edge",
    "stars": 0,
    "strength": [],
@@ -577,7 +577,7 @@
    "final_home_win_prob": 0.4372,
    "engine_home_spread": -0.4,
    "market_home_spread": 2.5,
-   "engine_total": 54.3,
+   "engine_total": 54.5,
    "market_total": null,
    "market": {
     "home_ml": [
@@ -638,7 +638,7 @@
    "home_rank": null,
    "edge": 2.9,
    "e1_vs_line": "agrees",
-   "e1_margin": -0.05,
+   "e1_margin": 0.47,
    "projected_score": "Nebraska 27-27 Florida",
    "pick_text": "Nebraska by 0.4",
    "rating": "Slight Edge",
@@ -669,18 +669,18 @@
    "kickoff_utc": "2026-12-31T19:00:00Z",
    "bowl": "Old El Paso Sun Bowl",
    "engine_pick": "UCLA",
-   "home_win_prob": 0.679,
-   "final_home_win_prob": 0.7091,
-   "engine_home_spread": -7.2,
+   "home_win_prob": 0.685,
+   "final_home_win_prob": 0.7095,
+   "engine_home_spread": -7.5,
    "market_home_spread": -7.5,
-   "engine_total": 52.0,
+   "engine_total": 52.2,
    "market_total": null,
    "market": {
     "home_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -270
+      "odds": -285
      },
      {
       "book": "FD",
@@ -692,7 +692,7 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 220
+      "odds": 230
      },
      {
       "book": "FD",
@@ -725,18 +725,18 @@
      }
     ]
    },
-   "market_home_ml": -270,
+   "market_home_ml": -285,
    "market_away_ml": 235,
    "venue": "Sun Bowl, El Paso, TX",
    "away_record": "7-5",
    "home_record": "10-3",
    "away_rank": null,
    "home_rank": 15.0,
-   "edge": 0.3,
+   "edge": 0.0,
    "e1_vs_line": "agrees",
-   "e1_margin": 6.82,
+   "e1_margin": 7.06,
    "projected_score": "UCLA 30-22 SMU",
-   "pick_text": "UCLA by 7.2",
+   "pick_text": "UCLA by 7.5",
    "rating": "Clear Favourite",
    "stars": 0,
    "strength": [],
@@ -761,71 +761,71 @@
    "bowl": "Las Vegas Bowl",
    "engine_pick": "USC",
    "home_win_prob": 0.462,
-   "final_home_win_prob": 0.5117,
+   "final_home_win_prob": 0.5217,
    "engine_home_spread": 1.5,
    "market_home_spread": -1.5,
-   "engine_total": 59.4,
+   "engine_total": 59.3,
    "market_total": null,
    "market": {
     "home_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -108
+      "odds": -120
      },
      {
       "book": "FD",
       "line": null,
-      "odds": -118
+      "odds": -126
      }
     ],
     "away_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -112
+      "odds": 100
      },
      {
       "book": "FD",
       "line": null,
-      "odds": -102
+      "odds": 105
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
       "line": -1.5,
-      "odds": -102
+      "odds": -110
      },
      {
       "book": "FD",
       "line": -1.5,
-      "odds": -104
+      "odds": -110
      }
     ],
     "away_sp": [
      {
       "book": "DK (ESPN)",
       "line": 1.5,
-      "odds": -118
+      "odds": -110
      },
      {
       "book": "FD",
       "line": 1.5,
-      "odds": -116
+      "odds": -110
      }
     ]
    },
-   "market_home_ml": -108,
-   "market_away_ml": -102,
+   "market_home_ml": -120,
+   "market_away_ml": 105,
    "venue": "Allegiant Stadium, Las Vegas, NV",
    "away_record": "9-3",
    "home_record": "8-4",
    "away_rank": 12.0,
    "home_rank": 21.0,
    "edge": 3.0,
-   "e1_vs_line": "disagrees",
-   "e1_margin": 1.61,
+   "e1_vs_line": "agrees",
+   "e1_margin": 0.83,
    "projected_score": "Ole Miss 29-30 USC",
    "pick_text": "USC by 1.5",
    "rating": "Slight Edge",
@@ -843,6 +843,97 @@
     "stars *",
     "QB CHECK: confirm both starters: USC Jayden Maiava, MISS Trinidad Chambliss"
    ]
+  },
+  {
+   "game_id": 401874431,
+   "matchup": "BAY @ MIZ",
+   "away": "BAY",
+   "home": "MIZ",
+   "away_name": "Baylor",
+   "home_name": "Missouri",
+   "away_team_id": 239,
+   "home_team_id": 142,
+   "kickoff_utc": "2027-01-01T00:30:00Z",
+   "bowl": "Kinder's Texas Bowl",
+   "engine_pick": "MIZ",
+   "home_win_prob": 0.638,
+   "final_home_win_prob": 0.5814,
+   "engine_home_spread": -5.5,
+   "market_home_spread": -3.0,
+   "engine_total": 49.2,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -155
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -146
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 130
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 122
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -3.0,
+      "odds": -108
+     },
+     {
+      "book": "FD",
+      "line": -2.5,
+      "odds": -120
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 3.0,
+      "odds": -112
+     },
+     {
+      "book": "FD",
+      "line": 2.5,
+      "odds": 100
+     }
+    ]
+   },
+   "market_home_ml": -146,
+   "market_away_ml": 130,
+   "venue": "Reliant Stadium, Houston, TX",
+   "away_record": "6-6",
+   "home_record": "7-5",
+   "away_rank": null,
+   "home_rank": null,
+   "edge": 2.5,
+   "e1_vs_line": "agrees",
+   "e1_margin": 3.81,
+   "projected_score": "Missouri 27-22 Baylor",
+   "pick_text": "Missouri by 5.5",
+   "rating": "Clear Favourite",
+   "stars": 0,
+   "strength": [],
+   "flags": [
+    "BOWL"
+   ],
+   "qb": "QBs (led last game): DJ Lagway / Austin Simmons",
+   "qb_flags": [
+    "QB CHECK: confirm both starters: BAY DJ Lagway, MIZ Austin Simmons"
+   ]
   }
  ],
  "plays": [
@@ -852,8 +943,8 @@
    "market": "spread",
    "side": null,
    "team": "LOU",
-   "line": 10.5,
-   "price": -105,
+   "line": 11.5,
+   "price": -112,
    "book": "DK (ESPN)",
    "model_prob": null,
    "market_prob": null,
@@ -868,7 +959,7 @@
    "side": null,
    "team": "OKST",
    "line": 3.0,
-   "price": -110,
+   "price": -112,
    "book": "DK (ESPN)",
    "model_prob": null,
    "market_prob": null,
@@ -883,11 +974,11 @@
    "side": null,
    "team": "USC",
    "line": null,
-   "price": -102,
+   "price": 105,
    "book": "FD",
    "model_prob": 0.538,
-   "market_prob": 0.4883,
-   "ev": -0.033,
+   "market_prob": 0.4783,
+   "ev": -0.019,
    "tier": "LEAN",
    "reason": "SHORT DOG, BOWL | QB CHECK: confirm Jayden Maiava starts for USC; MATRIX can't see a new one"
   }
