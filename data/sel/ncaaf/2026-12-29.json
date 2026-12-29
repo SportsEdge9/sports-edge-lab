@@ -1,0 +1,989 @@
+{
+ "schema": "SEL_SITE_NCAAF_V1",
+ "sport": "NCAAF",
+ "date": "2026-12-29",
+ "generated_utc": "2026-12-29T11:58:00+00:00",
+ "engines": {
+  "games": "THE MATRIX (A92/C63/D, original)",
+  "props": null
+ },
+ "games": [
+  {
+   "game_id": 401874424,
+   "matchup": "ECU @ SC",
+   "away": "ECU",
+   "home": "SC",
+   "away_name": "East Carolina",
+   "home_name": "South Carolina",
+   "away_team_id": 151,
+   "home_team_id": 2579,
+   "kickoff_utc": "2026-12-29T19:00:00Z",
+   "bowl": "JLab Birmingham Bowl",
+   "engine_pick": "SC",
+   "home_win_prob": 0.798,
+   "final_home_win_prob": 0.8245,
+   "engine_home_spread": -13.0,
+   "market_home_spread": -14.0,
+   "engine_total": 49.5,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -600
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -650
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 440
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 460
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -14.0,
+      "odds": -112
+     },
+     {
+      "book": "FD",
+      "line": -13.5,
+      "odds": -120
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 14.0,
+      "odds": -108
+     },
+     {
+      "book": "FD",
+      "line": 13.5,
+      "odds": 100
+     }
+    ]
+   },
+   "market_home_ml": -600,
+   "market_away_ml": 460,
+   "venue": "Protective Stadium, Birmingham, AL",
+   "away_record": "7-5",
+   "home_record": "6-6",
+   "away_rank": null,
+   "home_rank": null,
+   "edge": 1.0,
+   "e1_vs_line": "agrees",
+   "e1_margin": 12.03,
+   "projected_score": "South Carolina 31-18 East Carolina",
+   "pick_text": "South Carolina by 13.0",
+   "rating": "Strong Favourite",
+   "stars": 0,
+   "strength": [],
+   "flags": [
+    "BOWL"
+   ],
+   "qb": "QBs (led last game): Mitch Griffis / LaNorris Sellers",
+   "qb_flags": [
+    "QB CHECK: confirm both starters: ECU Mitch Griffis, SC LaNorris Sellers"
+   ]
+  },
+  {
+   "game_id": 401874425,
+   "matchup": "OKST @ CLEM",
+   "away": "OKST",
+   "home": "CLEM",
+   "away_name": "Oklahoma State",
+   "home_name": "Clemson",
+   "away_team_id": 197,
+   "home_team_id": 228,
+   "kickoff_utc": "2026-12-29T22:30:00Z",
+   "bowl": "Pop-Tarts Bowl",
+   "engine_pick": "OKST",
+   "home_win_prob": 0.178,
+   "final_home_win_prob": 0.5851,
+   "engine_home_spread": 14.4,
+   "market_home_spread": -3.0,
+   "engine_total": 55.4,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -155
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -152
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 130
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 126
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -3.0,
+      "odds": -110
+     },
+     {
+      "book": "FD",
+      "line": -2.5,
+      "odds": -122
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 3.0,
+      "odds": -110
+     },
+     {
+      "book": "FD",
+      "line": 2.5,
+      "odds": 102
+     }
+    ]
+   },
+   "market_home_ml": -152,
+   "market_away_ml": 130,
+   "venue": "Camping World Stadium, Orlando, FL",
+   "away_record": "8-4",
+   "home_record": "8-4",
+   "away_rank": null,
+   "home_rank": null,
+   "edge": 17.4,
+   "e1_vs_line": "agrees",
+   "e1_margin": -6.93,
+   "projected_score": "Clemson 21-35 Oklahoma State",
+   "pick_text": "Oklahoma State by 14.4",
+   "rating": "Strong Favourite",
+   "stars": 1,
+   "strength": [
+    "SHORT DOG ML"
+   ],
+   "flags": [
+    "CAUTION 10+",
+    "BOWL",
+    "SHORT DOG"
+   ],
+   "qb": "QBs (led last game): Drew Mestemaker / Trent Pearman",
+   "qb_flags": [
+    "STRENGTH: SHORT DOG ML",
+    "stars *",
+    "QB CHECK: confirm both starters: OKST Drew Mestemaker, CLEM Trent Pearman (Trent Pearman led CLEM's last game, but Tait Reynolds led 8 of 12 this season)"
+   ]
+  },
+  {
+   "game_id": 401874426,
+   "matchup": "HOU @ ORE",
+   "away": "HOU",
+   "home": "ORE",
+   "away_name": "Houston",
+   "home_name": "Oregon",
+   "away_team_id": 248,
+   "home_team_id": 2483,
+   "kickoff_utc": "2026-12-30T02:00:00Z",
+   "bowl": "Valero Alamo Bowl",
+   "engine_pick": "ORE",
+   "home_win_prob": 0.574,
+   "final_home_win_prob": 0.627,
+   "engine_home_spread": -2.9,
+   "market_home_spread": -3.5,
+   "engine_total": 54.9,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -185
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -194
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 154
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 160
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -3.5,
+      "odds": -112
+     },
+     {
+      "book": "FD",
+      "line": -3.5,
+      "odds": -120
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 3.5,
+      "odds": -108
+     },
+     {
+      "book": "FD",
+      "line": 3.5,
+      "odds": 100
+     }
+    ]
+   },
+   "market_home_ml": -185,
+   "market_away_ml": 160,
+   "venue": "Alamodome, San Antonio, TX",
+   "away_record": "9-3",
+   "home_record": "8-4",
+   "away_rank": 18.0,
+   "home_rank": 17.0,
+   "edge": 0.6,
+   "e1_vs_line": "disagrees",
+   "e1_margin": 4.07,
+   "projected_score": "Oregon 29-26 Houston",
+   "pick_text": "Oregon by 2.9",
+   "rating": "Slight Edge",
+   "stars": 0,
+   "strength": [],
+   "flags": [
+    "BOWL"
+   ],
+   "qb": "QBs (led last game): Keisean Henderson / Dylan Raiola",
+   "qb_flags": [
+    "QB CHECK: confirm both starters: HOU Keisean Henderson (Keisean Henderson led HOU's last game, but Conner Weigman led 10 of 12 this season), ORE Dylan Raiola"
+   ]
+  },
+  {
+   "game_id": 401874427,
+   "matchup": "LOU @ AUB",
+   "away": "LOU",
+   "home": "AUB",
+   "away_name": "Louisville",
+   "home_name": "Auburn",
+   "away_team_id": 97,
+   "home_team_id": 2,
+   "kickoff_utc": "2026-12-30T16:30:00Z",
+   "bowl": "TaxSlayer Gator Bowl",
+   "engine_pick": "LOU",
+   "home_win_prob": 0.389,
+   "final_home_win_prob": 0.77,
+   "engine_home_spread": 4.4,
+   "market_home_spread": -11.5,
+   "engine_total": 51.8,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -410
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -450
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 320
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 340
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -11.5,
+      "odds": -108
+     },
+     {
+      "book": "FD",
+      "line": -10.5,
+      "odds": -115
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 11.5,
+      "odds": -112
+     },
+     {
+      "book": "FD",
+      "line": 10.5,
+      "odds": -105
+     }
+    ]
+   },
+   "market_home_ml": -410,
+   "market_away_ml": 340,
+   "venue": "EverBank Stadium, Jacksonville, FL",
+   "away_record": "8-4",
+   "home_record": "8-4",
+   "away_rank": null,
+   "home_rank": 23.0,
+   "edge": 15.9,
+   "e1_vs_line": "agrees",
+   "e1_margin": -1.79,
+   "projected_score": "Auburn 24-28 Louisville",
+   "pick_text": "Louisville by 4.4",
+   "rating": "Slight Edge",
+   "stars": 0,
+   "strength": [],
+   "flags": [
+    "CAUTION 10+",
+    "BOWL"
+   ],
+   "qb": "QBs (led last game): Lincoln Kienholz / Byrum Brown",
+   "qb_flags": [
+    "QB CHECK: confirm both starters: LOU Lincoln Kienholz, AUB Byrum Brown"
+   ]
+  },
+  {
+   "game_id": 401874428,
+   "matchup": "PSU @ UK",
+   "away": "PSU",
+   "home": "UK",
+   "away_name": "Penn State",
+   "home_name": "Kentucky",
+   "away_team_id": 213,
+   "home_team_id": 96,
+   "kickoff_utc": "2026-12-30T20:00:00Z",
+   "bowl": "Liberty Mutual Music City Bowl",
+   "engine_pick": "UK",
+   "home_win_prob": 0.605,
+   "final_home_win_prob": 0.6482,
+   "engine_home_spread": -4.2,
+   "market_home_spread": -4.5,
+   "engine_total": 47.9,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -205
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -205
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 170
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 168
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -4.5,
+      "odds": -115
+     },
+     {
+      "book": "FD",
+      "line": -4.5,
+      "odds": -115
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 4.5,
+      "odds": -105
+     },
+     {
+      "book": "FD",
+      "line": 4.5,
+      "odds": -105
+     }
+    ]
+   },
+   "market_home_ml": -205,
+   "market_away_ml": 170,
+   "venue": "Nissan Stadium, Nashville, TN",
+   "away_record": "7-5",
+   "home_record": "8-4",
+   "away_rank": null,
+   "home_rank": 24.0,
+   "edge": 0.3,
+   "e1_vs_line": "disagrees",
+   "e1_margin": 4.91,
+   "projected_score": "Kentucky 26-22 Penn State",
+   "pick_text": "Kentucky by 4.2",
+   "rating": "Slight Edge",
+   "stars": 0,
+   "strength": [],
+   "flags": [
+    "BOWL"
+   ],
+   "qb": "QBs (led last game): Rocco Becht / Kenny Minchey",
+   "qb_flags": [
+    "QB CHECK: confirm both starters: PSU Rocco Becht, UK Kenny Minchey"
+   ]
+  },
+  {
+   "game_id": 401874299,
+   "matchup": "MIA @ UTAH",
+   "away": "MIA",
+   "home": "UTAH",
+   "away_name": "Miami",
+   "home_name": "Utah",
+   "away_team_id": 2390,
+   "home_team_id": 254,
+   "kickoff_utc": "2026-12-31T00:30:00Z",
+   "bowl": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
+   "engine_pick": "MIA",
+   "home_win_prob": 0.441,
+   "final_home_win_prob": 0.494,
+   "engine_home_spread": 2.3,
+   "market_home_spread": 1.5,
+   "engine_total": 59.0,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -110
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -110
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -110
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -110
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 1.5,
+      "odds": -122
+     },
+     {
+      "book": "FD",
+      "line": 1.5,
+      "odds": -120
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -1.5,
+      "odds": 102
+     },
+     {
+      "book": "FD",
+      "line": -1.5,
+      "odds": 100
+     }
+    ]
+   },
+   "market_home_ml": -110,
+   "market_away_ml": -110,
+   "venue": "State Farm Stadium, Glendale, AZ",
+   "away_record": "12-2",
+   "home_record": "13-0",
+   "away_rank": 7.0,
+   "home_rank": 2.0,
+   "edge": 0.8,
+   "e1_vs_line": "disagrees",
+   "e1_margin": 4.61,
+   "projected_score": "Utah 28-31 Miami",
+   "pick_text": "Miami by 2.3",
+   "rating": "Slight Edge",
+   "stars": 0,
+   "strength": [],
+   "flags": [
+    "BOWL"
+   ],
+   "qb": "QBs (led last game): Darian Mensah / Devon Dampier",
+   "qb_flags": [
+    "QB CHECK: confirm both starters: MIA Darian Mensah, UTAH Devon Dampier"
+   ]
+  },
+  {
+   "game_id": 401874429,
+   "matchup": "FLA @ NEB",
+   "away": "FLA",
+   "home": "NEB",
+   "away_name": "Florida",
+   "home_name": "Nebraska",
+   "away_team_id": 57,
+   "home_team_id": 158,
+   "kickoff_utc": "2026-12-31T17:00:00Z",
+   "bowl": "ReliaQuest Bowl",
+   "engine_pick": "NEB",
+   "home_win_prob": 0.51,
+   "final_home_win_prob": 0.4455,
+   "engine_home_spread": -0.4,
+   "market_home_spread": 2.5,
+   "engine_total": 54.5,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 120
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 120
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -142
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -144
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 2.5,
+      "odds": -102
+     },
+     {
+      "book": "FD",
+      "line": 2.5,
+      "odds": -106
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -2.5,
+      "odds": -118
+     },
+     {
+      "book": "FD",
+      "line": -2.5,
+      "odds": -114
+     }
+    ]
+   },
+   "market_home_ml": 120,
+   "market_away_ml": -142,
+   "venue": "Raymond James Stadium, Tampa, FL",
+   "away_record": "8-4",
+   "home_record": "7-5",
+   "away_rank": 19.0,
+   "home_rank": null,
+   "edge": 2.9,
+   "e1_vs_line": "agrees",
+   "e1_margin": 0.47,
+   "projected_score": "Nebraska 27-27 Florida",
+   "pick_text": "Nebraska by 0.4",
+   "rating": "Slight Edge",
+   "stars": 1,
+   "strength": [
+    "SHORT DOG ML"
+   ],
+   "flags": [
+    "BOWL",
+    "SHORT DOG"
+   ],
+   "qb": "QBs (led last game): Aaron Philo / Anthony Colandrea",
+   "qb_flags": [
+    "STRENGTH: SHORT DOG ML",
+    "stars *",
+    "QB CHECK: confirm both starters: FLA Aaron Philo, NEB Anthony Colandrea"
+   ]
+  },
+  {
+   "game_id": 401874396,
+   "matchup": "SMU @ UCLA",
+   "away": "SMU",
+   "home": "UCLA",
+   "away_name": "SMU",
+   "home_name": "UCLA",
+   "away_team_id": 2567,
+   "home_team_id": 26,
+   "kickoff_utc": "2026-12-31T19:00:00Z",
+   "bowl": "Old El Paso Sun Bowl",
+   "engine_pick": "UCLA",
+   "home_win_prob": 0.685,
+   "final_home_win_prob": 0.7095,
+   "engine_home_spread": -7.5,
+   "market_home_spread": -7.5,
+   "engine_total": 52.2,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -285
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -295
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 230
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 235
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -7.5,
+      "odds": -105
+     },
+     {
+      "book": "FD",
+      "line": -7.5,
+      "odds": -105
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 7.5,
+      "odds": -115
+     },
+     {
+      "book": "FD",
+      "line": 7.5,
+      "odds": -115
+     }
+    ]
+   },
+   "market_home_ml": -285,
+   "market_away_ml": 235,
+   "venue": "Sun Bowl, El Paso, TX",
+   "away_record": "7-5",
+   "home_record": "10-3",
+   "away_rank": null,
+   "home_rank": 15.0,
+   "edge": 0.0,
+   "e1_vs_line": "agrees",
+   "e1_margin": 7.06,
+   "projected_score": "UCLA 30-22 SMU",
+   "pick_text": "UCLA by 7.5",
+   "rating": "Clear Favourite",
+   "stars": 0,
+   "strength": [],
+   "flags": [
+    "BOWL"
+   ],
+   "qb": "QBs (led last game): Kevin Jennings / Ty Dieffenbach",
+   "qb_flags": [
+    "QB CHECK: confirm both starters: SMU Kevin Jennings, UCLA Ty Dieffenbach"
+   ]
+  },
+  {
+   "game_id": 401874430,
+   "matchup": "USC @ MISS",
+   "away": "USC",
+   "home": "MISS",
+   "away_name": "USC",
+   "home_name": "Ole Miss",
+   "away_team_id": 30,
+   "home_team_id": 145,
+   "kickoff_utc": "2026-12-31T20:45:00Z",
+   "bowl": "Las Vegas Bowl",
+   "engine_pick": "USC",
+   "home_win_prob": 0.462,
+   "final_home_win_prob": 0.5427,
+   "engine_home_spread": 1.5,
+   "market_home_spread": -1.5,
+   "engine_total": 59.3,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -135
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -130
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 114
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 108
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -1.5,
+      "odds": -110
+     },
+     {
+      "book": "FD",
+      "line": -1.5,
+      "odds": -115
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 1.5,
+      "odds": -110
+     },
+     {
+      "book": "FD",
+      "line": 1.5,
+      "odds": -105
+     }
+    ]
+   },
+   "market_home_ml": -130,
+   "market_away_ml": 114,
+   "venue": "Allegiant Stadium, Las Vegas, NV",
+   "away_record": "9-3",
+   "home_record": "8-4",
+   "away_rank": 12.0,
+   "home_rank": 21.0,
+   "edge": 3.0,
+   "e1_vs_line": "agrees",
+   "e1_margin": 0.83,
+   "projected_score": "Ole Miss 29-30 USC",
+   "pick_text": "USC by 1.5",
+   "rating": "Slight Edge",
+   "stars": 1,
+   "strength": [
+    "SHORT DOG ML"
+   ],
+   "flags": [
+    "BOWL",
+    "SHORT DOG"
+   ],
+   "qb": "QBs (led last game): Jayden Maiava / Trinidad Chambliss",
+   "qb_flags": [
+    "STRENGTH: SHORT DOG ML",
+    "stars *",
+    "QB CHECK: confirm both starters: USC Jayden Maiava, MISS Trinidad Chambliss"
+   ]
+  },
+  {
+   "game_id": 401874431,
+   "matchup": "BAY @ MIZ",
+   "away": "BAY",
+   "home": "MIZ",
+   "away_name": "Baylor",
+   "home_name": "Missouri",
+   "away_team_id": 239,
+   "home_team_id": 142,
+   "kickoff_utc": "2027-01-01T00:30:00Z",
+   "bowl": "Kinder's Texas Bowl",
+   "engine_pick": "MIZ",
+   "home_win_prob": 0.638,
+   "final_home_win_prob": 0.5814,
+   "engine_home_spread": -5.5,
+   "market_home_spread": -3.0,
+   "engine_total": 49.2,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -155
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -146
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 130
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 122
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -3.0,
+      "odds": -108
+     },
+     {
+      "book": "FD",
+      "line": -2.5,
+      "odds": -120
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 3.0,
+      "odds": -112
+     },
+     {
+      "book": "FD",
+      "line": 2.5,
+      "odds": 100
+     }
+    ]
+   },
+   "market_home_ml": -146,
+   "market_away_ml": 130,
+   "venue": "Reliant Stadium, Houston, TX",
+   "away_record": "6-6",
+   "home_record": "7-5",
+   "away_rank": null,
+   "home_rank": null,
+   "edge": 2.5,
+   "e1_vs_line": "agrees",
+   "e1_margin": 3.81,
+   "projected_score": "Missouri 27-22 Baylor",
+   "pick_text": "Missouri by 5.5",
+   "rating": "Clear Favourite",
+   "stars": 0,
+   "strength": [],
+   "flags": [
+    "BOWL"
+   ],
+   "qb": "QBs (led last game): DJ Lagway / Austin Simmons",
+   "qb_flags": [
+    "QB CHECK: confirm both starters: BAY DJ Lagway, MIZ Austin Simmons"
+   ]
+  }
+ ],
+ "plays": [
+  {
+   "game_id": 401874427,
+   "matchup": "LOU @ AUB",
+   "market": "spread",
+   "side": null,
+   "team": "LOU",
+   "line": 11.5,
+   "price": -112,
+   "book": "DK (ESPN)",
+   "model_prob": null,
+   "market_prob": null,
+   "ev": null,
+   "tier": "LEAN",
+   "reason": "CAUTION 10+, BOWL | QB CHECK: confirm Lincoln Kienholz starts for Louisville; MATRIX can't see a new one"
+  },
+  {
+   "game_id": 401874425,
+   "matchup": "OKST @ CLEM",
+   "market": "spread",
+   "side": null,
+   "team": "OKST",
+   "line": 3.0,
+   "price": -110,
+   "book": "DK (ESPN)",
+   "model_prob": null,
+   "market_prob": null,
+   "ev": null,
+   "tier": "LEAN",
+   "reason": "CAUTION 10+, BOWL | QB CHECK: confirm Drew Mestemaker starts for Oklahoma State; MATRIX can't see a new one"
+  },
+  {
+   "game_id": 401874429,
+   "matchup": "FLA @ NEB",
+   "market": "ml",
+   "side": null,
+   "team": "NEB",
+   "line": null,
+   "price": 120,
+   "book": "DK (ESPN)",
+   "model_prob": 0.51,
+   "market_prob": 0.4455,
+   "ev": -0.02,
+   "tier": "LEAN",
+   "reason": "SHORT DOG, BOWL | QB CHECK: confirm Anthony Colandrea starts for Nebraska; MATRIX can't see a new one"
+  }
+ ],
+ "early": [],
+ "totals_audit": [],
+ "props": []
+}
