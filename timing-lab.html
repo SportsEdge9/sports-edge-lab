@@ -27,6 +27,8 @@
   .panel h2::before { content:""; display:inline-block; width:44px; height:12px; margin-right:12px; vertical-align:middle;
                       background:repeating-linear-gradient(115deg,var(--green) 0 8px,transparent 8px 13px); transform:skewX(-20deg); }
   .panel.full { margin-top:16px; }
+  .grid > *, .panel { min-width:0; }
+  .tablewrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
   table { width:100%; border-collapse:collapse; font-size:18px; }
   th, td { border:1px solid var(--line); padding:12px 8px; text-align:center; }
   th { font-weight:800; letter-spacing:.04em; text-transform:uppercase; font-size:15px; background:#0a1a16; }
@@ -52,7 +54,8 @@
   details.explain[open] summary::after { content:"⌃"; }
   details.explain p { margin:12px 0 0; font-size:17px; line-height:1.5; color:var(--text); }
   .built { text-align:center; color:var(--muted); font-size:14px; margin-top:12px; }
-  @media (max-width:860px){ .grid{ grid-template-columns:1fr; } .pill{ margin-left:0; } table{ font-size:14px; } th{ font-size:12px; } td.big{ font-size:16px; } }
+  @media (max-width:860px){ .grid{ grid-template-columns:1fr; } .pill{ margin-left:0; } .panel h2{ font-size:20px; } }
+  @media (max-width:600px){ table{ font-size:13px; min-width:560px; } th{ font-size:11px; padding:8px 4px; } td{ padding:8px 4px; } td.big{ font-size:14px; } td.name{ white-space:nowrap; } .chart{ height:220px; } .col .val{ font-size:13px; } .col .lbl{ font-size:11px; } }
 </style>
 </head>
 <body>
@@ -64,10 +67,10 @@
   <div class="grid">
     <div class="panel">
       <h2>Movement by window</h2>
-      <table>
+      <div class="tablewrap"><table>
         <thead><tr><th>Time window</th><th>Games</th><th>Avg move / hr (pp)</th><th>Moved to favorite</th><th>Moved to dog</th></tr></thead>
         <tbody id="windows"><tr><td colspan="5" class="nodata">Loading…</td></tr></tbody>
-      </table>
+      </table></div>
     </div>
     <div class="panel">
       <h2>Average move per hour</h2>
@@ -77,10 +80,10 @@
 
   <div class="panel full">
     <h2>Opening vs current lines</h2>
-    <table>
+    <div class="tablewrap"><table>
       <thead><tr><th>Matchup</th><th>Opening (ML)<br>home / away</th><th>Opening (PL)</th><th>Current (ML)<br>home / away</th><th>Current (PL)</th><th>Change (ML)</th><th>Change (PL)</th></tr></thead>
       <tbody id="matchups"><tr><td colspan="7" class="nodata">Loading…</td></tr></tbody>
-    </table>
+    </table></div>
     <button class="viewall" id="viewall" type="button" hidden>View all games</button>
   </div>
 
