@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-28T17:11:13+00:00",
+ "generated_utc": "2026-12-29T00:00:28+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8240,43 +8240,43 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 87,
-     "wins": 51,
-     "losses": 36,
+     "bets": 90,
+     "wins": 53,
+     "losses": 37,
      "pushes": 0,
-     "units": -1.03,
-     "roi": -0.0118,
-     "hit_rate": 0.5862
+     "units": -0.44,
+     "roi": -0.0049,
+     "hit_rate": 0.5889
     },
     {
      "group": "Every game - ML (engine's winner)",
-     "bets": 111,
-     "wins": 58,
-     "losses": 53,
+     "bets": 118,
+     "wins": 59,
+     "losses": 59,
      "pushes": 0,
-     "units": -17.9,
-     "roi": -0.1613,
-     "hit_rate": 0.5225
-    },
-    {
-     "group": "WAGER",
-     "bets": 4,
-     "wins": 2,
-     "losses": 2,
-     "pushes": 0,
-     "units": 0.92,
-     "roi": 0.23,
+     "units": -23.34,
+     "roi": -0.1978,
      "hit_rate": 0.5
     },
     {
-     "group": "LEAN",
-     "bets": 83,
-     "wins": 49,
-     "losses": 34,
+     "group": "WAGER",
+     "bets": 5,
+     "wins": 3,
+     "losses": 2,
      "pushes": 0,
-     "units": -1.95,
-     "roi": -0.0235,
-     "hit_rate": 0.5904
+     "units": 1.74,
+     "roi": 0.348,
+     "hit_rate": 0.6
+    },
+    {
+     "group": "LEAN",
+     "bets": 85,
+     "wins": 50,
+     "losses": 35,
+     "pushes": 0,
+     "units": -2.18,
+     "roi": -0.0256,
+     "hit_rate": 0.5882
     },
     {
      "group": "ML plays (WAGER/LEAN)",
@@ -8300,16 +8300,184 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 74,
-     "wins": 47,
-     "losses": 27,
+     "bets": 77,
+     "wins": 49,
+     "losses": 28,
      "pushes": 0,
-     "units": 2.2,
-     "roi": 0.0297,
-     "hit_rate": 0.6351
+     "units": 2.79,
+     "roi": 0.0362,
+     "hit_rate": 0.6364
     }
    ],
    "results": [
+    {
+     "sport": "nhl",
+     "date": "2026-12-27",
+     "matchup": "PHI @ CHI",
+     "away": "PHI",
+     "home": "CHI",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "PHI ML -155",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "1-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-27",
+     "matchup": "NYR @ STL",
+     "away": "NYR",
+     "home": "STL",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "STL ML -130",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "4-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-27",
+     "matchup": "EDM @ CBJ",
+     "away": "EDM",
+     "home": "CBJ",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "EDM ML -178",
+     "result": "WIN",
+     "units": 0.56,
+     "kind": "game",
+     "actual": "4-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-27",
+     "matchup": "DAL @ MTL",
+     "away": "DAL",
+     "home": "MTL",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "DAL ML -118",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "2-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-27",
+     "matchup": "BOS @ NJD",
+     "away": "BOS",
+     "home": "NJD",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "NJD ML -196",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "4-1 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-27",
+     "matchup": "OTT @ NYI",
+     "away": "OTT",
+     "home": "NYI",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "OTT ML -198",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "1-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-27",
+     "matchup": "COL @ ANA",
+     "away": "COL",
+     "home": "ANA",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "COL ML -175",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "3-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-27",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "assists",
+     "tier": "LEAN",
+     "pick": "M. Heiskanen assists under 0.5 -130",
+     "result": "WIN",
+     "units": 0.77,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-27",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "N. MacKinnon points under 1.5 -150",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 2.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-27",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "sog",
+     "tier": "WAGER",
+     "pick": "W. Cuylle sog over 1.5 -122",
+     "result": "WIN",
+     "units": 0.82,
+     "kind": "prop",
+     "actual": 3.0
+    },
     {
      "sport": "nhl",
      "date": "2026-12-26",
