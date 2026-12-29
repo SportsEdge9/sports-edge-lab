@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-29T12:51:21+00:00",
+ "generated_utc": "2026-12-29T15:01:04+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8376,43 +8376,43 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
+     "bets": 96,
+     "wins": 57,
+     "losses": 39,
+     "pushes": 0,
+     "units": 0.31,
+     "roi": 0.0032,
+     "hit_rate": 0.5938
+    },
+    {
+     "group": "Every game - ML (engine's winner)",
+     "bets": 125,
+     "wins": 65,
+     "losses": 60,
+     "pushes": 0,
+     "units": -20.44,
+     "roi": -0.1635,
+     "hit_rate": 0.52
+    },
+    {
+     "group": "WAGER",
+     "bets": 6,
+     "wins": 4,
+     "losses": 2,
+     "pushes": 0,
+     "units": 2.15,
+     "roi": 0.3583,
+     "hit_rate": 0.6667
+    },
+    {
+     "group": "LEAN",
      "bets": 90,
      "wins": 53,
      "losses": 37,
      "pushes": 0,
-     "units": -0.44,
-     "roi": -0.0049,
+     "units": -1.84,
+     "roi": -0.0204,
      "hit_rate": 0.5889
-    },
-    {
-     "group": "Every game - ML (engine's winner)",
-     "bets": 118,
-     "wins": 59,
-     "losses": 59,
-     "pushes": 0,
-     "units": -23.34,
-     "roi": -0.1978,
-     "hit_rate": 0.5
-    },
-    {
-     "group": "WAGER",
-     "bets": 5,
-     "wins": 3,
-     "losses": 2,
-     "pushes": 0,
-     "units": 1.74,
-     "roi": 0.348,
-     "hit_rate": 0.6
-    },
-    {
-     "group": "LEAN",
-     "bets": 85,
-     "wins": 50,
-     "losses": 35,
-     "pushes": 0,
-     "units": -2.18,
-     "roi": -0.0256,
-     "hit_rate": 0.5882
     },
     {
      "group": "ML plays (WAGER/LEAN)",
@@ -8436,16 +8436,226 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 77,
-     "wins": 49,
-     "losses": 28,
+     "bets": 83,
+     "wins": 53,
+     "losses": 30,
      "pushes": 0,
-     "units": 2.79,
-     "roi": 0.0362,
-     "hit_rate": 0.6364
+     "units": 3.54,
+     "roi": 0.0427,
+     "hit_rate": 0.6386
     }
    ],
    "results": [
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": "VGK @ MIN",
+     "away": "VGK",
+     "home": "MIN",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "MIN ML -148",
+     "result": "WIN",
+     "units": 0.68,
+     "kind": "game",
+     "actual": "3-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": "DET @ BUF",
+     "away": "DET",
+     "home": "BUF",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "BUF ML -128",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "6-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": "NSH @ FLA",
+     "away": "NSH",
+     "home": "FLA",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "FLA ML -170",
+     "result": "WIN",
+     "units": 0.59,
+     "kind": "game",
+     "actual": "2-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": "EDM @ WSH",
+     "away": "EDM",
+     "home": "WSH",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "WSH ML -170",
+     "result": "WIN",
+     "units": 0.59,
+     "kind": "game",
+     "actual": "2-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": "TBL @ CAR",
+     "away": "TBL",
+     "home": "CAR",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "CAR ML -238",
+     "result": "WIN",
+     "units": 0.42,
+     "kind": "game",
+     "actual": "2-6 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": "SJS @ WPG",
+     "away": "SJS",
+     "home": "WPG",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "SJS ML +120",
+     "result": "WIN",
+     "units": 1.2,
+     "kind": "game",
+     "actual": "5-0 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": "LAK @ VAN",
+     "away": "LAK",
+     "home": "VAN",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "LAK ML -238",
+     "result": "WIN",
+     "units": 0.42,
+     "kind": "game",
+     "actual": "3-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "WAGER",
+     "pick": "N. Kucherov points under 1.5 -245",
+     "result": "WIN",
+     "units": 0.41,
+     "kind": "prop",
+     "actual": 1.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "assists",
+     "tier": "LEAN",
+     "pick": "J. Marchessault assists under 0.5 -220",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 1.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "assists",
+     "tier": "LEAN",
+     "pick": "F. Hronek assists under 0.5 -135",
+     "result": "WIN",
+     "units": 0.74,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "sog",
+     "tier": "LEAN",
+     "pick": "A. Laferriere sog over 2.5 -125",
+     "result": "WIN",
+     "units": 0.8,
+     "kind": "prop",
+     "actual": 3.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "sog",
+     "tier": "LEAN",
+     "pick": "T. Thompson sog under 3.5 -130",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 12.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2026-12-28",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "sog",
+     "tier": "LEAN",
+     "pick": "B. Faber sog over 1.5 -125",
+     "result": "WIN",
+     "units": 0.8,
+     "kind": "prop",
+     "actual": 2.0
+    },
     {
      "sport": "nhl",
      "date": "2026-12-27",
