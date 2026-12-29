@@ -211,6 +211,22 @@ def main(argv=None) -> int:
         print(f"NCAA SNIPER: week of {early.get('week_of')} -> {'updated' if save_sniper(early) else 'no change'}")
     except Exception as exc:
         print(f"NCAA SNIPER: skipped ({exc})")
+    try:      # CLV Performance Lab summary (display only); a missing file must not stop the other feeds
+        clv = fetch("https://sel-daily.jyburns9.workers.dev/site/clv.json")
+        if clv.get("schema") != "SEL_SITE_CLV_V1" or not isinstance(clv.get("cards"), list):
+            raise ValueError(f"unexpected schema {clv.get('schema')!r}")
+        d = OUT / "clv"
+        d.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(clv, indent=1) + "\n"
+        latest = d / "latest.json"
+        body = lambda s: {k: v for k, v in json.loads(s).items() if k != "generated_utc"}  # noqa: E731
+        did = not latest.exists() or body(latest.read_text()) != body(text)
+        if did:
+            latest.write_text(text)
+        changed |= did
+        print(f"CLV: {clv.get('total_graded_picks')} graded -> {'updated' if did else 'no change'}")
+    except Exception as exc:
+        print(f"CLV: skipped ({exc})")
     try:
         week = fetch("https://sel-daily.jyburns9.workers.dev/site/nfl-current-week.json")
         print(f"NFL tonight: {week.get('date')} -> {'updated' if save_current_week(week) else 'no change'}")
