@@ -52,3 +52,11 @@ test('every saved write-up can be read without an error', () => {
   for (const s of ['nhl', 'nfl']) for (const f of readdirSync(new URL('../data/sel/' + s + '/writeups/', import.meta.url))) for (const n of notes(JSON.parse(readFileSync(new URL('../data/sel/' + s + '/writeups/' + f, import.meta.url)))))
     assert.ok(n.who && n.verdict && Number.isFinite(n.line));
 });
+
+test('an NFL list is matched by game, so Thursday\'s list still shows on Sunday and never on another game', () => {
+  const p = {sport:'NFL', game_id:'2026_17_NO_ATL', matchup:'NO @ ATL', start_utc:'2027-01-03T18:00:00Z', player:'Bijan Robinson', player_id:'00-1', team:'ATL', market:'rush_yds', side:'over', line:78.5};
+  const lists = [{sport:'NFL', date:'2026-12-31', props:[{player_id:'00-1', game_id:'2026_17_NO_ATL', market:'rush_yds', side:'over', line:78.5, why:['ROLE', 'SCRIPT', 'WEATHER'], hit:null}]}];
+  assert.deepEqual(attach([p], {lists})[0].research.tags, ['ROLE', 'SCRIPT', 'WEATHER']);
+  assert.equal(attach([{...p, game_id:'2026_18_ATL_TB'}], {lists})[0].research, undefined);
+  assert.equal(attach([{...p, sport:'NHL'}], {lists})[0].research, undefined);
+});

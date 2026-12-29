@@ -113,10 +113,10 @@ def save_board(sport: str, board: dict, out: pathlib.Path = OUT) -> bool:
 
 
 def save_research(feed: dict, out: pathlib.Path = OUT) -> bool:
-    """The owner's pasted NHL prop list with its reasons, for the Prop Chart. Never goes back to an older day."""
-    if feed.get("schema") != "SEL_SITE_RESEARCH_PROPS_V1" or feed.get("sport") != "NHL" or not isinstance(feed.get("props"), list) or len(str(feed.get("date"))) != 10:
+    """The owner's pasted prop list (NHL or NFL) with its reasons, for the Prop Chart. Never goes back to an older day."""
+    if feed.get("schema") != "SEL_SITE_RESEARCH_PROPS_V1" or feed.get("sport") not in ("NHL", "NFL") or not isinstance(feed.get("props"), list) or len(str(feed.get("date"))) != 10:
         raise ValueError("not a research prop list")
-    f = out / "research-props" / "nhl.json"
+    f = out / "research-props" / f"{feed['sport'].lower()}.json"
     text = json.dumps(feed, ensure_ascii=False, separators=(",", ":")) + "\n"
     if f.exists() and (f.read_text(encoding="utf-8") == text or json.loads(f.read_text(encoding="utf-8")).get("date", "") > feed["date"]):
         return False
@@ -216,11 +216,12 @@ def main(argv=None) -> int:
         print(f"NFL tonight: {week.get('date')} -> {'updated' if save_current_week(week) else 'no change'}")
     except Exception as exc:
         print(f"NFL tonight: skipped ({exc})")
-    try:      # there is none until the first list is pasted
-        mine = fetch("https://sel-daily.jyburns9.workers.dev/research-props/nhl/notes.json")
-        print(f"research props: {mine.get('date')} -> {'updated' if save_research(mine) else 'no change'}")
-    except Exception as exc:
-        print(f"research props: skipped ({exc})")
+    for sport in ("nhl", "nfl"):
+        try:      # there is none until the first list is pasted
+            mine = fetch(f"https://sel-daily.jyburns9.workers.dev/research-props/{sport}/notes.json")
+            print(f"{sport} research props: {mine.get('date')} -> {'updated' if save_research(mine) else 'no change'}")
+        except Exception as exc:
+            print(f"{sport} research props: skipped ({exc})")
     for sport, (_, name) in LABS.items():
         try:      # there is none until the first research package is run
             lab = fetch(f"https://sel-daily.jyburns9.workers.dev/site/{name}")

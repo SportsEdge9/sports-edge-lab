@@ -5,7 +5,7 @@
    A listed prop is not an official pick. Official picks and grading come from the WAGER/LEAN feeds, which this file never reads.
    To add a sport, add its line to SPORTS once sel-daily publishes site/board/<sport>.json. */
 import {breakEven} from './need.mjs?v=20261228c';
-import {TAGS, attach, explain} from './prop-notes.mjs?v=20261228b';
+import {tagName, attach, explain} from './prop-notes.mjs?v=20261228c';
 export const SPORTS = [['nhl', 'NHL'], ['nfl', 'NFL']];
 export const PAGE_SIZE = 30, LIST_MAX = 50;
 const TIERS = ['WAGER', 'LEAN', 'PASS', 'UNPRICED'];
@@ -135,7 +135,7 @@ export function propRow(r, now, rank) {
   const part = (title, ...kids) => { const d = el('section', undefined, 'pb-part'); d.append(el('h3', title), ...kids.filter(Boolean)); more.append(d); };
   if (e.why || e.watch) part('What the numbers say', e.why && el('p', e.why), e.watch && el('p', e.watch, 'pb-watch'));
   part('Your research', ...(q ? [q.verdict && el('p', q.verdict + (q.side !== r.side ? ' on the ' + q.side.toUpperCase() : '') + (q.reason ? ': ' + q.reason : ''), 'pb-say pb-' + q.verdict.toLowerCase()),
-    q.tags.length && el('p', 'Reasons: ' + q.tags.map(t => TAGS[t] + (t === 'HIT' && q.hit ? ' (' + q.hit[0] + ' of ' + q.hit[1] + ')' : '')).join(', ')),
+    q.tags.length && el('p', 'Reasons: ' + q.tags.map(t => tagName(t, r.sport) + (t === 'HIT' && q.hit ? ' (' + q.hit[0] + ' of ' + q.hit[1] + ')' : '')).join(', ')),
     q.hitList && el('p', 'On your Hit List' + (q.rank ? ', number ' + q.rank : '') + '.'), !q.verdict && !q.tags.length && el('p', 'On your prop list, with no reasons given.')] : [el('p', 'No research yet.', 'pb-none')]));
   const other = Object.entries(r.other_prices || {}).map(([b, o]) => book(b) + ' ' + odds(o)).join(', ');
   const fact = (k, v) => { if (v) { const d = el('div'); d.append(el('dt', k), el('dd', v)); facts.append(d); } };
@@ -213,7 +213,7 @@ export function showTargeted(root, list, now) {
   $('more').onclick = () => { root.dataset.all = '1'; showTargeted(root, list, now); };
 }
 async function research() {         // each file is optional: without it a prop just says "No research yet"
-  const [writeups, lists] = await Promise.all([Promise.all(SPORTS.map(([k]) => json('./data/sel/' + k + '/writeups/latest.json'))), Promise.all([json('./data/sel/research-props/nhl.json')])]);
+  const [writeups, lists] = await Promise.all([Promise.all(SPORTS.map(([k]) => json('./data/sel/' + k + '/writeups/latest.json'))), Promise.all(SPORTS.map(([k]) => json('./data/sel/research-props/' + k + '.json')))]);
   return {writeups:writeups.filter(Boolean), lists:lists.filter(Boolean)};
 }
 async function refreshTargeted(root) {

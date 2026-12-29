@@ -11,7 +11,8 @@ const MARKETS = [['sog', 'shots on goal|shots|sog'], ['points', 'points?'], ['as
   ['rec_yds', 'rec(?:eiving)? (?:yds|yards)'], ['receptions', 'receptions']];
 const PICK = new RegExp('^(?:(HIT LIST)\\s*:\\s*|SYNDICATE\\s*:\\s*|REJECTED\\s*:\\s*|\\[PROP\\]\\s*|\\d+[.)]\\s+)?([^:|]+?)\\s*\\(([A-Z]{2,3})\\)\\s+(' + MARKETS.map(m => m[1]).join('|')
   + ')\\s+(OVER|UNDER)\\s+(\\d+(?:\\.\\d+)?)(?![\\d.]*\\d)([^]*)$', 'i');
-export const TAGS = {ROLE:'role or ice time', LINES:'line change', PP:'power play', MATCHUP:'matchup', GOALIE:'goalie', INJURY:'injury', FORM:'recent form', HIT:'hit rate', REST:'rest or travel', PRICE:'price or line movement'};
+export const TAGS = {ROLE:'role or ice time', LINES:'line change', PP:'power play', MATCHUP:'matchup', GOALIE:'goalie', INJURY:'injury', FORM:'recent form', HIT:'hit rate', REST:'rest or travel', QB:'quarterback', WEATHER:'weather', SCRIPT:'game script', PRICE:'price or line movement'};
+export const tagName = (t, sport) => t === 'ROLE' && sport === 'NFL' ? 'snaps, targets or carries' : TAGS[t];
 const LONG = 420;
 
 /* [{who, team, market, side, line, verdict, reason, hitList, rank}] from one write-up */
@@ -48,7 +49,8 @@ export function attach(list, {writeups = [], lists = []} = {}) {
     const mine = found.filter(({w}) => w.sport === r.sport && covers(w, r)).flatMap(({all}) => all.filter(n => n.who === who(r.player) && n.team === r.team && n.market === r.market && n.line === Number(r.line)));
     const best = mine.find(n => n.side === r.side && n.reason && !n.hitList) || mine.find(n => n.side === r.side) || mine[0], pick = mine.find(n => n.hitList);
     const day = num(Date.parse(r.start_utc)) ? new Intl.DateTimeFormat('en-CA', {timeZone:'America/New_York', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(r.start_utc)) : null;
-    const sent = lists.filter(l => l?.date === day && l.sport === r.sport).flatMap(l => l.props || []).filter(p => String(p.player_id) === String(r.player_id) && p.market === r.market && Number(p.line) === Number(r.line));
+    const sent = lists.filter(l => l?.sport === r.sport).flatMap(l => (l.props || []).filter(p => p.game_id ? p.game_id === r.game_id : l.date === day))      // an NFL list names the game: it is often sent days ahead
+      .filter(p => String(p.player_id) === String(r.player_id) && p.market === r.market && Number(p.line) === Number(r.line));
     const tag = sent.find(p => p.side === r.side) || sent[0];
     if (!best && !tag) return r;
     return {...r, research:{verdict:best?.verdict || null, reason:best?.reason || '', side:(best || tag).side, hitList:!!pick, rank:pick?.rank || null, tags:(tag?.why || []).filter(t => TAGS[t]), hit:tag?.hit || null}};

@@ -34,6 +34,8 @@ class BoardImport(unittest.TestCase):
             self.assertFalse(imp.save_research(feed, Path(tmp)))
             self.assertFalse(imp.save_research({**feed, "date": "2026-12-27"}, Path(tmp)))
             self.assertEqual([str(p.relative_to(tmp)) for p in Path(tmp).rglob("*.json")], ["research-props/nhl.json"])
+            self.assertTrue(imp.save_research({**feed, "sport": "NFL"}, Path(tmp)))      # beside hockey's, never over it
+            self.assertEqual(json.loads((Path(tmp) / "research-props/nhl.json").read_text())["sport"], "NHL")
             with self.assertRaises(ValueError):
                 imp.save_research({**feed, "schema": "x"}, Path(tmp))
 

@@ -209,7 +209,7 @@ async function refreshPublicNHL(){try{const res=await fetch('./nhl-public-report
 refreshPublicNHL();
 </script><script type="module">
 /* The clear view (nhl-game.mjs). If it has no data for this game, the older view underneath shows instead. */
-import {boot} from './nhl-game.mjs?v=20261228r';
+import {boot} from './nhl-game.mjs?v=20261228s';
 const src=document.querySelector('#v14board img')?.src, art=k=>{const d=document.createElement('div'),i=document.createElement('img');d.className='gx-art gx-art-'+k;i.src=src;i.alt=k==='bowman'?"Bowman's Best":'Ice Prop Lab';d.append(i);return d;};
 boot(document.getElementById('gx'),art).then(ok=>{if(ok)document.body.classList.add('gx-on');}).catch(e=>console.error(e)).finally(()=>document.body.classList.remove('gx-wait'));
 </script></body></html>
