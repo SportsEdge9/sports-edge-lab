@@ -1,0 +1,261 @@
+{
+ "schema": "SEL_SITE_NHL_TIMING_V1",
+ "generated_utc": "2026-12-29T18:00:38+00:00",
+ "date_range": {
+  "from": "2026-12-29",
+  "to": "2026-12-30"
+ },
+ "games": 16,
+ "captures": 16,
+ "status": "TOO FEW TO JUDGE",
+ "min_games_to_judge": 30,
+ "windows": [
+  {
+   "window": "Opening - 3 AM",
+   "games": 0,
+   "pairs": 0,
+   "avg_move_per_hour_pp": null,
+   "moved_to_favorite_pct": null,
+   "moved_to_dog_pct": null
+  },
+  {
+   "window": "3 AM - 9 AM",
+   "games": 0,
+   "pairs": 0,
+   "avg_move_per_hour_pp": null,
+   "moved_to_favorite_pct": null,
+   "moved_to_dog_pct": null
+  },
+  {
+   "window": "9 AM - 1 PM",
+   "games": 0,
+   "pairs": 0,
+   "avg_move_per_hour_pp": null,
+   "moved_to_favorite_pct": null,
+   "moved_to_dog_pct": null
+  },
+  {
+   "window": "1 PM - 5 PM",
+   "games": 0,
+   "pairs": 0,
+   "avg_move_per_hour_pp": null,
+   "moved_to_favorite_pct": null,
+   "moved_to_dog_pct": null
+  },
+  {
+   "window": "5 PM - 7 PM",
+   "games": 0,
+   "pairs": 0,
+   "avg_move_per_hour_pp": null,
+   "moved_to_favorite_pct": null,
+   "moved_to_dog_pct": null
+  },
+  {
+   "window": "7 PM - Puck Drop",
+   "games": 0,
+   "pairs": 0,
+   "avg_move_per_hour_pp": null,
+   "moved_to_favorite_pct": null,
+   "moved_to_dog_pct": null
+  }
+ ],
+ "matchups": [
+  {
+   "matchup": "CAR @ PIT",
+   "date": "2026-12-29",
+   "open_home_ml": 164.0,
+   "open_away_ml": -198.0,
+   "home_ml": 185.0,
+   "away_ml": -225.0,
+   "change_home_ml": 21.0,
+   "open_home_spread": 1.5,
+   "home_spread": 1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "CBJ @ MTL",
+   "date": "2026-12-29",
+   "open_home_ml": -148.0,
+   "open_away_ml": 124.0,
+   "home_ml": -148.0,
+   "away_ml": 124.0,
+   "change_home_ml": 0.0,
+   "open_home_spread": -1.5,
+   "home_spread": -1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "DAL @ OTT",
+   "date": "2026-12-29",
+   "open_home_ml": -142.0,
+   "open_away_ml": 120.0,
+   "home_ml": -155.0,
+   "away_ml": 130.0,
+   "change_home_ml": -13.0,
+   "open_home_spread": -1.5,
+   "home_spread": -1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "DET @ NYR",
+   "date": "2026-12-29",
+   "open_home_ml": -155.0,
+   "open_away_ml": 130.0,
+   "home_ml": -155.0,
+   "away_ml": 130.0,
+   "change_home_ml": 0.0,
+   "open_home_spread": -1.5,
+   "home_spread": -1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "NJ @ UTA",
+   "date": "2026-12-29",
+   "open_home_ml": -108.0,
+   "open_away_ml": -112.0,
+   "home_ml": -105.0,
+   "away_ml": -115.0,
+   "change_home_ml": 3.0,
+   "open_home_spread": 1.5,
+   "home_spread": 1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "NSH @ TB",
+   "date": "2026-12-29",
+   "open_home_ml": -162.0,
+   "open_away_ml": 136.0,
+   "home_ml": -125.0,
+   "away_ml": 105.0,
+   "change_home_ml": 37.0,
+   "open_home_spread": -1.5,
+   "home_spread": -1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "PHI @ SEA",
+   "date": "2026-12-29",
+   "open_home_ml": 105.0,
+   "open_away_ml": -125.0,
+   "home_ml": 114.0,
+   "away_ml": -135.0,
+   "change_home_ml": 9.0,
+   "open_home_spread": 1.5,
+   "home_spread": 1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "SJ @ CGY",
+   "date": "2026-12-29",
+   "open_home_ml": -120.0,
+   "open_away_ml": 100.0,
+   "home_ml": -125.0,
+   "away_ml": 105.0,
+   "change_home_ml": -5.0,
+   "open_home_spread": -1.5,
+   "home_spread": -1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "STL @ COL",
+   "date": "2026-12-29",
+   "open_home_ml": -205.0,
+   "open_away_ml": 170.0,
+   "home_ml": -205.0,
+   "away_ml": 170.0,
+   "change_home_ml": 0.0,
+   "open_home_spread": -1.5,
+   "home_spread": -1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "TOR @ ANA",
+   "date": "2026-12-29",
+   "open_home_ml": -125.0,
+   "open_away_ml": 105.0,
+   "home_ml": -112.0,
+   "away_ml": -108.0,
+   "change_home_ml": 13.0,
+   "open_home_spread": -1.5,
+   "home_spread": -1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "VGK @ CHI",
+   "date": "2026-12-29",
+   "open_home_ml": 154.0,
+   "open_away_ml": -185.0,
+   "home_ml": 150.0,
+   "away_ml": -180.0,
+   "change_home_ml": -4.0,
+   "open_home_spread": 1.5,
+   "home_spread": 1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "BUF @ FLA",
+   "date": "2026-12-30",
+   "open_home_ml": -162.0,
+   "open_away_ml": 136.0,
+   "home_ml": -162.0,
+   "away_ml": 136.0,
+   "change_home_ml": 0.0,
+   "open_home_spread": -1.5,
+   "home_spread": -1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "EDM @ BOS",
+   "date": "2026-12-30",
+   "open_home_ml": 110.0,
+   "open_away_ml": -130.0,
+   "home_ml": 110.0,
+   "away_ml": -130.0,
+   "change_home_ml": 0.0,
+   "open_home_spread": 1.5,
+   "home_spread": 1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "SEA @ VAN",
+   "date": "2026-12-30",
+   "open_home_ml": -102.0,
+   "open_away_ml": -118.0,
+   "home_ml": -108.0,
+   "away_ml": -112.0,
+   "change_home_ml": -6.0,
+   "open_home_spread": 1.5,
+   "home_spread": 1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "TOR @ LA",
+   "date": "2026-12-30",
+   "open_home_ml": -192.0,
+   "open_away_ml": 160.0,
+   "home_ml": -192.0,
+   "away_ml": 160.0,
+   "change_home_ml": 0.0,
+   "open_home_spread": -1.5,
+   "home_spread": -1.5,
+   "change_home_spread": 0.0
+  },
+  {
+   "matchup": "WSH @ NYI",
+   "date": "2026-12-30",
+   "open_home_ml": 114.0,
+   "open_away_ml": -135.0,
+   "home_ml": 114.0,
+   "away_ml": -135.0,
+   "change_home_ml": 0.0,
+   "open_home_spread": 1.5,
+   "home_spread": 1.5,
+   "change_home_spread": 0.0
+  }
+ ],
+ "notes": [
+  "Movement is the change between consecutive saved lines for the same game and book, per hour between them.",
+  "The opening line is ESPN's opening number, recorded at our first capture for each game.",
+  "Moneyline moves are in percentage points of the favorite's implied probability."
+ ]
+}
