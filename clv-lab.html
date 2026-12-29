@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLV Performance Lab · SEL Market Intelligence Lab</title>
+<style>
+  :root { --navy:#0b1422; --panel:#111c2e; --line:#22324c; --text:#e8edf5; --muted:#8a98b0;
+          --mint:#3ff5b0; --red:#ff5d6c; --amber:#ffb84d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--navy); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { padding:22px 20px 10px; border-bottom:1px solid var(--line); }
+  .kicker { color:var(--muted); font-size:12px; letter-spacing:.14em; text-transform:uppercase; }
+  h1 { margin:4px 0 2px; font-size:26px; }
+  .sub { color:var(--muted); font-size:14px; }
+  main { padding:18px 20px 40px; max-width:1100px; margin:0 auto; }
+  .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-bottom:18px; }
+  .stat, .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .label { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+  .big { font-size:30px; font-weight:700; margin-top:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+  .card h2 { margin:0 0 10px; font-size:16px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .row { display:flex; justify-content:space-between; margin:6px 0; font-size:14px; }
+  .val { font-weight:600; }
+  .pos { color:var(--mint); } .neg { color:var(--red); } .warn { color:var(--amber); }
+  .badge { font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid currentColor; white-space:nowrap; }
+  .meter { position:relative; height:10px; background:#1b2a42; border-radius:999px; margin-top:12px; overflow:hidden; }
+  .fill { position:absolute; left:0; top:0; bottom:0; border-radius:999px; }
+  .mid { position:absolute; left:50%; top:-3px; bottom:-3px; width:2px; background:var(--muted); }
+  .meter-label { color:var(--muted); font-size:12px; margin-top:6px; display:flex; justify-content:space-between; }
+  .timing { margin-top:22px; background:var(--panel); border:1px dashed var(--line); border-radius:12px; padding:16px; color:var(--muted); font-size:14px; }
+  .notes { margin-top:18px; color:var(--muted); font-size:13px; line-height:1.5; }
+  .error { color:var(--amber); }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">SEL Market Intelligence Lab</div>
+  <h1>CLV Performance Lab</h1>
+  <div class="sub">Closing line value by market · research record, not official picks</div>
+</header>
+<main>
+  <section class="summary" id="summary"></section>
+  <section class="grid" id="cards"><div class="card error">Loading CLV data…</div></section>
+  <section class="timing">
+    <strong>Market Timing Lab</strong><br>
+    Not started. Timing windows need timed odds snapshots, which are not being collected yet.
+  </section>
+  <p class="notes" id="notes"></p>
+</main>
+<script>
+(async () => {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt = (v, u) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2) + (u === 'spread_pts' ? ' pts' : ' pp');
+  const pct = v => v == null ? '—' : (v * 100).toFixed(1) + '%';
+  let d;
+  try {
+    const r = await fetch('data/sel/clv/latest.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    d = await r.json();
+  } catch (e) {
+    document.getElementById('cards').innerHTML = '<div class="card error">CLV data unavailable right now (' + esc(e.message) + ').</div>';
+    return;
+  }
+  document.getElementById('summary').innerHTML = [
+    ['Graded picks', d.total_graded_picks],
+    ['Weighted beat-close rate', pct(d.weighted_beat_close_rate)],
+    ['Markets tracked', d.markets_tracked],
+    ['Report built (UTC)', esc(d.generated_utc)],
+  ].map(([l, v]) => `<div class="stat"><div class="label">${l}</div><div class="big" style="font-size:${String(v).length > 12 ? 16 : 30}px">${v}</div></div>`).join('');
+
+  document.getElementById('cards').innerHTML = d.cards.map(c => {
+    const colour = c.status === 'NO DATA' || c.status === 'TOO FEW TO JUDGE' ? 'warn'
+                 : c.mean_clv == null ? 'warn' : c.mean_clv > 0 ? 'pos' : 'neg';
+    const rate = c.beat_close_rate;
+    const meterColour = rate == null ? 'var(--line)' : rate >= 0.5 ? 'var(--mint)' : 'var(--red)';
+    return `<article class="card">
+      <h2>${esc(c.name)} <span class="badge ${c.status === 'PRELIMINARY' ? 'pos' : 'warn'}">${esc(c.status)}</span></h2>
+      <div class="row"><span>Graded picks (n)</span><span class="val">${c.n}</span></div>
+      <div class="row"><span>Mean CLV</span><span class="val ${colour}">${fmt(c.mean_clv, c.units)}</span></div>
+      <div class="row"><span>Beat-close rate</span><span class="val">${pct(rate)}</span></div>
+      <div class="meter"><div class="fill" style="width:${rate == null ? 0 : rate * 100}%;background:${meterColour}"></div><div class="mid"></div></div>
+      <div class="meter-label"><span>0%</span><span>50%</span><span>100%</span></div>
+    </article>`;
+  }).join('');
+
+  document.getElementById('notes').innerHTML = d.notes.map(esc).join('<br>');
+})();
+</script>
+</body>
+</html>
