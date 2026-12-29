@@ -65,9 +65,10 @@ export function explain(r) {
   const priced = r.tier !== 'UNPRICED' && num(r.final_prob) && num(r.implied_prob), gap = priced ? Math.round((r.final_prob - r.implied_prob) * 1000) / 10 : null;
   if (priced) why.push(gap > 0 ? 'Blended is ' + gap.toFixed(1) + ' points above what the odds need' + (gap < 1 ? ', which is very thin.' : '.')
     : gap < 0 ? 'Blended is ' + Math.abs(gap).toFixed(1) + ' points below what the odds need, so the price is too steep.' : 'Blended only matches what the odds need.');
-  const v = r.second_opinion?.verdict;
-  if (v === 'AGREES') why.push('The second engine also likes this side more than the sportsbooks do.');
-  if (v === 'DISAGREES') watch.push('the second engine likes this side less than the sportsbooks do');
+  const role = r.second_opinion?.role, v = role && !role.out ? role.verdict : r.second_opinion?.verdict;        // with the research's role check when it changed something
+  if (role?.out) watch.push('your research has him out');
+  if (v === 'AGREES' && !role?.out) why.push(role ? 'With ' + role.why.join(', ') + ', the second engine likes this side more than the sportsbooks do.' : 'The second engine also likes this side more than the sportsbooks do.');
+  if (v === 'DISAGREES' && !role?.out) watch.push(role ? 'with ' + role.why.join(', ') + ', the second engine likes this side less than the sportsbooks do' : 'the second engine likes this side less than the sportsbooks do');
   if (ten && all && all[1] >= ten[1] + 5) {
     const d = ten[0] / ten[1] - all[0] / all[1];
     if (d >= .2) watch.push('his last ' + ten[1] + ' are well above his season rate, so it may be a hot streak');

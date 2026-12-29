@@ -5,7 +5,7 @@
    A listed prop is not an official pick. Official picks and grading come from the WAGER/LEAN feeds, which this file never reads.
    To add a sport, add its line to SPORTS once sel-daily publishes site/board/<sport>.json. */
 import {breakEven} from './need.mjs?v=20261228c';
-import {tagName, attach, explain} from './prop-notes.mjs?v=20261228c';
+import {tagName, attach, explain} from './prop-notes.mjs?v=20261228d';
 export const SPORTS = [['nhl', 'NHL'], ['nfl', 'NFL']];
 export const PAGE_SIZE = 30, LIST_MAX = 50;
 const TIERS = ['WAGER', 'LEAN', 'PASS', 'UNPRICED'];
@@ -144,7 +144,8 @@ export function propRow(r, now, rank) {
   fact('Sportsbooks alone', num(r.market_prob) ? pct(r.market_prob) : ''); fact(priced ? '' : 'Engine alone', !priced && num(r.final_prob) ? pct(r.final_prob) : '');
   fact('Other price', other); fact('Fair odds', num(r.fair_odds) ? odds(r.fair_odds) : '');
   fact('Still a LEAN down to', num(r.min_lean) ? odds(r.min_lean) : ''); fact('Still a WAGER down to', num(r.min_wager) ? odds(r.min_wager) : '');
-  fact('Second engine', s ? pct(s.prob) + ', ' + s.verdict.toLowerCase() : ''); fact('Game', r.sport + ' · ' + (r.matchup ? r.matchup + ' · ' : '') + clock(r.start_utc));
+  fact('Second engine', s ? pct(s.prob) + ', ' + s.verdict.toLowerCase() : '');
+  fact('After your role check', s?.role ? s.role.out ? 'Out, per your research' : pct(s.role.prob) + ', ' + s.role.verdict.toLowerCase() + ' (' + s.role.why.join(', ') + ')' : ''); fact('Game', r.sport + ' · ' + (r.matchup ? r.matchup + ' · ' : '') + clock(r.start_utc));
   more.append(facts);
   const notes = (r.cautions || []).filter(c => !/goalie not confirmed|^engine .*check news\/role/.test(c));
   if (notes.length) more.append(el('p', 'Caution: ' + notes.join('; '), 'pb-notes'));

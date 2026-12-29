@@ -3,8 +3,8 @@
    A game with no feed file (before Dec 10, 2026, or a hand-made import) falls back to the older view in nhl-pregame.html. */
 import {extras} from './pregame-live.mjs?v=20261228r';
 import {breakEven} from './need.mjs?v=20261228c';
-import {attach, covers} from './prop-notes.mjs?v=20261228c';
-import {ORDER, propRow, header} from './prop-board.mjs?v=20261228f';
+import {attach, covers} from './prop-notes.mjs?v=20261228d';
+import {ORDER, propRow, header} from './prop-board.mjs?v=20261228g';
 import {NICK, NO_RESEARCH, banner, board, bookLogo, callPanel, doors, duel, fold, gameHero, groups, jump, listHero, match, nav, panel, price, research as story, vchip, versus} from './pregame-ui.mjs?v=20261228r';
 
 const num = v => typeof v === 'number' && Number.isFinite(v);
