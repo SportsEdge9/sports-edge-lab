@@ -1,8 +1,8 @@
 {
  "schema": "SEL_NCAAF_SNIPER_V1",
  "sport": "NCAAF",
- "date": "2026-12-28",
- "generated_utc": "2026-12-28T11:50:56+00:00",
+ "date": "2026-12-29",
+ "generated_utc": "2026-12-29T11:51:04+00:00",
  "week_of": "2026-12-28",
  "engine": "THE MATRIX (A92/C63/D, original)",
  "note": "MATRIX's 7-10 point zone went 157-97 (61.8%) in 2023-26 against ESPN's saved line. That was not an early-week line, so these early picks have no proven record yet.",
@@ -204,6 +204,190 @@
      "matrix_margin": 16.07,
      "market_home_margin": 7.0,
      "edge": 9.07
+    }
+   ]
+  },
+  "tuesday": {
+   "schema": "SEL_NCAAF_SNIPER_BASELINE_V1",
+   "baseline": "tuesday",
+   "week_of": "2026-12-28",
+   "date": "2026-12-29",
+   "run_at": "2026-12-29T11:51:04+00:00",
+   "season": 2026,
+   "checked": 17,
+   "lined": 17,
+   "games": [
+    {
+     "game_id": 401874321,
+     "matchup": "TEX @ WAKE",
+     "game": "Texas @ Wake Forest",
+     "kickoff_utc": "2027-01-02T01:00:00Z",
+     "bowl": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
+     "market": "spread",
+     "side": "away",
+     "team": "TEX",
+     "line": -3.5,
+     "price": -105,
+     "book": "DK (ESPN)",
+     "gap": 7.67,
+     "engine_pick": "Texas by 11.2",
+     "tier": "EARLY",
+     "caution": "confirm Arch Manning starts for TEX; bowl or playoff game, where MATRIX trails the market"
+    },
+    {
+     "game_id": 401874395,
+     "matchup": "ISU @ LSU",
+     "game": "Iowa State @ LSU",
+     "kickoff_utc": "2027-01-03T00:30:00Z",
+     "bowl": "AutoZone Liberty Bowl",
+     "market": "spread",
+     "side": "home",
+     "team": "LSU",
+     "line": -7.0,
+     "price": -110,
+     "book": "DK (ESPN)",
+     "gap": 9.11,
+     "engine_pick": "LSU by 16.1",
+     "tier": "EARLY",
+     "caution": "confirm Sam Leavitt starts for LSU; bowl or playoff game, where MATRIX trails the market"
+    }
+   ],
+   "all_games": [
+    {
+     "game_id": 401874424,
+     "matchup": "ECU @ SC",
+     "kickoff_utc": "2026-12-29T19:00:00Z",
+     "matrix_margin": 13.04,
+     "market_home_margin": 14.0,
+     "edge": -0.96
+    },
+    {
+     "game_id": 401874425,
+     "matchup": "OKST @ CLEM",
+     "kickoff_utc": "2026-12-29T22:30:00Z",
+     "matrix_margin": -14.39,
+     "market_home_margin": 3.0,
+     "edge": -17.39
+    },
+    {
+     "game_id": 401874426,
+     "matchup": "HOU @ ORE",
+     "kickoff_utc": "2026-12-30T02:00:00Z",
+     "matrix_margin": 2.92,
+     "market_home_margin": 3.5,
+     "edge": -0.58
+    },
+    {
+     "game_id": 401874427,
+     "matchup": "LOU @ AUB",
+     "kickoff_utc": "2026-12-30T16:30:00Z",
+     "matrix_margin": -4.39,
+     "market_home_margin": 11.5,
+     "edge": -15.89
+    },
+    {
+     "game_id": 401874428,
+     "matchup": "PSU @ UK",
+     "kickoff_utc": "2026-12-30T20:00:00Z",
+     "matrix_margin": 4.18,
+     "market_home_margin": 4.5,
+     "edge": -0.32
+    },
+    {
+     "game_id": 401874299,
+     "matchup": "MIA @ UTAH",
+     "kickoff_utc": "2026-12-31T00:30:00Z",
+     "matrix_margin": -2.31,
+     "market_home_margin": -1.5,
+     "edge": -0.81
+    },
+    {
+     "game_id": 401874429,
+     "matchup": "FLA @ NEB",
+     "kickoff_utc": "2026-12-31T17:00:00Z",
+     "matrix_margin": 0.39,
+     "market_home_margin": -2.5,
+     "edge": 2.89
+    },
+    {
+     "game_id": 401874396,
+     "matchup": "SMU @ UCLA",
+     "kickoff_utc": "2026-12-31T19:00:00Z",
+     "matrix_margin": 7.5,
+     "market_home_margin": 7.5,
+     "edge": -0.0
+    },
+    {
+     "game_id": 401874430,
+     "matchup": "USC @ MISS",
+     "kickoff_utc": "2026-12-31T20:45:00Z",
+     "matrix_margin": -1.49,
+     "market_home_margin": 1.5,
+     "edge": -2.99
+    },
+    {
+     "game_id": 401874431,
+     "matchup": "BAY @ MIZ",
+     "kickoff_utc": "2027-01-01T00:30:00Z",
+     "matrix_margin": 5.5,
+     "market_home_margin": 3.0,
+     "edge": 2.5
+    },
+    {
+     "game_id": 401874320,
+     "matchup": "IOWA @ ND",
+     "kickoff_utc": "2027-01-01T17:00:00Z",
+     "matrix_margin": 11.04,
+     "market_home_margin": 10.0,
+     "edge": 1.04
+    },
+    {
+     "game_id": 401874342,
+     "matchup": "BYU @ UGA",
+     "kickoff_utc": "2027-01-01T21:00:00Z",
+     "matrix_margin": 13.44,
+     "market_home_margin": 17.5,
+     "edge": -4.06
+    },
+    {
+     "game_id": 401874321,
+     "matchup": "TEX @ WAKE",
+     "kickoff_utc": "2027-01-02T01:00:00Z",
+     "matrix_margin": -11.17,
+     "market_home_margin": -3.5,
+     "edge": -7.67
+    },
+    {
+     "game_id": 401874432,
+     "matchup": "OU @ WIS",
+     "kickoff_utc": "2027-01-02T17:00:00Z",
+     "matrix_margin": -4.29,
+     "market_home_margin": -2.5,
+     "edge": -1.79
+    },
+    {
+     "game_id": 401874433,
+     "matchup": "MEM @ LT",
+     "kickoff_utc": "2027-01-02T20:30:00Z",
+     "matrix_margin": -4.84,
+     "market_home_margin": -10.5,
+     "edge": 5.66
+    },
+    {
+     "game_id": 401923399,
+     "matchup": "OHIO @ NDSU",
+     "kickoff_utc": "2027-01-02T21:30:00Z",
+     "matrix_margin": 8.31,
+     "market_home_margin": 10.0,
+     "edge": -1.69
+    },
+    {
+     "game_id": 401874395,
+     "matchup": "ISU @ LSU",
+     "kickoff_utc": "2027-01-03T00:30:00Z",
+     "matrix_margin": 16.11,
+     "market_home_margin": 7.0,
+     "edge": 9.11
     }
    ]
   }
