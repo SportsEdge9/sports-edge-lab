@@ -61809,6 +61809,1940 @@
     }
    },
    "report": "LAK at VAN — S1-R pick LAK · Mismatch ★★★ · win LAK 67.5% / VAN 32.5% · projected total 6.61."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020626",
+   "game_date": "2026-12-29",
+   "away": "CBJ",
+   "home": "MTL",
+   "kickoff": "2026-12-30T00:00:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "MTL",
+    "pl": "CBJ +1.5",
+    "win_probability": 0.5719,
+    "pl_probability": 0.6511,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Clear Favourite",
+     "stars": 1,
+     "projectedTotal": 6.37,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.6511,
+       "engine_cover_prob": 0.6536
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.3489,
+       "engine_cover_prob": 0.3464
+      }
+     },
+     "fairMoneyline": "MTL -134",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.4281,
+      "winner": "MTL",
+      "projectedTotal": 6.37,
+      "fairMoneyline": "MTL -134",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick MTL · Clear Favourite ★ · win CBJ 42.8% / MTL 57.2% · projected total 6.37",
+     "puckDrop": "2026-12-30T00:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "CBJ",
+       "playerName": "J. Greaves",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "MTL",
+       "playerName": "J. Dobes",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "CBJ ML +125 (fanduel) / MTL ML -146 (fanduel)",
+     "puckLine": "CBJ +1.5 -205 (fanduel) / MTL -1.5 +164 (fanduel)",
+     "total": "Over 5.5 -124 (fanduel) / Under 5.5 +102 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -148 → -148",
+       "fanduel: -142 → -146"
+      ],
+      "home_pl": [
+       "draftkings: +170 → +180 (-1.5)",
+       "fanduel: +180 → +164 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +124 → +124",
+       "fanduel: +116 → +125"
+      ],
+      "away_pl": [
+       "draftkings: -205 → -218 (1.5)",
+       "fanduel: -225 → -205 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "MTL ML",
+     "pl": "CBJ +1.5",
+     "bestEdge": "No priced edge · engine pick MTL",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: C. Caufield (MTL) UNDER 2.5 Shots on goal +125 · EV +3.6%",
+      "LEAN: L. Hutson (MTL) OVER 1.5 Shots on goal -132 · EV +3.4%",
+      "LEAN: L. Del Bel Belluz (CBJ) UNDER 0.5 Assists -180 · EV +2.7%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "C. Caufield",
+       "playerId": "8481540",
+       "team": "MTL",
+       "market": "Shots on goal",
+       "selection": "UNDER 2.5",
+       "price": "+125 (draftkings)",
+       "projection": 2.0,
+       "engineProbability": "46.0%",
+       "marketProbability": "42.0%",
+       "ev": "+3.6%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "L. Hutson",
+       "playerId": "8483457",
+       "team": "MTL",
+       "market": "Shots on goal",
+       "selection": "OVER 1.5",
+       "price": "-132 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "58.8%",
+       "marketProbability": "57.8%",
+       "ev": "+3.4%",
+       "tier": "LEAN",
+       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "L. Del Bel Belluz",
+       "playerId": "8483432",
+       "team": "CBJ",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-180 (draftkings)",
+       "projection": 0.24,
+       "engineProbability": "66.0%",
+       "marketProbability": "61.3%",
+       "ev": "+2.7%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "CBJ at MTL — S1-R pick MTL · Clear Favourite ★ · win CBJ 42.8% / MTL 57.2% · projected total 6.37."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020627",
+   "game_date": "2026-12-29",
+   "away": "DAL",
+   "home": "OTT",
+   "kickoff": "2026-12-30T00:00:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "OTT",
+    "pl": "DAL +1.5",
+    "win_probability": 0.5667,
+    "pl_probability": 0.6833,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Coin Flip",
+     "stars": 0,
+     "projectedTotal": 6.28,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.6833,
+       "engine_cover_prob": 0.708
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.3167,
+       "engine_cover_prob": 0.292
+      }
+     },
+     "fairMoneyline": "OTT -131",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.4333,
+      "winner": "OTT",
+      "projectedTotal": 6.28,
+      "fairMoneyline": "OTT -131",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick OTT · Coin Flip  · win DAL 43.3% / OTT 56.7% · projected total 6.28",
+     "puckDrop": "2026-12-30T00:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "DAL",
+       "playerName": "J. Oettinger",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "OTT",
+       "playerName": "L. Ullmark",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "DAL ML +118 (fanduel) / OTT ML -142 (fanduel)",
+     "puckLine": "DAL +1.5 -225 (fanduel) / OTT -1.5 +180 (fanduel)",
+     "total": "Over 5.5 +104 (fanduel) / Under 5.5 -128 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -142 → -148",
+       "fanduel: -152 → -142"
+      ],
+      "home_pl": [
+       "draftkings: +170 → +180 (-1.5)",
+       "fanduel: +172 → +180 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +120 → +124",
+       "fanduel: +126 → +118"
+      ],
+      "away_pl": [
+       "draftkings: -205 → -218 (1.5)",
+       "fanduel: -215 → -225 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "OTT ML",
+     "pl": "DAL +1.5",
+     "bestEdge": "No priced edge · engine pick OTT",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: M. Heiskanen (DAL) UNDER 0.5 Assists -150 · EV +3.7%",
+      "LEAN: J. Benn (DAL) UNDER 1.5 Shots on goal +115 · EV +3.2%",
+      "LEAN: J. Hryckowian (DAL) UNDER 0.5 Points -115 · EV +3.1%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "M. Heiskanen",
+       "playerId": "8480036",
+       "team": "DAL",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-150 (draftkings)",
+       "projection": 0.27,
+       "engineProbability": "62.2%",
+       "marketProbability": "56.4%",
+       "ev": "+3.7%",
+       "tier": "LEAN",
+       "cautions": "engine 73% vs market 56%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Benn",
+       "playerId": "8473994",
+       "team": "DAL",
+       "market": "Shots on goal",
+       "selection": "UNDER 1.5",
+       "price": "+115 (draftkings)",
+       "projection": 1.0,
+       "engineProbability": "48.0%",
+       "marketProbability": "42.6%",
+       "ev": "+3.2%",
+       "tier": "LEAN",
+       "cautions": "engine 58% vs market 43%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Hryckowian",
+       "playerId": "8484829",
+       "team": "DAL",
+       "market": "Points",
+       "selection": "UNDER 0.5",
+       "price": "-115 (draftkings)",
+       "projection": 0.39,
+       "engineProbability": "55.1%",
+       "marketProbability": "49.5%",
+       "ev": "+3.1%",
+       "tier": "LEAN",
+       "cautions": "engine 66% vs market 49%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "M. Heiskanen",
+       "playerId": "8480036",
+       "team": "DAL",
+       "market": "Points",
+       "selection": "UNDER 0.5",
+       "price": "-110 (draftkings)",
+       "projection": 0.37,
+       "engineProbability": "53.9%",
+       "marketProbability": "48.4%",
+       "ev": "+2.8%",
+       "tier": "LEAN",
+       "cautions": "engine 64% vs market 48%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Hryckowian",
+       "playerId": "8484829",
+       "team": "DAL",
+       "market": "Shots on goal",
+       "selection": "UNDER 1.5",
+       "price": "+100 (draftkings)",
+       "projection": 1.0,
+       "engineProbability": "51.1%",
+       "marketProbability": "45.6%",
+       "ev": "+2.1%",
+       "tier": "LEAN",
+       "cautions": "engine 61% vs market 46%: check news/role; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "DAL at OTT — S1-R pick OTT · Coin Flip  · win DAL 43.3% / OTT 56.7% · projected total 6.28."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020628",
+   "game_date": "2026-12-29",
+   "away": "NSH",
+   "home": "TBL",
+   "kickoff": "2026-12-30T00:00:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "TBL",
+    "pl": "NSH +1.5",
+    "win_probability": 0.5702,
+    "pl_probability": 0.6608,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Slight Edge",
+     "stars": 0,
+     "projectedTotal": 6.4,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.6608,
+       "engine_cover_prob": 0.6835
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.3392,
+       "engine_cover_prob": 0.3165
+      }
+     },
+     "fairMoneyline": "TBL -133",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.4298,
+      "winner": "TBL",
+      "projectedTotal": 6.4,
+      "fairMoneyline": "TBL -133",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick TBL · Slight Edge  · win NSH 43.0% / TBL 57.0% · projected total 6.4",
+     "puckDrop": "2026-12-30T00:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "NSH",
+       "playerName": "J. Saros",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "TBL",
+       "playerName": "D. Hildeby",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "NSH ML +126 (fanduel) / TBL ML -152 (fanduel)",
+     "puckLine": "NSH +1.5 -205 (fanduel) / TBL -1.5 +164 (fanduel)",
+     "total": "Over 5.5 -124 (fanduel) / Under 5.5 +102 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -162 → -142",
+       "fanduel: -178 → -152"
+      ],
+      "home_pl": [
+       "draftkings: +150 → +164 (-1.5)",
+       "fanduel: +136 → +164 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +136 → +120",
+       "fanduel: +146 → +126"
+      ],
+      "away_pl": [
+       "draftkings: -180 → -198 (1.5)",
+       "fanduel: -168 → -205 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "TBL ML",
+     "pl": "NSH +1.5",
+     "bestEdge": "No priced edge · engine pick TBL",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: J. Marchessault (NSH) UNDER 0.5 Assists -230 · EV +3.5%",
+      "LEAN: N. Kucherov (TBL) UNDER 1.5 Points -145 · EV +3.3%",
+      "LEAN: R. O'Reilly (NSH) OVER 1.5 Shots on goal -114 · EV +2.9%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "J. Marchessault",
+       "playerId": "8476539",
+       "team": "NSH",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-230 (draftkings)",
+       "projection": 0.17,
+       "engineProbability": "72.2%",
+       "marketProbability": "66.9%",
+       "ev": "+3.5%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "N. Kucherov",
+       "playerId": "8476453",
+       "team": "TBL",
+       "market": "Points",
+       "selection": "UNDER 1.5",
+       "price": "-145 (draftkings)",
+       "projection": 1.04,
+       "engineProbability": "61.1%",
+       "marketProbability": "55.4%",
+       "ev": "+3.3%",
+       "tier": "LEAN",
+       "cautions": "engine 72% vs market 55%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "R. O'Reilly",
+       "playerId": "8475158",
+       "team": "NSH",
+       "market": "Shots on goal",
+       "selection": "OVER 1.5",
+       "price": "-114 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "54.8%",
+       "marketProbability": "53.9%",
+       "ev": "+2.9%",
+       "tier": "LEAN",
+       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "NSH at TBL — S1-R pick TBL · Slight Edge  · win NSH 43.0% / TBL 57.0% · projected total 6.4."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020629",
+   "game_date": "2026-12-29",
+   "away": "DET",
+   "home": "NYR",
+   "kickoff": "2026-12-30T00:00:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "NYR",
+    "pl": "DET +1.5",
+    "win_probability": 0.5833,
+    "pl_probability": 0.6533,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Slight Edge",
+     "stars": 0,
+     "projectedTotal": 6.32,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.6533,
+       "engine_cover_prob": 0.6727
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.3467,
+       "engine_cover_prob": 0.3273
+      }
+     },
+     "fairMoneyline": "NYR -140",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.4167,
+      "winner": "NYR",
+      "projectedTotal": 6.32,
+      "fairMoneyline": "NYR -140",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick NYR · Slight Edge  · win DET 41.7% / NYR 58.3% · projected total 6.32",
+     "puckDrop": "2026-12-30T00:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "DET",
+       "playerName": "D. Tarasov",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "NYR",
+       "playerName": "J. Korpisalo",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "DET ML +130 (fanduel) / NYR ML -156 (fanduel)",
+     "puckLine": "DET +1.5 -196 (fanduel) / NYR -1.5 +158 (fanduel)",
+     "total": "Over 5.5 -130 (fanduel) / Under 5.5 +106 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -155 → -155",
+       "fanduel: -160 → -156"
+      ],
+      "home_pl": [
+       "draftkings: +164 → +164 (-1.5)",
+       "fanduel: +158 → +158 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +130 → +130",
+       "fanduel: +132 → +130"
+      ],
+      "away_pl": [
+       "draftkings: -198 → -198 (1.5)",
+       "fanduel: -196 → -196 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "NYR ML",
+     "pl": "DET +1.5",
+     "bestEdge": "No priced edge · engine pick NYR",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: J. Miller (NYR) OVER 0.5 Assists +124 · EV +5.3%",
+      "LEAN: A. Fox (NYR) UNDER 1.5 Shots on goal +110 · EV +3.4%",
+      "LEAN: A. Fox (NYR) OVER 0.5 Points -162 · EV +2.8%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "J. Miller",
+       "playerId": "8476468",
+       "team": "NYR",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+124 (fanduel)",
+       "projection": 0.58,
+       "engineProbability": "47.0%",
+       "marketProbability": "46.1%",
+       "ev": "+5.3%",
+       "tier": "LEAN",
+       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "A. Fox",
+       "playerId": "8479323",
+       "team": "NYR",
+       "market": "Shots on goal",
+       "selection": "UNDER 1.5",
+       "price": "+110 (draftkings)",
+       "projection": 1.0,
+       "engineProbability": "49.2%",
+       "marketProbability": "44.0%",
+       "ev": "+3.4%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "A. Fox",
+       "playerId": "8479323",
+       "team": "NYR",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "-162 (fanduel)",
+       "projection": 0.79,
+       "engineProbability": "63.6%",
+       "marketProbability": "62.4%",
+       "ev": "+2.8%",
+       "tier": "LEAN",
+       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "DET at NYR — S1-R pick NYR · Slight Edge  · win DET 41.7% / NYR 58.3% · projected total 6.32."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020630",
+   "game_date": "2026-12-29",
+   "away": "CAR",
+   "home": "PIT",
+   "kickoff": "2026-12-30T00:00:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "CAR",
+    "pl": "PIT +1.5",
+    "win_probability": 0.6578,
+    "pl_probability": 0.5678,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Mismatch",
+     "stars": 3,
+     "projectedTotal": 6.49,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.4322,
+       "engine_cover_prob": 0.4159
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.5678,
+       "engine_cover_prob": 0.5841
+      }
+     },
+     "fairMoneyline": "CAR -192",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.6578,
+      "winner": "CAR",
+      "projectedTotal": 6.49,
+      "fairMoneyline": "CAR -192",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick CAR · Mismatch ★★★ · win CAR 65.8% / PIT 34.2% · projected total 6.49",
+     "puckDrop": "2026-12-30T00:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "CAR",
+       "playerName": "B. Bussi",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "PIT",
+       "playerName": "A. Silovs",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "CAR ML -220 (fanduel) / PIT ML +180 (fanduel)",
+     "puckLine": "CAR -1.5 +112 (fanduel) / PIT +1.5 -138 (fanduel)",
+     "total": "Over 6.5 -106 (fanduel) / Under 6.5 -114 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: +164 → +180",
+       "fanduel: +180 → +180"
+      ],
+      "home_pl": [
+       "draftkings: -148 → -135 (1.5)",
+       "fanduel: -134 → -138 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -198 → -218",
+       "fanduel: -220 → -220"
+      ],
+      "away_pl": [
+       "draftkings: +124 → +114 (-1.5)",
+       "fanduel: +110 → +112 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "CAR ML",
+     "pl": "PIT +1.5",
+     "bestEdge": "No priced edge · engine pick CAR",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: B. Bussi (CAR) UNDER 23.5 Saves -132 · EV +5.0%",
+      "LEAN: L. Stankoven (CAR) OVER 2.5 Shots on goal +126 · EV +4.7%",
+      "LEAN: B. Rust (PIT) UNDER 0.5 Points -105 · EV +3.9%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "B. Bussi",
+       "playerId": "8483548",
+       "team": "CAR",
+       "market": "Saves",
+       "selection": "UNDER 23.5",
+       "price": "-132 (fanduel)",
+       "projection": 19.5,
+       "engineProbability": "59.7%",
+       "marketProbability": "53.6%",
+       "ev": "+5.0%",
+       "tier": "LEAN",
+       "cautions": "engine 71% vs market 54%: check news/role; goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "L. Stankoven",
+       "playerId": "8482702",
+       "team": "CAR",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+126 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "46.3%",
+       "marketProbability": "42.4%",
+       "ev": "+4.7%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "B. Rust",
+       "playerId": "8475810",
+       "team": "PIT",
+       "market": "Points",
+       "selection": "UNDER 0.5",
+       "price": "-105 (draftkings)",
+       "projection": 0.41,
+       "engineProbability": "53.2%",
+       "marketProbability": "47.2%",
+       "ev": "+3.9%",
+       "tier": "LEAN",
+       "cautions": "engine 64% vs market 47%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "B. Rust",
+       "playerId": "8475810",
+       "team": "PIT",
+       "market": "Shots on goal",
+       "selection": "UNDER 1.5",
+       "price": "+148 (fanduel)",
+       "projection": 1.0,
+       "engineProbability": "41.9%",
+       "marketProbability": "37.5%",
+       "ev": "+3.8%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed; line moved against this side",
+       "research": null
+      },
+      {
+       "playerName": "S. Aho",
+       "playerId": "8478427",
+       "team": "CAR",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+100 (fanduel)",
+       "projection": 3.0,
+       "engineProbability": "51.9%",
+       "marketProbability": "47.5%",
+       "ev": "+3.8%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "T. Hall",
+       "playerId": "8475791",
+       "team": "CAR",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+115 (draftkings)",
+       "projection": 0.72,
+       "engineProbability": "47.9%",
+       "marketProbability": "42.2%",
+       "ev": "+3.0%",
+       "tier": "LEAN",
+       "cautions": "engine 59% vs market 42%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Blake",
+       "playerId": "8482809",
+       "team": "CAR",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+125 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "45.4%",
+       "marketProbability": "41.7%",
+       "ev": "+2.1%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "CAR at PIT — S1-R pick CAR · Mismatch ★★★ · win CAR 65.8% / PIT 34.2% · projected total 6.49."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020631",
+   "game_date": "2026-12-29",
+   "away": "VGK",
+   "home": "CHI",
+   "kickoff": "2026-12-30T01:00:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "VGK",
+    "pl": "CHI +1.5",
+    "win_probability": 0.6204,
+    "pl_probability": 0.6219,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Clear Favourite",
+     "stars": 1,
+     "projectedTotal": 6.56,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.3781,
+       "engine_cover_prob": 0.3513
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.6219,
+       "engine_cover_prob": 0.6487
+      }
+     },
+     "fairMoneyline": "VGK -163",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.6204,
+      "winner": "VGK",
+      "projectedTotal": 6.56,
+      "fairMoneyline": "VGK -163",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick VGK · Clear Favourite ★ · win VGK 62.0% / CHI 38.0% · projected total 6.56",
+     "puckDrop": "2026-12-30T01:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "VGK",
+       "playerName": "A. Hill",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "CHI",
+       "playerName": "D. Commesso",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "VGK ML -184 (fanduel) / CHI ML +150 (fanduel)",
+     "puckLine": "VGK -1.5 +136 (fanduel) / CHI +1.5 -168 (fanduel)",
+     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: +154 → +154",
+       "fanduel: +152 → +150"
+      ],
+      "home_pl": [
+       "draftkings: -155 → -162 (1.5)",
+       "fanduel: -170 → -168 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -185 → -185",
+       "fanduel: -184 → -184"
+      ],
+      "away_pl": [
+       "draftkings: +130 → +136 (-1.5)",
+       "fanduel: +138 → +136 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "VGK ML",
+     "pl": "CHI +1.5",
+     "bestEdge": "No priced edge · engine pick VGK",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: W. Karlsson (VGK) OVER 2.5 Shots on goal +150 · EV +8.2%",
+      "LEAN: M. Marner (VGK) OVER 2.5 Shots on goal +110 · EV +5.2%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "W. Karlsson",
+       "playerId": "8476448",
+       "team": "VGK",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+150 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "43.3%",
+       "marketProbability": "41.7%",
+       "ev": "+8.2%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "M. Marner",
+       "playerId": "8478483",
+       "team": "VGK",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+110 (draftkings)",
+       "projection": 3.0,
+       "engineProbability": "50.1%",
+       "marketProbability": "44.1%",
+       "ev": "+5.2%",
+       "tier": "LEAN",
+       "cautions": "engine 61% vs market 44%: check news/role; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "VGK at CHI — S1-R pick VGK · Clear Favourite ★ · win VGK 62.0% / CHI 38.0% · projected total 6.56."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020632",
+   "game_date": "2026-12-29",
+   "away": "SJS",
+   "home": "CGY",
+   "kickoff": "2026-12-30T01:00:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "SJS",
+    "pl": "SJS +1.5",
+    "win_probability": 0.4671,
+    "pl_probability": 0.7183,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Clear Favourite",
+     "stars": 1,
+     "projectedTotal": 6.87,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.7183,
+       "engine_cover_prob": 0.7506
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.2817,
+       "engine_cover_prob": 0.2494
+      }
+     },
+     "fairMoneyline": "SJS +114",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.4671,
+      "winner": "SJS",
+      "projectedTotal": 6.87,
+      "fairMoneyline": "SJS +114",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick SJS · Clear Favourite ★ · win SJS 46.7% / CGY 53.3% · projected total 6.87",
+     "puckDrop": "2026-12-30T01:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "SJS",
+       "playerName": "E. Comrie",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "CGY",
+       "playerName": "D. Wolf",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "SJS ML +105 (fanduel) / CGY ML -126 (fanduel)",
+     "puckLine": "SJS +1.5 -245 (fanduel) / CGY -1.5 +194 (fanduel)",
+     "total": "Over 6.5 -110 (fanduel) / Under 6.5 -110 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -120 → -125",
+       "fanduel: -126 → -126"
+      ],
+      "home_pl": [
+       "draftkings: +210 → +215 (-1.5)",
+       "fanduel: +194 → +194 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +100 → +105",
+       "fanduel: +105 → +105"
+      ],
+      "away_pl": [
+       "draftkings: -258 → -265 (1.5)",
+       "fanduel: -245 → -245 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "SJS ML",
+     "pl": "SJS +1.5",
+     "bestEdge": "No priced edge · engine pick SJS",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: M. Gridin (CGY) OVER 0.5 Assists +190 · EV +3.5%",
+      "LEAN: J. Farabee (CGY) OVER 2.5 Shots on goal +125 · EV +3.1%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "M. Gridin",
+       "playerId": "8484860",
+       "team": "CGY",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+190 (fanduel)",
+       "projection": 0.49,
+       "engineProbability": "35.7%",
+       "marketProbability": "31.7%",
+       "ev": "+3.5%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Farabee",
+       "playerId": "8480797",
+       "team": "CGY",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+125 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "45.8%",
+       "marketProbability": "41.7%",
+       "ev": "+3.1%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed; line moved against this side",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "SJS at CGY — S1-R pick SJS · Clear Favourite ★ · win SJS 46.7% / CGY 53.3% · projected total 6.87."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020633",
+   "game_date": "2026-12-29",
+   "away": "STL",
+   "home": "COL",
+   "kickoff": "2026-12-30T02:00:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "COL",
+    "pl": "STL +1.5",
+    "win_probability": 0.649,
+    "pl_probability": 0.5764,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Mismatch",
+     "stars": 3,
+     "projectedTotal": 6.6,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.5764,
+       "engine_cover_prob": 0.5935
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.4236,
+       "engine_cover_prob": 0.4065
+      }
+     },
+     "fairMoneyline": "COL -185",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.351,
+      "winner": "COL",
+      "projectedTotal": 6.6,
+      "fairMoneyline": "COL -185",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick COL · Mismatch ★★★ · win STL 35.1% / COL 64.9% · projected total 6.6",
+     "puckDrop": "2026-12-30T02:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "STL",
+       "playerName": "J. Hofer",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "COL",
+       "playerName": "S. Wedgewood",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "STL ML +176 (fanduel) / COL ML -215 (fanduel)",
+     "puckLine": "STL +1.5 -140 (fanduel) / COL -1.5 +114 (fanduel)",
+     "total": "Over 6.5 -112 (fanduel) / Under 6.5 -108 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -205 → -205",
+       "fanduel: -215 → -215"
+      ],
+      "home_pl": [
+       "draftkings: +120 → +120 (-1.5)",
+       "fanduel: +114 → +114 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +170 → +170",
+       "fanduel: +176 → +176"
+      ],
+      "away_pl": [
+       "draftkings: -142 → -142 (1.5)",
+       "fanduel: -140 → -140 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "COL ML",
+     "pl": "STL +1.5",
+     "bestEdge": "No priced edge · engine pick COL",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: A. Lehkonen (COL) OVER 2.5 Shots on goal +132 · EV +5.4%",
+      "LEAN: B. Nelson (COL) OVER 2.5 Shots on goal +135 · EV +3.8%",
+      "LEAN: T. Hughes (COL) OVER 0.5 Points +122 · EV +3.5%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "A. Lehkonen",
+       "playerId": "8477476",
+       "team": "COL",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+132 (fanduel)",
+       "projection": 2.0,
+       "engineProbability": "45.4%",
+       "marketProbability": "39.5%",
+       "ev": "+5.4%",
+       "tier": "LEAN",
+       "cautions": "engine 56% vs market 40%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "B. Nelson",
+       "playerId": "8475754",
+       "team": "COL",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+135 (draftkings)",
+       "projection": 2.0,
+       "engineProbability": "44.2%",
+       "marketProbability": "39.2%",
+       "ev": "+3.8%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "T. Hughes",
+       "playerId": "8486171",
+       "team": "COL",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+122 (fanduel)",
+       "projection": 0.7,
+       "engineProbability": "46.6%",
+       "marketProbability": "41.3%",
+       "ev": "+3.5%",
+       "tier": "LEAN",
+       "cautions": "engine 57% vs market 41%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Schwartz",
+       "playerId": "8475768",
+       "team": "COL",
+       "market": "Shots on goal",
+       "selection": "OVER 1.5",
+       "price": "+115 (draftkings)",
+       "projection": 2.0,
+       "engineProbability": "47.5%",
+       "marketProbability": "42.2%",
+       "ev": "+2.1%",
+       "tier": "LEAN",
+       "cautions": "engine 57% vs market 42%: check news/role; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "STL at COL — S1-R pick COL · Mismatch ★★★ · win STL 35.1% / COL 64.9% · projected total 6.6."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020634",
+   "game_date": "2026-12-29",
+   "away": "NJD",
+   "home": "UTA",
+   "kickoff": "2026-12-30T02:00:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "NJD",
+    "pl": "UTA +1.5",
+    "win_probability": 0.5103,
+    "pl_probability": 0.6943,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Slight Edge",
+     "stars": 0,
+     "projectedTotal": 6.52,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.3057,
+       "engine_cover_prob": 0.3144
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.6943,
+       "engine_cover_prob": 0.6856
+      }
+     },
+     "fairMoneyline": "NJD -104",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.5103,
+      "winner": "NJD",
+      "projectedTotal": 6.52,
+      "fairMoneyline": "NJD -104",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick NJD · Slight Edge  · win NJD 51.0% / UTA 49.0% · projected total 6.52",
+     "puckDrop": "2026-12-30T02:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "NJD",
+       "playerName": "C. Hellebuyck",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "UTA",
+       "playerName": "K. Vejmelka",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "NJD ML -114 (fanduel) / UTA ML -105 (fanduel)",
+     "puckLine": "NJD -1.5 +210 (fanduel) / UTA +1.5 -265 (fanduel)",
+     "total": "Over 6.5 -104 (fanduel) / Under 6.5 -118 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -108 → -105",
+       "fanduel: +100 → -105"
+      ],
+      "home_pl": [
+       "draftkings: -265 → -290 (1.5)",
+       "fanduel: -250 → -265 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -112 → -115",
+       "fanduel: -120 → -114"
+      ],
+      "away_pl": [
+       "draftkings: +215 → +235 (-1.5)",
+       "fanduel: +198 → +210 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "NJD ML",
+     "pl": "UTA +1.5",
+     "bestEdge": "No priced edge · engine pick NJD",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: A. Gritsyuk (NJD) OVER 0.5 Points +105 · EV +3.0%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "A. Gritsyuk",
+       "playerId": "8481721",
+       "team": "NJD",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+105 (draftkings)",
+       "projection": 0.77,
+       "engineProbability": "50.2%",
+       "marketProbability": "44.6%",
+       "ev": "+3.0%",
+       "tier": "LEAN",
+       "cautions": "engine 61% vs market 45%: check news/role; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "NJD at UTA — S1-R pick NJD · Slight Edge  · win NJD 51.0% / UTA 49.0% · projected total 6.52."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020635",
+   "game_date": "2026-12-29",
+   "away": "PHI",
+   "home": "SEA",
+   "kickoff": "2026-12-30T02:40:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "PHI",
+    "pl": "SEA +1.5",
+    "win_probability": 0.5404,
+    "pl_probability": 0.6493,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Strong Favourite",
+     "stars": 2,
+     "projectedTotal": 6.57,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.3507,
+       "engine_cover_prob": 0.371
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.6493,
+       "engine_cover_prob": 0.629
+      }
+     },
+     "fairMoneyline": "PHI -118",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.5404,
+      "winner": "PHI",
+      "projectedTotal": 6.57,
+      "fairMoneyline": "PHI -118",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick PHI · Strong Favourite ★★ · win PHI 54.0% / SEA 46.0% · projected total 6.57",
+     "puckDrop": "2026-12-30T02:40:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "PHI",
+       "playerName": "D. Vladar",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "SEA",
+       "playerName": "P. Grubauer",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "PHI ML -134 (fanduel) / SEA ML +112 (fanduel)",
+     "puckLine": "PHI -1.5 +184 (fanduel) / SEA +1.5 -230 (fanduel)",
+     "total": "Over 6.5 +100 (fanduel) / Under 6.5 -122 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: +105 → +105",
+       "fanduel: +114 → +112"
+      ],
+      "home_pl": [
+       "draftkings: -258 → -238 (1.5)",
+       "fanduel: -220 → -230 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -125 → -125",
+       "fanduel: -137 → -134"
+      ],
+      "away_pl": [
+       "draftkings: +210 → +195 (-1.5)",
+       "fanduel: +176 → +184 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "PHI ML",
+     "pl": "SEA +1.5",
+     "bestEdge": "No priced edge · engine pick PHI",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: D. Barkey (PHI) OVER 0.5 Points +108 · EV +5.3%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "D. Barkey",
+       "playerId": "8484142",
+       "team": "PHI",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+108 (fanduel)",
+       "projection": 0.77,
+       "engineProbability": "50.6%",
+       "marketProbability": "45.1%",
+       "ev": "+5.3%",
+       "tier": "LEAN",
+       "cautions": "engine 61% vs market 45%: check news/role; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "PHI at SEA — S1-R pick PHI · Strong Favourite ★★ · win PHI 54.0% / SEA 46.0% · projected total 6.57."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020636",
+   "game_date": "2026-12-29",
+   "away": "TOR",
+   "home": "ANA",
+   "kickoff": "2026-12-30T03:00:00Z",
+   "as_of": "2026-12-29T12:36:24+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "ANA",
+    "pl": "TOR +1.5",
+    "win_probability": 0.5196,
+    "pl_probability": 0.671,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261228)",
+     "rating": "Clear Favourite",
+     "stars": 1,
+     "projectedTotal": 6.58,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.671,
+       "engine_cover_prob": 0.6643
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.329,
+       "engine_cover_prob": 0.3357
+      }
+     },
+     "fairMoneyline": "ANA -108",
+     "frozen": {
+      "asOf": "2026-12-29T12:36:24+00:00",
+      "awayWinProbability": 0.4804,
+      "winner": "ANA",
+      "projectedTotal": 6.58,
+      "fairMoneyline": "ANA -108",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick ANA · Clear Favourite ★ · win TOR 48.0% / ANA 52.0% · projected total 6.58",
+     "puckDrop": "2026-12-30T03:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "TOR",
+       "playerName": "A. Stolarz",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "ANA",
+       "playerName": "V. Husso",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "TOR ML +100 (fanduel) / ANA ML -120 (fanduel)",
+     "puckLine": "TOR +1.5 -250 (fanduel) / ANA -1.5 +198 (fanduel)",
+     "total": "Over 6.5 -115 (fanduel) / Under 6.5 -105 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -125 → -118",
+       "fanduel: -114 → -120"
+      ],
+      "home_pl": [
+       "draftkings: +185 → +195 (-1.5)",
+       "fanduel: +205 → +198 (-1.5)"
+      ],
+      "away_ml": [
+       "draftkings: +105 → -102",
+       "fanduel: -105 → +100"
+      ],
+      "away_pl": [
+       "draftkings: -225 → -238 (1.5)",
+       "fanduel: -260 → -250 (1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "ANA ML",
+     "pl": "TOR +1.5",
+     "bestEdge": "No priced edge · engine pick ANA",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261228))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: S. Solberg (ANA) OVER 0.5 Points +170 · EV +6.9%",
+      "LEAN: J. Roslovic (TOR) OVER 0.5 Assists +230 · EV +6.0%",
+      "LEAN: J. Roslovic (TOR) OVER 0.5 Points +112 · EV +4.9%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "S. Solberg",
+       "playerId": "8484859",
+       "team": "ANA",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+170 (draftkings)",
+       "projection": 0.56,
+       "engineProbability": "39.6%",
+       "marketProbability": "33.1%",
+       "ev": "+6.9%",
+       "tier": "LEAN",
+       "cautions": "engine 52% vs market 33%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Roslovic",
+       "playerId": "8478458",
+       "team": "TOR",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+230 (fanduel)",
+       "projection": 0.36,
+       "engineProbability": "32.1%",
+       "marketProbability": "31.0%",
+       "ev": "+6.0%",
+       "tier": "LEAN",
+       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Roslovic",
+       "playerId": "8478458",
+       "team": "TOR",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+112 (fanduel)",
+       "projection": 0.64,
+       "engineProbability": "49.5%",
+       "marketProbability": "47.2%",
+       "ev": "+4.9%",
+       "tier": "LEAN",
+       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "TOR at ANA — S1-R pick ANA · Clear Favourite ★ · win TOR 48.0% / ANA 52.0% · projected total 6.58."
   }
  ]
 }
