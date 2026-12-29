@@ -35,6 +35,11 @@
   .pill.none { color:var(--muted); border-color:var(--muted); }
   .timing img { display:block; width:100%; height:auto; margin-top:26px; }
   .built { text-align:center; color:var(--muted); font-size:14px; margin-top:12px; }
+  .timing-table { margin-top:14px; background:var(--panel); border:2px solid var(--edge); border-radius:10px; padding:12px; }
+  .timing-table h3 { margin:0 0 8px; font-size:16px; letter-spacing:.06em; text-transform:uppercase; color:var(--mint); }
+  .timing-table table { font-size:16px; }
+  .timing-table th, .timing-table td { padding:10px 8px; }
+  .timing-table .note { color:var(--muted); font-size:13px; margin-top:8px; }
   details.explain { margin-top:18px; background:var(--panel); border:2px solid var(--edge); border-radius:10px; padding:12px 18px; color:var(--text); }
   details.explain summary { cursor:pointer; font-weight:800; font-size:18px; letter-spacing:.06em; text-transform:uppercase; color:var(--mint); list-style:none; }
   details.explain summary::-webkit-details-marker { display:none; }
@@ -68,6 +73,7 @@
   </details>
   <div class="built" id="built"></div>
   <div class="timing"><img src="assets/clv/lab-timing.png" alt="The Timing Lab · Optimal entry windows · Collecting additional data"></div>
+  <div class="timing-table" id="timing-table"></div>
 </div>
 <script>
 (async () => {
@@ -106,6 +112,15 @@
       <td><span class="pill ${pill}">${esc(label)}</span></td>
     </tr>`;
   }).join('');
+  const t = d.timing;
+  document.getElementById('timing-table').innerHTML = t && t.rows && t.rows.length ? `
+    <h3>Opening to close · NHL · ${t.games} games</h3>
+    <table><thead><tr><th>Line</th><th>Rows</th><th>Mean move</th><th>Got more expensive</th></tr></thead><tbody>
+    ${t.rows.map(r => `<tr><td class="market">${esc(r.label)}</td><td>${r.n}</td>
+      <td class="${r.mean_move_pp > 0 ? 'pos' : r.mean_move_pp < 0 ? 'neg' : ''}">${(r.mean_move_pp > 0 ? '+' : '') + r.mean_move_pp.toFixed(2)} pp</td>
+      <td>${(r.got_more_expensive_pct * 100).toFixed(1)}%</td></tr>`).join('')}
+    </tbody></table>
+    <div class="note">${esc(t.note)} Research only; not a timing signal.</div>` : '';
   document.getElementById('built').textContent = 'Report built (UTC): ' + (d.generated_utc || 'not yet');
 })();
 </script>
