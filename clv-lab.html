@@ -3,128 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CLV Performance Lab · Sports Edge Lab</title>
+<title>The CLV Lab · Sports Edge Lab</title>
 <style>
-  :root { --bg:#0b1220; --panel:#131d2e; --edge:#1f2c42; --text:#f2f5fa; --muted:#8c99b0;
-          --mint:#3ef0a6; --red:#ff5a6a; --amber:#ffb545; --bar:#1a2638; }
+  :root { --bg:#06100f; --panel:#0a1716; --edge:#1d4a43; --text:#eef5f3; --muted:#8fa7a2;
+          --mint:#4cff9a; --amber:#ffb545; --blue:#56c8ff; --red:#ff5d6e; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font-family:"Trebuchet MS", Arial, sans-serif; }
-  .nav { display:flex; align-items:center; gap:18px; padding:14px 22px; border-bottom:1px solid var(--edge); }
-  .brand { font-weight:900; font-style:italic; letter-spacing:.02em; font-size:18px; }
-  .brand span { color:var(--mint); }
-  .sep { color:var(--edge); }
-  .tabs { display:flex; gap:22px; font-size:15px; font-weight:600; }
-  .tabs a { color:var(--text); text-decoration:none; padding:6px 0; }
-  .tabs a.active { color:var(--mint); border-bottom:3px solid var(--mint); }
-  .hero { display:flex; align-items:center; gap:28px; padding:26px 26px 18px; border-bottom:1px solid var(--edge); }
-  .hero img.clock { width:170px; height:auto; }
-  .hero .vr { width:2px; align-self:stretch; background:var(--mint); opacity:.6; }
-  .hero .small { font-style:italic; font-weight:700; letter-spacing:.22em; color:var(--text); font-size:14px; }
-  .hero h1 { margin:6px 0 10px; font-style:italic; font-weight:900; font-size:52px; letter-spacing:.01em; }
-  .hero h1 span { color:var(--mint); }
-  .hero .sub { color:var(--muted); font-size:17px; font-style:italic; }
-  .hero .built { color:var(--muted); font-size:14px; margin-left:auto; font-style:italic; }
-  main { padding:20px 22px 34px; }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .stat { background:var(--panel); border:1px solid var(--edge); border-left:4px solid var(--mint); border-radius:8px; padding:14px 18px; display:flex; flex-direction:column; }
-  .label { color:var(--muted); font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
-  .big { font-size:46px; font-weight:800; margin-top:4px; }
-  .tag { align-self:flex-end; margin-top:-38px; color:var(--amber); font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
-  .section { display:flex; align-items:center; gap:14px; margin:26px 0 16px; font-weight:800; font-size:24px; letter-spacing:.04em; }
-  .section::before { content:""; width:4px; height:24px; background:var(--mint); }
-  .section::after { content:""; flex:1; height:1px; background:var(--edge); }
-  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-  .cards.two { grid-template-columns:repeat(2,1fr); margin-top:16px; }
-  .card { background:var(--panel); border:1px solid var(--edge); border-radius:10px; padding:14px 16px 16px; }
-  .card header { display:flex; align-items:center; gap:10px; border-bottom:1px solid var(--edge); padding-bottom:10px; }
-  .card header img { width:40px; height:40px; object-fit:contain; }
-  .card header h2 { margin:0; font-size:17px; letter-spacing:.03em; text-transform:uppercase; }
-  .card header .tag { margin:0 0 0 auto; align-self:center; text-align:right; line-height:1.1; }
-  .metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center; margin-top:12px; }
-  .metrics .label { font-size:11px; }
-  .metrics .val { font-size:26px; font-weight:800; margin-top:4px; }
+  body { margin:0; background:radial-gradient(ellipse at top,#0d2220,var(--bg) 70%); color:var(--text);
+         font-family:"Arial Narrow", Arial, sans-serif; min-height:100vh; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 14px 24px; }
+  .header img { display:block; width:100%; height:auto; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:6px; }
+  .stat { position:relative; background:var(--panel); border:2px solid var(--mint); border-radius:10px;
+          box-shadow:0 0 14px #4cff9a55, inset 0 0 18px #4cff9a14; padding:14px 18px; text-align:center; }
+  .stat .ico { position:absolute; left:16px; top:50%; transform:translateY(-50%); width:86px; height:auto; }
+  .stat .label { font-weight:700; font-size:18px; letter-spacing:.08em; text-transform:uppercase; color:var(--text); }
+  .stat .big { font-weight:900; font-style:italic; font-size:54px; line-height:1.05; color:#f4f7f6; }
+  .stat .big.green { color:var(--mint); }
+  .board-title img { display:block; width:100%; height:auto; margin-top:26px; }
+  .board { background:var(--panel); border:2px solid var(--edge); border-radius:10px; padding:10px;
+           box-shadow:0 0 18px #4cff9a22; }
+  table { width:100%; border-collapse:collapse; font-size:20px; }
+  th, td { border:1px solid #29443f; padding:14px 10px; text-align:center; }
+  th { font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:18px; background:#0c1d1b; }
+  td.market { text-align:left; font-weight:700; text-transform:uppercase; letter-spacing:.02em; }
+  td.market img { width:44px; height:44px; object-fit:contain; vertical-align:middle; margin-right:12px; }
+  td.big { font-size:24px; font-weight:800; }
   .pos { color:var(--mint); } .neg { color:var(--red); } .warn { color:var(--amber); }
-  .meter { position:relative; height:8px; background:var(--bar); border-radius:999px; margin-top:14px; }
-  .fill { position:absolute; left:0; top:0; bottom:0; border-radius:999px; }
-  .mid { position:absolute; left:50%; top:-4px; bottom:-4px; width:2px; background:var(--muted); }
-  .mid-label { text-align:center; color:var(--muted); font-size:12px; margin-top:4px; }
-  .badge { border:2px solid var(--amber); color:var(--amber); border-radius:8px; padding:6px 10px; font-size:12px; font-weight:800; line-height:1.2; text-align:center; }
-  .foot { margin-top:18px; color:var(--muted); font-size:13px; font-style:italic; border-left:3px solid var(--mint); padding-left:10px; }
-  .timing { margin-top:20px; color:var(--muted); font-size:14px; border:1px dashed var(--edge); border-radius:8px; padding:14px 16px; }
-  @media (max-width:820px){ .stats,.cards,.cards.two{ grid-template-columns:1fr; } .hero{ flex-wrap:wrap; } .hero .built{ margin-left:0; } .hero h1{ font-size:34px; } .big{ font-size:36px; } }
+  .pill { display:inline-block; border:2px solid; border-radius:8px; padding:6px 12px; font-size:16px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+  .pill.few { color:var(--amber); border-color:var(--amber); }
+  .pill.prelim { color:var(--blue); border-color:var(--blue); }
+  .pill.none { color:var(--muted); border-color:var(--muted); }
+  .timing img { display:block; width:100%; height:auto; margin-top:26px; }
+  .built { text-align:center; color:var(--muted); font-size:14px; margin-top:12px; }
+  @media (max-width:820px){ .stats{ grid-template-columns:1fr; } .stat .big{ font-size:44px; } table{ font-size:15px; } td.big{ font-size:18px; } .stat .ico{ width:60px; } }
 </style>
 </head>
 <body>
-<nav class="nav">
-  <div class="brand">SPORTS EDGE <span>LAB</span></div>
-  <div class="sep">|</div>
-  <div class="tabs">
-    <a href="index.html">Dashboard</a>
-    <a href="game-lab.html">Game Lab</a>
-    <a href="clv-lab.html" class="active">Calibration Lab</a>
-  </div>
-</nav>
-<section class="hero">
-  <img class="clock" src="assets/clv/hero-clock.png" alt="">
-  <div class="vr"></div>
-  <div>
-    <div class="small">SPORTS EDGE LAB</div>
-    <h1><span>CLV</span> PERFORMANCE LAB</h1>
-    <div class="sub">Closing line value by market</div>
-  </div>
-  <div class="built" id="built"></div>
-</section>
-<main>
+<div class="wrap">
+  <div class="header"><img src="assets/clv/lab-header.png" alt="The CLV Lab · Closing line value analytics · Beat the market. Not the scoreboard."></div>
   <section class="stats" id="stats"></section>
-  <div class="section">MARKET BREAKDOWN</div>
-  <section class="cards" id="top"></section>
-  <section class="cards two" id="bottom"></section>
-  <p class="foot" id="foot"></p>
-  <div class="timing"><strong>Market Timing Lab</strong> · Not started. Timing windows need timed odds snapshots, which are not being collected yet.</div>
-</main>
+  <div class="board-title"><img src="assets/clv/lab-board-title.png" alt="Market Intelligence Board"></div>
+  <section class="board"><table>
+    <thead><tr><th>Market</th><th>Picks</th><th>Mean CLV</th><th>Beat close</th><th>Status</th></tr></thead>
+    <tbody id="rows"><tr><td colspan="5" class="warn">Loading CLV data…</td></tr></tbody>
+  </table></section>
+  <div class="built" id="built"></div>
+  <div class="timing"><img src="assets/clv/lab-timing.png" alt="The Timing Lab · Optimal entry windows · Collecting additional data"></div>
+</div>
 <script>
 (async () => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pct = v => v == null ? '—' : (v * 100).toFixed(1) + '%';
-  const sign = v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2);
   const ICON = { 'NHL Moneyline':'icon-nhl', 'NHL Puck Line':'icon-nhl', 'NHL Props':'icon-nhl', 'NCAA Moneyline':'icon-ncaa', 'NFL Spread':'icon-nfl' };
+  const STAT_ICON = ['lab-icon-target', 'lab-icon-chart', 'lab-icon-layers'];
   let d;
   try {
     const r = await fetch('data/sel/clv/latest.json', { cache:'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     d = await r.json();
   } catch (e) {
-    document.getElementById('stats').innerHTML = '<div class="stat"><div class="label">CLV data</div><div class="big warn">Unavailable</div></div>';
+    document.getElementById('rows').innerHTML = '<tr><td colspan="5" class="warn">CLV data unavailable right now.</td></tr>';
     return;
   }
-  document.getElementById('built').textContent = 'Report built: ' + (d.generated_utc || 'not yet');
-  document.getElementById('stats').innerHTML = `
-    <div class="stat"><div class="label">Graded picks</div><div class="big">${d.total_graded_picks ?? '—'}</div></div>
-    <div class="stat"><div class="label">Beat close</div><div class="big">${pct(d.weighted_beat_close_rate)}</div></div>
-    <div class="stat"><div class="label">Markets tracked</div><div class="big">${d.markets_tracked ?? '—'}</div></div>`;
-  const card = c => {
-    const low = c.status !== 'PRELIMINARY';
-    const colour = c.mean_clv == null || low ? 'warn' : c.mean_clv > 0 ? 'pos' : 'neg';
-    const rate = c.beat_close_rate;
-    const fill = rate == null ? 'var(--bar)' : rate >= 0.5 ? 'var(--mint)' : 'var(--red)';
+  const stats = [
+    ['Graded picks', d.total_graded_picks ?? '—', ''],
+    ['Beat close rate', pct(d.weighted_beat_close_rate), 'green'],
+    ['Markets tracked', d.markets_tracked ?? '—', ''],
+  ];
+  document.getElementById('stats').innerHTML = stats.map(([l, v, c], i) =>
+    `<div class="stat"><img class="ico" src="assets/clv/${STAT_ICON[i]}.png" alt=""><div class="label">${l}</div><div class="big ${c}">${v}</div></div>`
+  ).join('');
+  document.getElementById('rows').innerHTML = d.cards.map(c => {
     const unit = c.units === 'spread_pts' ? ' pts' : ' pp';
-    const tag = `<div class="tag">${esc(c.status)}</div>`;
-    return `<article class="card">
-      <header><img src="assets/clv/${ICON[c.name] || 'icon-nhl'}.png" alt=""><h2>${esc(c.name)}</h2>${tag}</header>
-      <div class="metrics">
-        <div><div class="label">Picks</div><div class="val">${c.n}</div></div>
-        <div><div class="label">Mean CLV</div><div class="val ${colour}">${c.mean_clv == null ? '—' : sign(c.mean_clv) + unit}</div></div>
-        <div><div class="label">Beat close</div><div class="val">${pct(rate)}</div></div>
-      </div>
-      ${low && c.n < 30 ? '<div class="badge" style="margin:12px auto 0;width:max-content">TOO FEW<br>TO JUDGE</div>' : ''}
-      <div class="meter"><div class="fill" style="width:${rate == null ? 0 : rate * 100}%;background:${fill}"></div><div class="mid"></div></div>
-      <div class="mid-label">50%</div>
-    </article>`;
-  };
-  const top = d.cards.slice(0, 3), bottom = d.cards.slice(3);
-  document.getElementById('top').innerHTML = top.map(card).join('');
-  document.getElementById('bottom').innerHTML = bottom.map(card).join('');
-  document.getElementById('foot').textContent = d.notes.join(' ');
+    const mean = c.mean_clv == null ? '—' : (c.mean_clv > 0 ? '+' : '') + c.mean_clv.toFixed(2) + unit;
+    const meanCls = c.mean_clv == null || c.n < 30 ? 'warn' : c.mean_clv > 0 ? 'pos' : 'neg';
+    const pill = c.status === 'PRELIMINARY' ? 'prelim' : c.status === 'NO DATA' ? 'none' : 'few';
+    const label = c.status === 'TOO FEW TO JUDGE' ? 'TOO FEW' : c.status;
+    return `<tr>
+      <td class="market"><img src="assets/clv/${ICON[c.name] || 'icon-nhl'}.png" alt="">${esc(c.name)}</td>
+      <td class="big">${c.n}</td>
+      <td class="big ${meanCls}">${mean}</td>
+      <td class="big">${pct(c.beat_close_rate)}</td>
+      <td><span class="pill ${pill}">${esc(label)}</span></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('built').textContent = 'Report built (UTC): ' + (d.generated_utc || 'not yet');
 })();
 </script>
 </body>
