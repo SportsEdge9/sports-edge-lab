@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Timing Lab · Sports Edge Lab</title>
+<style>
+  :root { --bg:#06100f; --panel:#0a1716; --edge:#1d4a43; --text:#eef5f3; --muted:#8fa7a2;
+          --mint:#4cff9a; --amber:#ffb545; --blue:#56c8ff; --red:#ff5d6e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(ellipse at top,#0d2220,var(--bg) 70%); color:var(--text);
+         font-family:"Arial Narrow", Arial, sans-serif; min-height:100vh; }
+  .wrap { max-width:1200px; margin:0 auto; padding:14px 14px 24px; }
+  h1 { margin:0; font-weight:900; font-style:italic; font-size:44px; letter-spacing:.02em; }
+  h1 span { color:var(--mint); }
+  .sub { color:var(--muted); letter-spacing:.2em; text-transform:uppercase; font-size:16px; margin-top:4px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:var(--panel); border:2px solid var(--edge);
+         border-radius:10px; padding:12px 16px; margin-top:18px; font-size:18px; }
+  .bar b { color:var(--text); }
+  .bar .sep { color:var(--edge); }
+  .panels { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; margin-top:18px; }
+  .panel { background:var(--panel); border:2px solid var(--edge); border-radius:10px; padding:12px; box-shadow:0 0 18px #4cff9a22; }
+  .panel h2 { margin:0 0 10px; font-size:22px; font-style:italic; font-weight:900; letter-spacing:.04em; text-transform:uppercase; color:var(--text); }
+  .panel h2 span { color:var(--mint); }
+  .full { margin-top:18px; }
+  table { width:100%; border-collapse:collapse; font-size:18px; }
+  th, td { border:1px solid #29443f; padding:10px 8px; text-align:center; }
+  th { font-weight:700; letter-spacing:.05em; text-transform:uppercase; font-size:15px; background:#0c1d1b; }
+  td.name { text-align:left; font-weight:700; text-transform:uppercase; }
+  .pos { color:var(--mint); } .neg { color:var(--red); } .muted { color:var(--muted); }
+  .pill { display:inline-block; border:2px solid; border-radius:8px; padding:6px 12px; font-size:16px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; }
+  .pill.few { color:var(--amber); border-color:var(--amber); }
+  .pill.prelim { color:var(--blue); border-color:var(--blue); }
+  .pill.none { color:var(--muted); border-color:var(--muted); }
+  .chart { display:flex; align-items:flex-end; gap:10px; height:230px; padding:10px 6px 0; border-left:2px solid var(--edge); border-bottom:2px solid var(--edge); }
+  .col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+  .col .val { font-size:16px; font-weight:700; margin-bottom:4px; }
+  .col .bar2 { width:100%; background:linear-gradient(#4cff9a,#1b7a4c); border-radius:4px 4px 0 0; min-height:2px; }
+  .col .lbl { font-size:13px; color:var(--muted); margin-top:6px; text-align:center; line-height:1.2; }
+  .col.top .bar2 { box-shadow:0 0 12px #4cff9a88; }
+  .nodata { color:var(--muted); font-style:italic; padding:18px; text-align:center; }
+  .built { text-align:center; color:var(--muted); font-size:14px; margin-top:12px; }
+  details.explain { margin-top:18px; background:var(--panel); border:2px solid var(--edge); border-radius:10px; padding:12px 18px; }
+  details.explain summary { cursor:pointer; font-weight:800; font-size:18px; letter-spacing:.06em; text-transform:uppercase; color:var(--mint); list-style:none; }
+  details.explain summary::-webkit-details-marker { display:none; }
+  details.explain summary::before { content:"+ "; }
+  details.explain[open] summary::before { content:"− "; }
+  details.explain p { margin:10px 0 0; font-size:17px; line-height:1.5; }
+  @media (max-width:860px){ .panels{ grid-template-columns:1fr; } h1{ font-size:32px; } table{ font-size:14px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>THE <span>TIMING</span> LAB</h1>
+  <div class="sub">NHL line timing · when the market moves</div>
+
+  <div class="bar" id="bar"><span class="muted">Loading…</span></div>
+
+  <div class="panels">
+    <div class="panel">
+      <h2>Movement by <span>window</span></h2>
+      <table>
+        <thead><tr><th>Time window</th><th>Games</th><th>Avg move / hr (pp)</th><th>Moved to favorite</th><th>Moved to dog</th></tr></thead>
+        <tbody id="windows"><tr><td colspan="5" class="nodata">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Average move <span>per hour</span></h2>
+      <div class="chart" id="chart"></div>
+    </div>
+  </div>
+
+  <div class="panel full">
+    <h2>Opening vs <span>current lines</span></h2>
+    <table>
+      <thead><tr><th>Matchup</th><th>Opening ML (home / away)</th><th>Opening PL</th><th>Current ML (home / away)</th><th>Current PL</th><th>Change ML (home)</th><th>Change PL</th></tr></thead>
+      <tbody id="matchups"><tr><td colspan="7" class="nodata">Loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <details class="explain">
+    <summary>What is this page?</summary>
+    <p>Tracks how NHL lines move from the opening line to puck drop. Each time window shows the average move per hour and the share of games that moved toward the favorite (the line got more expensive) or the underdog (the line got cheaper). Moneyline moves are in percentage points of the favorite's implied probability. Puck line changes are in points. The status stays at TOO FEW TO JUDGE until 30 games are saved. Until then, every number here is a real saved value or shows NO DATA.</p>
+  </details>
+  <div class="built">Data: nhl_lines (ESPN, free) · updated by the import every 15 minutes</div>
+</div>
+
+<script>
+const URL = './data/sel/timing/nhl.json';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, d = 0) => (v === null || v === undefined || Number.isNaN(v)) ? null : Number(v);
+const fmtOdds = v => v === null || v === undefined ? 'NO DATA' : (v > 0 ? '+' : '') + v;
+const fmtChange = (v, unit = '') => v === null || v === undefined ? '—' :
+  `<span class="${v > 0 ? 'neg' : v < 0 ? 'pos' : 'muted'}">${v > 0 ? '+' : ''}${v}${unit}</span>`;
+const pct = v => v === null || v === undefined ? 'NO DATA' : v.toFixed(1) + '%';
+
+function pill(status) {
+  const cls = status === 'PRELIMINARY' ? 'prelim' : status === 'TOO FEW TO JUDGE' ? 'few' : 'none';
+  return `<span class="pill ${cls}">${esc(status || 'NO DATA')}</span>`;
+}
+
+function render(d) {
+  const r = d.date_range || {};
+  document.getElementById('bar').innerHTML =
+    `<span>NHL LINE TIMING</span><span class="sep">|</span>` +
+    `<span>Dates: <b>${esc(r.from || 'NO DATA')} – ${esc(r.to || 'NO DATA')}</b></span><span class="sep">|</span>` +
+    `<span>Games: <b>${d.games ?? 'NO DATA'}</b></span><span class="sep">|</span>` +
+    `<span>Captures: <b>${d.captures ?? 'NO DATA'}</b></span><span class="sep">|</span>${pill(d.status)}`;
+
+  const w = d.windows || [];
+  document.getElementById('windows').innerHTML = w.length ? w.map(x =>
+    `<tr><td class="name">${esc(x.window)}</td><td>${x.games ?? 'NO DATA'}</td>` +
+    `<td>${x.avg_move_per_hour_pp === null ? 'NO DATA' : x.avg_move_per_hour_pp.toFixed(2)}</td>` +
+    `<td>${pct(x.moved_to_favorite_pct)}</td><td>${pct(x.moved_to_dog_pct)}</td></tr>`).join('')
+    : '<tr><td colspan="5" class="nodata">NO DATA</td></tr>';
+
+  const vals = w.map(x => x.avg_move_per_hour_pp).filter(v => v !== null);
+  const top = vals.length ? Math.max(...vals) : 0;
+  document.getElementById('chart').innerHTML = w.length ? w.map(x => {
+    const v = x.avg_move_per_hour_pp;
+    const h = v === null || !top ? 0 : Math.max(2, Math.round(180 * v / top));
+    return `<div class="col${v !== null && v === top ? ' top' : ''}"><div class="val">${v === null ? 'NO DATA' : v.toFixed(2)}</div>` +
+      `<div class="bar2" style="height:${h}px"></div><div class="lbl">${esc(x.window)}</div></div>`;
+  }).join('') : '<div class="nodata">NO DATA</div>';
+
+  const m = d.matchups || [];
+  document.getElementById('matchups').innerHTML = m.length ? m.map(x =>
+    `<tr><td class="name">${esc(x.matchup)}</td>` +
+    `<td>${fmtOdds(x.open_home_ml)} / ${fmtOdds(x.open_away_ml)}</td>` +
+    `<td>${x.open_home_spread ?? 'NO DATA'}</td>` +
+    `<td>${fmtOdds(x.home_ml)} / ${fmtOdds(x.away_ml)}</td>` +
+    `<td>${x.home_spread ?? 'NO DATA'}</td>` +
+    `<td>${fmtChange(x.change_home_ml)}</td><td>${fmtChange(x.change_home_spread)}</td></tr>`).join('')
+    : '<tr><td colspan="7" class="nodata">No games saved yet</td></tr>';
+}
+
+fetch(URL, {cache: 'no-store'})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { if (d.schema !== 'SEL_SITE_NHL_TIMING_V1') throw new Error('schema'); render(d); })
+  .catch(() => {
+    const msg = '<span class="warn">Timing data unavailable right now.</span>';
+    document.getElementById('bar').innerHTML = msg;
+    document.getElementById('windows').innerHTML = '<tr><td colspan="5" class="nodata">NO DATA</td></tr>';
+    document.getElementById('matchups').innerHTML = '<tr><td colspan="7" class="nodata">NO DATA</td></tr>';
+  });
+</script>
+</body>
+</html>

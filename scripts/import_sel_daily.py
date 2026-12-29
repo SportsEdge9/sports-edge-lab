@@ -227,6 +227,22 @@ def main(argv=None) -> int:
         print(f"CLV: {clv.get('total_graded_picks')} graded -> {'updated' if did else 'no change'}")
     except Exception as exc:
         print(f"CLV: skipped ({exc})")
+    try:      # NHL Timing Lab summary (display only); a missing file must not stop the other feeds
+        nt = fetch("https://sel-daily.jyburns9.workers.dev/site/nhl_timing.json")
+        if nt.get("schema") != "SEL_SITE_NHL_TIMING_V1" or not isinstance(nt.get("windows"), list):
+            raise ValueError(f"unexpected schema {nt.get('schema')!r}")
+        d = OUT / "timing"
+        d.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(nt, indent=1) + "\n"
+        latest = d / "nhl.json"
+        body = lambda s: {k: v for k, v in json.loads(s).items() if k != "generated_utc"}  # noqa: E731
+        did = not latest.exists() or body(latest.read_text()) != body(text)
+        if did:
+            latest.write_text(text)
+        changed |= did
+        print(f"NHL timing: {nt.get('games')} games -> {'updated' if did else 'no change'}")
+    except Exception as exc:
+        print(f"NHL timing: skipped ({exc})")
     try:
         week = fetch("https://sel-daily.jyburns9.workers.dev/site/nfl-current-week.json")
         print(f"NFL tonight: {week.get('date')} -> {'updated' if save_current_week(week) else 'no change'}")
