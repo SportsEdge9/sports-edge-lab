@@ -1,52 +1,53 @@
 {
-  "generated_utc": "2026-12-29T15:43:14Z",
-  "total_graded_picks": 270,
-  "weighted_beat_close_rate": 0.43,
-  "markets_tracked": 5,
-  "cards": [
-    {
-      "name": "NHL Moneyline",
-      "units": "prob_pts",
-      "n": 1,
-      "mean_clv": 0.556,
-      "beat_close_rate": 1.0,
-      "status": "TOO FEW TO JUDGE"
-    },
-    {
-      "name": "NHL Puck Line",
-      "units": "prob_pts",
-      "n": 1,
-      "mean_clv": 0.593,
-      "beat_close_rate": 1.0,
-      "status": "TOO FEW TO JUDGE"
-    },
-    {
-      "name": "NHL Props",
-      "units": "prob_pts",
-      "n": 144,
-      "mean_clv": 0.7,
-      "beat_close_rate": 0.458,
-      "status": "PRELIMINARY"
-    },
-    {
-      "name": "NCAA Moneyline",
-      "units": "prob_pts",
-      "n": 119,
-      "mean_clv": 0.728,
-      "beat_close_rate": 0.403,
-      "status": "PRELIMINARY"
-    },
-    {
-      "name": "NFL Spread",
-      "units": "spread_pts",
-      "n": 5,
-      "mean_clv": -0.624,
-      "beat_close_rate": 0.0,
-      "status": "TOO FEW TO JUDGE"
-    }
-  ],
-  "notes": [
-    "Probability-point CLV uses raw implied probability, so it includes the vig.",
-    "Groups under 30 picks are too few to judge; groups at 30+ are preliminary."
-  ]
+ "schema": "SEL_SITE_CLV_V1",
+ "generated_utc": "2026-12-29T15:46:36Z",
+ "total_graded_picks": 270,
+ "weighted_beat_close_rate": 0.43,
+ "markets_tracked": 5,
+ "cards": [
+  {
+   "name": "NHL Moneyline",
+   "units": "prob_pts",
+   "n": 1,
+   "mean_clv": 0.556,
+   "beat_close_rate": 1.0,
+   "status": "TOO FEW TO JUDGE"
+  },
+  {
+   "name": "NHL Puck Line",
+   "units": "prob_pts",
+   "n": 1,
+   "mean_clv": 0.593,
+   "beat_close_rate": 1.0,
+   "status": "TOO FEW TO JUDGE"
+  },
+  {
+   "name": "NHL Props",
+   "units": "prob_pts",
+   "n": 144,
+   "mean_clv": 0.7,
+   "beat_close_rate": 0.458,
+   "status": "PRELIMINARY"
+  },
+  {
+   "name": "NCAA Moneyline",
+   "units": "prob_pts",
+   "n": 119,
+   "mean_clv": 0.728,
+   "beat_close_rate": 0.403,
+   "status": "PRELIMINARY"
+  },
+  {
+   "name": "NFL Spread",
+   "units": "spread_pts",
+   "n": 5,
+   "mean_clv": -0.624,
+   "beat_close_rate": 0.0,
+   "status": "TOO FEW TO JUDGE"
+  }
+ ],
+ "notes": [
+  "Probability-point CLV uses raw implied probability, so it includes the vig.",
+  "Groups under 30 picks are too few to judge; groups at 30+ are preliminary."
+ ]
 }
