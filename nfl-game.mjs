@@ -3,8 +3,8 @@
    Engine selections and the research policy come from sel-engine-feed.js (nflSelections, nflResearchNote), the same ones every other NFL page uses. */
 import {extras} from './pregame-live.mjs?v=20261228r';
 import {breakEven} from './need.mjs?v=20261228c';
-import {attach} from './prop-notes.mjs?v=20261228c';
-import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228f';
+import {attach} from './prop-notes.mjs?v=20261228d';
+import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228g';
 import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, research as story, vchip} from './pregame-ui.mjs?v=20261228r';
 
 const SEL = () => globalThis.SEL_ENGINE, DAY = 864e5;

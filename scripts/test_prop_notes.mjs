@@ -60,3 +60,11 @@ test('an NFL list is matched by game, so Thursday\'s list still shows on Sunday 
   assert.equal(attach([{...p, game_id:'2026_18_ATL_TB'}], {lists})[0].research, undefined);
   assert.equal(attach([{...p, sport:'NHL'}], {lists})[0].research, undefined);
 });
+
+test('the role check replaces the plain second opinion only when research changed it', () => {
+  const so = {verdict:'AGREES', prob:.6}, say = role => explain({side:'under', tier:'PASS', second_opinion:{...so, role}});
+  assert.match(say(null).why, /^The second engine also likes this side more/);
+  const r = say({prob:.31, verdict:'DISAGREES', why:['Ladd McConkey out']});
+  assert.match(r.watch, /with Ladd McConkey out, the second engine likes this side less/); assert.doesNotMatch(r.why, /second engine/);
+  assert.match(say({out:true}).watch, /your research has him out/); assert.doesNotMatch(say({out:true}).why, /second engine/);
+});
