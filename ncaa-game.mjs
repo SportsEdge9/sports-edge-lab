@@ -2,7 +2,7 @@
    Every number is copied from the published feeds, never recalculated. Reads data/sel/ncaaf/ (game, odds, plays, QB CHECK), sniper.json (early picks
    and Monday/Tuesday lines) and writeups/ (the owner's research; the long version is THE SYNDICATE REPORT). */
 import {extras} from './pregame-live.mjs?v=20261228r';
-import {call, parts, sniper as saved, table as rows, ui} from './nfl-game.mjs?v=20261228r';
+import {call, parts, sniper as saved, table as rows, ui} from './nfl-game.mjs?v=20261228s';
 import {NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, panel, research as story, vchip} from './pregame-ui.mjs?v=20261228r';
 const {DAY, clock, day, el, json, link, num, odds, pct, say, spread, when} = ui;
 

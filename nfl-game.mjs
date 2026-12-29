@@ -3,8 +3,8 @@
    Engine selections and the research policy come from sel-engine-feed.js (nflSelections, nflResearchNote), the same ones every other NFL page uses. */
 import {extras} from './pregame-live.mjs?v=20261228r';
 import {breakEven} from './need.mjs?v=20261228c';
-import {attach} from './prop-notes.mjs?v=20261228b';
-import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228e';
+import {attach} from './prop-notes.mjs?v=20261228c';
+import {ORDER, propRow, header, loadPhotos} from './prop-board.mjs?v=20261228f';
 import {NICK, NO_RESEARCH, banner, callPanel, doors, duel, fold, footballBoard, gameHero, groups, jump, listHero, match, nav, research as story, vchip} from './pregame-ui.mjs?v=20261228r';
 
 const SEL = () => globalThis.SEL_ENGINE, DAY = 864e5;
@@ -107,12 +107,12 @@ export function research(writeups, g) {
   return null;
 }
 
-export function gameProps(board, feed, g, writeups) {
+export function gameProps(board, feed, g, writeups, lists = []) {
   const now = (board?.props || []).filter(p => p.game_id === g.game_id).map(p => ({...p, sport:'NFL'}));
   const LABEL = {pass_yds:'Pass Yds', pass_att:'Pass Att', pass_comp:'Completions', pass_td:'Pass TD', rush_yds:'Rush Yds', rush_att:'Rush Att', rec_yds:'Rec Yds', receptions:'Receptions'};
   const old = now.length ? now : (feed.props || []).filter(p => p.game_id === g.game_id && LABEL[p.market]).map(p => ({...p, sport:'NFL', matchup:g.matchup, start_utc:g.kickoff_utc,
     market_label:LABEL[p.market], final_prob:p.model_prob, implied_prob:breakEven(p.price), opponent:p.team === g.home ? g.away : g.home}));
-  return attach(old, {writeups, lists:[]}).filter(p => p.ev > 0 || p.research).sort(ORDER.prob);
+  return attach(old, {writeups, lists}).filter(p => p.ev > 0 || p.research).sort(ORDER.prob);
 }
 
 /* ---------------------------------------------------------------- page */
@@ -125,8 +125,8 @@ const card = (title, ...kids) => { const s = el('section', undefined, 'gx-card')
 const say = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const when = t => new Date(t).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', hour:'numeric', minute:'2-digit'}).replace(',', '');
 
-function gamePage(root, feed, g, board, writeups) {
-  const c = call(g, feed), r = research(writeups, g), list = gameProps(board, feed, g, writeups), m = market(feed, g), early = sniper(feed, g), side = s => ({logo:logo(g[s]), name:NICK.nfl[g[s]] || g[s], sub:g[s]});
+function gamePage(root, feed, g, board, writeups, lists) {
+  const c = call(g, feed), r = research(writeups, g), list = gameProps(board, feed, g, writeups, lists), m = market(feed, g), early = sniper(feed, g), side = s => ({logo:logo(g[s]), name:NICK.nfl[g[s]] || g[s], sub:g[s]});
   const hero = gameHero('nfl', 'NFL Pregame', side('away'), side('home'), [clock(g.kickoff_utc), g.dome ? 'Indoors' : num(g.wind_mph) ? 'Wind ' + Math.round(g.wind_mph) + ' mph at kickoff' : 'No wind forecast yet'], g.final_home_win_prob, [g.away, g.home]);
 
   const box = callPanel(c.tier, c.title, [
@@ -185,8 +185,8 @@ export async function boot(root) {
   if (!feed && date) feed = (await Promise.all(back(date, 8).map(d => json(P + d + '.json')))).find(f => find(f, id));
   const g = find(feed, id); if (!g) { if (!latest?.games) return fail(root); listPage(root, SEL().addTonight(latest, tonight), "That game isn't on a saved card. Here is this week.", await papers()); return; }
   const from = day(Date.parse(g.kickoff_utc) + DAY), days = back(from, 9).filter(d => d <= day(Date.now() + DAY));
-  const [board, , ...writeups] = await Promise.all([json('./data/sel/prop-board/nfl.json'), loadPhotos(), ...days.map(d => json(P + 'writeups/' + d + '.json'))]);
-  gamePage(root, feed, g, board, writeups.filter(Boolean).map(w => ({...w, sport:'NFL'})));
+  const [board, , mine, ...writeups] = await Promise.all([json('./data/sel/prop-board/nfl.json'), loadPhotos(), json('./data/sel/research-props/nfl.json'), ...days.map(d => json(P + 'writeups/' + d + '.json'))]);
+  gamePage(root, feed, g, board, writeups.filter(Boolean).map(w => ({...w, sport:'NFL'})), [mine].filter(Boolean));
   if (['research', 'props'].includes(q.get('view'))) document.getElementById(q.get('view'))?.scrollIntoView();
 }
 export function fail(root, name = 'NFL') {
