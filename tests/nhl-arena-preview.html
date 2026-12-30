@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>NHL Arena scoreboard test</title>
+<style>body{margin:0;background:#071011;color:#eef8f7;font-family:Arial,Helvetica,sans-serif;padding:16px}h1{font-size:18px;font-weight:500;margin:0 0 4px}p.note{font-size:13px;color:#9ab4b5;margin:0 0 14px}.row{display:grid;gap:18px}.w375{width:375px;max-width:100%}.wide{width:100%}.lbl{font-size:12px;color:#9ab4b5;margin:14px 0 4px}</style>
+</head><body>
+<h1>NHL Arena scoreboard: test states</h1>
+<p class="note">Sample data only. Left: 375px phone width. Right: full width. Team plates are text stand-ins, not logos.</p>
+<div id="root"></div>
+<script>
+const summaryCache=new Map();
+function n(tag,cls,t){const e=document.createElement(tag);if(cls)e.className=cls;if(t!=null)e.textContent=t;return e}
+function logo(t,cls='logo'){const e=n('span','v14-logo-wrap');e.append(n('span',cls==='arena-logo'?'arena-stand':'v14-abbr',t.team.abbreviation));return e}
+function boxTeam(j,t){return j?.boxscore?.teams?.find(x=>x.team?.abbreviation===t.team?.abbreviation)}
+const ARENA_CSS='.arena-board{container-type:inline-size;container-name:arena;position:relative;isolation:isolate;overflow:hidden;border:1px solid #3d5a58;border-radius:12px;background:#050c0d;color:#eef8f7;font-family:Arial,Helvetica,sans-serif;margin:8px 0}.arena-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(163deg,transparent 0 29px,#d6ffff10 30px,transparent 31px 75px),radial-gradient(ellipse at 50% 0,#2b5656 0%,#071415 75%)}.arena-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:14px 10px}.arena-side{display:flex;align-items:center;gap:10px;min-width:0;justify-content:center}.arena-side.home{flex-direction:row-reverse}.arena-plate{width:64px;height:64px;flex:none;display:grid;place-items:center;border:1px solid #ffffff22;border-radius:10px;background:linear-gradient(145deg,#1d393a,#020909);box-shadow:inset 0 1px 0 #ffffff25}.arena-logo{width:48px;height:48px;object-fit:contain}.arena-col{min-width:0;text-align:center}.arena-abbr{display:block;font-size:16px;font-weight:900;letter-spacing:.08em;color:#dce9e8}.arena-score{display:block;color:#f4c666;font-size:76px;font-weight:900;line-height:.95;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.arena-mid{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;padding:0 6px}.arena-badge{font-size:11px;font-weight:800;letter-spacing:.12em;padding:3px 8px;border-radius:4px;background:#152d2e;color:#dce9e8;white-space:nowrap}.arena-badge.live,.arena-badge.ot{background:#b8443f;color:#fff}.arena-badge.final{background:#1d393a;color:#f4c666}.arena-shots{display:block;font-size:12px;color:#9ab4b5;letter-spacing:.04em;margin-top:2px;white-space:nowrap}.arena-period{font-size:12px;color:#f4c666;letter-spacing:.08em}.arena-clock{font-size:26px;font-weight:900;color:#f2f8f8;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.arena-board .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}@container arena (max-width:430px){.arena-plate{width:50px;height:50px}.arena-logo{width:38px;height:38px}.arena-grid{gap:2px;padding:10px 4px}.arena-side{gap:6px}.arena-mid{min-width:70px;padding:0 2px}.arena-score{font-size:56px}.arena-clock{font-size:20px}.arena-abbr{font-size:14px}}';
+function nhlArenaCss(){if(document.getElementById('sel-arena-css'))return;const st=n('style','');st.id='sel-arena-css';st.textContent=ARENA_CSS;document.head.append(st);}
+function nhlArenaState(g){const d=String(g.detail||g.shortDetail||''),p=Number(g.period)||0,ot=p>3;
+  if(g.state==='post')return{key:'final',badge:ot?'FINAL/OT':'FINAL',period:'',clock:''};
+  if(g.state==='pre')return{key:'pre',badge:'SCHEDULED',period:'',clock:new Date(g.date).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET'};
+  if(/end of|intermission/i.test(d)||(g.clock==='0:00'&&/end/i.test(d)))return{key:'int',badge:'INTERMISSION',period:ot?'OT':'END P'+p,clock:''};
+  return{key:ot?'ot':'live',badge:ot?'OT':'LIVE',period:ot?'':'P'+p,clock:g.clock||''};}
+function arenaShots(j,t){const x=(boxTeam(j,t)?.statistics||[]).find(v=>/^shots(total)?$/i.test(String(v.name||''))||/^shots$/i.test(String(v.label||v.displayName||'')));const v=x?.displayValue??x?.value;return v==null||v===''?null:String(v);}
+function nhlArena(g){nhlArenaCss();const st=nhlArenaState(g),sc=t=>g.state==='pre'?'–':String(t.score??'–'),j=summaryCache.get(g.sport+':'+g.id)?.data;
+  const side=(t,cls)=>{const d=n('div','arena-side '+cls),col=n('div','arena-col'),sh=g.state==='pre'?null:arenaShots(j,t);col.append(n('b','arena-abbr',t.team?.abbreviation||''),n('span','arena-score',sc(t)));if(sh!=null)col.append(n('small','arena-shots',sh+' shots'));const plate=n('div','arena-plate');plate.append(logo(t,'arena-logo'));d.append(plate,col);return d;};
+  const mid=n('div','arena-mid');mid.append(n('span','arena-badge '+st.key,st.badge));if(st.period)mid.append(n('b','arena-period',st.period));if(st.clock)mid.append(n('strong','arena-clock',st.clock));
+  const board=n('section','arena-board');board.setAttribute('aria-label','NHL scoreboard');board.append(n('div','arena-bg'));
+  board.append(n('p','sr-only',g.away.team?.abbreviation+' '+sc(g.away)+', '+g.home.team?.abbreviation+' '+sc(g.home)+', '+st.badge+(st.period?', '+st.period:'')+(st.clock?', '+st.clock:'')));
+  const grid=n('div','arena-grid');grid.append(side(g.away,'away'),mid,side(g.home,'home'));board.append(grid);return board;}
+const base=(id,state,period,clock,detail,a,h,date,shots)=>({sport:'NHL',id,state,period,clock,detail,date,
+  away:{team:{abbreviation:a[0]},score:a[1]},home:{team:{abbreviation:h[0]},score:h[1]}});
+const fixtures=[
+ ['Pregame',base('1','pre',0,'','',['PIT',null],['CAR',null],'2026-12-30T00:00:00Z')],
+ ['Live, 2nd period',base('2','in',2,'08:42','2nd Period - 08:42',['CBJ',2],['MTL',3],'2026-12-29T23:00:00Z')],
+ ['Intermission',base('3','in',1,'0:00','End of 1st Period',['NSH',1],['TBL',0],'2026-12-29T23:00:00Z')],
+ ['Overtime',base('4','in',4,'03:10','OT - 03:10',['OTT',2],['DAL',2],'2026-12-29T23:00:00Z')],
+ ['Final',base('5','post',3,'','Final',['VGK',4],['CHI',2],'2026-12-29T23:00:00Z')],
+ ['Final, overtime',base('6','post',4,'','Final/OT',['VGK',4],['CHI',3],'2026-12-29T23:00:00Z')]
+];
+const shotsFor={'2':[27,32],'4':[30,28],'5':[31,22],'6':[35,33]};
+for(const [label,g] of fixtures){
+  if(shotsFor[g.id]){const [as,hs]=shotsFor[g.id];summaryCache.set('NHL:'+g.id,{data:{boxscore:{teams:[{team:{abbreviation:g.away.team.abbreviation},statistics:[{name:'shotsTotal',label:'Shots',displayValue:String(as)}]},{team:{abbreviation:g.home.team.abbreviation},statistics:[{name:'shotsTotal',label:'Shots',displayValue:String(hs)}]}]}}});}
+}
+const root=document.getElementById('root');
+for(const [label,g] of fixtures){
+  const sec=n('div','');sec.append(n('p','lbl',label));
+  const narrow=n('div','w375');narrow.append(nhlArena(g));
+  const wide=n('div','wide');wide.append(nhlArena(g));
+  const r=n('div','row');r.append(narrow,wide);sec.append(r);root.append(sec);
+}
+</script></body></html>
