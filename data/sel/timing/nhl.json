@@ -1,12 +1,12 @@
 {
  "schema": "SEL_SITE_NHL_TIMING_V1",
- "generated_utc": "2026-12-30T08:00:40+00:00",
+ "generated_utc": "2026-12-30T14:00:41+00:00",
  "date_range": {
   "from": "2026-12-29",
   "to": "2026-12-30"
  },
  "games": 16,
- "captures": 46,
+ "captures": 48,
  "status": "TOO FEW TO JUDGE",
  "min_games_to_judge": 30,
  "windows": [
@@ -20,9 +20,9 @@
   },
   {
    "window": "3 AM - 9 AM",
-   "games": 0,
-   "pairs": 0,
-   "avg_move_per_hour_pp": null,
+   "games": 1,
+   "pairs": 1,
+   "avg_move_per_hour_pp": 0.0,
    "moved_to_favorite_pct": null,
    "moved_to_dog_pct": null
   },
@@ -52,9 +52,9 @@
   },
   {
    "window": "7 PM - Puck Drop",
-   "games": 3,
-   "pairs": 3,
-   "avg_move_per_hour_pp": 0.08,
+   "games": 4,
+   "pairs": 4,
+   "avg_move_per_hour_pp": 0.06,
    "moved_to_favorite_pct": 100.0,
    "moved_to_dog_pct": 0.0
   }
