@@ -2,195 +2,12 @@
  "schema": "SEL_SITE_NCAAF_V1",
  "sport": "NCAAF",
  "date": "2026-12-29",
- "generated_utc": "2026-12-29T22:07:46+00:00",
+ "generated_utc": "2026-12-30T02:42:41+00:00",
  "engines": {
   "games": "THE MATRIX (A92/C63/D, original)",
   "props": null
  },
  "games": [
-  {
-   "game_id": 401874425,
-   "matchup": "OKST @ CLEM",
-   "away": "OKST",
-   "home": "CLEM",
-   "away_name": "Oklahoma State",
-   "home_name": "Clemson",
-   "away_team_id": 197,
-   "home_team_id": 228,
-   "kickoff_utc": "2026-12-29T22:30:00Z",
-   "bowl": "Pop-Tarts Bowl",
-   "engine_pick": "OKST",
-   "home_win_prob": 0.178,
-   "final_home_win_prob": 0.6609,
-   "engine_home_spread": 14.4,
-   "market_home_spread": -5.5,
-   "engine_total": 55.4,
-   "market_total": null,
-   "market": {
-    "home_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": -218
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": -225
-     }
-    ],
-    "away_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": 180
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": 180
-     }
-    ],
-    "home_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": -5.5,
-      "odds": -110
-     },
-     {
-      "book": "FD",
-      "line": -5.5,
-      "odds": -110
-     }
-    ],
-    "away_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": 5.5,
-      "odds": -110
-     },
-     {
-      "book": "FD",
-      "line": 5.5,
-      "odds": -110
-     }
-    ]
-   },
-   "market_home_ml": -218,
-   "market_away_ml": 180,
-   "venue": "Camping World Stadium, Orlando, FL",
-   "away_record": "8-4",
-   "home_record": "8-4",
-   "away_rank": null,
-   "home_rank": null,
-   "edge": 19.9,
-   "e1_vs_line": "agrees",
-   "e1_margin": -6.93,
-   "projected_score": "Clemson 21-35 Oklahoma State",
-   "pick_text": "Oklahoma State by 14.4",
-   "rating": "Strong Favourite",
-   "stars": 0,
-   "strength": [],
-   "flags": [
-    "CAUTION 10+",
-    "BOWL"
-   ],
-   "qb": "QBs (led last game): Drew Mestemaker / Trent Pearman",
-   "qb_flags": [
-    "QB CHECK: confirm both starters: OKST Drew Mestemaker, CLEM Trent Pearman (Trent Pearman led CLEM's last game, but Tait Reynolds led 8 of 12 this season)"
-   ]
-  },
-  {
-   "game_id": 401874426,
-   "matchup": "HOU @ ORE",
-   "away": "HOU",
-   "home": "ORE",
-   "away_name": "Houston",
-   "home_name": "Oregon",
-   "away_team_id": 248,
-   "home_team_id": 2483,
-   "kickoff_utc": "2026-12-30T02:00:00Z",
-   "bowl": "Valero Alamo Bowl",
-   "engine_pick": "ORE",
-   "home_win_prob": 0.574,
-   "final_home_win_prob": 0.6705,
-   "engine_home_spread": -2.9,
-   "market_home_spread": -6.0,
-   "engine_total": 54.9,
-   "market_total": null,
-   "market": {
-    "home_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": -225
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": -245
-     }
-    ],
-    "away_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": 185
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": 198
-     }
-    ],
-    "home_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": -6.0,
-      "odds": -110
-     },
-     {
-      "book": "FD",
-      "line": -5.5,
-      "odds": -116
-     }
-    ],
-    "away_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": 6.0,
-      "odds": -110
-     },
-     {
-      "book": "FD",
-      "line": 5.5,
-      "odds": -104
-     }
-    ]
-   },
-   "market_home_ml": -225,
-   "market_away_ml": 198,
-   "venue": "Alamodome, San Antonio, TX",
-   "away_record": "9-3",
-   "home_record": "8-4",
-   "away_rank": 18.0,
-   "home_rank": 17.0,
-   "edge": 3.1,
-   "e1_vs_line": "agrees",
-   "e1_margin": 4.07,
-   "projected_score": "Oregon 29-26 Houston",
-   "pick_text": "Oregon by 2.9",
-   "rating": "Slight Edge",
-   "stars": 0,
-   "strength": [],
-   "flags": [
-    "BOWL"
-   ],
-   "qb": "QBs (led last game): Keisean Henderson / Dylan Raiola",
-   "qb_flags": [
-    "QB CHECK: confirm both starters: HOU Keisean Henderson (Keisean Henderson led HOU's last game, but Conner Weigman led 10 of 12 this season), ORE Dylan Raiola"
-   ]
-  },
   {
    "game_id": 401874427,
    "matchup": "LOU @ AUB",
@@ -296,9 +113,9 @@
    "bowl": "Liberty Mutual Music City Bowl",
    "engine_pick": "UK",
    "home_win_prob": 0.605,
-   "final_home_win_prob": 0.5923,
+   "final_home_win_prob": 0.5217,
    "engine_home_spread": -4.2,
-   "market_home_spread": -3.0,
+   "market_home_spread": -1.5,
    "engine_total": 47.9,
    "market_total": null,
    "market": {
@@ -306,59 +123,59 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -162
+      "odds": -125
      },
      {
       "book": "FD",
       "line": null,
-      "odds": -170
+      "odds": -128
      }
     ],
     "away_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 136
+      "odds": 105
      },
      {
       "book": "FD",
       "line": null,
-      "odds": 140
+      "odds": 106
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
-      "line": -3.0,
-      "odds": -110
+      "line": -1.5,
+      "odds": -115
      },
      {
       "book": "FD",
-      "line": -3.5,
-      "odds": -105
+      "line": -1.5,
+      "odds": -114
      }
     ],
     "away_sp": [
      {
       "book": "DK (ESPN)",
-      "line": 3.0,
-      "odds": -110
+      "line": 1.5,
+      "odds": -105
      },
      {
       "book": "FD",
-      "line": 3.5,
-      "odds": -115
+      "line": 1.5,
+      "odds": -106
      }
     ]
    },
-   "market_home_ml": -162,
-   "market_away_ml": 140,
+   "market_home_ml": -125,
+   "market_away_ml": 106,
    "venue": "Nissan Stadium, Nashville, TN",
    "away_record": "7-5",
    "home_record": "8-4",
    "away_rank": null,
    "home_rank": 24.0,
-   "edge": 1.2,
+   "edge": 2.7,
    "e1_vs_line": "agrees",
    "e1_margin": 4.91,
    "projected_score": "Kentucky 26-22 Penn State",
@@ -387,7 +204,7 @@
    "bowl": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
    "engine_pick": "MIA",
    "home_win_prob": 0.441,
-   "final_home_win_prob": 0.4957,
+   "final_home_win_prob": 0.5,
    "engine_home_spread": 2.3,
    "market_home_spread": -1.5,
    "engine_total": 59.0,
@@ -579,7 +396,7 @@
    "bowl": "Old El Paso Sun Bowl",
    "engine_pick": "UCLA",
    "home_win_prob": 0.685,
-   "final_home_win_prob": 0.7194,
+   "final_home_win_prob": 0.7208,
    "engine_home_spread": -7.5,
    "market_home_spread": -7.5,
    "engine_total": 52.2,
@@ -1020,9 +837,120 @@
    "qb_flags": [
     "QB CHECK: confirm both starters: BYU Bear Bachmeier, UGA Gunner Stockton"
    ]
+  },
+  {
+   "game_id": 401874321,
+   "matchup": "TEX @ WAKE",
+   "away": "TEX",
+   "home": "WAKE",
+   "away_name": "Texas",
+   "home_name": "Wake Forest",
+   "away_team_id": 251,
+   "home_team_id": 154,
+   "kickoff_utc": "2027-01-02T01:00:00Z",
+   "bowl": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
+   "engine_pick": "TEX",
+   "home_win_prob": 0.237,
+   "final_home_win_prob": 0.3959,
+   "engine_home_spread": 11.2,
+   "market_home_spread": 3.5,
+   "engine_total": 52.9,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 145
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 138
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -175
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -166
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 3.5,
+      "odds": -115
+     },
+     {
+      "book": "FD",
+      "line": 3.5,
+      "odds": -116
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -3.5,
+      "odds": -105
+     },
+     {
+      "book": "FD",
+      "line": -3.5,
+      "odds": -104
+     }
+    ]
+   },
+   "market_home_ml": 145,
+   "market_away_ml": -166,
+   "venue": "Rose Bowl, Pasadena, CA",
+   "away_record": "11-3",
+   "home_record": "12-1",
+   "away_rank": 5.0,
+   "home_rank": 4.0,
+   "edge": 7.7,
+   "e1_vs_line": "disagrees",
+   "e1_margin": 0.8,
+   "projected_score": "Wake Forest 21-32 Texas",
+   "pick_text": "Texas by 11.2",
+   "rating": "Strong Favourite",
+   "stars": 1,
+   "strength": [
+    "ATS 7-10 ZONE"
+   ],
+   "flags": [
+    "EDGE 7-10",
+    "BOWL"
+   ],
+   "qb": "QBs (led last game): Arch Manning / Gio Lopez",
+   "qb_flags": [
+    "STRENGTH: ATS 7-10 ZONE",
+    "stars *",
+    "QB CHECK: confirm both starters: TEX Arch Manning, WAKE Gio Lopez"
+   ]
   }
  ],
  "plays": [
+  {
+   "game_id": 401874321,
+   "matchup": "TEX @ WAKE",
+   "market": "spread",
+   "side": null,
+   "team": "TEX",
+   "line": -3.5,
+   "price": -104,
+   "book": "FD",
+   "model_prob": null,
+   "market_prob": null,
+   "ev": null,
+   "tier": "LEAN",
+   "reason": "EDGE 7-10, BOWL | QB CHECK: Arch Manning must start for Texas; if not, no bet"
+  },
   {
    "game_id": 401874427,
    "matchup": "LOU @ AUB",
@@ -1039,34 +967,19 @@
    "reason": "CAUTION 10+, BOWL | QB CHECK: confirm Lincoln Kienholz starts for Louisville; MATRIX can't see a new one"
   },
   {
-   "game_id": 401874425,
-   "matchup": "OKST @ CLEM",
-   "market": "spread",
-   "side": null,
-   "team": "OKST",
-   "line": 5.5,
-   "price": -110,
-   "book": "DK (ESPN)",
-   "model_prob": null,
-   "market_prob": null,
-   "ev": null,
-   "tier": "LEAN",
-   "reason": "CAUTION 10+, BOWL | QB CHECK: confirm Drew Mestemaker starts for Oklahoma State; MATRIX can't see a new one"
-  },
-  {
-   "game_id": 401874299,
-   "matchup": "MIA @ UTAH",
+   "game_id": 401874429,
+   "matchup": "FLA @ NEB",
    "market": "ml",
    "side": null,
-   "team": "MIA",
+   "team": "NEB",
    "line": null,
-   "price": -110,
+   "price": 114,
    "book": "DK (ESPN)",
-   "model_prob": 0.559,
-   "market_prob": 0.5043,
-   "ev": -0.037,
+   "model_prob": 0.51,
+   "market_prob": 0.4474,
+   "ev": -0.043,
    "tier": "LEAN",
-   "reason": "SHORT DOG, BOWL | QB CHECK: confirm Darian Mensah starts for Miami; MATRIX can't see a new one"
+   "reason": "SHORT DOG, BOWL | QB CHECK: confirm Anthony Colandrea starts for Nebraska; MATRIX can't see a new one"
   }
  ],
  "early": [],
