@@ -1,7 +1,7 @@
 {
  "schema": "SEL_SITE_NCAAB_V1",
  "date": "2026-12-30",
- "generated_utc": "2026-12-30T20:18:32+00:00",
+ "generated_utc": "2026-12-30T20:21:45+00:00",
  "engines": {
   "games": "SEL NCAAB v0.5",
   "props": null
@@ -32,10 +32,10 @@
    "market_total": 160.5,
    "spread_edge": 1.1,
    "ats_pick": "ORE +9.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.496,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.535,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.496,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -203,7 +203,7 @@
       "total": 160.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -250,11 +250,11 @@
    "engine_total": 134.2,
    "market_total": 133.5,
    "spread_edge": 0.9,
-   "ats_pick": "NAVY +1.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.529,
-   "ats_market_prob": 0.5,
+   "ats_pick": "LAF -1.5",
+   "ats_cover_prob": 0.477,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.471,
+   "ats_market_prob": 0.477,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -271,7 +271,7 @@
    "away_ml": null,
    "proj_margin": -0.6,
    "fair_home_ml": 107,
-   "ats_value": -0.054,
+   "ats_value": -0.053,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -422,7 +422,7 @@
       "total": 133.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -470,10 +470,10 @@
    "market_total": 129.5,
    "spread_edge": 3.1,
    "ats_pick": "HALL +5.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.52,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.596,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.52,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -490,7 +490,7 @@
    "away_ml": null,
    "proj_margin": 2.4,
    "fair_home_ml": -134,
-   "ats_value": -0.054,
+   "ats_value": -0.042,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -641,7 +641,7 @@
       "total": 129.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -689,10 +689,10 @@
    "market_total": 155.5,
    "spread_edge": 0.3,
    "ats_pick": "UNC -5.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.491,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.509,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.491,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -709,7 +709,7 @@
    "away_ml": null,
    "proj_margin": 5.8,
    "fair_home_ml": -206,
-   "ats_value": -0.054,
+   "ats_value": -0.053,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -860,7 +860,7 @@
       "total": 155.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -907,11 +907,11 @@
    "engine_total": 144.2,
    "market_total": 142.5,
    "spread_edge": 1.5,
-   "ats_pick": "LEH +1.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.545,
-   "ats_market_prob": 0.5,
+   "ats_pick": "AMER -1.5",
+   "ats_cover_prob": 0.506,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.455,
+   "ats_market_prob": 0.506,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -928,7 +928,7 @@
    "away_ml": null,
    "proj_margin": -0.0,
    "fair_home_ml": 100,
-   "ats_value": -0.054,
+   "ats_value": -0.047,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -1079,7 +1079,7 @@
       "total": 142.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -1126,11 +1126,11 @@
    "engine_total": 151.5,
    "market_total": 155.5,
    "spread_edge": 3.7,
-   "ats_pick": "SJU -3.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.612,
-   "ats_market_prob": 0.5,
+   "ats_pick": "PROV +3.5",
+   "ats_cover_prob": 0.509,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.388,
+   "ats_market_prob": 0.509,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -1147,7 +1147,7 @@
    "away_ml": null,
    "proj_margin": -7.2,
    "fair_home_ml": 246,
-   "ats_value": -0.054,
+   "ats_value": -0.045,
    "ml_value": null,
    "away_rank": 14.0,
    "home_rank": null,
@@ -1298,7 +1298,7 @@
       "total": 155.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -1345,11 +1345,11 @@
    "engine_total": 149.3,
    "market_total": 143.5,
    "spread_edge": 3.9,
-   "ats_pick": "USC +2.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.618,
-   "ats_market_prob": 0.5,
+   "ats_pick": "PUR -2.5",
+   "ats_cover_prob": 0.513,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.382,
+   "ats_market_prob": 0.513,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -1366,7 +1366,7 @@
    "away_ml": null,
    "proj_margin": -1.4,
    "fair_home_ml": 119,
-   "ats_value": -0.054,
+   "ats_value": -0.052,
    "ml_value": null,
    "away_rank": 15.0,
    "home_rank": null,
@@ -1517,7 +1517,7 @@
       "total": 143.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -1566,7 +1566,7 @@
    "spread_edge": 1.0,
    "ats_pick": "NIU -2.5",
    "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.531,
    "ats_market_prob": 0.5,
    "ml_pick": null,
@@ -1585,7 +1585,7 @@
    "away_ml": null,
    "proj_margin": -3.5,
    "fair_home_ml": 155,
-   "ats_value": -0.054,
+   "ats_value": -0.035,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -1736,7 +1736,7 @@
       "total": 146.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -1783,11 +1783,11 @@
    "engine_total": 180.2,
    "market_total": 172.5,
    "spread_edge": 0.4,
-   "ats_pick": "WOF +10.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.511,
-   "ats_market_prob": 0.5,
+   "ats_pick": "TNTC -10.5",
+   "ats_cover_prob": 0.484,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.489,
+   "ats_market_prob": 0.484,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -1955,7 +1955,7 @@
       "total": 172.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -2002,11 +2002,11 @@
    "engine_total": 152.9,
    "market_total": 154.5,
    "spread_edge": 0.3,
-   "ats_pick": "FUR -6.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.511,
-   "ats_market_prob": 0.5,
+   "ats_pick": "VMI +6.5",
+   "ats_cover_prob": 0.496,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.489,
+   "ats_market_prob": 0.496,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -2023,7 +2023,7 @@
    "away_ml": null,
    "proj_margin": -6.8,
    "fair_home_ml": 236,
-   "ats_value": -0.054,
+   "ats_value": -0.049,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -2174,7 +2174,7 @@
       "total": 154.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -2222,10 +2222,10 @@
    "market_total": 154.5,
    "spread_edge": 1.4,
    "ats_pick": "MER -1.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.489,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.545,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.489,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -2242,7 +2242,7 @@
    "away_ml": null,
    "proj_margin": 2.9,
    "fair_home_ml": -144,
-   "ats_value": -0.054,
+   "ats_value": -0.053,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -2393,7 +2393,7 @@
       "total": 154.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -2441,10 +2441,10 @@
    "market_total": 154.5,
    "spread_edge": 0.0,
    "ats_pick": "MASS +3.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.502,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.5,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.502,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -2461,7 +2461,7 @@
    "away_ml": null,
    "proj_margin": -3.5,
    "fair_home_ml": 154,
-   "ats_value": -0.054,
+   "ats_value": -0.052,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -2612,7 +2612,7 @@
       "total": 154.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -2793,10 +2793,10 @@
    "market_total": 152.5,
    "spread_edge": 0.9,
    "ats_pick": "FOR +4.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.487,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.529,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.487,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -2813,7 +2813,7 @@
    "away_ml": null,
    "proj_margin": -3.6,
    "fair_home_ml": 156,
-   "ats_value": -0.054,
+   "ats_value": -0.053,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -2964,7 +2964,7 @@
       "total": 152.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -3011,11 +3011,11 @@
    "engine_total": 148.2,
    "market_total": 142.5,
    "spread_edge": 1.1,
-   "ats_pick": "RICH +8.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.534,
-   "ats_market_prob": 0.5,
+   "ats_pick": "GMU -8.5",
+   "ats_cover_prob": 0.513,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.466,
+   "ats_market_prob": 0.513,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -3032,7 +3032,7 @@
    "away_ml": null,
    "proj_margin": 7.4,
    "fair_home_ml": -253,
-   "ats_value": -0.054,
+   "ats_value": -0.052,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -3183,7 +3183,7 @@
       "total": 142.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -3230,11 +3230,11 @@
    "engine_total": 143.7,
    "market_total": 141.5,
    "spread_edge": 0.7,
-   "ats_pick": "JOES -6.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.523,
-   "ats_market_prob": 0.5,
+   "ats_pick": "URI +6.5",
+   "ats_cover_prob": 0.509,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.477,
+   "ats_market_prob": 0.509,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -3251,7 +3251,7 @@
    "away_ml": null,
    "proj_margin": 7.2,
    "fair_home_ml": -248,
-   "ats_value": -0.054,
+   "ats_value": -0.045,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -3402,7 +3402,7 @@
       "total": 141.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -3450,10 +3450,10 @@
    "market_total": 145.5,
    "spread_edge": 2.1,
    "ats_pick": "DAY -10.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.509,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.564,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.509,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -3470,7 +3470,7 @@
    "away_ml": null,
    "proj_margin": 12.6,
    "fair_home_ml": -508,
-   "ats_value": -0.054,
+   "ats_value": -0.045,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -3621,7 +3621,7 @@
       "total": 145.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -3669,10 +3669,10 @@
    "market_total": 136.5,
    "spread_edge": 6.0,
    "ats_pick": "DAV -4.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.491,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.678,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.491,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -3689,7 +3689,7 @@
    "away_ml": null,
    "proj_margin": -10.5,
    "fair_home_ml": 379,
-   "ats_value": -0.054,
+   "ats_value": -0.053,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -3840,7 +3840,7 @@
       "total": 136.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -4020,11 +4020,11 @@
    "engine_total": 137.8,
    "market_total": 138.5,
    "spread_edge": 2.8,
-   "ats_pick": "COLG -2.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.587,
-   "ats_market_prob": 0.5,
+   "ats_pick": "BUCK +2.5",
+   "ats_cover_prob": 0.486,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.413,
+   "ats_market_prob": 0.486,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -4041,7 +4041,7 @@
    "away_ml": null,
    "proj_margin": -5.3,
    "fair_home_ml": 195,
-   "ats_value": -0.054,
+   "ats_value": -0.049,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -4192,7 +4192,7 @@
       "total": 138.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -4240,10 +4240,10 @@
    "market_total": 137.5,
    "spread_edge": 4.1,
    "ats_pick": "PFW -1.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.502,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.626,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.502,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -4260,7 +4260,7 @@
    "away_ml": null,
    "proj_margin": 5.6,
    "fair_home_ml": -202,
-   "ats_value": -0.054,
+   "ats_value": -0.052,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -4411,7 +4411,7 @@
       "total": 137.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -4630,7 +4630,7 @@
       "total": 150.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -4678,10 +4678,10 @@
    "market_total": 160.5,
    "spread_edge": 1.7,
    "ats_pick": "IUIN +1.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.484,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.552,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.484,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -4698,7 +4698,7 @@
    "away_ml": null,
    "proj_margin": -0.2,
    "fair_home_ml": 102,
-   "ats_value": -0.054,
+   "ats_value": -0.051,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -4849,7 +4849,7 @@
       "total": 160.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -4897,10 +4897,10 @@
    "market_total": 153.5,
    "spread_edge": 3.5,
    "ats_pick": "MILW -2.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.512,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.607,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.512,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -4917,7 +4917,7 @@
    "away_ml": null,
    "proj_margin": -6.0,
    "fair_home_ml": 211,
-   "ats_value": -0.054,
+   "ats_value": -0.053,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -5068,7 +5068,7 @@
       "total": 153.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -5115,11 +5115,11 @@
    "engine_total": 153.1,
    "market_total": 150.5,
    "spread_edge": 4.8,
-   "ats_pick": "GB +3.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.645,
-   "ats_market_prob": 0.5,
+   "ats_pick": "OAK -3.5",
+   "ats_cover_prob": 0.487,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.355,
+   "ats_market_prob": 0.487,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -5136,7 +5136,7 @@
    "away_ml": null,
    "proj_margin": -1.3,
    "fair_home_ml": 117,
-   "ats_value": -0.054,
+   "ats_value": -0.053,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -5287,7 +5287,7 @@
       "total": 150.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -5335,10 +5335,10 @@
    "market_total": 142.5,
    "spread_edge": 3.6,
    "ats_pick": "CIT +7.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.514,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.609,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.514,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -5355,7 +5355,7 @@
    "away_ml": null,
    "proj_margin": 3.9,
    "fair_home_ml": -163,
-   "ats_value": -0.054,
+   "ats_value": -0.051,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -5506,7 +5506,7 @@
       "total": 142.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -5553,11 +5553,11 @@
    "engine_total": 154.6,
    "market_total": 152.5,
    "spread_edge": 2.7,
-   "ats_pick": "DUKE -20.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.582,
-   "ats_market_prob": 0.5,
+   "ats_pick": "GT +20.5",
+   "ats_cover_prob": 0.504,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.418,
+   "ats_market_prob": 0.504,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -5574,7 +5574,7 @@
    "away_ml": null,
    "proj_margin": -23.2,
    "fair_home_ml": 2662,
-   "ats_value": -0.054,
+   "ats_value": -0.05,
    "ml_value": null,
    "away_rank": 6.0,
    "home_rank": null,
@@ -5725,7 +5725,7 @@
       "total": 152.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -5772,10 +5772,10 @@
    "engine_total": 155.2,
    "market_total": 149.5,
    "spread_edge": 2.6,
-   "ats_pick": "TULN +4.5",
+   "ats_pick": "UAB -4.5",
    "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.579,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.421,
    "ats_market_prob": 0.5,
    "ml_pick": null,
    "ml_prob": null,
@@ -5944,7 +5944,7 @@
       "total": 149.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -6177,11 +6177,11 @@
    "engine_total": 158.6,
    "market_total": 157.5,
    "spread_edge": 2.3,
-   "ats_pick": "TLSA -4.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.572,
-   "ats_market_prob": 0.5,
+   "ats_pick": "USF +4.5",
+   "ats_cover_prob": 0.506,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.428,
+   "ats_market_prob": 0.506,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -6198,7 +6198,7 @@
    "away_ml": null,
    "proj_margin": 6.8,
    "fair_home_ml": -236,
-   "ats_value": -0.054,
+   "ats_value": -0.047,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -6349,7 +6349,7 @@
       "total": 157.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -6396,11 +6396,11 @@
    "engine_total": 148.2,
    "market_total": 147.5,
    "spread_edge": 0.1,
-   "ats_pick": "VCU -5.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.503,
-   "ats_market_prob": 0.5,
+   "ats_pick": "SBU +5.5",
+   "ats_cover_prob": 0.498,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.497,
+   "ats_market_prob": 0.498,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -6417,7 +6417,7 @@
    "away_ml": null,
    "proj_margin": -5.6,
    "fair_home_ml": 201,
-   "ats_value": -0.054,
+   "ats_value": -0.044,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -6568,7 +6568,7 @@
       "total": 147.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -6787,7 +6787,7 @@
       "total": 141.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -7021,10 +7021,10 @@
    "market_total": 157.5,
    "spread_edge": 5.2,
    "ats_pick": "STET +8.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.502,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.655,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.502,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -7041,7 +7041,7 @@
    "away_ml": null,
    "proj_margin": 3.3,
    "fair_home_ml": -152,
-   "ats_value": -0.054,
+   "ats_value": -0.042,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -7192,7 +7192,7 @@
       "total": 157.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -7239,11 +7239,11 @@
    "engine_total": 149.2,
    "market_total": 148.5,
    "spread_edge": 0.7,
-   "ats_pick": "CSU +10.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
-   "ats_engine_prob": 0.523,
-   "ats_market_prob": 0.5,
+   "ats_pick": "WIS -10.5",
+   "ats_cover_prob": 0.504,
+   "ats_tier": "PASS",
+   "ats_engine_prob": 0.477,
+   "ats_market_prob": 0.504,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -7260,7 +7260,7 @@
    "away_ml": null,
    "proj_margin": 9.8,
    "fair_home_ml": -345,
-   "ats_value": -0.054,
+   "ats_value": -0.05,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -7411,7 +7411,7 @@
       "total": 148.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -7459,10 +7459,10 @@
    "market_total": 158.5,
    "spread_edge": 0.6,
    "ats_pick": "XAV -1.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.502,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.519,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.502,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -7479,7 +7479,7 @@
    "away_ml": null,
    "proj_margin": -2.1,
    "fair_home_ml": 130,
-   "ats_value": -0.054,
+   "ats_value": -0.052,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -7630,7 +7630,7 @@
       "total": 158.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -7678,10 +7678,10 @@
    "market_total": 146.5,
    "spread_edge": 3.1,
    "ats_pick": "VT +1.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.506,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.594,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.506,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -7698,7 +7698,7 @@
    "away_ml": null,
    "proj_margin": 1.6,
    "fair_home_ml": -122,
-   "ats_value": -0.054,
+   "ats_value": -0.047,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -7849,7 +7849,7 @@
       "total": 146.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -8387,7 +8387,7 @@
       "total": 142.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -8435,10 +8435,10 @@
    "market_total": 138.5,
    "spread_edge": 3.1,
    "ats_pick": "LIN +5.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.486,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.595,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.486,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -8455,7 +8455,7 @@
    "away_ml": null,
    "proj_margin": 2.4,
    "fair_home_ml": -134,
-   "ats_value": -0.054,
+   "ats_value": -0.049,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -8606,7 +8606,7 @@
       "total": 138.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
@@ -8654,10 +8654,10 @@
    "market_total": 156.5,
    "spread_edge": 5.7,
    "ats_pick": "MEM -16.5",
-   "ats_cover_prob": 0.5,
-   "ats_tier": "PAUSED",
+   "ats_cover_prob": 0.509,
+   "ats_tier": "PASS",
    "ats_engine_prob": 0.67,
-   "ats_market_prob": 0.5,
+   "ats_market_prob": 0.509,
    "ml_pick": null,
    "ml_prob": null,
    "ml_tier": null,
@@ -8674,7 +8674,7 @@
    "away_ml": null,
    "proj_margin": 22.2,
    "fair_home_ml": -2241,
-   "ats_value": -0.054,
+   "ats_value": -0.045,
    "ml_value": null,
    "away_rank": null,
    "home_rank": null,
@@ -8825,7 +8825,7 @@
       "total": 156.5,
       "home_ml": null,
       "away_ml": null,
-      "seen_utc": "2026-12-30T20:18:31+00:00"
+      "seen_utc": "2026-12-30T20:21:44+00:00"
      }
     },
     "notes": [
