@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" role="img" aria-label="The call">
+  <defs>
+    <linearGradient id="frame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f2a3a"/>
+      <stop offset="1" stop-color="#06131c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#e0a93a"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="888" height="168" rx="14" fill="url(#frame)" stroke="#2fd1c4" stroke-width="4"/>
+  <rect x="18" y="18" width="864" height="144" rx="9" fill="none" stroke="#f4c666" stroke-width="2" opacity="0.7"/>
+  <g transform="translate(70,90)">
+    <ellipse cx="0" cy="0" rx="46" ry="20" fill="#0a0a0a" stroke="#2fd1c4" stroke-width="3"/>
+    <ellipse cx="0" cy="-4" rx="34" ry="11" fill="none" stroke="#2fd1c4" stroke-width="2" opacity="0.6"/>
+  </g>
+  <text x="470" y="112" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="92" letter-spacing="6" fill="url(#gold)" stroke="#06131c" stroke-width="3" paint-order="stroke">THE CALL</text>
+  <text x="470" y="152" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" letter-spacing="6" fill="#9fe7df">SPORTS EDGE LAB</text>
+</svg>
