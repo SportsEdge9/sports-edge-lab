@@ -36,6 +36,9 @@
   td.big { font-size:22px; font-weight:800; }
   td.hl { color:var(--green); }
   .pos { color:var(--green); font-weight:800; } .neg { color:var(--red); font-weight:800; } .muted { color:var(--muted); }
+  tr.today td { background:#0d2e21; }
+  tr.today td:first-child { box-shadow:inset 4px 0 0 var(--green); }
+  .tag { display:inline-block; margin-left:8px; padding:2px 8px; border:1px solid var(--green); border-radius:6px; color:var(--green); font-size:12px; letter-spacing:.06em; vertical-align:middle; }
   .nodata { color:var(--muted); font-style:italic; padding:16px; text-align:center; }
   .chart { display:flex; align-items:flex-end; gap:12px; height:260px; padding:10px 8px 0; border-left:2px solid var(--line); border-bottom:2px solid var(--line); }
   .col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
@@ -108,9 +111,12 @@ function pill(status) {
   return `<span class="pill ${cls}">${esc(status || 'NO DATA')}</span>`;
 }
 
+const todayET = () => new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+
 function matchupRows(list) {
+  const today = todayET();
   return list.map(x =>
-    `<tr><td class="name">${esc(x.matchup)}</td>` +
+    `<tr class="${x.date === today ? 'today' : ''}"><td class="name">${esc(x.matchup)}${x.date === today ? '<span class="tag">TODAY</span>' : ''}</td>` +
     `<td>${fmtOdds(x.open_home_ml)} / ${fmtOdds(x.open_away_ml)}</td>` +
     `<td>${x.open_home_spread ?? 'NO DATA'}</td>` +
     `<td class="big">${fmtOdds(x.home_ml)} / ${fmtOdds(x.away_ml)}</td>` +
