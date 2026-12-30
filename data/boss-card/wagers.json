@@ -1,7 +1,375 @@
 {
   "schema": "SEL_BOSS_CARD_V1",
-  "updated_utc": "2026-12-21T23:21:34+00:00",
+  "updated_utc": "2026-12-30T15:09:25+00:00",
   "wagers": [
+    {
+      "id": "2026-12-30-pastrnak-u1.5-pts",
+      "date": "2026-12-30",
+      "sport": "nhl",
+      "bet_type": "prop",
+      "pick": "Under 1.5 David Pastrnak points",
+      "odds": -225,
+      "risk_units": 2.0,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "EDM @ BOS",
+      "player": "David Pastrnak",
+      "notes": "Placed Dec 30 10:00 AM ET. $2.00 wager.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "EDM",
+          "sport": "nhl"
+        },
+        {
+          "code": "BOS",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-30-kings-ml",
+      "date": "2026-12-30",
+      "sport": "nhl",
+      "bet_type": "game",
+      "pick": "LA Kings moneyline",
+      "odds": -175,
+      "risk_units": 1.0,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "TOR @ LA",
+      "notes": "Placed Dec 30 3:27 AM ET. $1.00 wager.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "TOR",
+          "sport": "nhl"
+        },
+        {
+          "code": "LAK",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-29-matthews-u1.5-pts",
+      "date": "2026-12-29",
+      "sport": "nhl",
+      "bet_type": "prop",
+      "pick": "Under 1.5 Auston Matthews points",
+      "odds": -225,
+      "risk_units": 1.0,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "TOR @ ANA",
+      "player": "Auston Matthews",
+      "notes": "Placed Dec 29 about 6 PM ET. Paid $1.44.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "TOR",
+          "sport": "nhl"
+        },
+        {
+          "code": "ANA",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-29-col-ml",
+      "date": "2026-12-29",
+      "sport": "nhl",
+      "bet_type": "game",
+      "pick": "COL Avalanche moneyline",
+      "odds": -205,
+      "risk_units": 1.0,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "STL @ COL",
+      "notes": "Placed Dec 29 6:13 PM ET. Paid $1.48.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "STL",
+          "sport": "nhl"
+        },
+        {
+          "code": "COL",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-28-kings-ml-bonus",
+      "date": "2026-12-28",
+      "sport": "nhl",
+      "bet_type": "game",
+      "pick": "LA Kings moneyline",
+      "odds": -238,
+      "risk_units": null,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "VAN @ LA",
+      "notes": "$25.00 bonus bet, paid $10.50. Placed Dec 28 7:44 PM ET.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "VAN",
+          "sport": "nhl"
+        },
+        {
+          "code": "LAK",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-28-det-minus7",
+      "date": "2026-12-28",
+      "sport": "nfl",
+      "bet_type": "game",
+      "pick": "DET Lions -7",
+      "odds": -118,
+      "risk_units": null,
+      "result": "PUSH",
+      "book": "DraftKings",
+      "matchup": "NYG @ DET",
+      "notes": "$25.00 bonus bet, returned after a push. Placed Dec 28 8:03 PM ET.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "NYG",
+          "sport": "nfl"
+        },
+        {
+          "code": "DET",
+          "sport": "nfl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-26-was-plus7.5-alt",
+      "date": "2026-12-26",
+      "sport": "nfl",
+      "bet_type": "other",
+      "pick": "WAS Commanders +7.5 (alt spread)",
+      "odds": -129,
+      "risk_units": 1.0,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "WAS Commanders vs MIN Vikings",
+      "notes": "Placed Dec 26 6:23 PM ET. Paid $1.77. Event date set to the placement date.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "WAS",
+          "sport": "nfl"
+        },
+        {
+          "code": "MIN",
+          "sport": "nfl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-26-rust-u0.5-ast",
+      "date": "2026-12-26",
+      "sport": "nhl",
+      "bet_type": "prop",
+      "pick": "Under 0.5 Bryan Rust assists",
+      "odds": -245,
+      "risk_units": 1.0,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "PIT @ CAR",
+      "player": "Bryan Rust",
+      "notes": "Placed Dec 26 6:13 PM ET. Paid $1.40. Event date set to the placement date.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "PIT",
+          "sport": "nhl"
+        },
+        {
+          "code": "CAR",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-26-poitras-u0.5-ast",
+      "date": "2026-12-26",
+      "sport": "nhl",
+      "bet_type": "prop",
+      "pick": "Under 0.5 Matthew Poitras assists",
+      "odds": -390,
+      "risk_units": 1.0,
+      "result": "LOSS",
+      "book": "DraftKings",
+      "matchup": "NYI @ BOS",
+      "player": "Matthew Poitras",
+      "notes": "Placed Dec 26 6:24 PM ET. Event date set to the placement date.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "NYI",
+          "sport": "nhl"
+        },
+        {
+          "code": "BOS",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-26-car-ml",
+      "date": "2026-12-26",
+      "sport": "nhl",
+      "bet_type": "game",
+      "pick": "CAR Hurricanes moneyline",
+      "odds": -375,
+      "risk_units": 1.0,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "PIT @ CAR",
+      "notes": "Placed Dec 26 5:52 PM ET. Paid $1.26. Event date set to the placement date.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "PIT",
+          "sport": "nhl"
+        },
+        {
+          "code": "CAR",
+          "sport": "nhl"
+        }
+      ],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-26-blake-o0.5-pts",
+      "date": "2026-12-26",
+      "sport": "nhl",
+      "bet_type": "prop",
+      "pick": "Over 0.5 Jackson Blake points",
+      "odds": -180,
+      "risk_units": 1.0,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "PIT @ CAR",
+      "player": "Jackson Blake",
+      "notes": "Placed Dec 26 5:55 PM ET. Paid $1.55. Event date set to the placement date.",
+      "actual": "",
+      "teams": [
+        {
+          "code": "PIT",
+          "sport": "nhl"
+        },
+        {
+          "code": "CAR",
+          "sport": "nhl"
+        }
+      ],
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-26-arizona-minus6.5",
+      "date": "2026-12-26",
+      "sport": "ncaaf",
+      "bet_type": "game",
+      "pick": "Arizona -6.5",
+      "odds": -110,
+      "risk_units": null,
+      "result": "WIN",
+      "book": "DraftKings",
+      "matchup": "Duke @ Arizona (Holiday Bowl)",
+      "notes": "$25.00 bonus bet, paid $22.72. Placed Dec 26 6:05 PM ET. Event date set to the placement date.",
+      "actual": "",
+      "teams": [],
+      "player": "",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-30T15:09:25+00:00",
+      "updated_utc": "2026-12-30T15:09:25+00:00"
+    },
+    {
+      "id": "2026-12-21-ohgren-u25-sog",
+      "date": "2026-12-21",
+      "sport": "nhl",
+      "pick": "Liam Ohgren under 2.5 shots on goal",
+      "odds": -185,
+      "result": "OPEN",
+      "book": "DraftKings",
+      "matchup": "UTA @ VAN",
+      "actual": "",
+      "bet_type": "prop",
+      "notes": "",
+      "risk_units": null,
+      "teams": [
+        {
+          "code": "UTA",
+          "sport": "nhl"
+        },
+        {
+          "code": "VAN",
+          "sport": "nhl"
+        }
+      ],
+      "player": "Liam Ohgren",
+      "player_image": "",
+      "legs": [],
+      "recorded_utc": "2026-12-21T23:21:34+00:00",
+      "updated_utc": "2026-12-21T23:21:34+00:00"
+    },
     {
       "id": "2026-12-21-lin-185",
       "date": "2026-12-21",
@@ -34,29 +402,29 @@
       "updated_utc": "2026-12-21T23:21:34+00:00"
     },
     {
-      "id": "2026-12-21-ohgren-u25-sog",
+      "id": "2026-12-21-konecny-u05-ast",
       "date": "2026-12-21",
       "sport": "nhl",
-      "pick": "Liam Ohgren under 2.5 shots on goal",
-      "odds": -185,
+      "pick": "Travis Konecny under 0.5 assists",
+      "odds": -215,
       "result": "OPEN",
       "book": "DraftKings",
-      "matchup": "UTA @ VAN",
+      "matchup": "CBJ @ PHI",
       "actual": "",
       "bet_type": "prop",
       "notes": "",
       "risk_units": null,
       "teams": [
         {
-          "code": "UTA",
+          "code": "CBJ",
           "sport": "nhl"
         },
         {
-          "code": "VAN",
+          "code": "PHI",
           "sport": "nhl"
         }
       ],
-      "player": "Liam Ohgren",
+      "player": "Travis Konecny",
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-21T23:21:34+00:00",
@@ -86,35 +454,6 @@
         }
       ],
       "player": "Jack Eichel",
-      "player_image": "",
-      "legs": [],
-      "recorded_utc": "2026-12-21T23:21:34+00:00",
-      "updated_utc": "2026-12-21T23:21:34+00:00"
-    },
-    {
-      "id": "2026-12-21-konecny-u05-ast",
-      "date": "2026-12-21",
-      "sport": "nhl",
-      "pick": "Travis Konecny under 0.5 assists",
-      "odds": -215,
-      "result": "OPEN",
-      "book": "DraftKings",
-      "matchup": "CBJ @ PHI",
-      "actual": "",
-      "bet_type": "prop",
-      "notes": "",
-      "risk_units": null,
-      "teams": [
-        {
-          "code": "CBJ",
-          "sport": "nhl"
-        },
-        {
-          "code": "PHI",
-          "sport": "nhl"
-        }
-      ],
-      "player": "Travis Konecny",
       "player_image": "",
       "legs": [],
       "recorded_utc": "2026-12-21T23:21:34+00:00",
@@ -278,7 +617,7 @@
       "actual": "Longwood 90-68",
       "bet_type": "game",
       "notes": "$2.00 stake, paid $3.85. Bet ID DK639332966360974118.",
-      "risk_units": 1,
+      "risk_units": 1.0,
       "teams": [
         {
           "code": "MORG",
@@ -309,7 +648,7 @@
       "actual": "Final: CGY 1, FLA 4",
       "bet_type": "prop",
       "notes": "$2.00 stake, paid $2.78. Bet ID DK639332960370669354.",
-      "risk_units": 1,
+      "risk_units": 1.0,
       "player": "Morgan Frost",
       "teams": [
         {
@@ -396,7 +735,7 @@
       "actual": "Final: LAK 5, CBJ 6 (OT)",
       "bet_type": "prop",
       "notes": "$2.00 stake, paid $2.74. Bet ID DK639332959868171766.",
-      "risk_units": 1,
+      "risk_units": 1.0,
       "player": "Quinton Byfield",
       "teams": [
         {
@@ -483,7 +822,7 @@
       "actual": "Final: DET 2, PHI 5",
       "bet_type": "prop",
       "notes": "$2.00 stake, paid $2.83. Bet ID DK639332264569740714.",
-      "risk_units": 1,
+      "risk_units": 1.0,
       "player": "Emmitt Finnie",
       "teams": [
         {
@@ -512,7 +851,7 @@
       "actual": "FDU 68-60",
       "bet_type": "game",
       "notes": "$2.00 stake, paid $3.98. Bet ID DK639332260241608810.",
-      "risk_units": 1,
+      "risk_units": 1.0,
       "teams": [
         {
           "code": "FDU",
@@ -543,7 +882,7 @@
       "actual": "Final: SEA 4, PIT 5 (OT)",
       "bet_type": "prop",
       "notes": "$2.00 stake, lost. Bet ID DK639332266078534301.",
-      "risk_units": 1,
+      "risk_units": 1.0,
       "player": "Vince Dunn",
       "teams": [
         {
@@ -739,7 +1078,7 @@
       "sport": "nhl",
       "pick": "Jackson Blake over 0.5 points",
       "odds": -180,
-      "risk_units": 1,
+      "risk_units": 1.0,
       "result": "LOSS",
       "book": "DraftKings",
       "matchup": "CAR @ UTA",
@@ -889,7 +1228,7 @@
       "sport": "nhl",
       "pick": "Parlay 3 Leg",
       "odds": 154,
-      "risk_units": 1,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "Draftkings",
       "matchup": "",
@@ -965,7 +1304,7 @@
       "sport": "nhl",
       "pick": "Ovechkin under 1.5 Shots on Goal",
       "odds": -130,
-      "risk_units": 1,
+      "risk_units": 1.0,
       "result": "LOSS",
       "book": "DraftKings",
       "matchup": "WSH @ DAL",
@@ -995,7 +1334,7 @@
       "sport": "nhl",
       "pick": "Benson over .5 points",
       "odds": -165,
-      "risk_units": 1,
+      "risk_units": 1.0,
       "result": "LOSS",
       "book": "Draft Kings",
       "matchup": "CGY @ BUF",
@@ -1115,7 +1454,7 @@
       "sport": "nhl",
       "pick": "San Jose Sharks ML",
       "odds": -218,
-      "risk_units": 1,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "DRAFTKINGS",
       "matchup": "VAN @ SJ",
@@ -1150,7 +1489,7 @@
       "actual": "",
       "bet_type": "game",
       "notes": "$2.00 stake, CASHED OUT for $2.00 (no win or loss, so recorded as VOID). Bet ID us-ny:01m9twy47dfcyvfj5nv973h7j4.",
-      "risk_units": 1,
+      "risk_units": 1.0,
       "teams": [
         {
           "code": "VAN",
@@ -1315,7 +1654,7 @@
       "sport": "nfl",
       "pick": "Braelon Allen over 42.5 rushing yards",
       "odds": 174,
-      "risk_units": 1,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "DraftKings",
       "matchup": "DEN @ NYJ",
@@ -1463,7 +1802,7 @@
       "sport": "nhl",
       "pick": "Artturi Lehkonen 2+ shots",
       "odds": -215,
-      "risk_units": 1,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "Draft Kings",
       "matchup": "WSH @ COL",
@@ -1493,7 +1832,7 @@
       "sport": "nhl",
       "pick": "Frank Nazar under .5 assists",
       "odds": -175,
-      "risk_units": 1,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "Draftkings",
       "matchup": "Utah vs Chicago",
@@ -1678,7 +2017,7 @@
       "sport": "nhl",
       "pick": "LA Kings First Period Tie No Bet",
       "odds": -125,
-      "risk_units": 1,
+      "risk_units": 1.0,
       "result": "PUSH",
       "book": "DraftKIngs",
       "matchup": "LA @ SJ",
@@ -1738,7 +2077,7 @@
       "sport": "nhl",
       "pick": "Washington Capitals ML",
       "odds": -192,
-      "risk_units": 1,
+      "risk_units": 1.0,
       "result": "WIN",
       "book": "Draft Kings",
       "matchup": "WAS @ SEA",
@@ -1832,7 +2171,7 @@
       "actual": "",
       "bet_type": "prop",
       "notes": "$2.00 stake, paid $3.80. Bet ID us-ny:01m9eghvz8ep4vfw7hn6jbtjyz.",
-      "risk_units": 1,
+      "risk_units": 1.0,
       "player": "Arseny Gritsyuk",
       "teams": [
         {
@@ -2157,7 +2496,7 @@
       "actual": "",
       "bet_type": "game",
       "notes": "$4.00 stake, lost. Bet ID us-ny:01m96n6rftec3b6pqcxrgx3395.",
-      "risk_units": 2,
+      "risk_units": 2.0,
       "teams": [
         {
           "code": "HOU",
