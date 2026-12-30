@@ -7,15 +7,6 @@ const SEL_NHL_SCHEDULE_SNAPSHOT = {
   ],
   "games": [
     {
-      "id": "2026020637",
-      "time": "2026-12-30T21:00:00.000Z",
-      "away": "WSH",
-      "home": "NYI",
-      "state": "SCHEDULED",
-      "awayScore": null,
-      "homeScore": null
-    },
-    {
       "id": "2026020638",
       "time": "2026-12-31T00:00:00.000Z",
       "away": "BUF",
