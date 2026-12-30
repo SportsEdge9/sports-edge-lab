@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-29T15:01:04+00:00",
+ "generated_utc": "2026-12-30T11:46:07+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8,43 +8,43 @@
    "summary": [
     {
      "group": "MATRIX every game - ATS",
-     "bets": 28,
-     "wins": 13,
-     "losses": 14,
+     "bets": 31,
+     "wins": 15,
+     "losses": 15,
      "pushes": 1,
-     "units": -2.21,
-     "roi": -0.0819,
-     "hit_rate": 0.4815
+     "units": -1.37,
+     "roi": -0.0457,
+     "hit_rate": 0.5
     },
     {
      "group": "MATRIX every game - ML",
-     "bets": 28,
-     "wins": 20,
+     "bets": 31,
+     "wins": 23,
      "losses": 8,
      "pushes": 0,
-     "units": 2.47,
-     "roi": 0.0882,
-     "hit_rate": 0.7143
+     "units": 4.88,
+     "roi": 0.1574,
+     "hit_rate": 0.7419
     },
     {
      "group": "Flagged plays",
-     "bets": 9,
-     "wins": 4,
+     "bets": 11,
+     "wins": 6,
      "losses": 5,
      "pushes": 0,
-     "units": -1.34,
-     "roi": -0.1489,
-     "hit_rate": 0.4444
+     "units": 0.87,
+     "roi": 0.0791,
+     "hit_rate": 0.5455
     },
     {
      "group": "LEAN",
-     "bets": 9,
-     "wins": 4,
+     "bets": 11,
+     "wins": 6,
      "losses": 5,
      "pushes": 0,
-     "units": -1.34,
-     "roi": -0.1489,
-     "hit_rate": 0.4444
+     "units": 0.87,
+     "roi": 0.0791,
+     "hit_rate": 0.5455
     },
     {
      "group": "Strength: EDGE 7-10",
@@ -58,23 +58,23 @@
     },
     {
      "group": "Strength: SHORT DOG",
-     "bets": 3,
-     "wins": 1,
+     "bets": 4,
+     "wins": 2,
      "losses": 2,
      "pushes": 0,
-     "units": -1.0,
-     "roi": -0.3333,
-     "hit_rate": 0.3333
+     "units": 0.3,
+     "roi": 0.075,
+     "hit_rate": 0.5
     },
     {
      "group": "Strength: BOWL",
-     "bets": 9,
-     "wins": 4,
+     "bets": 11,
+     "wins": 6,
      "losses": 5,
      "pushes": 0,
-     "units": -1.34,
-     "roi": -0.1489,
-     "hit_rate": 0.4444
+     "units": 0.87,
+     "roi": 0.0791,
+     "hit_rate": 0.5455
     },
     {
      "group": "EARLY Tuesday (SNIPER)",
@@ -88,6 +88,160 @@
     }
    ],
    "results": [
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-29",
+     "matchup": "ECU @ SC",
+     "away": "ECU",
+     "home": "SC",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "East Carolina +14 -108",
+     "result": "WIN",
+     "units": 0.93,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "East Carolina @ South Carolina",
+     "away_team_id": 151.0,
+     "home_team_id": 2579.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-29",
+     "matchup": "ECU @ SC",
+     "away": "ECU",
+     "home": "SC",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "South Carolina ML -600",
+     "result": "WIN",
+     "units": 0.17,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "East Carolina @ South Carolina",
+     "away_team_id": 151.0,
+     "home_team_id": 2579.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-29",
+     "matchup": "OKST @ CLEM",
+     "away": "OKST",
+     "home": "CLEM",
+     "market": "ml",
+     "tier": "LEAN",
+     "pick": "Oklahoma State ML +130",
+     "result": "WIN",
+     "units": 1.3,
+     "cohort": "flag",
+     "flags": [
+      "SHORT DOG",
+      "BOWL"
+     ],
+     "game": "Oklahoma State @ Clemson",
+     "away_team_id": 197.0,
+     "home_team_id": 228.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-29",
+     "matchup": "OKST @ CLEM",
+     "away": "OKST",
+     "home": "CLEM",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "Oklahoma State +5.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "cohort": "flag",
+     "flags": [
+      "CAUTION 10+",
+      "BOWL"
+     ],
+     "game": "Oklahoma State @ Clemson",
+     "away_team_id": 197.0,
+     "home_team_id": 228.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-29",
+     "matchup": "OKST @ CLEM",
+     "away": "OKST",
+     "home": "CLEM",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Oklahoma State +5.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Oklahoma State @ Clemson",
+     "away_team_id": 197.0,
+     "home_team_id": 228.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-29",
+     "matchup": "OKST @ CLEM",
+     "away": "OKST",
+     "home": "CLEM",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Oklahoma State ML +180",
+     "result": "WIN",
+     "units": 1.8,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Oklahoma State @ Clemson",
+     "away_team_id": 197.0,
+     "home_team_id": 228.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-29",
+     "matchup": "HOU @ ORE",
+     "away": "HOU",
+     "home": "ORE",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Houston +6 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Houston @ Oregon",
+     "away_team_id": 248.0,
+     "home_team_id": 2483.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-29",
+     "matchup": "HOU @ ORE",
+     "away": "HOU",
+     "home": "ORE",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Oregon ML -225",
+     "result": "WIN",
+     "units": 0.44,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Houston @ Oregon",
+     "away_team_id": 248.0,
+     "home_team_id": 2483.0
+    },
     {
      "sport": "ncaaf",
      "date": "2026-12-28",

@@ -1,8 +1,8 @@
 {
  "schema": "SEL_SITE_NCAAF_V1",
  "sport": "NCAAF",
- "date": "2026-12-29",
- "generated_utc": "2026-12-30T02:42:41+00:00",
+ "date": "2026-12-30",
+ "generated_utc": "2026-12-30T11:56:09+00:00",
  "engines": {
   "games": "THE MATRIX (A92/C63/D, original)",
   "props": null
@@ -21,9 +21,9 @@
    "bowl": "TaxSlayer Gator Bowl",
    "engine_pick": "LOU",
    "home_win_prob": 0.389,
-   "final_home_win_prob": 0.797,
+   "final_home_win_prob": 0.801,
    "engine_home_spread": 4.4,
-   "market_home_spread": -14.0,
+   "market_home_spread": -14.5,
    "engine_total": 51.8,
    "market_total": null,
    "market": {
@@ -36,7 +36,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -580
+      "odds": -550
      }
     ],
     "away_ml": [
@@ -48,44 +48,44 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 420
+      "odds": 400
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
-      "line": -14.0,
+      "line": -14.5,
       "odds": -110
      },
      {
       "book": "FD",
       "line": -13.5,
-      "odds": -122
+      "odds": -120
      }
     ],
     "away_sp": [
      {
       "book": "DK (ESPN)",
-      "line": 14.0,
+      "line": 14.5,
       "odds": -110
      },
      {
       "book": "FD",
       "line": 13.5,
-      "odds": 102
+      "odds": 100
      }
     ]
    },
    "market_home_ml": -485,
-   "market_away_ml": 420,
+   "market_away_ml": 400,
    "venue": "EverBank Stadium, Jacksonville, FL",
    "away_record": "8-4",
    "home_record": "8-4",
    "away_rank": null,
    "home_rank": 23.0,
-   "edge": 18.4,
+   "edge": 18.9,
    "e1_vs_line": "agrees",
-   "e1_margin": -1.79,
+   "e1_margin": -1.62,
    "projected_score": "Auburn 24-28 Louisville",
    "pick_text": "Louisville by 4.4",
    "rating": "Slight Edge",
@@ -113,7 +113,7 @@
    "bowl": "Liberty Mutual Music City Bowl",
    "engine_pick": "UK",
    "home_win_prob": 0.605,
-   "final_home_win_prob": 0.5217,
+   "final_home_win_prob": 0.5315,
    "engine_home_spread": -4.2,
    "market_home_spread": -1.5,
    "engine_total": 47.9,
@@ -177,7 +177,7 @@
    "home_rank": 24.0,
    "edge": 2.7,
    "e1_vs_line": "agrees",
-   "e1_margin": 4.91,
+   "e1_margin": 4.89,
    "projected_score": "Kentucky 26-22 Penn State",
    "pick_text": "Kentucky by 4.2",
    "rating": "Slight Edge",
@@ -214,7 +214,7 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -110
+      "odds": -112
      },
      {
       "book": "FD",
@@ -226,7 +226,7 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -110
+      "odds": -108
      },
      {
       "book": "FD",
@@ -260,7 +260,7 @@
     ]
    },
    "market_home_ml": -110,
-   "market_away_ml": -110,
+   "market_away_ml": -108,
    "venue": "State Farm Stadium, Glendale, AZ",
    "away_record": "12-2",
    "home_record": "13-0",
@@ -268,7 +268,7 @@
    "home_rank": 2.0,
    "edge": 3.8,
    "e1_vs_line": "disagrees",
-   "e1_margin": 4.61,
+   "e1_margin": 5.36,
    "projected_score": "Utah 28-31 Miami",
    "pick_text": "Miami by 2.3",
    "rating": "Slight Edge",
@@ -364,7 +364,7 @@
    "home_rank": null,
    "edge": 2.9,
    "e1_vs_line": "agrees",
-   "e1_margin": 0.47,
+   "e1_margin": 0.29,
    "projected_score": "Nebraska 27-27 Florida",
    "pick_text": "Nebraska by 0.4",
    "rating": "Slight Edge",
@@ -396,7 +396,7 @@
    "bowl": "Old El Paso Sun Bowl",
    "engine_pick": "UCLA",
    "home_win_prob": 0.685,
-   "final_home_win_prob": 0.7208,
+   "final_home_win_prob": 0.7194,
    "engine_home_spread": -7.5,
    "market_home_spread": -7.5,
    "engine_total": 52.2,
@@ -411,7 +411,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -315
+      "odds": -320
      }
     ],
     "away_ml": [
@@ -423,7 +423,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 250
+      "odds": 255
      }
     ],
     "home_sp": [
@@ -452,7 +452,7 @@
     ]
    },
    "market_home_ml": -298,
-   "market_away_ml": 250,
+   "market_away_ml": 255,
    "venue": "Sun Bowl, El Paso, TX",
    "away_record": "7-5",
    "home_record": "10-3",
@@ -460,7 +460,7 @@
    "home_rank": 15.0,
    "edge": 0.0,
    "e1_vs_line": "agrees",
-   "e1_margin": 7.06,
+   "e1_margin": 7.36,
    "projected_score": "UCLA 30-22 SMU",
    "pick_text": "UCLA by 7.5",
    "rating": "Clear Favourite",
@@ -487,7 +487,7 @@
    "bowl": "Las Vegas Bowl",
    "engine_pick": "USC",
    "home_win_prob": 0.462,
-   "final_home_win_prob": 0.6067,
+   "final_home_win_prob": 0.6092,
    "engine_home_spread": 1.5,
    "market_home_spread": -3.5,
    "engine_total": 59.3,
@@ -551,7 +551,7 @@
    "home_rank": 21.0,
    "edge": 5.0,
    "e1_vs_line": "agrees",
-   "e1_margin": 0.83,
+   "e1_margin": 0.94,
    "projected_score": "Ole Miss 29-30 USC",
    "pick_text": "USC by 1.5",
    "rating": "Slight Edge",
@@ -642,7 +642,7 @@
    "home_rank": null,
    "edge": 2.5,
    "e1_vs_line": "agrees",
-   "e1_margin": 3.81,
+   "e1_margin": 3.65,
    "projected_score": "Missouri 27-22 Baylor",
    "pick_text": "Missouri by 5.5",
    "rating": "Clear Favourite",
@@ -733,7 +733,7 @@
    "home_rank": 3.0,
    "edge": 1.0,
    "e1_vs_line": "agrees",
-   "e1_margin": 12.64,
+   "e1_margin": 12.43,
    "projected_score": "Notre Dame 30-19 Iowa",
    "pick_text": "Notre Dame by 11.0",
    "rating": "Strong Favourite",
@@ -824,7 +824,7 @@
    "home_rank": 1.0,
    "edge": 4.1,
    "e1_vs_line": "agrees",
-   "e1_margin": 10.46,
+   "e1_margin": 10.32,
    "projected_score": "Georgia 31-18 BYU",
    "pick_text": "Georgia by 13.4",
    "rating": "Strong Favourite",
@@ -915,7 +915,7 @@
    "home_rank": 4.0,
    "edge": 7.7,
    "e1_vs_line": "disagrees",
-   "e1_margin": 0.8,
+   "e1_margin": 0.31,
    "projected_score": "Wake Forest 21-32 Texas",
    "pick_text": "Texas by 11.2",
    "rating": "Strong Favourite",
@@ -957,7 +957,7 @@
    "market": "spread",
    "side": null,
    "team": "LOU",
-   "line": 14.0,
+   "line": 14.5,
    "price": -110,
    "book": "DK (ESPN)",
    "model_prob": null,
@@ -967,19 +967,19 @@
    "reason": "CAUTION 10+, BOWL | QB CHECK: confirm Lincoln Kienholz starts for Louisville; MATRIX can't see a new one"
   },
   {
-   "game_id": 401874429,
-   "matchup": "FLA @ NEB",
+   "game_id": 401874299,
+   "matchup": "MIA @ UTAH",
    "market": "ml",
    "side": null,
-   "team": "NEB",
+   "team": "MIA",
    "line": null,
-   "price": 114,
+   "price": -108,
    "book": "DK (ESPN)",
-   "model_prob": 0.51,
-   "market_prob": 0.4474,
-   "ev": -0.043,
+   "model_prob": 0.559,
+   "market_prob": 0.5,
+   "ev": -0.037,
    "tier": "LEAN",
-   "reason": "SHORT DOG, BOWL | QB CHECK: confirm Anthony Colandrea starts for Nebraska; MATRIX can't see a new one"
+   "reason": "SHORT DOG, BOWL | QB CHECK: confirm Darian Mensah starts for Miami; MATRIX can't see a new one"
   }
  ],
  "early": [],

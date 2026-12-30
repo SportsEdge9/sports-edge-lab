@@ -1,22 +1,22 @@
 {
  "schema": "SEL_SITE_NHL_TIMING_V1",
- "generated_utc": "2026-12-30T05:05:39+00:00",
+ "generated_utc": "2026-12-30T08:00:40+00:00",
  "date_range": {
   "from": "2026-12-29",
   "to": "2026-12-30"
  },
  "games": 16,
- "captures": 43,
+ "captures": 46,
  "status": "TOO FEW TO JUDGE",
  "min_games_to_judge": 30,
  "windows": [
   {
    "window": "Opening - 3 AM",
-   "games": 0,
-   "pairs": 0,
-   "avg_move_per_hour_pp": null,
-   "moved_to_favorite_pct": null,
-   "moved_to_dog_pct": null
+   "games": 2,
+   "pairs": 2,
+   "avg_move_per_hour_pp": 0.11,
+   "moved_to_favorite_pct": 0.0,
+   "moved_to_dog_pct": 100.0
   },
   {
    "window": "3 AM - 9 AM",
@@ -52,9 +52,9 @@
   },
   {
    "window": "7 PM - Puck Drop",
-   "games": 2,
-   "pairs": 2,
-   "avg_move_per_hour_pp": 0.12,
+   "games": 3,
+   "pairs": 3,
+   "avg_move_per_hour_pp": 0.08,
    "moved_to_favorite_pct": 100.0,
    "moved_to_dog_pct": 0.0
   }
@@ -225,17 +225,17 @@
    "away_ml": -112.0,
    "change_home_ml": -6.0,
    "open_home_spread": 1.5,
-   "home_spread": -1.5,
-   "change_home_spread": -3.0
+   "home_spread": 1.5,
+   "change_home_spread": 0.0
   },
   {
    "matchup": "TOR @ LA",
    "date": "2026-12-30",
    "open_home_ml": -192.0,
    "open_away_ml": 160.0,
-   "home_ml": -180.0,
-   "away_ml": 150.0,
-   "change_home_ml": 12.0,
+   "home_ml": -175.0,
+   "away_ml": 145.0,
+   "change_home_ml": 17.0,
    "open_home_spread": -1.5,
    "home_spread": -1.5,
    "change_home_spread": 0.0
