@@ -1,20 +1,20 @@
 {
  "schema": "SEL_SITE_NHL_TIMING_V1",
- "generated_utc": "2026-12-31T08:00:34+00:00",
+ "generated_utc": "2026-12-31T14:00:53+00:00",
  "date_range": {
   "from": "2026-12-29",
   "to": "2026-12-31"
  },
  "games": 24,
- "captures": 74,
+ "captures": 80,
  "status": "TOO FEW TO JUDGE",
  "min_games_to_judge": 30,
  "windows": [
   {
    "window": "Opening - 3 AM",
-   "games": 2,
-   "pairs": 2,
-   "avg_move_per_hour_pp": 0.11,
+   "games": 4,
+   "pairs": 4,
+   "avg_move_per_hour_pp": 0.1,
    "moved_to_favorite_pct": 0.0,
    "moved_to_dog_pct": 100.0
   },
@@ -44,9 +44,9 @@
   },
   {
    "window": "5 PM - 7 PM",
-   "games": 11,
-   "pairs": 11,
-   "avg_move_per_hour_pp": 0.17,
+   "games": 15,
+   "pairs": 15,
+   "avg_move_per_hour_pp": 0.13,
    "moved_to_favorite_pct": 25.0,
    "moved_to_dog_pct": 75.0
   },
@@ -281,9 +281,9 @@
    "date": "2026-12-31",
    "open_home_ml": -142.0,
    "open_away_ml": 120.0,
-   "home_ml": -115.0,
-   "away_ml": -105.0,
-   "change_home_ml": 27.0,
+   "home_ml": -108.0,
+   "away_ml": -112.0,
+   "change_home_ml": 34.0,
    "open_home_spread": -1.5,
    "home_spread": -1.5,
    "change_home_spread": 0.0
