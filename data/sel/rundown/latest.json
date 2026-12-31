@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-31T11:46:15+00:00",
+ "generated_utc": "2026-12-31T12:01:24+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -1701,33 +1701,33 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 323,
-     "wins": 178,
-     "losses": 145,
+     "bets": 330,
+     "wins": 184,
+     "losses": 146,
      "pushes": 0,
-     "units": 7.64,
-     "roi": 0.0237,
-     "hit_rate": 0.5511
+     "units": 11.91,
+     "roi": 0.0361,
+     "hit_rate": 0.5576
     },
     {
      "group": "Every game - winner (engine)",
-     "bets": 46,
-     "wins": 34,
+     "bets": 47,
+     "wins": 35,
      "losses": 11,
      "pushes": 1,
      "units": null,
      "roi": null,
-     "hit_rate": 0.7556
+     "hit_rate": 0.7609
     },
     {
      "group": "Every game - ATS (engine)",
-     "bets": 46,
-     "wins": 24,
+     "bets": 47,
+     "wins": 25,
      "losses": 21,
      "pushes": 1,
      "units": null,
      "roi": null,
-     "hit_rate": 0.5333
+     "hit_rate": 0.5435
     },
     {
      "group": "WAGER",
@@ -1741,13 +1741,13 @@
     },
     {
      "group": "LEAN",
-     "bets": 278,
-     "wins": 155,
-     "losses": 123,
+     "bets": 285,
+     "wins": 161,
+     "losses": 124,
      "pushes": 0,
-     "units": 10.47,
-     "roi": 0.0377,
-     "hit_rate": 0.5576
+     "units": 14.74,
+     "roi": 0.0517,
+     "hit_rate": 0.5649
     },
     {
      "group": "EARLY (SNIPER)",
@@ -1781,16 +1781,68 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 322,
-     "wins": 178,
-     "losses": 144,
+     "bets": 329,
+     "wins": 184,
+     "losses": 145,
      "pushes": 0,
-     "units": 8.64,
-     "roi": 0.0268,
-     "hit_rate": 0.5528
+     "units": 12.91,
+     "roi": 0.0392,
+     "hit_rate": 0.5593
     }
    ],
    "results": [
+    {
+     "sport": "nfl",
+     "date": "2026-12-28",
+     "matchup": "NYG @ DET",
+     "away": "NYG",
+     "home": "DET",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "DET to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "10-17 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-28",
+     "matchup": "NYG @ DET",
+     "away": "NYG",
+     "home": "DET",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "DET -6.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "10-17 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-28",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "pass_yds",
+     "tier": "LEAN",
+     "pick": "J.J. McCarthy pass_yds under 223.5 -113",
+     "result": "WIN",
+     "units": 0.89,
+     "kind": "prop",
+     "actual": 182.0,
+     "clv_pts": null,
+     "baseline": null
+    },
     {
      "sport": "nfl",
      "date": "2026-12-27",
@@ -2432,6 +2484,102 @@
      "units": -1.0,
      "kind": "prop",
      "actual": 77.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-27",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "pass_att",
+     "tier": "LEAN",
+     "pick": "J.J. McCarthy pass_att under 31.5 -113",
+     "result": "WIN",
+     "units": 0.89,
+     "kind": "prop",
+     "actual": 29.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-27",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "pass_comp",
+     "tier": "LEAN",
+     "pick": "J.J. McCarthy pass_comp under 18.5 -108",
+     "result": "WIN",
+     "units": 0.93,
+     "kind": "prop",
+     "actual": 16.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-27",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "pass_yds",
+     "tier": "LEAN",
+     "pick": "J.J. McCarthy pass_yds under 224.5 -111",
+     "result": "WIN",
+     "units": 0.9,
+     "kind": "prop",
+     "actual": 182.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-27",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "receptions",
+     "tier": "LEAN",
+     "pick": "Jahmyr Gibbs receptions under 4.5 -128",
+     "result": "WIN",
+     "units": 0.78,
+     "kind": "prop",
+     "actual": 4.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-27",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "rec_yds",
+     "tier": "LEAN",
+     "pick": "Jahmyr Gibbs rec_yds under 36.5 -114",
+     "result": "WIN",
+     "units": 0.88,
+     "kind": "prop",
+     "actual": 10.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-27",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "pass_comp",
+     "tier": "LEAN",
+     "pick": "Jared Goff pass_comp under 22.5 -114",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 24.0,
      "clv_pts": null,
      "baseline": null
     },

@@ -1,0 +1,4088 @@
+{
+ "schema": "SEL_SITE_NFL_V1",
+ "sport": "NFL",
+ "date": "2026-12-31",
+ "week": 17,
+ "generated_utc": "2026-12-31T12:01:11+00:00",
+ "engines": {
+  "games": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-28",
+  "props": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated)"
+ },
+ "games": [
+  {
+   "game_id": "2026_17_BAL_CIN",
+   "away": "BAL",
+   "home": "CIN",
+   "matchup": "BAL @ CIN",
+   "kickoff_utc": "2027-01-01T01:15:00Z",
+   "engine_pick": "CIN",
+   "home_win_prob": 0.768,
+   "final_home_win_prob": 0.8339,
+   "engine_home_spread": -9.0,
+   "market_home_spread": -10.5,
+   "engine_total": 49.8,
+   "market_total": 51.5,
+   "qb": "Jacoby Brissett @ Joe Burrow",
+   "qb_flags": [],
+   "wind_mph": 1.6,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -582,
+      "line": null,
+      "open_odds": -130,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -750,
+      "line": null,
+      "open_odds": -390,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 435,
+      "line": null,
+      "open_odds": 110,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 530,
+      "line": null,
+      "open_odds": 310,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -112,
+      "line": 51.5,
+      "open_odds": -110,
+      "open_line": 51.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": 51.5,
+      "open_odds": -110,
+      "open_line": 51.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -107,
+      "line": 51.5,
+      "open_odds": -110,
+      "open_line": 51.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": 51.5,
+      "open_odds": -110,
+      "open_line": 51.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -107,
+      "line": -11.5,
+      "open_odds": -115,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": -10.5,
+      "open_odds": -115,
+      "open_line": -7.0
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -112,
+      "line": 11.5,
+      "open_odds": -105,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": 10.5,
+      "open_odds": -105,
+      "open_line": 7.0
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_WAS_JAX",
+   "away": "WAS",
+   "home": "JAX",
+   "matchup": "WAS @ JAX",
+   "kickoff_utc": "2027-01-02T21:30:00Z",
+   "engine_pick": "JAX",
+   "home_win_prob": 0.748,
+   "final_home_win_prob": 0.7241,
+   "engine_home_spread": -8.2,
+   "market_home_spread": -6.5,
+   "engine_total": 44.2,
+   "market_total": 43.5,
+   "qb": "Jayden Daniels @ Trevor Lawrence",
+   "qb_flags": [],
+   "wind_mph": 4.9,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -310,
+      "line": null,
+      "open_odds": -424,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -300,
+      "line": null,
+      "open_odds": -460,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 252,
+      "line": null,
+      "open_odds": 333,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 245,
+      "line": null,
+      "open_odds": 360,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -111,
+      "line": 43.5,
+      "open_odds": -110,
+      "open_line": 46.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": 43.5,
+      "open_odds": -110,
+      "open_line": 46.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -108,
+      "line": 43.5,
+      "open_odds": -110,
+      "open_line": 46.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": 43.5,
+      "open_odds": -110,
+      "open_line": 46.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -110,
+      "line": -6.5,
+      "open_odds": -114,
+      "open_line": -7.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": -6.5,
+      "open_odds": -115,
+      "open_line": -7.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -109,
+      "line": 6.5,
+      "open_odds": -105,
+      "open_line": 7.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 6.5,
+      "open_odds": -105,
+      "open_line": 7.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_KC_LAC",
+   "away": "KC",
+   "home": "LAC",
+   "matchup": "KC @ LAC",
+   "kickoff_utc": "2027-01-03T01:00:00Z",
+   "engine_pick": "KC",
+   "home_win_prob": 0.268,
+   "final_home_win_prob": 0.2274,
+   "engine_home_spread": 7.7,
+   "market_home_spread": 7.5,
+   "engine_total": 42.6,
+   "market_total": 43.5,
+   "qb": "Patrick Mahomes @ Justin Herbert",
+   "qb_flags": [],
+   "wind_mph": null,
+   "dome": true,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": 316,
+      "line": null,
+      "open_odds": 344,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 330,
+      "line": null,
+      "open_odds": 410,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -399,
+      "line": null,
+      "open_odds": -440,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -420,
+      "line": null,
+      "open_odds": -550,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -110,
+      "line": 43.5,
+      "open_odds": -110,
+      "open_line": 45.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": 43.5,
+      "open_odds": -105,
+      "open_line": 46.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -109,
+      "line": 43.5,
+      "open_odds": -110,
+      "open_line": 45.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": 43.5,
+      "open_odds": -115,
+      "open_line": 46.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -113,
+      "line": 7.5,
+      "open_odds": -110,
+      "open_line": 7.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": 7.5,
+      "open_odds": -110,
+      "open_line": 8.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -106,
+      "line": -7.5,
+      "open_odds": -110,
+      "open_line": -7.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": -7.5,
+      "open_odds": -110,
+      "open_line": -8.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_NO_ATL",
+   "away": "NO",
+   "home": "ATL",
+   "matchup": "NO @ ATL",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "engine_pick": "NO",
+   "home_win_prob": 0.435,
+   "final_home_win_prob": 0.4419,
+   "engine_home_spread": 2.0,
+   "market_home_spread": 2.5,
+   "engine_total": 43.3,
+   "market_total": 45.5,
+   "qb": "Spencer Rattler @ Daniel Jones",
+   "qb_flags": [],
+   "wind_mph": 8.8,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": 119,
+      "line": null,
+      "open_odds": -125,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 116,
+      "line": null,
+      "open_odds": -124,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -141,
+      "line": null,
+      "open_odds": 105,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -136,
+      "line": null,
+      "open_odds": 106,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -106,
+      "line": 45.5,
+      "open_odds": -110,
+      "open_line": 44.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": 44.5,
+      "open_odds": -115,
+      "open_line": 44.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -113,
+      "line": 45.5,
+      "open_odds": -110,
+      "open_line": 44.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": 44.5,
+      "open_odds": -105,
+      "open_line": 44.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -106,
+      "line": 2.5,
+      "open_odds": -110,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 2.5,
+      "open_odds": -110,
+      "open_line": -1.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -113,
+      "line": -2.5,
+      "open_odds": -110,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": -2.5,
+      "open_odds": -110,
+      "open_line": 1.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_SEA_CAR",
+   "away": "SEA",
+   "home": "CAR",
+   "matchup": "SEA @ CAR",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "engine_pick": "SEA",
+   "home_win_prob": 0.494,
+   "final_home_win_prob": 0.3675,
+   "engine_home_spread": 0.2,
+   "market_home_spread": 3.5,
+   "engine_total": 47.4,
+   "market_total": 45.5,
+   "qb": "Sam Darnold @ Bryce Young",
+   "qb_flags": [],
+   "wind_mph": 4.9,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": 163,
+      "line": null,
+      "open_odds": 195,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 160,
+      "line": null,
+      "open_odds": 172,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -195,
+      "line": null,
+      "open_odds": -238,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -190,
+      "line": null,
+      "open_odds": -205,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -109,
+      "line": 45.5,
+      "open_odds": -110,
+      "open_line": 42.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -108,
+      "line": 45.5,
+      "open_odds": -115,
+      "open_line": 44.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -110,
+      "line": 45.5,
+      "open_odds": -110,
+      "open_line": 42.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -112,
+      "line": 45.5,
+      "open_odds": -105,
+      "open_line": 44.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -110,
+      "line": 3.5,
+      "open_odds": -110,
+      "open_line": 5.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": 3.5,
+      "open_odds": -105,
+      "open_line": 3.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -109,
+      "line": -3.5,
+      "open_odds": -110,
+      "open_line": -5.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": -3.5,
+      "open_odds": -115,
+      "open_line": -3.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_IND_CLE",
+   "away": "IND",
+   "home": "CLE",
+   "matchup": "IND @ CLE",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "engine_pick": "CLE",
+   "home_win_prob": 0.605,
+   "final_home_win_prob": 0.7118,
+   "engine_home_spread": -3.3,
+   "market_home_spread": -5.5,
+   "engine_total": 42.3,
+   "market_total": 41.5,
+   "qb": "Anthony Richardson @ Shedeur Sanders",
+   "qb_flags": [],
+   "wind_mph": 5.7,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -277,
+      "line": null,
+      "open_odds": 114,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -295,
+      "line": null,
+      "open_odds": -240,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 227,
+      "line": null,
+      "open_odds": -135,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 240,
+      "line": null,
+      "open_odds": 194,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -103,
+      "line": 41.5,
+      "open_odds": -110,
+      "open_line": 43.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -120,
+      "line": 40.5,
+      "open_odds": -110,
+      "open_line": 40.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -117,
+      "line": 41.5,
+      "open_odds": -110,
+      "open_line": 43.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 100,
+      "line": 40.5,
+      "open_odds": -110,
+      "open_line": 40.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -110,
+      "line": -6.0,
+      "open_odds": -110,
+      "open_line": 2.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -120,
+      "line": -5.5,
+      "open_odds": -115,
+      "open_line": -4.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -109,
+      "line": 6.0,
+      "open_odds": -110,
+      "open_line": -2.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 100,
+      "line": 5.5,
+      "open_odds": -105,
+      "open_line": 4.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_NYG_DAL",
+   "away": "NYG",
+   "home": "DAL",
+   "matchup": "NYG @ DAL",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "engine_pick": "DAL",
+   "home_win_prob": 0.677,
+   "final_home_win_prob": 0.5852,
+   "engine_home_spread": -5.8,
+   "market_home_spread": -2.5,
+   "engine_total": 49.5,
+   "market_total": 53.5,
+   "qb": "J.J. McCarthy @ Dak Prescott",
+   "qb_flags": [
+    "J.J. McCarthy (NYG) did not practice, thumb"
+   ],
+   "wind_mph": 12.4,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -158,
+      "line": null,
+      "open_odds": -218,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -154,
+      "line": null,
+      "open_odds": -134,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 133,
+      "line": null,
+      "open_odds": 180,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 130,
+      "line": null,
+      "open_odds": 114,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -107,
+      "line": 53.5,
+      "open_odds": -110,
+      "open_line": 49.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 53.5,
+      "open_odds": -110,
+      "open_line": 52.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -112,
+      "line": 53.5,
+      "open_odds": -110,
+      "open_line": 49.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 53.5,
+      "open_odds": -110,
+      "open_line": 52.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -101,
+      "line": -3.0,
+      "open_odds": -110,
+      "open_line": -4.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -124,
+      "line": -2.5,
+      "open_odds": -110,
+      "open_line": -2.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -119,
+      "line": 3.0,
+      "open_odds": -110,
+      "open_line": 4.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 104,
+      "line": 2.5,
+      "open_odds": -110,
+      "open_line": 2.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_BUF_MIA",
+   "away": "BUF",
+   "home": "MIA",
+   "matchup": "BUF @ MIA",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "engine_pick": "BUF",
+   "home_win_prob": 0.087,
+   "final_home_win_prob": 0.0912,
+   "engine_home_spread": 15.7,
+   "market_home_spread": 16.5,
+   "engine_total": 44.8,
+   "market_total": 43.5,
+   "qb": "Josh Allen @ Kyle McCord",
+   "qb_flags": [],
+   "wind_mph": 10.8,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": 880,
+      "line": null,
+      "open_odds": 270,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 1040,
+      "line": null,
+      "open_odds": 1040,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -1520,
+      "line": null,
+      "open_odds": -340,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -2000,
+      "line": null,
+      "open_odds": -2000,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -111,
+      "line": 43.5,
+      "open_odds": -110,
+      "open_line": 47.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -120,
+      "line": 43.5,
+      "open_odds": -110,
+      "open_line": 47.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -108,
+      "line": 43.5,
+      "open_odds": -110,
+      "open_line": 47.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 100,
+      "line": 43.5,
+      "open_odds": -110,
+      "open_line": 47.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -106,
+      "line": 15.5,
+      "open_odds": -110,
+      "open_line": 7.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": 16.5,
+      "open_odds": -110,
+      "open_line": 16.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -113,
+      "line": -15.5,
+      "open_odds": -110,
+      "open_line": -7.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": -16.5,
+      "open_odds": -110,
+      "open_line": -16.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_MIN_NYJ",
+   "away": "MIN",
+   "home": "NYJ",
+   "matchup": "MIN @ NYJ",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "engine_pick": "NYJ",
+   "home_win_prob": 0.533,
+   "final_home_win_prob": 0.3607,
+   "engine_home_spread": -1.0,
+   "market_home_spread": 4.5,
+   "engine_total": 39.2,
+   "market_total": 38.5,
+   "qb": "Kirk Cousins @ Geno Smith",
+   "qb_flags": [
+    "Geno Smith (NYJ) limited in practice, knee"
+   ],
+   "wind_mph": 11.7,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": 165,
+      "line": null,
+      "open_odds": 154,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 168,
+      "line": null,
+      "open_odds": 164,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -197,
+      "line": null,
+      "open_odds": -185,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -200,
+      "line": null,
+      "open_odds": -196,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -106,
+      "line": 38.5,
+      "open_odds": -110,
+      "open_line": 39.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": 38.5,
+      "open_odds": -115,
+      "open_line": 42.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -113,
+      "line": 38.5,
+      "open_odds": -110,
+      "open_line": 39.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": 38.5,
+      "open_odds": -105,
+      "open_line": 42.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -120,
+      "line": 4.5,
+      "open_odds": -110,
+      "open_line": 3.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -120,
+      "line": 4.5,
+      "open_odds": -110,
+      "open_line": 3.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": 100,
+      "line": -4.5,
+      "open_odds": -110,
+      "open_line": -3.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 100,
+      "line": -4.5,
+      "open_odds": -110,
+      "open_line": -3.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_LA_TB",
+   "away": "LA",
+   "home": "TB",
+   "matchup": "LA @ TB",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "engine_pick": "LA",
+   "home_win_prob": 0.465,
+   "final_home_win_prob": 0.3594,
+   "engine_home_spread": 1.0,
+   "market_home_spread": 3.5,
+   "engine_total": 42.7,
+   "market_total": 40.5,
+   "qb": "Matthew Stafford @ Baker Mayfield",
+   "qb_flags": [],
+   "wind_mph": 7.8,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": 163,
+      "line": null,
+      "open_odds": 180,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 172,
+      "line": null,
+      "open_odds": 190,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -195,
+      "line": null,
+      "open_odds": -216,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -205,
+      "line": null,
+      "open_odds": -230,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 40.5,
+      "open_odds": -115,
+      "open_line": 42.5
+     },
+     {
+      "book": "draftkings",
+      "odds": -105,
+      "line": 40.5,
+      "open_odds": -110,
+      "open_line": 42.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 40.5,
+      "open_odds": -105,
+      "open_line": 42.5
+     },
+     {
+      "book": "draftkings",
+      "odds": -115,
+      "line": 40.5,
+      "open_odds": -110,
+      "open_line": 42.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": 3.5,
+      "open_odds": -110,
+      "open_line": 4.5
+     },
+     {
+      "book": "draftkings",
+      "odds": -103,
+      "line": 3.5,
+      "open_odds": -110,
+      "open_line": 4.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": -3.5,
+      "open_odds": -110,
+      "open_line": -4.5
+     },
+     {
+      "book": "draftkings",
+      "odds": -117,
+      "line": -3.5,
+      "open_odds": -110,
+      "open_line": -4.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_PIT_TEN",
+   "away": "PIT",
+   "home": "TEN",
+   "matchup": "PIT @ TEN",
+   "kickoff_utc": "2027-01-03T18:00:00Z",
+   "engine_pick": "TEN",
+   "home_win_prob": 0.585,
+   "final_home_win_prob": 0.4451,
+   "engine_home_spread": -2.7,
+   "market_home_spread": 2.5,
+   "engine_total": 42.3,
+   "market_total": 38.5,
+   "qb": "Will Howard @ Cam Ward",
+   "qb_flags": [
+    "PIT QB downgrade"
+   ],
+   "wind_mph": 5.9,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": 114,
+      "line": null,
+      "open_odds": 105,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 118,
+      "line": null,
+      "open_odds": -104,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -135,
+      "line": null,
+      "open_odds": -125,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -138,
+      "line": null,
+      "open_odds": -112,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -106,
+      "line": 38.5,
+      "open_odds": -110,
+      "open_line": 42.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -108,
+      "line": 38.5,
+      "open_odds": -115,
+      "open_line": 40.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -113,
+      "line": 38.5,
+      "open_odds": -110,
+      "open_line": 42.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -112,
+      "line": 38.5,
+      "open_odds": -105,
+      "open_line": 40.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -109,
+      "line": 2.5,
+      "open_odds": -110,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 2.5,
+      "open_odds": -120,
+      "open_line": 1.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -110,
+      "line": -2.5,
+      "open_odds": -110,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": -2.5,
+      "open_odds": 100,
+      "open_line": -1.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_LV_ARI",
+   "away": "LV",
+   "home": "ARI",
+   "matchup": "LV @ ARI",
+   "kickoff_utc": "2027-01-03T21:05:00Z",
+   "engine_pick": "LV",
+   "home_win_prob": 0.38,
+   "final_home_win_prob": 0.2975,
+   "engine_home_spread": 3.9,
+   "market_home_spread": 6.0,
+   "engine_total": 49.8,
+   "market_total": 46.5,
+   "qb": "Fernando Mendoza @ Kedon Slovis",
+   "qb_flags": [
+    "Kedon Slovis (ARI) did not practice, chest"
+   ],
+   "wind_mph": 4.3,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": 221,
+      "line": null,
+      "open_odds": 105,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 225,
+      "line": null,
+      "open_odds": 130,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -269,
+      "line": null,
+      "open_odds": -125,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -275,
+      "line": null,
+      "open_odds": -154,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -115,
+      "line": 46.5,
+      "open_odds": -110,
+      "open_line": 42.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -112,
+      "line": 46.5,
+      "open_odds": -110,
+      "open_line": 45.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -105,
+      "line": 46.5,
+      "open_odds": -110,
+      "open_line": 42.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -108,
+      "line": 46.5,
+      "open_odds": -110,
+      "open_line": 45.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -112,
+      "line": 6.0,
+      "open_odds": -110,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -108,
+      "line": 5.5,
+      "open_odds": -115,
+      "open_line": 3.0
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -107,
+      "line": -6.0,
+      "open_odds": -110,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -112,
+      "line": -5.5,
+      "open_odds": -105,
+      "open_line": -3.0
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_DET_CHI",
+   "away": "DET",
+   "home": "CHI",
+   "matchup": "DET @ CHI",
+   "kickoff_utc": "2027-01-03T21:25:00Z",
+   "engine_pick": "CHI",
+   "home_win_prob": 0.542,
+   "final_home_win_prob": 0.6816,
+   "engine_home_spread": -1.2,
+   "market_home_spread": -5.5,
+   "engine_total": 45.7,
+   "market_total": 50.5,
+   "qb": "Jared Goff @ Caleb Williams",
+   "qb_flags": [],
+   "wind_mph": 11.6,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -234,
+      "line": null,
+      "open_odds": -122,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -255,
+      "line": null,
+      "open_odds": -210,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 194,
+      "line": null,
+      "open_odds": 102,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 210,
+      "line": null,
+      "open_odds": 176,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -103,
+      "line": 50.5,
+      "open_odds": -110,
+      "open_line": 49.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": 50.5,
+      "open_odds": -110,
+      "open_line": 53.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -117,
+      "line": 50.5,
+      "open_odds": -110,
+      "open_line": 49.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": 50.5,
+      "open_odds": -110,
+      "open_line": 53.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -113,
+      "line": -5.5,
+      "open_odds": -110,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -114,
+      "line": -5.5,
+      "open_odds": -115,
+      "open_line": -3.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -106,
+      "line": 5.5,
+      "open_odds": -110,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -106,
+      "line": 5.5,
+      "open_odds": -105,
+      "open_line": 3.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_PHI_SF",
+   "away": "PHI",
+   "home": "SF",
+   "matchup": "PHI @ SF",
+   "kickoff_utc": "2027-01-03T21:25:00Z",
+   "engine_pick": "SF",
+   "home_win_prob": 0.924,
+   "final_home_win_prob": 0.915,
+   "engine_home_spread": -16.7,
+   "market_home_spread": -16.5,
+   "engine_total": 47.6,
+   "market_total": 41.5,
+   "qb": "Joe Milton III @ Brock Purdy",
+   "qb_flags": [],
+   "wind_mph": 5.1,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -1780,
+      "line": null,
+      "open_odds": -125,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -2200,
+      "line": null,
+      "open_odds": -1800,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 970,
+      "line": null,
+      "open_odds": 105,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 1100,
+      "line": null,
+      "open_odds": 980,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -107,
+      "line": 41.5,
+      "open_odds": -110,
+      "open_line": 45.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -120,
+      "line": 40.5,
+      "open_odds": -110,
+      "open_line": 45.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -112,
+      "line": 41.5,
+      "open_odds": -110,
+      "open_line": 45.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 100,
+      "line": 40.5,
+      "open_odds": -110,
+      "open_line": 45.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -114,
+      "line": -16.5,
+      "open_odds": -110,
+      "open_line": -1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 100,
+      "line": -17.5,
+      "open_odds": -120,
+      "open_line": -15.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -106,
+      "line": 16.5,
+      "open_odds": -110,
+      "open_line": 1.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -120,
+      "line": 17.5,
+      "open_odds": 100,
+      "open_line": 15.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_DEN_NE",
+   "away": "DEN",
+   "home": "NE",
+   "matchup": "DEN @ NE",
+   "kickoff_utc": "2027-01-04T01:20:00Z",
+   "engine_pick": "DEN",
+   "home_win_prob": 0.352,
+   "final_home_win_prob": 0.429,
+   "engine_home_spread": 4.8,
+   "market_home_spread": 3.0,
+   "engine_total": 45.4,
+   "market_total": 38.5,
+   "qb": "Bo Nix @ Tommy DeVito",
+   "qb_flags": [
+    "NE QB downgrade",
+    "Tommy DeVito (NE) limited in practice, chest"
+   ],
+   "wind_mph": 7.3,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": 122,
+      "line": null,
+      "open_odds": 145,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 126,
+      "line": null,
+      "open_odds": 148,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": -145,
+      "line": null,
+      "open_odds": -172,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -148,
+      "line": null,
+      "open_odds": -176,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -114,
+      "line": 38.5,
+      "open_odds": -110,
+      "open_line": 39.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -115,
+      "line": 38.5,
+      "open_odds": -110,
+      "open_line": 38.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -105,
+      "line": 38.5,
+      "open_odds": -110,
+      "open_line": 39.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -105,
+      "line": 38.5,
+      "open_odds": -110,
+      "open_line": 38.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -104,
+      "line": 2.5,
+      "open_odds": -115,
+      "open_line": 3.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -120,
+      "line": 3.0,
+      "open_odds": -120,
+      "open_line": 3.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -115,
+      "line": -2.5,
+      "open_odds": -104,
+      "open_line": -3.5
+     },
+     {
+      "book": "fanduel",
+      "odds": 100,
+      "line": -3.0,
+      "open_odds": 100,
+      "open_line": -3.5
+     }
+    ]
+   }
+  },
+  {
+   "game_id": "2026_17_HOU_GB",
+   "away": "HOU",
+   "home": "GB",
+   "matchup": "HOU @ GB",
+   "kickoff_utc": "2027-01-05T01:15:00Z",
+   "engine_pick": "GB",
+   "home_win_prob": 0.662,
+   "final_home_win_prob": 0.6227,
+   "engine_home_spread": -5.3,
+   "market_home_spread": -3.5,
+   "engine_total": 41.1,
+   "market_total": 41.5,
+   "qb": "C.J. Stroud @ Jordan Love",
+   "qb_flags": [],
+   "wind_mph": 19.6,
+   "dome": false,
+   "market": {
+    "home_ml": [
+     {
+      "book": "draftkings",
+      "odds": -173,
+      "line": null,
+      "open_odds": -135,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": -196,
+      "line": null,
+      "open_odds": -215,
+      "open_line": null
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "draftkings",
+      "odds": 146,
+      "line": null,
+      "open_odds": 114,
+      "open_line": null
+     },
+     {
+      "book": "fanduel",
+      "odds": 164,
+      "line": null,
+      "open_odds": 180,
+      "open_line": null
+     }
+    ],
+    "total_over": [
+     {
+      "book": "draftkings",
+      "odds": -105,
+      "line": 41.5,
+      "open_odds": -110,
+      "open_line": 42.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 41.5,
+      "open_odds": -110,
+      "open_line": 45.5
+     }
+    ],
+    "total_under": [
+     {
+      "book": "draftkings",
+      "odds": -114,
+      "line": 41.5,
+      "open_odds": -110,
+      "open_line": 42.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 41.5,
+      "open_odds": -110,
+      "open_line": 45.5
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "draftkings",
+      "odds": -107,
+      "line": -3.5,
+      "open_odds": -110,
+      "open_line": -2.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": -3.5,
+      "open_odds": -110,
+      "open_line": -4.5
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "draftkings",
+      "odds": -112,
+      "line": 3.5,
+      "open_odds": -110,
+      "open_line": 2.5
+     },
+     {
+      "book": "fanduel",
+      "odds": -110,
+      "line": 3.5,
+      "open_odds": -110,
+      "open_line": 4.5
+     }
+    ]
+   }
+  }
+ ],
+ "plays": [],
+ "early": [],
+ "totals_audit": [
+  {
+   "game_id": "2026_17_NYG_DAL",
+   "matchup": "NYG @ DAL",
+   "market": "total",
+   "side": "under",
+   "team": null,
+   "line": 53.5,
+   "price": -110,
+   "book": "fanduel",
+   "model_prob": 0.6416,
+   "market_prob": null,
+   "ev": null,
+   "tier": "AUDIT",
+   "reason": "WIND UNDER (engine mean 49.5 vs market mean 54.1)"
+  },
+  {
+   "game_id": "2026_17_BUF_MIA",
+   "matchup": "BUF @ MIA",
+   "market": "total",
+   "side": "under",
+   "team": null,
+   "line": 43.5,
+   "price": 100,
+   "book": "fanduel",
+   "model_prob": 0.4825,
+   "market_prob": null,
+   "ev": null,
+   "tier": "AUDIT",
+   "reason": "WIND UNDER (engine mean 44.8 vs market mean 44.6)"
+  },
+  {
+   "game_id": "2026_17_MIN_NYJ",
+   "matchup": "MIN @ NYJ",
+   "market": "total",
+   "side": "under",
+   "team": null,
+   "line": 38.5,
+   "price": -113,
+   "book": "draftkings",
+   "model_prob": 0.4886,
+   "market_prob": null,
+   "ev": null,
+   "tier": "AUDIT",
+   "reason": "WIND UNDER (engine mean 39.2 vs market mean 38.6)"
+  },
+  {
+   "game_id": "2026_17_DET_CHI",
+   "matchup": "DET @ CHI",
+   "market": "total",
+   "side": "under",
+   "team": null,
+   "line": 50.5,
+   "price": -115,
+   "book": "fanduel",
+   "model_prob": 0.6556,
+   "market_prob": null,
+   "ev": null,
+   "tier": "AUDIT",
+   "reason": "WIND UNDER (engine mean 45.7 vs market mean 50.7)"
+  },
+  {
+   "game_id": "2026_17_PHI_SF",
+   "matchup": "PHI @ SF",
+   "market": "total",
+   "side": "over",
+   "team": null,
+   "line": 40.5,
+   "price": -120,
+   "book": "fanduel",
+   "model_prob": 0.696,
+   "market_prob": null,
+   "ev": null,
+   "tier": "AUDIT",
+   "reason": "MODEL GAP (engine mean 47.6 vs market mean 41.9)"
+  },
+  {
+   "game_id": "2026_17_DEN_NE",
+   "matchup": "DEN @ NE",
+   "market": "total",
+   "side": "over",
+   "team": null,
+   "line": 38.5,
+   "price": -114,
+   "book": "draftkings",
+   "model_prob": 0.6846,
+   "market_prob": null,
+   "ev": null,
+   "tier": "AUDIT",
+   "reason": "MODEL GAP (engine mean 45.4 vs market mean 39.2)"
+  },
+  {
+   "game_id": "2026_17_HOU_GB",
+   "matchup": "HOU @ GB",
+   "market": "total",
+   "side": "under",
+   "team": null,
+   "line": 41.5,
+   "price": -110,
+   "book": "fanduel",
+   "model_prob": 0.5372,
+   "market_prob": null,
+   "ev": null,
+   "tier": "AUDIT",
+   "reason": "WIND UNDER (engine mean 41.1 vs market mean 42.2)"
+  }
+ ],
+ "props": [
+  {
+   "game_id": "2026_17_BAL_CIN",
+   "player": "Ja'Kobi Lane",
+   "player_id": "00-0040870",
+   "team": "BAL",
+   "market": "rec_yds",
+   "line": 50.5,
+   "side": "under",
+   "price": -113,
+   "book": "fanduel",
+   "projection": 29.0,
+   "model_prob": 0.5646,
+   "market_prob": 0.5,
+   "ev": 0.0642,
+   "fair_odds": -130,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 68% vs market 50%: check news/role"
+   ],
+   "kickoff_utc": "2027-01-01T01:15Z"
+  },
+  {
+   "game_id": "2026_17_BAL_CIN",
+   "player": "Joe Burrow",
+   "player_id": "00-0036442",
+   "team": "CIN",
+   "market": "pass_yds",
+   "line": 281.5,
+   "side": "under",
+   "price": -112,
+   "book": "draftkings",
+   "projection": 234.0,
+   "model_prob": 0.5549,
+   "market_prob": 0.5,
+   "ev": 0.0504,
+   "fair_odds": -125,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 66% vs market 50%: check news/role",
+    "line moved against this side"
+   ],
+   "kickoff_utc": "2027-01-01T01:15Z"
+  },
+  {
+   "game_id": "2026_17_BAL_CIN",
+   "player": "Tee Higgins",
+   "player_id": "00-0036410",
+   "team": "CIN",
+   "market": "rec_yds",
+   "line": 70.5,
+   "side": "under",
+   "price": -113,
+   "book": "fanduel",
+   "projection": 50.0,
+   "model_prob": 0.5539,
+   "market_prob": 0.5,
+   "ev": 0.044,
+   "fair_odds": -124,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 65% vs market 50%: check news/role"
+   ],
+   "kickoff_utc": "2027-01-01T01:15Z"
+  },
+  {
+   "game_id": "2026_17_BAL_CIN",
+   "player": "Joe Burrow",
+   "player_id": "00-0036442",
+   "team": "CIN",
+   "market": "pass_comp",
+   "line": 25.5,
+   "side": "under",
+   "price": -132,
+   "book": "draftkings",
+   "projection": 22.0,
+   "model_prob": 0.5839,
+   "market_prob": 0.5394,
+   "ev": 0.0262,
+   "fair_odds": -140,
+   "tier": "LEAN",
+   "cautions": [],
+   "kickoff_utc": "2027-01-01T01:15Z"
+  }
+ ],
+ "season": 2026,
+ "sniper_baselines": {
+  "monday": {
+   "date": "2026-12-28",
+   "run_at": "2026-12-28T17:11:11+00:00",
+   "season": 2026,
+   "week": 17,
+   "early": true,
+   "baseline": "monday",
+   "engine_games": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-27",
+   "games": [
+    {
+     "game_id": "2026_17_MIN_NYJ",
+     "game": "MIN @ NYJ",
+     "kickoff": "2027-01-03T18:00",
+     "market_margin_at_pick": -5.130000000021937,
+     "market_total_at_pick": 38.309999999992215,
+     "fair_margin": 0.9598763992590649,
+     "fair_total": 40.06818230638956,
+     "market": "spread",
+     "side": "home",
+     "team": "NYJ",
+     "line": 4.5,
+     "price": -110,
+     "book": "fanduel",
+     "tier": "EARLY",
+     "ev": 0.30192605723949684,
+     "model_p": 0.6819612680778316,
+     "market_p": null,
+     "model_lean_pts": 6.09,
+     "qb": "Kirk Cousins @ Geno Smith"
+    }
+   ],
+   "props": [],
+   "schema": "SEL_NFL_SNIPER_BASELINE_V1",
+   "research_only": true,
+   "fair": [
+    {
+     "game_id": "2026_17_BAL_CIN",
+     "game": "BAL @ CIN",
+     "home": "CIN",
+     "away": "BAL",
+     "kickoff": "2027-01-01T01:15",
+     "fair_margin": 8.97,
+     "fair_total": 48.8,
+     "market_margin": 9.41,
+     "market_total": 53.3,
+     "total_line": 51.5,
+     "spread_line": -7.5,
+     "gap": -0.44,
+     "p_home_win": 0.768,
+     "qb": "Jacoby Brissett @ Joe Burrow",
+     "qb_flags": [],
+     "qb_values": "Jacoby Brissett -0.027 | Joe Burrow +0.092",
+     "wind": 5.1,
+     "dome": false,
+     "final_p_home": 0.7831
+    },
+    {
+     "game_id": "2026_17_WAS_JAX",
+     "game": "WAS @ JAX",
+     "home": "JAX",
+     "away": "WAS",
+     "kickoff": "2027-01-02T21:30",
+     "fair_margin": 8.24,
+     "fair_total": 44.2,
+     "market_margin": 8.3,
+     "market_total": 46.6,
+     "total_line": 45.5,
+     "spread_line": -7.0,
+     "gap": -0.06,
+     "p_home_win": 0.748,
+     "qb": "Jayden Daniels @ Trevor Lawrence",
+     "qb_flags": [],
+     "qb_values": "Jayden Daniels +0.029 | Trevor Lawrence +0.058",
+     "wind": 4.7,
+     "dome": false,
+     "final_p_home": 0.7438
+    },
+    {
+     "game_id": "2026_17_KC_LAC",
+     "game": "KC @ LAC",
+     "home": "LAC",
+     "away": "KC",
+     "kickoff": "2027-01-03T01:00",
+     "fair_margin": -7.68,
+     "fair_total": 42.6,
+     "market_margin": -8.2,
+     "market_total": 44.7,
+     "total_line": 44.5,
+     "spread_line": 7.0,
+     "gap": 0.52,
+     "p_home_win": 0.268,
+     "qb": "Patrick Mahomes @ Justin Herbert",
+     "qb_flags": [],
+     "qb_values": "Patrick Mahomes +0.055 | Justin Herbert -0.023",
+     "wind": null,
+     "dome": true,
+     "final_p_home": 0.2448
+    },
+    {
+     "game_id": "2026_17_NO_ATL",
+     "game": "NO @ ATL",
+     "home": "ATL",
+     "away": "NO",
+     "kickoff": "2027-01-03T18:00",
+     "fair_margin": -1.99,
+     "fair_total": 43.3,
+     "market_margin": -2.88,
+     "market_total": 45.4,
+     "total_line": 44.5,
+     "spread_line": 3.0,
+     "gap": 0.89,
+     "p_home_win": 0.434,
+     "qb": "Spencer Rattler @ Daniel Jones",
+     "qb_flags": [],
+     "qb_values": "Spencer Rattler -0.054 | Daniel Jones -0.073",
+     "wind": 8.3,
+     "dome": false,
+     "final_p_home": 0.4046
+    },
+    {
+     "game_id": "2026_17_SEA_CAR",
+     "game": "SEA @ CAR",
+     "home": "CAR",
+     "away": "SEA",
+     "kickoff": "2027-01-03T18:00",
+     "fair_margin": -0.19,
+     "fair_total": 47.4,
+     "market_margin": -3.44,
+     "market_total": 46.1,
+     "total_line": 45.5,
+     "spread_line": 3.5,
+     "gap": 3.25,
+     "p_home_win": 0.493,
+     "qb": "Sam Darnold @ Bryce Young",
+     "qb_flags": [],
+     "qb_values": "Sam Darnold +0.028 | Bryce Young +0.029",
+     "wind": 4.3,
+     "dome": false,
+     "final_p_home": 0.3901
+    },
+    {
+     "game_id": "2026_17_IND_CLE",
+     "game": "IND @ CLE",
+     "home": "CLE",
+     "away": "IND",
+     "kickoff": "2027-01-03T18:00",
+     "fair_margin": 3.31,
+     "fair_total": 42.7,
+     "market_margin": 5.55,
+     "market_total": 39.9,
+     "total_line": 39.5,
+     "spread_line": -4.5,
+     "gap": -2.24,
+     "p_home_win": 0.604,
+     "qb": "Anthony Richardson @ Shedeur Sanders",
+     "qb_flags": [],
+     "qb_values": "Anthony Richardson -0.032 | Shedeur Sanders -0.071",
+     "wind": 3.9,
+     "dome": false,
+     "final_p_home": 0.6681
+    },
+    {
+     "game_id": "2026_17_NYG_DAL",
+     "game": "NYG @ DAL",
+     "home": "DAL",
+     "away": "NYG",
+     "kickoff": "2027-01-03T18:00",
+     "fair_margin": 5.26,
+     "fair_total": 49.7,
+     "market_margin": 1.86,
+     "market_total": 53.6,
+     "total_line": 52.5,
+     "spread_line": -2.5,
+     "gap": 3.4,
+     "p_home_win": 0.662,
+     "qb": "J.J. McCarthy @ Dak Prescott",
+     "qb_flags": [],
+     "qb_values": "J.J. McCarthy -0.035 | Dak Prescott +0.084",
+     "wind": 15.4,
+     "dome": false,
+     "final_p_home": 0.5639
+    },
+    {
+     "game_id": "2026_17_BUF_MIA",
+     "game": "BUF @ MIA",
+     "home": "MIA",
+     "away": "BUF",
+     "kickoff": "2027-01-03T18:00",
+     "fair_margin": -15.66,
+     "fair_total": 44.8,
+     "market_margin": -14.42,
+     "market_total": 47.1,
+     "total_line": 46.5,
+     "spread_line": 14.5,
+     "gap": -1.24,
+     "p_home_win": 0.087,
+     "qb": "Josh Allen @ Kyle McCord",
+     "qb_flags": [],
+     "qb_values": "Josh Allen +0.124 | Kyle McCord -0.128",
+     "wind": 10.4,
+     "dome": false,
+     "final_p_home": 0.1111
+    },
+    {
+     "game_id": "2026_17_MIN_NYJ",
+     "game": "MIN @ NYJ",
+     "home": "NYJ",
+     "away": "MIN",
+     "kickoff": "2027-01-03T18:00",
+     "fair_margin": 0.96,
+     "fair_total": 40.1,
+     "market_margin": -5.13,
+     "market_total": 38.3,
+     "total_line": 37.5,
+     "spread_line": 4.5,
+     "gap": 6.09,
+     "p_home_win": 0.533,
+     "qb": "Kirk Cousins @ Geno Smith",
+     "qb_flags": [],
+     "qb_values": "Kirk Cousins +0.007 | Geno Smith -0.031",
+     "wind": 8.3,
+     "dome": false,
+     "final_p_home": 0.3478
+    },
+    {
+     "game_id": "2026_17_LA_TB",
+     "game": "LA @ TB",
+     "home": "TB",
+     "away": "LA",
+     "kickoff": "2027-01-03T18:00",
+     "fair_margin": -1.04,
+     "fair_total": 42.7,
+     "market_margin": -4.86,
+     "market_total": 41.2,
+     "total_line": 40.5,
+     "spread_line": 3.5,
+     "gap": 3.83,
+     "p_home_win": 0.464,
+     "qb": "Matthew Stafford @ Baker Mayfield",
+     "qb_flags": [],
+     "qb_values": "Matthew Stafford +0.035 | Baker Mayfield +0.003",
+     "wind": 7.6,
+     "dome": false,
+     "final_p_home": 0.3565
+    },
+    {
+     "game_id": "2026_17_PIT_TEN",
+     "game": "PIT @ TEN",
+     "home": "TEN",
+     "away": "PIT",
+     "kickoff": "2027-01-03T18:00",
+     "fair_margin": 2.65,
+     "fair_total": 41.9,
+     "market_margin": -0.61,
+     "market_total": 38.5,
+     "total_line": 38.5,
+     "spread_line": 1.5,
+     "gap": 3.26,
+     "p_home_win": 0.585,
+     "qb": "Will Howard @ Cam Ward",
+     "qb_flags": [
+      "PIT QB downgrade"
+     ],
+     "qb_values": "Will Howard -0.138 | Cam Ward -0.033",
+     "wind": 7.1,
+     "dome": false,
+     "final_p_home": 0.4753
+    },
+    {
+     "game_id": "2026_17_LV_ARI",
+     "game": "LV @ ARI",
+     "home": "ARI",
+     "away": "LV",
+     "kickoff": "2027-01-03T21:05",
+     "fair_margin": -3.85,
+     "fair_total": 50.7,
+     "market_margin": -6.82,
+     "market_total": 47.1,
+     "total_line": 46.5,
+     "spread_line": 6.0,
+     "gap": 2.97,
+     "p_home_win": 0.38,
+     "qb": "Fernando Mendoza @ Kedon Slovis",
+     "qb_flags": [],
+     "qb_values": "Fernando Mendoza -0.046 | Kedon Slovis -0.108",
+     "wind": 1.0,
+     "dome": false,
+     "final_p_home": 0.2846
+    },
+    {
+     "game_id": "2026_17_DET_CHI",
+     "game": "DET @ CHI",
+     "home": "CHI",
+     "away": "DET",
+     "kickoff": "2027-01-03T21:25",
+     "fair_margin": 1.2,
+     "fair_total": 46.9,
+     "market_margin": 5.1,
+     "market_total": 52.1,
+     "total_line": 51.5,
+     "spread_line": -4.5,
+     "gap": -3.89,
+     "p_home_win": 0.541,
+     "qb": "Jared Goff @ Caleb Williams",
+     "qb_flags": [],
+     "qb_values": "Jared Goff +0.085 | Caleb Williams +0.040",
+     "wind": 10.8,
+     "dome": false,
+     "final_p_home": 0.652
+    },
+    {
+     "game_id": "2026_17_PHI_SF",
+     "game": "PHI @ SF",
+     "home": "SF",
+     "away": "PHI",
+     "kickoff": "2027-01-03T21:25",
+     "fair_margin": 16.66,
+     "fair_total": 46.4,
+     "market_margin": 17.25,
+     "market_total": 45.6,
+     "total_line": 44.5,
+     "spread_line": -17.5,
+     "gap": -0.59,
+     "p_home_win": 0.924,
+     "qb": "Joe Milton III @ Brock Purdy",
+     "qb_flags": [],
+     "qb_values": "Joe Milton III -0.066 | Brock Purdy +0.126",
+     "wind": 9.3,
+     "dome": false,
+     "final_p_home": 0.923
+    },
+    {
+     "game_id": "2026_17_DEN_NE",
+     "game": "DEN @ NE",
+     "home": "NE",
+     "away": "DEN",
+     "kickoff": "2027-01-04T01:20",
+     "fair_margin": -4.79,
+     "fair_total": 44.8,
+     "market_margin": -3.02,
+     "market_total": 39.1,
+     "total_line": 38.5,
+     "spread_line": 3.0,
+     "gap": -1.78,
+     "p_home_win": 0.352,
+     "qb": "Bo Nix @ Tommy DeVito",
+     "qb_flags": [
+      "NE QB downgrade"
+     ],
+     "qb_values": "Bo Nix +0.024 | Tommy DeVito -0.104",
+     "wind": 9.5,
+     "dome": false,
+     "final_p_home": 0.4023
+    },
+    {
+     "game_id": "2026_17_HOU_GB",
+     "game": "HOU @ GB",
+     "home": "GB",
+     "away": "HOU",
+     "kickoff": "2027-01-05T01:15",
+     "fair_margin": 5.25,
+     "fair_total": 43.6,
+     "market_margin": 4.1,
+     "market_total": 44.0,
+     "total_line": 43.5,
+     "spread_line": -3.5,
+     "gap": 1.15,
+     "p_home_win": 0.662,
+     "qb": "C.J. Stroud @ Jordan Love",
+     "qb_flags": [],
+     "qb_values": "C.J. Stroud +0.012 | Jordan Love +0.106",
+     "wind": 10.1,
+     "dome": false,
+     "final_p_home": 0.6188
+    }
+   ],
+   "market_lines": [
+    {
+     "game_id": "2026_17_BAL_CIN",
+     "kickoff": "2027-01-01T01:15",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": -445,
+        "line": null,
+        "open_odds": -130,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -430,
+        "line": null,
+        "open_odds": -390,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": 347,
+        "line": null,
+        "open_odds": 110,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 340,
+        "line": null,
+        "open_odds": 310,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -119,
+        "line": 51.5,
+        "open_odds": -110,
+        "open_line": 51.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 51.5,
+        "open_odds": -110,
+        "open_line": 51.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -101,
+        "line": 51.5,
+        "open_odds": -110,
+        "open_line": 51.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 51.5,
+        "open_odds": -110,
+        "open_line": 51.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -115,
+        "line": -7.5,
+        "open_odds": -115,
+        "open_line": -1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -110,
+        "line": -7.5,
+        "open_odds": -115,
+        "open_line": -7.0
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -104,
+        "line": 7.5,
+        "open_odds": -105,
+        "open_line": 1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -110,
+        "line": 7.5,
+        "open_odds": -105,
+        "open_line": 7.0
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_WAS_JAX",
+     "kickoff": "2027-01-02T21:30",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": -330,
+        "line": null,
+        "open_odds": -424,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -355,
+        "line": null,
+        "open_odds": -460,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": 266,
+        "line": null,
+        "open_odds": 333,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 285,
+        "line": null,
+        "open_odds": 360,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -112,
+        "line": 45.5,
+        "open_odds": -110,
+        "open_line": 46.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 45.5,
+        "open_odds": -110,
+        "open_line": 46.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -107,
+        "line": 45.5,
+        "open_odds": -110,
+        "open_line": 46.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 45.5,
+        "open_odds": -110,
+        "open_line": 46.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -112,
+        "line": -7.0,
+        "open_odds": -114,
+        "open_line": -7.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": -7.0,
+        "open_odds": -115,
+        "open_line": -7.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -107,
+        "line": 7.0,
+        "open_odds": -105,
+        "open_line": 7.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 7.0,
+        "open_odds": -105,
+        "open_line": 7.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_KC_LAC",
+     "kickoff": "2027-01-03T01:00",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": 277,
+        "line": null,
+        "open_odds": 344,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 310,
+        "line": null,
+        "open_odds": 410,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": -344,
+        "line": null,
+        "open_odds": -440,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -390,
+        "line": null,
+        "open_odds": -550,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -113,
+        "line": 43.5,
+        "open_odds": -110,
+        "open_line": 45.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 44.5,
+        "open_odds": -105,
+        "open_line": 46.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -106,
+        "line": 43.5,
+        "open_odds": -110,
+        "open_line": 45.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 44.5,
+        "open_odds": -115,
+        "open_line": 46.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -114,
+        "line": 7.0,
+        "open_odds": -110,
+        "open_line": 7.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -108,
+        "line": 7.0,
+        "open_odds": -110,
+        "open_line": 8.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -105,
+        "line": -7.0,
+        "open_odds": -110,
+        "open_line": -7.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -112,
+        "line": -7.0,
+        "open_odds": -110,
+        "open_line": -8.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_NO_ATL",
+     "kickoff": "2027-01-03T18:00",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": 135,
+        "line": null,
+        "open_odds": -125,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 140,
+        "line": null,
+        "open_odds": -124,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": -160,
+        "line": null,
+        "open_odds": 105,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -166,
+        "line": null,
+        "open_odds": 106,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 44.5,
+        "open_odds": -110,
+        "open_line": 44.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -110,
+        "line": 44.5,
+        "open_odds": -115,
+        "open_line": 44.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 44.5,
+        "open_odds": -110,
+        "open_line": 44.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -110,
+        "line": 44.5,
+        "open_odds": -105,
+        "open_line": 44.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 3.0,
+        "open_odds": -110,
+        "open_line": -1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -112,
+        "line": 3.0,
+        "open_odds": -110,
+        "open_line": -1.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -109,
+        "line": -3.0,
+        "open_odds": -110,
+        "open_line": 1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -108,
+        "line": -3.0,
+        "open_odds": -110,
+        "open_line": 1.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_SEA_CAR",
+     "kickoff": "2027-01-03T18:00",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": 143,
+        "line": null,
+        "open_odds": 195,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 150,
+        "line": null,
+        "open_odds": 172,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": -169,
+        "line": null,
+        "open_odds": -238,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -178,
+        "line": null,
+        "open_odds": -205,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -109,
+        "line": 45.5,
+        "open_odds": -110,
+        "open_line": 42.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 45.5,
+        "open_odds": -115,
+        "open_line": 44.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 45.5,
+        "open_odds": -110,
+        "open_line": 42.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 45.5,
+        "open_odds": -105,
+        "open_line": 44.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -104,
+        "line": 3.0,
+        "open_odds": -110,
+        "open_line": 5.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -120,
+        "line": 3.5,
+        "open_odds": -105,
+        "open_line": 3.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -115,
+        "line": -3.0,
+        "open_odds": -110,
+        "open_line": -5.5
+       },
+       {
+        "book": "fanduel",
+        "odds": 100,
+        "line": -3.5,
+        "open_odds": -115,
+        "open_line": -3.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_IND_CLE",
+     "kickoff": "2027-01-03T18:00",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": -222,
+        "line": null,
+        "open_odds": 114,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -235,
+        "line": null,
+        "open_odds": -240,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": 185,
+        "line": null,
+        "open_odds": -135,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 194,
+        "line": null,
+        "open_odds": 194,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -113,
+        "line": 39.5,
+        "open_odds": -110,
+        "open_line": 43.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -112,
+        "line": 39.5,
+        "open_odds": -110,
+        "open_line": 40.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -106,
+        "line": 39.5,
+        "open_odds": -110,
+        "open_line": 43.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -108,
+        "line": 39.5,
+        "open_odds": -110,
+        "open_line": 40.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -111,
+        "line": -4.5,
+        "open_odds": -110,
+        "open_line": 2.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": -4.5,
+        "open_odds": -115,
+        "open_line": -4.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -108,
+        "line": 4.5,
+        "open_odds": -110,
+        "open_line": -2.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 4.5,
+        "open_odds": -105,
+        "open_line": 4.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_NYG_DAL",
+     "kickoff": "2027-01-03T18:00",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": -138,
+        "line": null,
+        "open_odds": -218,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -146,
+        "line": null,
+        "open_odds": -134,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": 117,
+        "line": null,
+        "open_odds": 180,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 124,
+        "line": null,
+        "open_odds": 114,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 52.5,
+        "open_odds": -110,
+        "open_line": 49.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 52.5,
+        "open_odds": -110,
+        "open_line": 52.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 52.5,
+        "open_odds": -110,
+        "open_line": 49.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 52.5,
+        "open_odds": -110,
+        "open_line": 52.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": -2.5,
+        "open_odds": -110,
+        "open_line": -4.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -116,
+        "line": -2.5,
+        "open_odds": -110,
+        "open_line": -2.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 2.5,
+        "open_odds": -110,
+        "open_line": 4.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -104,
+        "line": 2.5,
+        "open_odds": -110,
+        "open_line": 2.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_BUF_MIA",
+     "kickoff": "2027-01-03T18:00",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": 780,
+        "line": null,
+        "open_odds": 270,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 750,
+        "line": null,
+        "open_odds": 1040,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": -1280,
+        "line": null,
+        "open_odds": -340,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -1200,
+        "line": null,
+        "open_odds": -2000,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 46.5,
+        "open_odds": -110,
+        "open_line": 47.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -108,
+        "line": 46.5,
+        "open_odds": -110,
+        "open_line": 47.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 46.5,
+        "open_odds": -110,
+        "open_line": 47.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -112,
+        "line": 46.5,
+        "open_odds": -110,
+        "open_line": 47.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 14.0,
+        "open_odds": -110,
+        "open_line": 7.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 14.5,
+        "open_odds": -110,
+        "open_line": 16.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -109,
+        "line": -14.0,
+        "open_odds": -110,
+        "open_line": -7.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": -14.5,
+        "open_odds": -110,
+        "open_line": -16.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_MIN_NYJ",
+     "kickoff": "2027-01-03T18:00",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": 173,
+        "line": null,
+        "open_odds": 154,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 180,
+        "line": null,
+        "open_odds": 164,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": -207,
+        "line": null,
+        "open_odds": -185,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -215,
+        "line": null,
+        "open_odds": -196,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -112,
+        "line": 37.5,
+        "open_odds": -110,
+        "open_line": 39.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -112,
+        "line": 37.5,
+        "open_odds": -115,
+        "open_line": 42.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -107,
+        "line": 37.5,
+        "open_odds": -110,
+        "open_line": 39.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -108,
+        "line": 37.5,
+        "open_odds": -105,
+        "open_line": 42.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -112,
+        "line": 4.5,
+        "open_odds": -110,
+        "open_line": 3.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -110,
+        "line": 4.5,
+        "open_odds": -110,
+        "open_line": 3.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -107,
+        "line": -4.5,
+        "open_odds": -110,
+        "open_line": -3.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -110,
+        "line": -4.5,
+        "open_odds": -110,
+        "open_line": -3.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_LA_TB",
+     "kickoff": "2027-01-03T18:00",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": 160,
+        "line": null,
+        "open_odds": 180,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 180,
+        "line": null,
+        "open_odds": 190,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": -191,
+        "line": null,
+        "open_odds": -216,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -215,
+        "line": null,
+        "open_odds": -230,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 40.5,
+        "open_odds": -115,
+        "open_line": 42.5
+       },
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 40.5,
+        "open_odds": -110,
+        "open_line": 42.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 40.5,
+        "open_odds": -105,
+        "open_line": 42.5
+       },
+       {
+        "book": "draftkings",
+        "odds": -109,
+        "line": 40.5,
+        "open_odds": -110,
+        "open_line": 42.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "fanduel",
+        "odds": 100,
+        "line": 3.5,
+        "open_odds": -110,
+        "open_line": 4.5
+       },
+       {
+        "book": "draftkings",
+        "odds": -103,
+        "line": 3.5,
+        "open_odds": -110,
+        "open_line": 4.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "fanduel",
+        "odds": -120,
+        "line": -3.5,
+        "open_odds": -110,
+        "open_line": -4.5
+       },
+       {
+        "book": "draftkings",
+        "odds": -117,
+        "line": -3.5,
+        "open_odds": -110,
+        "open_line": -4.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_PIT_TEN",
+     "kickoff": "2027-01-03T18:00",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": 102,
+        "line": null,
+        "open_odds": 105,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 102,
+        "line": null,
+        "open_odds": -104,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": -121,
+        "line": null,
+        "open_odds": -125,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -120,
+        "line": null,
+        "open_odds": -112,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -114,
+        "line": 37.5,
+        "open_odds": -110,
+        "open_line": 42.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 38.5,
+        "open_odds": -115,
+        "open_line": 40.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -105,
+        "line": 37.5,
+        "open_odds": -110,
+        "open_line": 42.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 38.5,
+        "open_odds": -105,
+        "open_line": 40.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -112,
+        "line": 1.5,
+        "open_odds": -110,
+        "open_line": 1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -112,
+        "line": 1.5,
+        "open_odds": -120,
+        "open_line": 1.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -107,
+        "line": -1.5,
+        "open_odds": -110,
+        "open_line": -1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -108,
+        "line": -1.5,
+        "open_odds": 100,
+        "open_line": -1.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_LV_ARI",
+     "kickoff": "2027-01-03T21:05",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": 231,
+        "line": null,
+        "open_odds": 105,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 245,
+        "line": null,
+        "open_odds": 130,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": -282,
+        "line": null,
+        "open_odds": -125,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -300,
+        "line": null,
+        "open_odds": -154,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 46.5,
+        "open_odds": -110,
+        "open_line": 42.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -108,
+        "line": 46.5,
+        "open_odds": -110,
+        "open_line": 45.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 46.5,
+        "open_odds": -110,
+        "open_line": 42.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -112,
+        "line": 46.5,
+        "open_odds": -110,
+        "open_line": 45.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -112,
+        "line": 6.0,
+        "open_odds": -110,
+        "open_line": 1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": 100,
+        "line": 5.5,
+        "open_odds": -115,
+        "open_line": 3.0
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -107,
+        "line": -6.0,
+        "open_odds": -110,
+        "open_line": -1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -120,
+        "line": -5.5,
+        "open_odds": -105,
+        "open_line": -3.0
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_DET_CHI",
+     "kickoff": "2027-01-03T21:25",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": -202,
+        "line": null,
+        "open_odds": -122,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -220,
+        "line": null,
+        "open_odds": -210,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": 169,
+        "line": null,
+        "open_odds": 102,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 184,
+        "line": null,
+        "open_odds": 176,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -115,
+        "line": 50.5,
+        "open_odds": -110,
+        "open_line": 49.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -108,
+        "line": 51.5,
+        "open_odds": -110,
+        "open_line": 53.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -105,
+        "line": 50.5,
+        "open_odds": -110,
+        "open_line": 49.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -112,
+        "line": 51.5,
+        "open_odds": -110,
+        "open_line": 53.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -107,
+        "line": -4.5,
+        "open_odds": -110,
+        "open_line": -1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": -4.5,
+        "open_odds": -115,
+        "open_line": -3.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -112,
+        "line": 4.5,
+        "open_odds": -110,
+        "open_line": 1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 4.5,
+        "open_odds": -105,
+        "open_line": 3.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_PHI_SF",
+     "kickoff": "2027-01-03T21:25",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": -2300,
+        "line": null,
+        "open_odds": -125,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -2500,
+        "line": null,
+        "open_odds": -1800,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": 1100,
+        "line": null,
+        "open_odds": 105,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 1200,
+        "line": null,
+        "open_odds": 980,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -112,
+        "line": 44.5,
+        "open_odds": -110,
+        "open_line": 45.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 44.5,
+        "open_odds": -110,
+        "open_line": 45.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -107,
+        "line": 44.5,
+        "open_odds": -110,
+        "open_line": 45.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 44.5,
+        "open_odds": -110,
+        "open_line": 45.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -107,
+        "line": -17.5,
+        "open_odds": -110,
+        "open_line": -1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": -17.5,
+        "open_odds": -120,
+        "open_line": -15.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -112,
+        "line": 17.5,
+        "open_odds": -110,
+        "open_line": 1.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 17.5,
+        "open_odds": 100,
+        "open_line": 15.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_DEN_NE",
+     "kickoff": "2027-01-04T01:20",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": 132,
+        "line": null,
+        "open_odds": 145,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 146,
+        "line": null,
+        "open_odds": 148,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": -156,
+        "line": null,
+        "open_odds": -172,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -174,
+        "line": null,
+        "open_odds": -176,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 38.5,
+        "open_odds": -110,
+        "open_line": 39.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": 38.5,
+        "open_odds": -110,
+        "open_line": 38.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -110,
+        "line": 38.5,
+        "open_odds": -110,
+        "open_line": 39.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 38.5,
+        "open_odds": -110,
+        "open_line": 38.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -112,
+        "line": 3.0,
+        "open_odds": -115,
+        "open_line": 3.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -105,
+        "line": 3.0,
+        "open_odds": -120,
+        "open_line": 3.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -107,
+        "line": -3.0,
+        "open_odds": -104,
+        "open_line": -3.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -115,
+        "line": -3.0,
+        "open_odds": 100,
+        "open_line": -3.5
+       }
+      ]
+     }
+    },
+    {
+     "game_id": "2026_17_HOU_GB",
+     "kickoff": "2027-01-05T01:15",
+     "lines": {
+      "home_ml": [
+       {
+        "book": "draftkings",
+        "odds": -178,
+        "line": null,
+        "open_odds": -135,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": -184,
+        "line": null,
+        "open_odds": -215,
+        "open_line": null
+       }
+      ],
+      "away_ml": [
+       {
+        "book": "draftkings",
+        "odds": 150,
+        "line": null,
+        "open_odds": 114,
+        "open_line": null
+       },
+       {
+        "book": "fanduel",
+        "odds": 154,
+        "line": null,
+        "open_odds": 180,
+        "open_line": null
+       }
+      ],
+      "total_over": [
+       {
+        "book": "draftkings",
+        "odds": -105,
+        "line": 43.5,
+        "open_odds": -110,
+        "open_line": 42.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -108,
+        "line": 43.5,
+        "open_odds": -110,
+        "open_line": 45.5
+       }
+      ],
+      "total_under": [
+       {
+        "book": "draftkings",
+        "odds": -114,
+        "line": 43.5,
+        "open_odds": -110,
+        "open_line": 42.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -112,
+        "line": 43.5,
+        "open_odds": -110,
+        "open_line": 45.5
+       }
+      ],
+      "home_sp": [
+       {
+        "book": "draftkings",
+        "odds": -111,
+        "line": -3.5,
+        "open_odds": -110,
+        "open_line": -2.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -110,
+        "line": -3.5,
+        "open_odds": -110,
+        "open_line": -4.5
+       }
+      ],
+      "away_sp": [
+       {
+        "book": "draftkings",
+        "odds": -108,
+        "line": 3.5,
+        "open_odds": -110,
+        "open_line": 2.5
+       },
+       {
+        "book": "fanduel",
+        "odds": -110,
+        "line": 3.5,
+        "open_odds": -110,
+        "open_line": 4.5
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}
