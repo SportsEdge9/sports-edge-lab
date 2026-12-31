@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prop Candidates — Sports Edge Lab</title>
+<style>
+  :root { --bg:#050b0e; --panel:#0b1619; --teal:#39636a; --ink:#e8f4f5; --soft:#a9d9db; --gold:#f1d087; --warn:#f5b67a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:18px 14px 40px; }
+  h1 { color:var(--gold); font-size:22px; margin:6px 0 4px; letter-spacing:.04em; }
+  .sub { color:var(--soft); margin:0 0 14px; }
+  .notice { border:1px solid var(--teal); background:var(--panel); border-radius:8px; padding:10px 12px; color:var(--warn); margin-bottom:14px; }
+  nav.tabs { display:flex; gap:8px; margin-bottom:12px; }
+  nav.tabs a { color:var(--gold); text-decoration:none; border:1px solid var(--teal); border-radius:6px; padding:5px 12px; }
+  nav.tabs a.on { background:var(--teal); color:var(--ink); }
+  .meta { color:var(--soft); font-size:12px; margin-bottom:10px; }
+  table { width:100%; border-collapse:collapse; background:var(--panel); }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid #16292e; vertical-align:top; }
+  th { color:var(--gold); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  td.num { white-space:nowrap; }
+  .caution { color:var(--warn); font-size:12px; }
+  .empty { padding:18px; color:var(--soft); background:var(--panel); border-radius:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PROP CANDIDATES</h1>
+  <p class="sub">Engine-priced props that clear the probability floor, with rates, trends and matchups.</p>
+  <div class="notice"><strong>Research shortlist.</strong> Not official picks, not graded, not a recommendation to bet. Every number comes from the engine's saved run; nothing here is changed by hand.</div>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="meta" id="meta">Loading…</div>
+  <div id="out"></div>
+</main>
+<script>
+const SPORTS = ["nhl", "nfl"];
+const sport = SPORTS.includes(new URLSearchParams(location.search).get("sport")) ? new URLSearchParams(location.search).get("sport") : "nhl";
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined && text !== null) n.textContent = text; if (cls) n.className = cls; return n; };
+const pct = (x) => (x == null ? "—" : (x * 100).toFixed(1) + "%");
+const ev = (x) => (x == null ? "—" : (x >= 0 ? "+" : "") + (x * 100).toFixed(1) + "%");
+const price = (x) => (x == null ? "—" : (x > 0 ? "+" : "") + x);
+const hits = (h) => {
+  if (!h) return "n/a";
+  const f = (k) => (h[k] ? `${h[k][0]}/${h[k][1]}` : "—");
+  return `L5 ${f("l5")} · L10 ${f("l10")} · season ${f("season")}`;
+};
+const vs = (m) => (m && m.opponent ? `${m.opponent} allows ${m.allowed_per_game ?? "—"}${m.vs_league ? ` (×${m.vs_league} lg)` : ""}` : "—");
+
+function renderTabs() {
+  const tabs = document.getElementById("tabs");
+  SPORTS.forEach((s) => {
+    const a = el("a", s.toUpperCase());
+    a.href = `?sport=${s}`;
+    if (s === sport) a.className = "on";
+    tabs.appendChild(a);
+  });
+}
+
+async function load() {
+  renderTabs();
+  const out = document.getElementById("out");
+  const meta = document.getElementById("meta");
+  try {
+    const r = await fetch(`data/sel/prop-candidates/${sport}.json?v=${Math.random().toString(36).slice(2)}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json();
+    meta.textContent = `${sport.toUpperCase()} · ${d.date} · ${d.count} candidates · final probability ≥ ${Math.round((d.min_final || 0.55) * 100)}% · positive EV · goal scorers excluded · updated ${d.generated_utc}`;
+    if (!d.selections || !d.selections.length) { out.appendChild(el("div", "No props cleared the floor on this slate.", "empty")); return; }
+    const table = el("table");
+    const head = el("tr");
+    ["#", "Player", "Market", "Pick", "Book", "Price", "Final %", "EV", "Tier", "Hit rates", "Opponent", "Cautions"].forEach((h) => head.appendChild(el("th", h)));
+    table.appendChild(el("thead")).appendChild(head);
+    const body = el("tbody");
+    d.detail.forEach((p, i) => {
+      const tr = el("tr");
+      tr.appendChild(el("td", String(i + 1), "num"));
+      tr.appendChild(el("td", `${p.player} (${p.team})`));
+      tr.appendChild(el("td", p.market));
+      tr.appendChild(el("td", `${p.side.toUpperCase()} ${p.line}`, "num"));
+      tr.appendChild(el("td", p.best_book));
+      tr.appendChild(el("td", price(p.best_price), "num"));
+      tr.appendChild(el("td", pct(p.final_p), "num"));
+      tr.appendChild(el("td", ev(p.ev), "num"));
+      tr.appendChild(el("td", p.tier || "—"));
+      tr.appendChild(el("td", hits(p.hits)));
+      tr.appendChild(el("td", vs(p.matchup)));
+      const c = el("td");
+      (p.cautions || []).forEach((x) => c.appendChild(el("div", x, "caution")));
+      tr.appendChild(c);
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    out.appendChild(table);
+  } catch (e) {
+    meta.textContent = "";
+    out.appendChild(el("div", `No candidate list is published yet for ${sport.toUpperCase()}.`, "empty"));
+  }
+}
+load();
+</script>
+</body>
+</html>
