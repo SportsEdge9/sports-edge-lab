@@ -2,103 +2,12 @@
  "schema": "SEL_SITE_NCAAF_V1",
  "sport": "NCAAF",
  "date": "2026-12-30",
- "generated_utc": "2026-12-30T21:47:46+00:00",
+ "generated_utc": "2026-12-31T02:29:05+00:00",
  "engines": {
   "games": "THE MATRIX (A92/C63/D, original)",
   "props": null
  },
  "games": [
-  {
-   "game_id": 401874299,
-   "matchup": "MIA @ UTAH",
-   "away": "MIA",
-   "home": "UTAH",
-   "away_name": "Miami",
-   "home_name": "Utah",
-   "away_team_id": 2390,
-   "home_team_id": 254,
-   "kickoff_utc": "2026-12-31T00:30:00Z",
-   "bowl": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl",
-   "engine_pick": "MIA",
-   "home_win_prob": 0.441,
-   "final_home_win_prob": 0.5,
-   "engine_home_spread": 2.3,
-   "market_home_spread": 1.5,
-   "engine_total": 59.0,
-   "market_total": null,
-   "market": {
-    "home_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": -110
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": -110
-     }
-    ],
-    "away_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": -110
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": -110
-     }
-    ],
-    "home_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": 1.5,
-      "odds": -120
-     },
-     {
-      "book": "FD",
-      "line": 1.5,
-      "odds": -120
-     }
-    ],
-    "away_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": -1.5,
-      "odds": 100
-     },
-     {
-      "book": "FD",
-      "line": -1.5,
-      "odds": 100
-     }
-    ]
-   },
-   "market_home_ml": -110,
-   "market_away_ml": -110,
-   "venue": "State Farm Stadium, Glendale, AZ",
-   "away_record": "12-2",
-   "home_record": "13-0",
-   "away_rank": 7.0,
-   "home_rank": 2.0,
-   "edge": 0.8,
-   "e1_vs_line": "disagrees",
-   "e1_margin": 5.36,
-   "projected_score": "Utah 28-31 Miami",
-   "pick_text": "Miami by 2.3",
-   "rating": "Slight Edge",
-   "stars": 0,
-   "strength": [],
-   "flags": [
-    "BOWL"
-   ],
-   "qb": "QBs (led last game): Darian Mensah / Devon Dampier",
-   "qb_flags": [
-    "QB CHECK: confirm both starters: MIA Darian Mensah, UTAH Devon Dampier"
-   ]
-  },
   {
    "game_id": 401874429,
    "matchup": "FLA @ NEB",
@@ -112,7 +21,7 @@
    "bowl": "ReliaQuest Bowl",
    "engine_pick": "NEB",
    "home_win_prob": 0.51,
-   "final_home_win_prob": 0.4545,
+   "final_home_win_prob": 0.4564,
    "engine_home_spread": -0.4,
    "market_home_spread": 2.5,
    "engine_total": 54.5,
@@ -127,7 +36,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 112
+      "odds": 110
      }
     ],
     "away_ml": [
@@ -139,7 +48,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -134
+      "odds": -132
      }
     ],
     "home_sp": [
@@ -151,7 +60,7 @@
      {
       "book": "FD",
       "line": 2.5,
-      "odds": -106
+      "odds": -108
      }
     ],
     "away_sp": [
@@ -163,12 +72,12 @@
      {
       "book": "FD",
       "line": -2.5,
-      "odds": -114
+      "odds": -112
      }
     ]
    },
    "market_home_ml": 114,
-   "market_away_ml": -134,
+   "market_away_ml": -132,
    "venue": "Raymond James Stadium, Tampa, FL",
    "away_record": "8-4",
    "home_record": "7-5",
@@ -208,9 +117,9 @@
    "bowl": "Old El Paso Sun Bowl",
    "engine_pick": "UCLA",
    "home_win_prob": 0.685,
-   "final_home_win_prob": 0.7213,
+   "final_home_win_prob": 0.7473,
    "engine_home_spread": -7.5,
-   "market_home_spread": -8.5,
+   "market_home_spread": -9.5,
    "engine_total": 52.2,
    "market_total": null,
    "market": {
@@ -218,59 +127,59 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -298
+      "odds": -340
      },
      {
       "book": "FD",
       "line": null,
-      "odds": -335
+      "odds": -365
      }
     ],
     "away_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 240
+      "odds": 270
      },
      {
       "book": "FD",
       "line": null,
-      "odds": 265
+      "odds": 285
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
-      "line": -8.5,
-      "odds": -105
+      "line": -9.5,
+      "odds": -108
      },
      {
       "book": "FD",
-      "line": -8.5,
+      "line": -9.5,
       "odds": -110
      }
     ],
     "away_sp": [
      {
       "book": "DK (ESPN)",
-      "line": 8.5,
-      "odds": -115
+      "line": 9.5,
+      "odds": -112
      },
      {
       "book": "FD",
-      "line": 8.5,
+      "line": 9.5,
       "odds": -110
      }
     ]
    },
-   "market_home_ml": -298,
-   "market_away_ml": 265,
+   "market_home_ml": -340,
+   "market_away_ml": 285,
    "venue": "Sun Bowl, El Paso, TX",
    "away_record": "7-5",
    "home_record": "10-3",
    "away_rank": null,
    "home_rank": 15.0,
-   "edge": 1.0,
+   "edge": 2.0,
    "e1_vs_line": "agrees",
    "e1_margin": 7.36,
    "projected_score": "UCLA 30-22 SMU",
@@ -299,7 +208,7 @@
    "bowl": "Las Vegas Bowl",
    "engine_pick": "USC",
    "home_win_prob": 0.462,
-   "final_home_win_prob": 0.604,
+   "final_home_win_prob": 0.6092,
    "engine_home_spread": 1.5,
    "market_home_spread": -3.5,
    "engine_total": 59.3,
@@ -314,7 +223,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -164
+      "odds": -176
      }
     ],
     "away_ml": [
@@ -326,7 +235,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 136
+      "odds": 146
      }
     ],
     "home_sp": [
@@ -354,8 +263,8 @@
      }
     ]
    },
-   "market_home_ml": -164,
-   "market_away_ml": 145,
+   "market_home_ml": -175,
+   "market_away_ml": 146,
    "venue": "Allegiant Stadium, Las Vegas, NV",
    "away_record": "9-3",
    "home_record": "8-4",
@@ -663,7 +572,7 @@
    "bowl": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
    "engine_pick": "TEX",
    "home_win_prob": 0.237,
-   "final_home_win_prob": 0.3919,
+   "final_home_win_prob": 0.3914,
    "engine_home_spread": 11.2,
    "market_home_spread": 3.5,
    "engine_total": 52.9,
@@ -678,7 +587,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 134
+      "odds": 132
      }
     ],
     "away_ml": [
@@ -690,7 +599,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -162
+      "odds": -160
      }
     ],
     "home_sp": [
@@ -719,7 +628,7 @@
     ]
    },
    "market_home_ml": 145,
-   "market_away_ml": -162,
+   "market_away_ml": -160,
    "venue": "Rose Bowl, Pasadena, CA",
    "away_record": "11-3",
    "home_record": "12-1",
@@ -850,7 +759,7 @@
    "bowl": "SERVPRO First Responder Bowl",
    "engine_pick": "MEM",
    "home_win_prob": 0.378,
-   "final_home_win_prob": 0.2289,
+   "final_home_win_prob": 0.2281,
    "engine_home_spread": 4.8,
    "market_home_spread": 10.5,
    "engine_total": 55.2,
@@ -860,7 +769,7 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 310
+      "odds": 320
      },
      {
       "book": "FD",
@@ -872,7 +781,7 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -395
+      "odds": -410
      },
      {
       "book": "FD",
@@ -884,7 +793,7 @@
      {
       "book": "DK (ESPN)",
       "line": 10.5,
-      "odds": -110
+      "odds": -108
      },
      {
       "book": "FD",
@@ -896,7 +805,7 @@
      {
       "book": "DK (ESPN)",
       "line": -10.5,
-      "odds": -110
+      "odds": -112
      },
      {
       "book": "FD",
@@ -906,7 +815,7 @@
     ]
    },
    "market_home_ml": 340,
-   "market_away_ml": -395,
+   "market_away_ml": -410,
    "venue": "Gerald J. Ford Stadium, Dallas, TX",
    "away_record": "8-4",
    "home_record": "9-4",
@@ -1018,9 +927,120 @@
    "qb_flags": [
     "QB CHECK: confirm both starters: OHIO Levi Davis (Levi Davis led OHIO's last game, but Nick Poulos led 7 of 12 this season), NDSU Nathan Hayes"
    ]
+  },
+  {
+   "game_id": 401874395,
+   "matchup": "ISU @ LSU",
+   "away": "ISU",
+   "home": "LSU",
+   "away_name": "Iowa State",
+   "home_name": "LSU",
+   "away_team_id": 66,
+   "home_team_id": 99,
+   "kickoff_utc": "2027-01-03T00:30:00Z",
+   "bowl": "AutoZone Liberty Bowl",
+   "engine_pick": "LSU",
+   "home_win_prob": 0.849,
+   "final_home_win_prob": 0.7031,
+   "engine_home_spread": -16.1,
+   "market_home_spread": -7.0,
+   "engine_total": 55.1,
+   "market_total": null,
+   "market": {
+    "home_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": -278
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": -245
+     }
+    ],
+    "away_ml": [
+     {
+      "book": "DK (ESPN)",
+      "line": null,
+      "odds": 225
+     },
+     {
+      "book": "FD",
+      "line": null,
+      "odds": 198
+     }
+    ],
+    "home_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": -7.0,
+      "odds": -105
+     },
+     {
+      "book": "FD",
+      "line": -6.5,
+      "odds": -114
+     }
+    ],
+    "away_sp": [
+     {
+      "book": "DK (ESPN)",
+      "line": 7.0,
+      "odds": -115
+     },
+     {
+      "book": "FD",
+      "line": 6.5,
+      "odds": -106
+     }
+    ]
+   },
+   "market_home_ml": -245,
+   "market_away_ml": 225,
+   "venue": "Simmons Bank Liberty Stadium, Memphis, TN",
+   "away_record": "6-6",
+   "home_record": "7-5",
+   "away_rank": null,
+   "home_rank": null,
+   "edge": 9.1,
+   "e1_vs_line": "agrees",
+   "e1_margin": 19.29,
+   "projected_score": "LSU 36-19 Iowa State",
+   "pick_text": "LSU by 16.1",
+   "rating": "Strong Favourite",
+   "stars": 1,
+   "strength": [
+    "ATS 7-10 ZONE"
+   ],
+   "flags": [
+    "EDGE 7-10",
+    "BOWL"
+   ],
+   "qb": "QBs (led last game): Jaylen Raynor / Sam Leavitt",
+   "qb_flags": [
+    "STRENGTH: ATS 7-10 ZONE",
+    "stars *",
+    "QB CHECK: confirm both starters: ISU Jaylen Raynor, LSU Sam Leavitt"
+   ]
   }
  ],
  "plays": [
+  {
+   "game_id": 401874395,
+   "matchup": "ISU @ LSU",
+   "market": "spread",
+   "side": null,
+   "team": "LSU",
+   "line": -6.5,
+   "price": -114,
+   "book": "FD",
+   "model_prob": null,
+   "market_prob": null,
+   "ev": null,
+   "tier": "LEAN",
+   "reason": "EDGE 7-10, BOWL | QB CHECK: Sam Leavitt must start for LSU; if not, no bet"
+  },
   {
    "game_id": 401874321,
    "matchup": "TEX @ WAKE",
@@ -1046,8 +1066,8 @@
    "price": 114,
    "book": "DK (ESPN)",
    "model_prob": 0.51,
-   "market_prob": 0.4545,
-   "ev": -0.027,
+   "market_prob": 0.4564,
+   "ev": -0.023,
    "tier": "LEAN",
    "reason": "SHORT DOG, BOWL | QB CHECK: confirm Anthony Colandrea starts for Nebraska; MATRIX can't see a new one"
   }
