@@ -8,6 +8,7 @@ and writes:
   data/sel/ncaaf/sniper.json          NCAA football SNIPER's early-week picks, for sniper.html
   data/sel/game-lab/<sport>.json      Game Lab (nhl, nfl, ncaaf): numbers + research, tracking only, for game-lab.html
   data/sel/prop-board/<sport>.json    every evaluated prop, for the Prop Finder board (display only, latest run only)
+  data/sel/prop-candidates/<sport>.json  prop candidates research shortlist, for prop-candidates.html (display only)
 
 Only data/sel/ is written. Existing pages and feeds are never touched.
 Exit code 0 with "no change" when the feed hasn't changed.
@@ -243,6 +244,25 @@ def main(argv=None) -> int:
         print(f"NHL timing: {nt.get('games')} games -> {'updated' if did else 'no change'}")
     except Exception as exc:
         print(f"NHL timing: skipped ({exc})")
+    for sport in ("nhl", "nfl"):   # Prop candidates: a research shortlist (display only, not official picks, not graded)
+        try:
+            pc = fetch(f"https://sel-daily.jyburns9.workers.dev/site/prop-candidates-{sport}.json")
+            if pc.get("schema") != "SEL_SITE_PROP_CANDIDATES_V1" or not isinstance(pc.get("selections"), list):
+                raise ValueError(f"unexpected schema {pc.get('schema')!r}")
+            if pc.get("official_picks") is not False or pc.get("sport") != sport.upper():
+                raise ValueError("not a research shortlist")
+            d = OUT / "prop-candidates"
+            d.mkdir(parents=True, exist_ok=True)
+            text = json.dumps(pc, indent=1) + "\n"
+            latest = d / f"{sport}.json"
+            body = lambda s: {k: v for k, v in json.loads(s).items() if k != "generated_utc"}  # noqa: E731
+            did = not latest.exists() or body(latest.read_text()) != body(text)
+            if did:
+                latest.write_text(text)
+            changed |= did
+            print(f"{sport} prop candidates: {pc.get('date')} count={pc.get('count')} -> {'updated' if did else 'no change'}")
+        except Exception as exc:
+            print(f"{sport} prop candidates: skipped ({exc})")
     try:
         week = fetch("https://sel-daily.jyburns9.workers.dev/site/nfl-current-week.json")
         print(f"NFL tonight: {week.get('date')} -> {'updated' if save_current_week(week) else 'no change'}")
