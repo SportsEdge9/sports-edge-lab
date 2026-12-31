@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-31T12:01:24+00:00",
+ "generated_utc": "2026-12-31T12:51:11+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -21705,26 +21705,278 @@
    "summary": [
     {
      "group": "Every game - ATS (engine side)",
-     "bets": 56,
-     "wins": 25,
-     "losses": 31,
+     "bets": 62,
+     "wins": 28,
+     "losses": 34,
      "pushes": 0,
-     "units": -8.65,
-     "roi": -0.1545,
-     "hit_rate": 0.4464
+     "units": -8.95,
+     "roi": -0.1444,
+     "hit_rate": 0.4516
     },
     {
      "group": "Every game - ML (engine's winner)",
-     "bets": 56,
-     "wins": 36,
-     "losses": 20,
+     "bets": 62,
+     "wins": 41,
+     "losses": 21,
      "pushes": 0,
-     "units": -3.31,
-     "roi": -0.0591,
-     "hit_rate": 0.6429
+     "units": -2.53,
+     "roi": -0.0408,
+     "hit_rate": 0.6613
     }
    ],
    "results": [
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "NO @ DET",
+     "away": "NO",
+     "home": "DET",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "DET ML -450",
+     "result": "WIN",
+     "units": 0.22,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "97-115 (away-home)",
+     "away_team_id": "3",
+     "home_team_id": "8"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "NO @ DET",
+     "away": "NO",
+     "home": "DET",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "NO +10.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "97-115 (away-home)",
+     "away_team_id": "3",
+     "home_team_id": "8"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "WSH @ TOR",
+     "away": "WSH",
+     "home": "TOR",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "TOR ML -313",
+     "result": "WIN",
+     "units": 0.32,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "100-113 (away-home)",
+     "away_team_id": "27",
+     "home_team_id": "28"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "WSH @ TOR",
+     "away": "WSH",
+     "home": "TOR",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "WSH +8.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "100-113 (away-home)",
+     "away_team_id": "27",
+     "home_team_id": "28"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "BOS @ CHI",
+     "away": "BOS",
+     "home": "CHI",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "BOS ML -600",
+     "result": "WIN",
+     "units": 0.17,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "115-100 (away-home)",
+     "away_team_id": "2",
+     "home_team_id": "4"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "BOS @ CHI",
+     "away": "BOS",
+     "home": "CHI",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "CHI +12.5 -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "115-100 (away-home)",
+     "away_team_id": "2",
+     "home_team_id": "4"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "PHI @ PHX",
+     "away": "PHI",
+     "home": "PHX",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "PHX ML -172",
+     "result": "WIN",
+     "units": 0.58,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "117-123 (away-home)",
+     "away_team_id": "20",
+     "home_team_id": "21"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "PHI @ PHX",
+     "away": "PHI",
+     "home": "PHX",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "PHX -4.5 -104",
+     "result": "WIN",
+     "units": 0.96,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "117-123 (away-home)",
+     "away_team_id": "20",
+     "home_team_id": "21"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "NY @ UTAH",
+     "away": "NY",
+     "home": "UTAH",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "NY ML -203",
+     "result": "WIN",
+     "units": 0.49,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "115-111 (away-home)",
+     "away_team_id": "18",
+     "home_team_id": "26"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "NY @ UTAH",
+     "away": "NY",
+     "home": "UTAH",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "UTAH +5.5 -118",
+     "result": "WIN",
+     "units": 0.85,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "115-111 (away-home)",
+     "away_team_id": "18",
+     "home_team_id": "26"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "HOU @ GS",
+     "away": "HOU",
+     "home": "GS",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "HOU ML -174",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "105-106 (away-home)",
+     "away_team_id": "10",
+     "home_team_id": "9"
+    },
+    {
+     "sport": "nba",
+     "date": "2026-12-30",
+     "matchup": "HOU @ GS",
+     "away": "HOU",
+     "home": "GS",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "GS +4.5 -112",
+     "result": "WIN",
+     "units": 0.89,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "105-106 (away-home)",
+     "away_team_id": "10",
+     "home_team_id": "9"
+    },
     {
      "sport": "nba",
      "date": "2026-12-29",
