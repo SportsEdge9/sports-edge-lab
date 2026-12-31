@@ -65814,7 +65814,7 @@
    "away": "COL",
    "home": "UTA",
    "kickoff": "2026-12-31T23:00:00Z",
-   "as_of": "2026-12-31T16:01:16+00:00",
+   "as_of": "2026-12-31T22:01:15+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -65823,8 +65823,8 @@
     "home_score": null,
     "ml": "COL",
     "pl": "UTA +1.5",
-    "win_probability": 0.5395,
-    "pl_probability": 0.6532,
+    "win_probability": 0.5479,
+    "pl_probability": 0.6539,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -65844,29 +65844,29 @@
      "puckline": {
       "away": {
        "line": -1.5,
-       "cover_prob": 0.3468,
+       "cover_prob": 0.3461,
        "engine_cover_prob": 0.3603
       },
       "home": {
        "line": 1.5,
-       "cover_prob": 0.6532,
+       "cover_prob": 0.6539,
        "engine_cover_prob": 0.6397
       }
      },
-     "fairMoneyline": "COL -117",
+     "fairMoneyline": "COL -121",
      "frozen": {
-      "asOf": "2026-12-31T16:01:16+00:00",
-      "awayWinProbability": 0.5395,
+      "asOf": "2026-12-31T22:01:15+00:00",
+      "awayWinProbability": 0.5479,
       "winner": "COL",
       "projectedTotal": 6.51,
-      "fairMoneyline": "COL -117",
+      "fairMoneyline": "COL -121",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick COL · Strong Favourite ★★ · win COL 53.9% / UTA 46.1% · projected total 6.51",
+     "engine": "S1-R pick COL · Strong Favourite ★★ · win COL 54.8% / UTA 45.2% · projected total 6.51",
      "puckDrop": "2026-12-31T23:00:00Z"
     },
     "lineup": {
@@ -65885,25 +65885,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "COL ML -128 (fanduel) / UTA ML +106 (fanduel)",
-     "puckLine": "COL -1.5 +184 (fanduel) / UTA +1.5 -230 (fanduel)",
+     "moneyline": "COL ML -132 (fanduel) / UTA ML +110 (fanduel)",
+     "puckLine": "COL -1.5 +186 (fanduel) / UTA +1.5 -235 (fanduel)",
      "total": "Over 6.5 -115 (fanduel) / Under 6.5 -105 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: +110 → +110",
-       "fanduel: +108 → +106"
+       "draftkings: +110 → +114",
+       "fanduel: +108 → +110"
       ],
       "home_pl": [
        "draftkings: -225 → -230 (1.5)",
-       "fanduel: -240 → -230 (1.5)"
+       "fanduel: -240 → -235 (1.5)"
       ],
       "away_ml": [
-       "draftkings: -130 → -130",
-       "fanduel: -130 → -128"
+       "draftkings: -130 → -135",
+       "fanduel: -130 → -132"
       ],
       "away_pl": [
        "draftkings: +185 → +190 (-1.5)",
-       "fanduel: +190 → +184 (-1.5)"
+       "fanduel: +190 → +186 (-1.5)"
       ]
      }
     },
@@ -65937,30 +65937,30 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: T. Hughes (COL) OVER 0.5 Points +145 · EV +3.8%"
+      "LEAN: B. Kulak (COL) OVER 0.5 Points +390 · EV +2.5%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
      "players": [
       {
-       "playerName": "T. Hughes",
-       "playerId": "8486171",
+       "playerName": "B. Kulak",
+       "playerId": "8476967",
        "team": "COL",
        "market": "Points",
        "selection": "OVER 0.5",
-       "price": "+145 (draftkings)",
-       "projection": 0.64,
-       "engineProbability": "42.4%",
-       "marketProbability": "36.9%",
-       "ev": "+3.8%",
+       "price": "+390 (draftkings)",
+       "projection": 0.28,
+       "engineProbability": "20.9%",
+       "marketProbability": "18.7%",
+       "ev": "+2.5%",
        "tier": "LEAN",
-       "cautions": "engine 53% vs market 37%: check news/role; opposing goalie not confirmed",
+       "cautions": "one-sided market; fair price estimated; opposing goalie not confirmed",
        "research": null
       }
      ]
     }
    },
-   "report": "COL at UTA — S1-R pick COL · Strong Favourite ★★ · win COL 53.9% / UTA 46.1% · projected total 6.51.\n\nResearch (CAUTION):\nENGINE: S1-R Strong Favourite ** | Pick COL | Final COL 54% / UTA 46% | S1-R own COL 58% / UTA 42% | Total 6.51 | No official GAME selection.\nFIVE-ON-FIVE: Colorado enters 23-10-5 compared with Utah at 21-15-5. Colorado possesses additional offensive experience and scoring depth, but Utah remains competitive.\nSPECIAL TEAMS: Colorado's projected PP2 features T.J. Hughes, Brock Nelson, Artturi Lehkonen, Devon Toews and Jaden Schwartz.\nGOALTENDING: Scott Wedgewood CONFIRMED for Colorado and Karel Vejmelka CONFIRMED for Utah. Both match original engine inputs. Wedgewood has a 3.09 GAA and .887 SV%. Vejmelka has a 2.87 GAA and .884 SV%.\nPERSONNEL: Colorado missing Mackenzie Blackwood following ankle surgery and Gavin Brindley. Utah missing Michael Carcone and Maveric Lamoureux. Hughes projects on L2 with Gabriel Landeskog and Brock Nelson.\nRECENT FORM: Colorado defeated St. Louis 5-3 Tuesday. Utah defeated New Jersey 5-2.\nREST AND TRAVEL: Both teams played Tuesday. The Winter Classic is scheduled outdoors at Rice-Eccles Stadium.\nTACTICAL BATTLE: Colorado should attempt to establish offensive-zone possession through its forward depth. Outdoor ice conditions could disrupt passing, puck handling and transition efficiency for both teams.\nPLAYERS TO WATCH: Nathan MacKinnon, Cale Makar, Brock Nelson, Artturi Lehkonen, T.J. Hughes, Logan Cooley and Dylan Guenther.\nRISKS: Outdoor conditions, additional environmental variance and inconsistent season save percentages from both confirmed goalies.\nVERDICT: CAUTION - Both goalie inputs match, but outdoor conditions increase uncertainty in a relatively close matchup.\nColorado holds a modest advantage despite its stronger S1-R classification. Both starting goalies match the original engine inputs. Hughes remains one of the slate's two supported official props, while the outdoor environment warrants additional game-level caution."
+   "report": "COL at UTA — S1-R pick COL · Strong Favourite ★★ · win COL 54.8% / UTA 45.2% · projected total 6.51.\n\nResearch (CAUTION):\nENGINE: S1-R Strong Favourite ** | Pick COL | Final COL 54% / UTA 46% | S1-R own COL 58% / UTA 42% | Total 6.51 | No official GAME selection.\nFIVE-ON-FIVE: Colorado enters 23-10-5 compared with Utah at 21-15-5. Colorado possesses additional offensive experience and scoring depth, but Utah remains competitive.\nSPECIAL TEAMS: Colorado's projected PP2 features T.J. Hughes, Brock Nelson, Artturi Lehkonen, Devon Toews and Jaden Schwartz.\nGOALTENDING: Scott Wedgewood CONFIRMED for Colorado and Karel Vejmelka CONFIRMED for Utah. Both match original engine inputs. Wedgewood has a 3.09 GAA and .887 SV%. Vejmelka has a 2.87 GAA and .884 SV%.\nPERSONNEL: Colorado missing Mackenzie Blackwood following ankle surgery and Gavin Brindley. Utah missing Michael Carcone and Maveric Lamoureux. Hughes projects on L2 with Gabriel Landeskog and Brock Nelson.\nRECENT FORM: Colorado defeated St. Louis 5-3 Tuesday. Utah defeated New Jersey 5-2.\nREST AND TRAVEL: Both teams played Tuesday. The Winter Classic is scheduled outdoors at Rice-Eccles Stadium.\nTACTICAL BATTLE: Colorado should attempt to establish offensive-zone possession through its forward depth. Outdoor ice conditions could disrupt passing, puck handling and transition efficiency for both teams.\nPLAYERS TO WATCH: Nathan MacKinnon, Cale Makar, Brock Nelson, Artturi Lehkonen, T.J. Hughes, Logan Cooley and Dylan Guenther.\nRISKS: Outdoor conditions, additional environmental variance and inconsistent season save percentages from both confirmed goalies.\nVERDICT: CAUTION - Both goalie inputs match, but outdoor conditions increase uncertainty in a relatively close matchup.\nColorado holds a modest advantage despite its stronger S1-R classification. Both starting goalies match the original engine inputs. Hughes remains one of the slate's two supported official props, while the outdoor environment warrants additional game-level caution."
   },
   {
    "sport": "NHL",
@@ -65973,7 +65973,7 @@
    "away": "WPG",
    "home": "CGY",
    "kickoff": "2027-01-01T01:00:00Z",
-   "as_of": "2026-12-31T16:01:16+00:00",
+   "as_of": "2026-12-31T22:01:15+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -66014,7 +66014,7 @@
      },
      "fairMoneyline": "WPG -123",
      "frozen": {
-      "asOf": "2026-12-31T16:01:16+00:00",
+      "asOf": "2026-12-31T22:01:15+00:00",
       "awayWinProbability": 0.5522,
       "winner": "WPG",
       "projectedTotal": 6.85,
@@ -66093,46 +66093,6 @@
      "recommendation": "CAUTION - Winnipeg's narrow engine advantage is vulnerable to Calgary's special teams and Winnipeg's goaltending inconsistency.",
      "verdict": "CAUTION",
      "matchup": "Winnipeg possesses a slight engine advantage but enters following a disappointing shutout defeat. Calgary's effective penalty kill could restrict Winnipeg's most dangerous offensive players. Neither the team projection nor the official player props receives full research support."
-    },
-    "ice": {
-     "topProps": [
-      "LEAN: M. Barron (WPG) OVER 0.5 Points +150 · EV +2.9%",
-      "LEAN: K. Connor (WPG) OVER 3.5 Shots on goal -108 · EV +2.0%"
-     ],
-     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
-     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
-     "players": [
-      {
-       "playerName": "M. Barron",
-       "playerId": "8480289",
-       "team": "WPG",
-       "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "+150 (draftkings)",
-       "projection": 0.62,
-       "engineProbability": "41.1%",
-       "marketProbability": "36.2%",
-       "ev": "+2.9%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "K. Connor",
-       "playerId": "8478398",
-       "team": "WPG",
-       "market": "Shots on goal",
-       "selection": "OVER 3.5",
-       "price": "-108 (fanduel)",
-       "projection": 3.0,
-       "engineProbability": "53.0%",
-       "marketProbability": "49.6%",
-       "ev": "+2.0%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      }
-     ]
     }
    },
    "report": "WPG at CGY — S1-R pick WPG · Slight Edge  · win WPG 55.2% / CGY 44.8% · projected total 6.85.\n\nResearch (CAUTION):\nENGINE: S1-R Slight Edge | Pick WPG | Final WPG 55% / CGY 45% | S1-R own WPG 53% / CGY 47% | Total 6.85 | No official GAME selection.\nFIVE-ON-FIVE: Winnipeg's top line retains significant offensive responsibility following injuries. Calgary has opportunities to exploit Winnipeg's inconsistent goaltending.\nSPECIAL TEAMS: Calgary ranks sixth on the penalty kill and has killed 20 consecutive penalties. Kyle Connor retains Winnipeg PP1 deployment. Morgan Barron is not projected on either power-play unit.\nGOALTENDING: Stuart Skinner LIKELY for Winnipeg. Dustin Wolf UNCONFIRMED for Calgary. Skinner recorded a 3.28 GAA and .896 SV% across eight December games.\nPERSONNEL: Winnipeg missing Gabriel Vilardi and Nick Bjugstad. Connor projects on L1 with Mark Scheifele and Viggo Bjorck. Barron projects on L2 with Cole Perfetti and Dawson Mercer.\nRECENT FORM: Winnipeg lost 5-0 to San Jose Monday. Skinner allowed five goals on nine shots.\nREST AND TRAVEL: Winnipeg receives additional rest before travelling to Calgary.\nTACTICAL BATTLE: Calgary's penalty kill presents a challenge to Winnipeg's power-play production. Winnipeg needs improved five-on-five execution and substantially better goaltending.\nPLAYERS TO WATCH: Kyle Connor, Mark Scheifele, Morgan Barron, Dustin Wolf and Stuart Skinner.\nRISKS: Skinner's recent performance, Calgary's strong penalty kill, unconfirmed Calgary goalie and New Shots Engine disagreement on Connor.\nVERDICT: CAUTION - Winnipeg's narrow engine advantage is vulnerable to Calgary's special teams and Winnipeg's goaltending inconsistency.\nWinnipeg possesses a slight engine advantage but enters following a disappointing shutout defeat. Calgary's effective penalty kill could restrict Winnipeg's most dangerous offensive players. Neither the team projection nor the official player props receives full research support."
@@ -66148,7 +66108,7 @@
    "away": "NYR",
    "home": "DAL",
    "kickoff": "2027-01-01T02:00:00Z",
-   "as_of": "2026-12-31T16:01:16+00:00",
+   "as_of": "2026-12-31T22:01:15+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -66157,8 +66117,8 @@
     "home_score": null,
     "ml": "DAL",
     "pl": "NYR +1.5",
-    "win_probability": 0.5868,
-    "pl_probability": 0.6239,
+    "win_probability": 0.5522,
+    "pl_probability": 0.6354,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -66178,66 +66138,66 @@
      "puckline": {
       "away": {
        "line": 1.5,
-       "cover_prob": 0.6239,
+       "cover_prob": 0.6354,
        "engine_cover_prob": 0.6083
       },
       "home": {
        "line": -1.5,
-       "cover_prob": 0.3761,
+       "cover_prob": 0.3646,
        "engine_cover_prob": 0.3917
       }
      },
-     "fairMoneyline": "DAL -142",
+     "fairMoneyline": "DAL -123",
      "frozen": {
-      "asOf": "2026-12-31T16:01:16+00:00",
-      "awayWinProbability": 0.4132,
+      "asOf": "2026-12-31T22:01:15+00:00",
+      "awayWinProbability": 0.4478,
       "winner": "DAL",
       "projectedTotal": 6.46,
-      "fairMoneyline": "DAL -142",
+      "fairMoneyline": "DAL -123",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick DAL · Strong Favourite ★★ · win NYR 41.3% / DAL 58.7% · projected total 6.46",
+     "engine": "S1-R pick DAL · Strong Favourite ★★ · win NYR 44.8% / DAL 55.2% · projected total 6.46",
      "puckDrop": "2027-01-01T02:00:00Z"
     },
     "lineup": {
      "goalies": [
       {
        "team": "NYR",
-       "playerName": "D. Garand",
+       "playerName": "J. Korpisalo",
        "status": "unconfirmed"
       },
       {
        "team": "DAL",
-       "playerName": "J. Oettinger",
+       "playerName": "C. DeSmith",
        "status": "unconfirmed"
       }
      ]
     },
     "market": {
      "markets": [],
-     "moneyline": "NYR ML +128 (fanduel) / DAL ML -154 (fanduel)",
-     "puckLine": "NYR +1.5 -200 (fanduel) / DAL -1.5 +160 (fanduel)",
-     "total": "Over 5.5 -120 (fanduel) / Under 5.5 -102 (fanduel)",
+     "moneyline": "NYR ML +114 (fanduel) / DAL ML -137 (fanduel)",
+     "puckLine": "NYR +1.5 -235 (fanduel) / DAL -1.5 +186 (fanduel)",
+     "total": "Over 5.5 -140 (fanduel) / Under 5.5 +114 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -162 → -162",
-       "fanduel: -152 → -154"
+       "draftkings: -162 → -135",
+       "fanduel: -152 → -137"
       ],
       "home_pl": [
-       "draftkings: +160 → +170 (-1.5)",
-       "fanduel: +168 → +160 (-1.5)"
+       "draftkings: +160 → +180 (-1.5)",
+       "fanduel: +168 → +186 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: +136 → +136",
-       "fanduel: +126 → +128"
+       "draftkings: +136 → +114",
+       "fanduel: +126 → +114"
       ],
       "away_pl": [
-       "draftkings: -192 → -205 (1.5)",
-       "fanduel: -210 → -200 (1.5)"
+       "draftkings: -192 → -218 (1.5)",
+       "fanduel: -210 → -235 (1.5)"
       ]
      }
     },
@@ -66271,26 +66231,41 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: M. Heiskanen (DAL) UNDER 0.5 Assists -120 · EV +4.9%",
-      "LEAN: J. Benn (DAL) UNDER 0.5 Assists -155 · EV +4.4%",
-      "LEAN: J. Benn (DAL) UNDER 0.5 Points +115 · EV +3.6%"
+      "WAGER: A. Fox (NYR) UNDER 1.5 Shots on goal -115 · EV +7.5%",
+      "LEAN: M. Heiskanen (DAL) UNDER 0.5 Assists -115 · EV +5.8%",
+      "LEAN: J. Benn (DAL) UNDER 0.5 Assists -165 · EV +3.3%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
      "players": [
+      {
+       "playerName": "A. Fox",
+       "playerId": "8479323",
+       "team": "NYR",
+       "market": "Shots on goal",
+       "selection": "UNDER 1.5",
+       "price": "-115 (draftkings)",
+       "projection": 1.0,
+       "engineProbability": "57.5%",
+       "marketProbability": "52.9%",
+       "ev": "+7.5%",
+       "tier": "WAGER",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
       {
        "playerName": "M. Heiskanen",
        "playerId": "8480036",
        "team": "DAL",
        "market": "Assists",
        "selection": "UNDER 0.5",
-       "price": "-120 (draftkings)",
-       "projection": 0.34,
-       "engineProbability": "57.2%",
-       "marketProbability": "51.1%",
-       "ev": "+4.9%",
+       "price": "-115 (draftkings)",
+       "projection": 0.35,
+       "engineProbability": "56.6%",
+       "marketProbability": "50.0%",
+       "ev": "+5.8%",
        "tier": "LEAN",
-       "cautions": "engine 68% vs market 51%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 69% vs market 50%: check news/role; opposing goalie not confirmed",
        "research": "M. Heiskanen (DAL) Assists UNDER 0.5 -120: CAUTION. DraftKings. Projection 0.34. Blended 57%. Market 51%. EV +4.9%. Dallas injuries concentrate offensive responsibilities. Heiskanen remains PP1 quarterback. New Points and Assists Engine NEUTRAL, NEW 49%, PM 68%, MKT 51%, BLD 51%."
       },
       {
@@ -66299,13 +66274,13 @@
        "team": "DAL",
        "market": "Assists",
        "selection": "UNDER 0.5",
-       "price": "-155 (draftkings)",
-       "projection": 0.26,
-       "engineProbability": "63.4%",
-       "marketProbability": "57.4%",
-       "ev": "+4.4%",
+       "price": "-165 (draftkings)",
+       "projection": 0.27,
+       "engineProbability": "64.3%",
+       "marketProbability": "58.7%",
+       "ev": "+3.3%",
        "tier": "LEAN",
-       "cautions": "engine 75% vs market 57%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 75% vs market 59%: check news/role; opposing goalie not confirmed",
        "research": "J. Benn (DAL) Assists UNDER 0.5 -155: CAUTION. DraftKings. Projection 0.26. Blended 63%. Market 57%. EV +4.4%. Season average TOI 13:25 compared with 18:28 over last five games. Increased PP1 exposure and roster-driven offensive responsibility create risk. New Points and Assists Engine AGREES, NEW 69%, PM 75%, MKT 57%, BLD 60%."
       },
       {
@@ -66314,34 +66289,19 @@
        "team": "DAL",
        "market": "Points",
        "selection": "UNDER 0.5",
-       "price": "+115 (draftkings)",
-       "projection": 0.49,
-       "engineProbability": "48.2%",
-       "marketProbability": "42.6%",
-       "ev": "+3.6%",
+       "price": "+110 (draftkings)",
+       "projection": 0.51,
+       "engineProbability": "49.0%",
+       "marketProbability": "43.6%",
+       "ev": "+3.0%",
        "tier": "LEAN",
-       "cautions": "engine 59% vs market 43%: check news/role; opposing goalie not confirmed",
+       "cautions": "engine 59% vs market 44%: check news/role; opposing goalie not confirmed",
        "research": "J. Benn (DAL) Assists UNDER 0.5 -155: CAUTION. DraftKings. Projection 0.26. Blended 63%. Market 57%. EV +4.4%. Season average TOI 13:25 compared with 18:28 over last five games. Increased PP1 exposure and roster-driven offensive responsibility create risk. New Points and Assists Engine AGREES, NEW 69%, PM 75%, MKT 57%, BLD 60%."
-      },
-      {
-       "playerName": "A. Fox",
-       "playerId": "8479323",
-       "team": "NYR",
-       "market": "Shots on goal",
-       "selection": "UNDER 1.5",
-       "price": "-130 (fanduel)",
-       "projection": 1.0,
-       "engineProbability": "58.4%",
-       "marketProbability": "54.2%",
-       "ev": "+3.4%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
       }
      ]
     }
    },
-   "report": "NYR at DAL — S1-R pick DAL · Strong Favourite ★★ · win NYR 41.3% / DAL 58.7% · projected total 6.46.\n\nResearch (AGAINST):\nENGINE: S1-R Strong Favourite ** | Pick DAL | Final NYR 41% / DAL 59% | S1-R own NYR 39% / DAL 61% | Total 6.46 | No official GAME selection.\nFIVE-ON-FIVE: Dallas enters 22-13-3 with a 13-7-0 home record. The Rangers enter 21-16-3 with a 7-10-2 road record.\nSPECIAL TEAMS: Dallas PP operates at 23.5% and New York at 24.1%. Dallas projects Miro Heiskanen, Wyatt Johnston, Roope Hintz, Jamie Benn and Justin Hryckowian on PP1. Adam Fox quarterbacks the Rangers PP1.\nGOALTENDING: Joonas Korpisalo UNCONFIRMED for New York instead of original projected starter Dylan Garand. Casey DeSmith was subsequently reported confirmed for Dallas instead of Jake Oettinger. Original goalie assumptions require review.\nPERSONNEL: Dallas missing Jason Robertson, Mikko Rantanen, Tyler Seguin, Matt Duchene and Radek Faksa. Jamie Benn has increased offensive responsibilities and power-play exposure.\nRECENT FORM: Dallas lost 5-2 to Ottawa Tuesday. New York defeated Detroit 5-4. Benn has five points over his last five games.\nREST AND TRAVEL: Both teams played Tuesday. Dallas holds home-ice advantage.\nTACTICAL BATTLE: Dallas must redistribute offensive responsibilities among Johnston, Hintz, Benn and Heiskanen. New York has opportunities to exploit Dallas' depleted forward depth and changed goaltending.\nPLAYERS TO WATCH: Wyatt Johnston, Miro Heiskanen, Jamie Benn, Roope Hintz, Adam Fox and Alexis Lafreniere.\nRISKS: Changed Dallas goalie input, potentially stale Rangers goalie input, significant Dallas injuries and concentrated offensive responsibilities.\nVERDICT: AGAINST - Goaltending changes and substantial Dallas personnel absences undermine the original engine inputs.\nDallas retains home-ice advantage but faces significant roster disruption. Benn's elevated usage increases the risk associated with his official assists and points unders. Adam Fox's shots under retains research support despite the broader game-level uncertainty."
+   "report": "NYR at DAL — S1-R pick DAL · Strong Favourite ★★ · win NYR 44.8% / DAL 55.2% · projected total 6.46.\n\nResearch (AGAINST):\nENGINE: S1-R Strong Favourite ** | Pick DAL | Final NYR 41% / DAL 59% | S1-R own NYR 39% / DAL 61% | Total 6.46 | No official GAME selection.\nFIVE-ON-FIVE: Dallas enters 22-13-3 with a 13-7-0 home record. The Rangers enter 21-16-3 with a 7-10-2 road record.\nSPECIAL TEAMS: Dallas PP operates at 23.5% and New York at 24.1%. Dallas projects Miro Heiskanen, Wyatt Johnston, Roope Hintz, Jamie Benn and Justin Hryckowian on PP1. Adam Fox quarterbacks the Rangers PP1.\nGOALTENDING: Joonas Korpisalo UNCONFIRMED for New York instead of original projected starter Dylan Garand. Casey DeSmith was subsequently reported confirmed for Dallas instead of Jake Oettinger. Original goalie assumptions require review.\nPERSONNEL: Dallas missing Jason Robertson, Mikko Rantanen, Tyler Seguin, Matt Duchene and Radek Faksa. Jamie Benn has increased offensive responsibilities and power-play exposure.\nRECENT FORM: Dallas lost 5-2 to Ottawa Tuesday. New York defeated Detroit 5-4. Benn has five points over his last five games.\nREST AND TRAVEL: Both teams played Tuesday. Dallas holds home-ice advantage.\nTACTICAL BATTLE: Dallas must redistribute offensive responsibilities among Johnston, Hintz, Benn and Heiskanen. New York has opportunities to exploit Dallas' depleted forward depth and changed goaltending.\nPLAYERS TO WATCH: Wyatt Johnston, Miro Heiskanen, Jamie Benn, Roope Hintz, Adam Fox and Alexis Lafreniere.\nRISKS: Changed Dallas goalie input, potentially stale Rangers goalie input, significant Dallas injuries and concentrated offensive responsibilities.\nVERDICT: AGAINST - Goaltending changes and substantial Dallas personnel absences undermine the original engine inputs.\nDallas retains home-ice advantage but faces significant roster disruption. Benn's elevated usage increases the risk associated with his official assists and points unders. Adam Fox's shots under retains research support despite the broader game-level uncertainty."
   }
  ]
 }
