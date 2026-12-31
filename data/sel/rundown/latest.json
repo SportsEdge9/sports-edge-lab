@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-30T15:01:03+00:00",
+ "generated_utc": "2026-12-31T11:46:15+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8,43 +8,43 @@
    "summary": [
     {
      "group": "MATRIX every game - ATS",
-     "bets": 31,
-     "wins": 15,
-     "losses": 15,
+     "bets": 35,
+     "wins": 16,
+     "losses": 18,
      "pushes": 1,
-     "units": -1.37,
-     "roi": -0.0457,
-     "hit_rate": 0.5
+     "units": -3.42,
+     "roi": -0.1006,
+     "hit_rate": 0.4706
     },
     {
      "group": "MATRIX every game - ML",
-     "bets": 31,
+     "bets": 34,
      "wins": 23,
-     "losses": 8,
+     "losses": 11,
      "pushes": 0,
-     "units": 4.88,
-     "roi": 0.1574,
-     "hit_rate": 0.7419
+     "units": 1.88,
+     "roi": 0.0553,
+     "hit_rate": 0.6765
     },
     {
      "group": "Flagged plays",
-     "bets": 11,
+     "bets": 13,
      "wins": 6,
-     "losses": 5,
+     "losses": 7,
      "pushes": 0,
-     "units": 0.87,
-     "roi": 0.0791,
-     "hit_rate": 0.5455
+     "units": -1.13,
+     "roi": -0.0869,
+     "hit_rate": 0.4615
     },
     {
      "group": "LEAN",
-     "bets": 11,
+     "bets": 13,
      "wins": 6,
-     "losses": 5,
+     "losses": 7,
      "pushes": 0,
-     "units": 0.87,
-     "roi": 0.0791,
-     "hit_rate": 0.5455
+     "units": -1.13,
+     "roi": -0.0869,
+     "hit_rate": 0.4615
     },
     {
      "group": "Strength: EDGE 7-10",
@@ -58,23 +58,23 @@
     },
     {
      "group": "Strength: SHORT DOG",
-     "bets": 4,
+     "bets": 5,
      "wins": 2,
-     "losses": 2,
+     "losses": 3,
      "pushes": 0,
-     "units": 0.3,
-     "roi": 0.075,
-     "hit_rate": 0.5
+     "units": -0.7,
+     "roi": -0.14,
+     "hit_rate": 0.4
     },
     {
      "group": "Strength: BOWL",
-     "bets": 11,
+     "bets": 13,
      "wins": 6,
-     "losses": 5,
+     "losses": 7,
      "pushes": 0,
-     "units": 0.87,
-     "roi": 0.0791,
-     "hit_rate": 0.5455
+     "units": -1.13,
+     "roi": -0.0869,
+     "hit_rate": 0.4615
     },
     {
      "group": "EARLY Tuesday (SNIPER)",
@@ -88,6 +88,160 @@
     }
    ],
    "results": [
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-30",
+     "matchup": "LOU @ AUB",
+     "away": "LOU",
+     "home": "AUB",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "Louisville +14.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "flag",
+     "flags": [
+      "CAUTION 10+",
+      "BOWL"
+     ],
+     "game": "Louisville @ Auburn",
+     "away_team_id": 97.0,
+     "home_team_id": 2.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-30",
+     "matchup": "LOU @ AUB",
+     "away": "LOU",
+     "home": "AUB",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Louisville +14.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Louisville @ Auburn",
+     "away_team_id": 97.0,
+     "home_team_id": 2.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-30",
+     "matchup": "LOU @ AUB",
+     "away": "LOU",
+     "home": "AUB",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Louisville ML +370",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Louisville @ Auburn",
+     "away_team_id": 97.0,
+     "home_team_id": 2.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-30",
+     "matchup": "PSU @ UK",
+     "away": "PSU",
+     "home": "UK",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Kentucky -1.5 -115",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Penn State @ Kentucky",
+     "away_team_id": 213.0,
+     "home_team_id": 96.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-30",
+     "matchup": "PSU @ UK",
+     "away": "PSU",
+     "home": "UK",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Kentucky ML -125",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Penn State @ Kentucky",
+     "away_team_id": 213.0,
+     "home_team_id": 96.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-30",
+     "matchup": "MIA @ UTAH",
+     "away": "MIA",
+     "home": "UTAH",
+     "market": "ml",
+     "tier": "LEAN",
+     "pick": "Miami ML -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "flag",
+     "flags": [
+      "SHORT DOG",
+      "BOWL"
+     ],
+     "game": "Miami @ Utah",
+     "away_team_id": 2390.0,
+     "home_team_id": 254.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-30",
+     "matchup": "MIA @ UTAH",
+     "away": "MIA",
+     "home": "UTAH",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Miami -1.5 +100",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Miami @ Utah",
+     "away_team_id": 2390.0,
+     "home_team_id": 254.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-30",
+     "matchup": "MIA @ UTAH",
+     "away": "MIA",
+     "home": "UTAH",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Miami ML -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Miami @ Utah",
+     "away_team_id": 2390.0,
+     "home_team_id": 254.0
+    },
     {
      "sport": "ncaaf",
      "date": "2026-12-29",
@@ -145,6 +299,25 @@
      "game": "Oklahoma State @ Clemson",
      "away_team_id": 197.0,
      "home_team_id": 228.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-29",
+     "matchup": "PSU @ UK",
+     "away": "PSU",
+     "home": "UK",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Penn State +4.5 -105",
+     "result": "WIN",
+     "units": 0.95,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Penn State @ Kentucky",
+     "away_team_id": 213.0,
+     "home_team_id": 96.0
     },
     {
      "sport": "ncaaf",
