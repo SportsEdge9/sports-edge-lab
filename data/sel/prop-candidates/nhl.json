@@ -2,11 +2,19 @@
  "schema": "SEL_SITE_PROP_CANDIDATES_V1",
  "sport": "NHL",
  "date": "2027-01-01",
- "generated_utc": "2027-01-01T12:39:07+00:00",
- "count": 6,
+ "generated_utc": "2027-01-01T16:04:44+00:00",
+ "count": 10,
  "min_final": 0.55,
  "official_picks": false,
  "selections": [
+  {
+   "player": "T. Novak",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -250
+  },
   {
    "player": "T. Bertuzzi",
    "market": "assists",
@@ -24,20 +32,36 @@
    "odds": -215
   },
   {
-   "player": "L. Cagnoni",
-   "market": "assists",
-   "side": "under",
-   "threshold": 0.5,
-   "sportsbook": "draftkings",
-   "odds": -230
-  },
-  {
    "player": "D. Pastrnak",
    "market": "points",
    "side": "under",
    "threshold": 1.5,
    "sportsbook": "draftkings",
-   "odds": -215
+   "odds": -205
+  },
+  {
+   "player": "S. Crosby",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -195
+  },
+  {
+   "player": "B. Faber",
+   "market": "sog",
+   "side": "over",
+   "threshold": 1.5,
+   "sportsbook": "draftkings",
+   "odds": -175
+  },
+  {
+   "player": "E. Karlsson",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -145
   },
   {
    "player": "S. Jones",
@@ -45,18 +69,62 @@
    "side": "over",
    "threshold": 1.5,
    "sportsbook": "fanduel",
-   "odds": -146
+   "odds": -148
   },
   {
-   "player": "D. Pastrnak",
-   "market": "sog",
+   "player": "B. Rust",
+   "market": "points",
    "side": "under",
-   "threshold": 3.5,
-   "sportsbook": "fanduel",
-   "odds": -128
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -120
+  },
+  {
+   "player": "T. Novak",
+   "market": "points",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -120
   }
  ],
  "detail": [
+  {
+   "player": "T. Novak",
+   "team": "PIT",
+   "market": "assists",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -250,
+   "final_p": 0.7231,
+   "ev": 0.0123,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "season": [
+     30,
+     40
+    ]
+   },
+   "matchup": {
+    "opponent": "MIN",
+    "allowed_per_game": 2.68,
+    "league_per_game": 2.96,
+    "vs_league": 0.91
+   },
+   "game_id": "2026020654"
+  },
   {
    "player": "T. Bertuzzi",
    "team": "CHI",
@@ -65,8 +133,8 @@
    "line": 0.5,
    "best_book": "draftkings",
    "best_price": -245,
-   "final_p": 0.7134,
-   "ev": 0.0046,
+   "final_p": 0.7141,
+   "ev": 0.0055,
    "tier": "PASS",
    "cautions": [
     "opposing goalie not confirmed"
@@ -101,11 +169,11 @@
    "line": 0.5,
    "best_book": "draftkings",
    "best_price": -215,
-   "final_p": 0.7106,
-   "ev": 0.0411,
+   "final_p": 0.7122,
+   "ev": 0.0435,
    "tier": "LEAN",
    "cautions": [
-    "engine 82% vs market 65%: check news/role",
+    "engine 83% vs market 65%: check news/role",
     "opposing goalie not confirmed"
    ],
    "hits": {
@@ -131,51 +199,15 @@
    "game_id": "2026020650"
   },
   {
-   "player": "L. Cagnoni",
-   "team": "SJS",
-   "market": "assists",
-   "side": "under",
-   "line": 0.5,
-   "best_book": "draftkings",
-   "best_price": -230,
-   "final_p": 0.6975,
-   "ev": 0.0007,
-   "tier": "PASS",
-   "cautions": [
-    "opposing goalie not confirmed"
-   ],
-   "hits": {
-    "l5": [
-     3,
-     5
-    ],
-    "l10": [
-     6,
-     10
-    ],
-    "season": [
-     19,
-     25
-    ]
-   },
-   "matchup": {
-    "opponent": "PHI",
-    "allowed_per_game": 2.95,
-    "league_per_game": 2.96,
-    "vs_league": 1.0
-   },
-   "game_id": "2026020653"
-  },
-  {
    "player": "D. Pastrnak",
    "team": "BOS",
    "market": "points",
    "side": "under",
    "line": 1.5,
    "best_book": "draftkings",
-   "best_price": -215,
-   "final_p": 0.6914,
-   "ev": 0.0129,
+   "best_price": -205,
+   "final_p": 0.6869,
+   "ev": 0.022,
    "tier": "PASS",
    "cautions": [
     "opposing goalie not confirmed"
@@ -203,15 +235,123 @@
    "game_id": "2026020651"
   },
   {
+   "player": "S. Crosby",
+   "team": "PIT",
+   "market": "assists",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -195,
+   "final_p": 0.6815,
+   "ev": 0.031,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     28,
+     40
+    ]
+   },
+   "matchup": {
+    "opponent": "MIN",
+    "allowed_per_game": 2.68,
+    "league_per_game": 2.96,
+    "vs_league": 0.91
+   },
+   "game_id": "2026020654"
+  },
+  {
+   "player": "B. Faber",
+   "team": "MIN",
+   "market": "sog",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "draftkings",
+   "best_price": -175,
+   "final_p": 0.642,
+   "ev": 0.0089,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "season": [
+     15,
+     20
+    ]
+   },
+   "matchup": {
+    "opponent": "PIT",
+    "allowed_per_game": 27.77,
+    "league_per_game": 27.36,
+    "vs_league": 1.02
+   },
+   "game_id": "2026020654"
+  },
+  {
+   "player": "E. Karlsson",
+   "team": "PIT",
+   "market": "assists",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -145,
+   "final_p": 0.598,
+   "ev": 0.0104,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     6,
+     10
+    ],
+    "season": [
+     17,
+     40
+    ]
+   },
+   "matchup": {
+    "opponent": "MIN",
+    "allowed_per_game": 2.68,
+    "league_per_game": 2.96,
+    "vs_league": 0.91
+   },
+   "game_id": "2026020654"
+  },
+  {
    "player": "S. Jones",
    "team": "FLA",
    "market": "sog",
    "side": "over",
    "line": 1.5,
    "best_book": "fanduel",
-   "best_price": -146,
-   "final_p": 0.5958,
-   "ev": 0.0039,
+   "best_price": -148,
+   "final_p": 0.598,
+   "ev": 0.002,
    "tier": "PASS",
    "cautions": [
     "opposing goalie not confirmed"
@@ -239,18 +379,18 @@
    "game_id": "2026020650"
   },
   {
-   "player": "D. Pastrnak",
-   "team": "BOS",
-   "market": "sog",
+   "player": "B. Rust",
+   "team": "PIT",
+   "market": "points",
    "side": "under",
-   "line": 3.5,
-   "best_book": "fanduel",
-   "best_price": -128,
-   "final_p": 0.5642,
-   "ev": 0.005,
-   "tier": "PASS",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -120,
+   "final_p": 0.5678,
+   "ev": 0.041,
+   "tier": "LEAN",
    "cautions": [
-    "votes split 2/3",
+    "engine 67% vs market 51%: check news/role",
     "opposing goalie not confirmed"
    ],
    "hits": {
@@ -259,21 +399,57 @@
      5
     ],
     "l10": [
-     8,
+     6,
      10
     ],
     "season": [
-     17,
-     34
+     12,
+     21
     ]
    },
    "matchup": {
-    "opponent": "CHI",
-    "allowed_per_game": 29.5,
-    "league_per_game": 27.36,
-    "vs_league": 1.08
+    "opponent": "MIN",
+    "allowed_per_game": 2.68,
+    "league_per_game": 2.96,
+    "vs_league": 0.91
    },
-   "game_id": "2026020651"
+   "game_id": "2026020654"
+  },
+  {
+   "player": "T. Novak",
+   "team": "PIT",
+   "market": "points",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -120,
+   "final_p": 0.5523,
+   "ev": 0.0126,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     6,
+     10
+    ],
+    "season": [
+     23,
+     40
+    ]
+   },
+   "matchup": {
+    "opponent": "MIN",
+    "allowed_per_game": 2.68,
+    "league_per_game": 2.96,
+    "vs_league": 0.91
+   },
+   "game_id": "2026020654"
   }
  ]
 }

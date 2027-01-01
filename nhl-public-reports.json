@@ -66314,7 +66314,7 @@
    "away": "FLA",
    "home": "NSH",
    "kickoff": "2027-01-01T19:00:00Z",
-   "as_of": "2027-01-01T12:36:11+00:00",
+   "as_of": "2027-01-01T16:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -66323,8 +66323,8 @@
     "home_score": null,
     "ml": "FLA",
     "pl": "NSH +1.5",
-    "win_probability": 0.5329,
-    "pl_probability": 0.6771,
+    "win_probability": 0.5605,
+    "pl_probability": 0.6672,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -66344,29 +66344,29 @@
      "puckline": {
       "away": {
        "line": -1.5,
-       "cover_prob": 0.3229,
+       "cover_prob": 0.3328,
        "engine_cover_prob": 0.3192
       },
       "home": {
        "line": 1.5,
-       "cover_prob": 0.6771,
+       "cover_prob": 0.6672,
        "engine_cover_prob": 0.6808
       }
      },
-     "fairMoneyline": "FLA -114",
+     "fairMoneyline": "FLA -128",
      "frozen": {
-      "asOf": "2027-01-01T12:36:11+00:00",
-      "awayWinProbability": 0.5329,
+      "asOf": "2027-01-01T16:01:16+00:00",
+      "awayWinProbability": 0.5605,
       "winner": "FLA",
       "projectedTotal": 6.54,
-      "fairMoneyline": "FLA -114",
+      "fairMoneyline": "FLA -128",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick FLA · Slight Edge  · win FLA 53.3% / NSH 46.7% · projected total 6.54",
+     "engine": "S1-R pick FLA · Slight Edge  · win FLA 56.0% / NSH 44.0% · projected total 6.54",
      "puckDrop": "2027-01-01T19:00:00Z"
     },
     "lineup": {
@@ -66378,32 +66378,32 @@
       },
       {
        "team": "NSH",
-       "playerName": "J. Saros",
+       "playerName": "J. Annunen",
        "status": "unconfirmed"
       }
      ]
     },
     "market": {
      "markets": [],
-     "moneyline": "FLA ML -126 (fanduel) / NSH ML +105 (fanduel)",
-     "puckLine": "FLA -1.5 +190 (fanduel) / NSH +1.5 -240 (fanduel)",
-     "total": "Over 6.5 +106 (fanduel) / Under 6.5 -130 (fanduel)",
+     "moneyline": "FLA ML -140 (fanduel) / NSH ML +116 (fanduel)",
+     "puckLine": "FLA -1.5 +172 (fanduel) / NSH +1.5 -215 (fanduel)",
+     "total": "Over 6.5 +108 (fanduel) / Under 6.5 -132 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: +100 → +105",
-       "fanduel: +112 → +105"
+       "draftkings: +100 → +120",
+       "fanduel: +112 → +116"
       ],
       "home_pl": [
-       "draftkings: -245 → -238 (1.5)",
-       "fanduel: -230 → -240 (1.5)"
+       "draftkings: -245 → -218 (1.5)",
+       "fanduel: -230 → -215 (1.5)"
       ],
       "away_ml": [
-       "draftkings: -120 → -125",
-       "fanduel: -134 → -126"
+       "draftkings: -120 → -142",
+       "fanduel: -134 → -140"
       ],
       "away_pl": [
-       "draftkings: +200 → +195 (-1.5)",
-       "fanduel: +184 → +190 (-1.5)"
+       "draftkings: +200 → +180 (-1.5)",
+       "fanduel: +184 → +172 (-1.5)"
       ]
      }
     },
@@ -66421,9 +66421,8 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: J. Marchessault (NSH) UNDER 0.5 Points -105 · EV +4.7%",
-      "LEAN: J. Marchessault (NSH) UNDER 0.5 Assists -215 · EV +4.1%",
-      "LEAN: S. Jones (FLA) OVER 0.5 Points +100 · EV +3.6%"
+      "LEAN: J. Marchessault (NSH) UNDER 0.5 Points -105 · EV +5.2%",
+      "LEAN: J. Marchessault (NSH) UNDER 0.5 Assists -215 · EV +4.3%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -66436,9 +66435,9 @@
        "selection": "UNDER 0.5",
        "price": "-105 (draftkings)",
        "projection": 0.44,
-       "engineProbability": "53.6%",
+       "engineProbability": "53.9%",
        "marketProbability": "47.8%",
-       "ev": "+4.7%",
+       "ev": "+5.2%",
        "tier": "LEAN",
        "cautions": "engine 65% vs market 48%: check news/role; opposing goalie not confirmed",
        "research": null
@@ -66451,47 +66450,17 @@
        "selection": "UNDER 0.5",
        "price": "-215 (draftkings)",
        "projection": 0.18,
-       "engineProbability": "71.1%",
+       "engineProbability": "71.2%",
        "marketProbability": "65.1%",
-       "ev": "+4.1%",
+       "ev": "+4.3%",
        "tier": "LEAN",
-       "cautions": "engine 82% vs market 65%: check news/role; opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "S. Jones",
-       "playerId": "8477495",
-       "team": "FLA",
-       "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "+100 (fanduel)",
-       "projection": 0.73,
-       "engineProbability": "51.8%",
-       "marketProbability": "47.2%",
-       "ev": "+3.6%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "S. Jones",
-       "playerId": "8477495",
-       "team": "FLA",
-       "market": "Assists",
-       "selection": "OVER 0.5",
-       "price": "+142 (fanduel)",
-       "projection": 0.58,
-       "engineProbability": "42.4%",
-       "marketProbability": "40.4%",
-       "ev": "+2.6%",
-       "tier": "LEAN",
-       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "cautions": "engine 83% vs market 65%: check news/role; opposing goalie not confirmed",
        "research": null
       }
      ]
     }
    },
-   "report": "FLA at NSH — S1-R pick FLA · Slight Edge  · win FLA 53.3% / NSH 46.7% · projected total 6.54."
+   "report": "FLA at NSH — S1-R pick FLA · Slight Edge  · win FLA 56.0% / NSH 44.0% · projected total 6.54."
   },
   {
    "sport": "NHL",
@@ -66504,7 +66473,7 @@
    "away": "BOS",
    "home": "CHI",
    "kickoff": "2027-01-01T20:00:00Z",
-   "as_of": "2027-01-01T12:36:11+00:00",
+   "as_of": "2027-01-01T16:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -66513,8 +66482,8 @@
     "home_score": null,
     "ml": "CHI",
     "pl": "CHI +1.5",
-    "win_probability": 0.4167,
-    "pl_probability": 0.6759,
+    "win_probability": 0.434,
+    "pl_probability": 0.6795,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -66534,29 +66503,29 @@
      "puckline": {
       "away": {
        "line": -1.5,
-       "cover_prob": 0.3241,
+       "cover_prob": 0.3205,
        "engine_cover_prob": 0.2859
       },
       "home": {
        "line": 1.5,
-       "cover_prob": 0.6759,
+       "cover_prob": 0.6795,
        "engine_cover_prob": 0.7141
       }
      },
-     "fairMoneyline": "CHI +140",
+     "fairMoneyline": "CHI +130",
      "frozen": {
-      "asOf": "2027-01-01T12:36:11+00:00",
-      "awayWinProbability": 0.5833,
+      "asOf": "2027-01-01T16:01:16+00:00",
+      "awayWinProbability": 0.566,
       "winner": "CHI",
       "projectedTotal": 6.54,
-      "fairMoneyline": "CHI +140",
+      "fairMoneyline": "CHI +130",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick CHI · Coin Flip  · win BOS 58.3% / CHI 41.7% · projected total 6.54",
+     "engine": "S1-R pick CHI · Coin Flip  · win BOS 56.6% / CHI 43.4% · projected total 6.54",
      "puckDrop": "2027-01-01T20:00:00Z"
     },
     "lineup": {
@@ -66575,25 +66544,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "BOS ML -156 (fanduel) / CHI ML +130 (fanduel)",
-     "puckLine": "BOS -1.5 +158 (fanduel) / CHI +1.5 -196 (fanduel)",
-     "total": "Over 6.5 +106 (fanduel) / Under 6.5 -130 (fanduel)",
+     "moneyline": "BOS ML -146 (fanduel) / CHI ML +122 (fanduel)",
+     "puckLine": "BOS -1.5 +168 (fanduel) / CHI +1.5 -210 (fanduel)",
+     "total": "Over 6.5 +104 (fanduel) / Under 6.5 -128 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: +136 → +130",
-       "fanduel: +134 → +130"
+       "draftkings: +136 → +120",
+       "fanduel: +134 → +122"
       ],
       "home_pl": [
        "draftkings: -180 → -205 (1.5)",
-       "fanduel: -194 → -196 (1.5)"
+       "fanduel: -194 → -210 (1.5)"
       ],
       "away_ml": [
-       "draftkings: -162 → -155",
-       "fanduel: -162 → -156"
+       "draftkings: -162 → -142",
+       "fanduel: -162 → -146"
       ],
       "away_pl": [
        "draftkings: +150 → +170 (-1.5)",
-       "fanduel: +156 → +158 (-1.5)"
+       "fanduel: +156 → +168 (-1.5)"
       ]
      }
     },
@@ -66608,33 +66577,9 @@
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261231))"
-    },
-    "ice": {
-     "topProps": [
-      "LEAN: J. Hagens (BOS) OVER 0.5 Points +155 · EV +2.9%"
-     ],
-     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
-     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
-     "players": [
-      {
-       "playerName": "J. Hagens",
-       "playerId": "8485395",
-       "team": "BOS",
-       "market": "Points",
-       "selection": "OVER 0.5",
-       "price": "+155 (draftkings)",
-       "projection": 0.63,
-       "engineProbability": "40.3%",
-       "marketProbability": "35.2%",
-       "ev": "+2.9%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
-       "research": null
-      }
-     ]
     }
    },
-   "report": "BOS at CHI — S1-R pick CHI · Coin Flip  · win BOS 58.3% / CHI 41.7% · projected total 6.54."
+   "report": "BOS at CHI — S1-R pick CHI · Coin Flip  · win BOS 56.6% / CHI 43.4% · projected total 6.54."
   },
   {
    "sport": "NHL",
@@ -66647,7 +66592,7 @@
    "away": "NJD",
    "home": "ANA",
    "kickoff": "2027-01-01T21:00:00Z",
-   "as_of": "2027-01-01T12:36:11+00:00",
+   "as_of": "2027-01-01T16:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -66688,7 +66633,7 @@
      },
      "fairMoneyline": "NJD -134",
      "frozen": {
-      "asOf": "2027-01-01T12:36:11+00:00",
+      "asOf": "2027-01-01T16:01:16+00:00",
       "awayWinProbability": 0.5728,
       "winner": "NJD",
       "projectedTotal": 6.62,
@@ -66745,7 +66690,7 @@
    "away": "PHI",
    "home": "SJS",
    "kickoff": "2027-01-01T21:00:00Z",
-   "as_of": "2027-01-01T12:36:11+00:00",
+   "as_of": "2027-01-01T16:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -66754,8 +66699,8 @@
     "home_score": null,
     "ml": "SJS",
     "pl": "PHI +1.5",
-    "win_probability": 0.4962,
-    "pl_probability": 0.6955,
+    "win_probability": 0.5174,
+    "pl_probability": 0.6877,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -66775,29 +66720,29 @@
      "puckline": {
       "away": {
        "line": 1.5,
-       "cover_prob": 0.6955,
+       "cover_prob": 0.6877,
        "engine_cover_prob": 0.6861
       },
       "home": {
        "line": -1.5,
-       "cover_prob": 0.3045,
+       "cover_prob": 0.3123,
        "engine_cover_prob": 0.3139
       }
      },
-     "fairMoneyline": "SJS +102",
+     "fairMoneyline": "SJS -107",
      "frozen": {
-      "asOf": "2027-01-01T12:36:11+00:00",
-      "awayWinProbability": 0.5038,
+      "asOf": "2027-01-01T16:01:16+00:00",
+      "awayWinProbability": 0.4826,
       "winner": "SJS",
       "projectedTotal": 6.34,
-      "fairMoneyline": "SJS +102",
+      "fairMoneyline": "SJS -107",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick SJS · Slight Edge  · win PHI 50.4% / SJS 49.6% · projected total 6.34",
+     "engine": "S1-R pick SJS · Slight Edge  · win PHI 48.3% / SJS 51.7% · projected total 6.34",
      "puckDrop": "2027-01-01T21:00:00Z"
     },
     "lineup": {
@@ -66816,25 +66761,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "PHI ML -111 (fanduel) / SJS ML -108 (fanduel)",
-     "puckLine": "PHI -1.5 +225 (fanduel) / SJS +1.5 -290 (fanduel)",
-     "total": "Over 6.5 +108 (fanduel) / Under 6.5 -132 (fanduel)",
+     "moneyline": "PHI ML -102 (fanduel) / SJS ML -118 (fanduel)",
+     "puckLine": "PHI +1.5 -260 (fanduel) / SJS -1.5 +205 (fanduel)",
+     "total": "Over 6.5 +110 (fanduel) / Under 6.5 -134 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: -118 → -108",
-       "fanduel: -105 → -108"
+       "draftkings: -118 → -118",
+       "fanduel: -105 → -118"
       ],
       "home_pl": [
-       "draftkings: +190 → +225 (-1.5)",
-       "fanduel: -265 → -290 (1.5)"
+       "draftkings: +190 → +210 (-1.5)",
+       "fanduel: -265 → +205 (-1.5)"
       ],
       "away_ml": [
-       "draftkings: -102 → -112",
-       "fanduel: -114 → -111"
+       "draftkings: -102 → -102",
+       "fanduel: -114 → -102"
       ],
       "away_pl": [
-       "draftkings: -230 → -278 (1.5)",
-       "fanduel: +210 → +225 (-1.5)"
+       "draftkings: -230 → -258 (1.5)",
+       "fanduel: +210 → -260 (1.5)"
       ]
      }
     },
@@ -66852,8 +66797,7 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: D. Barkey (PHI) OVER 0.5 Points +135 · EV +6.2%",
-      "LEAN: D. Barkey (PHI) OVER 0.5 Assists +240 · EV +3.9%"
+      "LEAN: D. Barkey (PHI) OVER 0.5 Points +140 · EV +5.0%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
@@ -66864,34 +66808,19 @@
        "team": "PHI",
        "market": "Points",
        "selection": "OVER 0.5",
-       "price": "+135 (draftkings)",
-       "projection": 0.75,
-       "engineProbability": "45.2%",
-       "marketProbability": "38.8%",
-       "ev": "+6.2%",
+       "price": "+140 (draftkings)",
+       "projection": 0.73,
+       "engineProbability": "43.8%",
+       "marketProbability": "37.6%",
+       "ev": "+5.0%",
        "tier": "LEAN",
-       "cautions": "engine 57% vs market 39%: check news/role; opposing goalie not confirmed",
-       "research": null
-      },
-      {
-       "playerName": "D. Barkey",
-       "playerId": "8484142",
-       "team": "PHI",
-       "market": "Assists",
-       "selection": "OVER 0.5",
-       "price": "+240 (draftkings)",
-       "projection": 0.48,
-       "engineProbability": "30.6%",
-       "marketProbability": "25.6%",
-       "ev": "+3.9%",
-       "tier": "LEAN",
-       "cautions": "opposing goalie not confirmed",
+       "cautions": "engine 55% vs market 38%: check news/role; opposing goalie not confirmed",
        "research": null
       }
      ]
     }
    },
-   "report": "PHI at SJS — S1-R pick SJS · Slight Edge  · win PHI 50.4% / SJS 49.6% · projected total 6.34."
+   "report": "PHI at SJS — S1-R pick SJS · Slight Edge  · win PHI 48.3% / SJS 51.7% · projected total 6.34."
   },
   {
    "sport": "NHL",
@@ -66904,7 +66833,7 @@
    "away": "MIN",
    "home": "PIT",
    "kickoff": "2027-01-01T23:00:00Z",
-   "as_of": "2027-01-01T12:36:11+00:00",
+   "as_of": "2027-01-01T16:01:16+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -66913,8 +66842,8 @@
     "home_score": null,
     "ml": "MIN",
     "pl": "PIT +1.5",
-    "win_probability": 0.649,
-    "pl_probability": 0.5736,
+    "win_probability": 0.6602,
+    "pl_probability": 0.5675,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -66934,29 +66863,29 @@
      "puckline": {
       "away": {
        "line": -1.5,
-       "cover_prob": 0.4264,
+       "cover_prob": 0.4325,
        "engine_cover_prob": 0.4184
       },
       "home": {
        "line": 1.5,
-       "cover_prob": 0.5736,
+       "cover_prob": 0.5675,
        "engine_cover_prob": 0.5816
       }
      },
-     "fairMoneyline": "MIN -185",
+     "fairMoneyline": "MIN -194",
      "frozen": {
-      "asOf": "2027-01-01T12:36:11+00:00",
-      "awayWinProbability": 0.649,
+      "asOf": "2027-01-01T16:01:16+00:00",
+      "awayWinProbability": 0.6602,
       "winner": "MIN",
       "projectedTotal": 6.43,
-      "fairMoneyline": "MIN -185",
+      "fairMoneyline": "MIN -194",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick MIN · Mismatch ★★★ · win MIN 64.9% / PIT 35.1% · projected total 6.43",
+     "engine": "S1-R pick MIN · Mismatch ★★★ · win MIN 66.0% / PIT 34.0% · projected total 6.43",
      "puckDrop": "2027-01-01T23:00:00Z"
     },
     "lineup": {
@@ -66975,25 +66904,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "MIN ML -215 (fanduel) / PIT ML +176 (fanduel)",
-     "puckLine": "MIN -1.5 +120 (fanduel) / PIT +1.5 -148 (fanduel)",
+     "moneyline": "MIN ML -225 (fanduel) / PIT ML +184 (fanduel)",
+     "puckLine": "MIN -1.5 +114 (fanduel) / PIT +1.5 -140 (fanduel)",
      "total": "Over 6.5 -110 (fanduel) / Under 6.5 -110 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: +145 → +170",
-       "fanduel: +180 → +176"
+       "draftkings: +145 → +180",
+       "fanduel: +180 → +184"
       ],
       "home_pl": [
-       "draftkings: -148 → -142 (1.5)",
-       "fanduel: -142 → -148 (1.5)"
+       "draftkings: -148 → -135 (1.5)",
+       "fanduel: -142 → -140 (1.5)"
       ],
       "away_ml": [
-       "draftkings: -175 → -205",
-       "fanduel: -220 → -215"
+       "draftkings: -175 → -218",
+       "fanduel: -220 → -225"
       ],
       "away_pl": [
-       "draftkings: +124 → +120 (-1.5)",
-       "fanduel: +116 → +120 (-1.5)"
+       "draftkings: +124 → +114 (-1.5)",
+       "fanduel: +116 → +114 (-1.5)"
       ]
      }
     },
@@ -67008,9 +66937,49 @@
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261231))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: B. Rust (PIT) UNDER 0.5 Points -120 · EV +4.1%",
+      "LEAN: S. Crosby (PIT) UNDER 0.5 Assists -195 · EV +3.1%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "B. Rust",
+       "playerId": "8475810",
+       "team": "PIT",
+       "market": "Points",
+       "selection": "UNDER 0.5",
+       "price": "-120 (draftkings)",
+       "projection": 0.41,
+       "engineProbability": "56.8%",
+       "marketProbability": "51.1%",
+       "ev": "+4.1%",
+       "tier": "LEAN",
+       "cautions": "engine 67% vs market 51%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "S. Crosby",
+       "playerId": "8471675",
+       "team": "PIT",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-195 (draftkings)",
+       "projection": 0.24,
+       "engineProbability": "68.2%",
+       "marketProbability": "63.1%",
+       "ev": "+3.1%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
     }
    },
-   "report": "MIN at PIT — S1-R pick MIN · Mismatch ★★★ · win MIN 64.9% / PIT 35.1% · projected total 6.43."
+   "report": "MIN at PIT — S1-R pick MIN · Mismatch ★★★ · win MIN 66.0% / PIT 34.0% · projected total 6.43."
   }
  ]
 }
