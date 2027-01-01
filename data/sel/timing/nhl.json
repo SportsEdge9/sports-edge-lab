@@ -1,12 +1,12 @@
 {
  "schema": "SEL_SITE_NHL_TIMING_V1",
- "generated_utc": "2027-01-01T00:00:36+00:00",
+ "generated_utc": "2027-01-01T05:05:35+00:00",
  "date_range": {
   "from": "2026-12-29",
   "to": "2027-01-01"
  },
  "games": 29,
- "captures": 102,
+ "captures": 103,
  "status": "TOO FEW TO JUDGE",
  "min_games_to_judge": 30,
  "windows": [
@@ -52,9 +52,9 @@
   },
   {
    "window": "7 PM - Puck Drop",
-   "games": 6,
-   "pairs": 6,
-   "avg_move_per_hour_pp": 0.08,
+   "games": 7,
+   "pairs": 7,
+   "avg_move_per_hour_pp": 0.07,
    "moved_to_favorite_pct": 66.7,
    "moved_to_dog_pct": 33.3
   }
@@ -405,8 +405,8 @@
    "away_ml": -112.0,
    "change_home_ml": 10.0,
    "open_home_spread": -1.5,
-   "home_spread": -1.5,
-   "change_home_spread": 0.0
+   "home_spread": 1.5,
+   "change_home_spread": 3.0
   }
  ],
  "notes": [
