@@ -2,194 +2,12 @@
  "schema": "SEL_SITE_NCAAF_V1",
  "sport": "NCAAF",
  "date": "2027-01-01",
- "generated_utc": "2027-01-01T11:52:27+00:00",
+ "generated_utc": "2027-01-01T21:54:32+00:00",
  "engines": {
   "games": "THE MATRIX (A92/C63/D, original)",
   "props": null
  },
  "games": [
-  {
-   "game_id": 401874320,
-   "matchup": "IOWA @ ND",
-   "away": "IOWA",
-   "home": "ND",
-   "away_name": "Iowa",
-   "home_name": "Notre Dame",
-   "away_team_id": 2294,
-   "home_team_id": 87,
-   "kickoff_utc": "2027-01-01T17:00:00Z",
-   "bowl": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
-   "engine_pick": "ND",
-   "home_win_prob": 0.76,
-   "final_home_win_prob": 0.777,
-   "engine_home_spread": -11.0,
-   "market_home_spread": -10.5,
-   "engine_total": 48.5,
-   "market_total": null,
-   "market": {
-    "home_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": -395
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": -450
-     }
-    ],
-    "away_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": 310
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": 340
-     }
-    ],
-    "home_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": -10.5,
-      "odds": -105
-     },
-     {
-      "book": "FD",
-      "line": -10.5,
-      "odds": -104
-     }
-    ],
-    "away_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": 10.5,
-      "odds": -115
-     },
-     {
-      "book": "FD",
-      "line": 10.5,
-      "odds": -116
-     }
-    ]
-   },
-   "market_home_ml": -395,
-   "market_away_ml": 340,
-   "venue": "AT&T Stadium, Arlington, TX",
-   "away_record": "11-2",
-   "home_record": "11-1",
-   "away_rank": 11.0,
-   "home_rank": 3.0,
-   "edge": 0.5,
-   "e1_vs_line": "agrees",
-   "e1_margin": 12.29,
-   "projected_score": "Notre Dame 30-19 Iowa",
-   "pick_text": "Notre Dame by 11.0",
-   "rating": "Strong Favourite",
-   "stars": 0,
-   "strength": [],
-   "flags": [
-    "BOWL"
-   ],
-   "qb": "QBs (led last game): Hank Brown / CJ Carr",
-   "qb_flags": [
-    "QB CHECK: confirm both starters: IOWA Hank Brown, ND CJ Carr"
-   ]
-  },
-  {
-   "game_id": 401874342,
-   "matchup": "BYU @ UGA",
-   "away": "BYU",
-   "home": "UGA",
-   "away_name": "BYU",
-   "home_name": "Georgia",
-   "away_team_id": 252,
-   "home_team_id": 61,
-   "kickoff_utc": "2027-01-01T21:00:00Z",
-   "bowl": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
-   "engine_pick": "UGA",
-   "home_win_prob": 0.805,
-   "final_home_win_prob": 0.863,
-   "engine_home_spread": -13.4,
-   "market_home_spread": -17.5,
-   "engine_total": 48.9,
-   "market_total": null,
-   "market": {
-    "home_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": -900
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": -1100
-     }
-    ],
-    "away_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": 600
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": 680
-     }
-    ],
-    "home_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": -17.5,
-      "odds": -112
-     },
-     {
-      "book": "FD",
-      "line": -17.5,
-      "odds": -110
-     }
-    ],
-    "away_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": 17.5,
-      "odds": -108
-     },
-     {
-      "book": "FD",
-      "line": 17.5,
-      "odds": -110
-     }
-    ]
-   },
-   "market_home_ml": -900,
-   "market_away_ml": 680,
-   "venue": "Mercedes-Benz Stadium, Atlanta, GA",
-   "away_record": "11-2",
-   "home_record": "12-1",
-   "away_rank": 8.0,
-   "home_rank": 1.0,
-   "edge": 4.1,
-   "e1_vs_line": "agrees",
-   "e1_margin": 10.15,
-   "projected_score": "Georgia 31-18 BYU",
-   "pick_text": "Georgia by 13.4",
-   "rating": "Strong Favourite",
-   "stars": 0,
-   "strength": [],
-   "flags": [
-    "BOWL"
-   ],
-   "qb": "QBs (led last game): Bear Bachmeier / Gunner Stockton",
-   "qb_flags": [
-    "QB CHECK: confirm both starters: BYU Bear Bachmeier, UGA Gunner Stockton"
-   ]
-  },
   {
    "game_id": 401874321,
    "matchup": "TEX @ WAKE",
@@ -203,7 +21,7 @@
    "bowl": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
    "engine_pick": "TEX",
    "home_win_prob": 0.237,
-   "final_home_win_prob": 0.3901,
+   "final_home_win_prob": 0.3945,
    "engine_home_spread": 11.2,
    "market_home_spread": 3.5,
    "engine_total": 52.9,
@@ -213,53 +31,53 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 145
+      "odds": 142
      },
      {
       "book": "FD",
       "line": null,
-      "odds": 140
+      "odds": 134
      }
     ],
     "away_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -175
+      "odds": -170
      },
      {
       "book": "FD",
       "line": null,
-      "odds": -170
+      "odds": -162
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
       "line": 3.5,
-      "odds": -115
+      "odds": -120
      },
      {
       "book": "FD",
       "line": 3.5,
-      "odds": -114
+      "odds": -122
      }
     ],
     "away_sp": [
      {
       "book": "DK (ESPN)",
       "line": -3.5,
-      "odds": -105
+      "odds": 100
      },
      {
       "book": "FD",
       "line": -3.5,
-      "odds": -106
+      "odds": 102
      }
     ]
    },
-   "market_home_ml": 145,
-   "market_away_ml": -170,
+   "market_home_ml": 142,
+   "market_away_ml": -162,
    "venue": "Rose Bowl, Pasadena, CA",
    "away_record": "11-3",
    "home_record": "12-1",
@@ -299,9 +117,9 @@
    "bowl": "Ethos Citrus Bowl",
    "engine_pick": "OU",
    "home_win_prob": 0.392,
-   "final_home_win_prob": 0.4521,
+   "final_home_win_prob": 0.4624,
    "engine_home_spread": 4.3,
-   "market_home_spread": 2.5,
+   "market_home_spread": 1.5,
    "engine_total": 41.2,
    "market_total": null,
    "market": {
@@ -309,31 +127,31 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 114
+      "odds": 110
      },
      {
       "book": "FD",
       "line": null,
-      "odds": 110
+      "odds": 104
      }
     ],
     "away_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -135
+      "odds": -130
      },
      {
       "book": "FD",
       "line": null,
-      "odds": -132
+      "odds": -125
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
-      "line": 2.5,
-      "odds": -115
+      "line": 1.5,
+      "odds": -105
      },
      {
       "book": "FD",
@@ -344,8 +162,8 @@
     "away_sp": [
      {
       "book": "DK (ESPN)",
-      "line": -2.5,
-      "odds": -105
+      "line": -1.5,
+      "odds": -115
      },
      {
       "book": "FD",
@@ -354,14 +172,14 @@
      }
     ]
    },
-   "market_home_ml": 114,
-   "market_away_ml": -132,
+   "market_home_ml": 110,
+   "market_away_ml": -125,
    "venue": "Camping World Stadium, Orlando, FL",
    "away_record": "8-4",
    "home_record": "8-4",
    "away_rank": 14.0,
    "home_rank": 25.0,
-   "edge": 1.8,
+   "edge": 2.8,
    "e1_vs_line": "agrees",
    "e1_margin": -5.16,
    "projected_score": "Wisconsin 18-23 Oklahoma",
@@ -390,9 +208,9 @@
    "bowl": "SERVPRO First Responder Bowl",
    "engine_pick": "MEM",
    "home_win_prob": 0.378,
-   "final_home_win_prob": 0.2185,
+   "final_home_win_prob": 0.2183,
    "engine_home_spread": 4.8,
-   "market_home_spread": 10.5,
+   "market_home_spread": 11.5,
    "engine_total": 55.2,
    "market_total": null,
    "market": {
@@ -400,59 +218,59 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 330
+      "odds": 340
      },
      {
       "book": "FD",
       "line": null,
-      "odds": 350
+      "odds": 365
      }
     ],
     "away_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -425
+      "odds": -440
      },
      {
       "book": "FD",
       "line": null,
-      "odds": -465
+      "odds": -490
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
-      "line": 10.5,
-      "odds": -105
+      "line": 11.5,
+      "odds": -112
      },
      {
       "book": "FD",
       "line": 11.5,
-      "odds": -114
+      "odds": -105
      }
     ],
     "away_sp": [
      {
       "book": "DK (ESPN)",
-      "line": -10.5,
-      "odds": -115
+      "line": -11.5,
+      "odds": -108
      },
      {
       "book": "FD",
       "line": -11.5,
-      "odds": -106
+      "odds": -115
      }
     ]
    },
-   "market_home_ml": 350,
-   "market_away_ml": -425,
+   "market_home_ml": 365,
+   "market_away_ml": -440,
    "venue": "Gerald J. Ford Stadium, Dallas, TX",
    "away_record": "8-4",
    "home_record": "9-4",
    "away_rank": null,
    "home_rank": null,
-   "edge": 5.7,
+   "edge": 6.7,
    "e1_vs_line": "agrees",
    "e1_margin": 4.37,
    "projected_score": "Louisiana Tech 25-30 Memphis",
@@ -481,7 +299,7 @@
    "bowl": "Snoop Dogg Arizona Bowl",
    "engine_pick": "NDSU",
    "home_win_prob": 0.703,
-   "final_home_win_prob": 0.7674,
+   "final_home_win_prob": 0.7664,
    "engine_home_spread": -8.3,
    "market_home_spread": -10.0,
    "engine_total": 45.6,
@@ -496,7 +314,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -365
+      "odds": -400
      }
     ],
     "away_ml": [
@@ -508,7 +326,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 285
+      "odds": 310
      }
     ],
     "home_sp": [
@@ -536,7 +354,7 @@
      }
     ]
    },
-   "market_home_ml": -365,
+   "market_home_ml": -395,
    "market_away_ml": 310,
    "venue": "Casino Del Sol Stadium, Tucson, AZ",
    "away_record": "8-4",
@@ -587,7 +405,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -260
+      "odds": -265
      }
     ],
     "away_ml": [
@@ -599,7 +417,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 210
+      "odds": 215
      }
     ],
     "home_sp": [
@@ -611,7 +429,7 @@
      {
       "book": "FD",
       "line": -6.5,
-      "odds": -120
+      "odds": -122
      }
     ],
     "away_sp": [
@@ -623,11 +441,11 @@
      {
       "book": "FD",
       "line": 6.5,
-      "odds": 100
+      "odds": 102
      }
     ]
    },
-   "market_home_ml": -260,
+   "market_home_ml": -265,
    "market_away_ml": 225,
    "venue": "Simmons Bank Liberty Stadium, Memphis, TN",
    "away_record": "6-6",
@@ -664,7 +482,7 @@
    "side": null,
    "team": "LSU",
    "line": -6.5,
-   "price": -120,
+   "price": -122,
    "book": "FD",
    "model_prob": null,
    "market_prob": null,
@@ -679,8 +497,8 @@
    "side": null,
    "team": "TEX",
    "line": -3.5,
-   "price": -105,
-   "book": "DK (ESPN)",
+   "price": 102,
+   "book": "FD",
    "model_prob": null,
    "market_prob": null,
    "ev": null,

@@ -66897,7 +66897,7 @@
    "away": "MIN",
    "home": "PIT",
    "kickoff": "2027-01-01T23:00:00Z",
-   "as_of": "2027-01-01T16:01:16+00:00",
+   "as_of": "2027-01-01T22:01:11+00:00",
    "paper_only": true,
    "wager_gate_passed": false,
    "source": "sel-daily",
@@ -66906,8 +66906,8 @@
     "home_score": null,
     "ml": "MIN",
     "pl": "PIT +1.5",
-    "win_probability": 0.6602,
-    "pl_probability": 0.5675,
+    "win_probability": 0.6741,
+    "pl_probability": 0.562,
     "probability_status": "engine",
     "decision": "PASS",
     "units": 0,
@@ -66927,29 +66927,29 @@
      "puckline": {
       "away": {
        "line": -1.5,
-       "cover_prob": 0.4325,
+       "cover_prob": 0.438,
        "engine_cover_prob": 0.4184
       },
       "home": {
        "line": 1.5,
-       "cover_prob": 0.5675,
+       "cover_prob": 0.562,
        "engine_cover_prob": 0.5816
       }
      },
-     "fairMoneyline": "MIN -194",
+     "fairMoneyline": "MIN -207",
      "frozen": {
-      "asOf": "2027-01-01T16:01:16+00:00",
-      "awayWinProbability": 0.6602,
+      "asOf": "2027-01-01T22:01:11+00:00",
+      "awayWinProbability": 0.6741,
       "winner": "MIN",
       "projectedTotal": 6.43,
-      "fairMoneyline": "MIN -194",
+      "fairMoneyline": "MIN -207",
       "scope": "S1-R engine output"
      }
     }
    },
    "sections": {
     "rink": {
-     "engine": "S1-R pick MIN · Mismatch ★★★ · win MIN 66.0% / PIT 34.0% · projected total 6.43",
+     "engine": "S1-R pick MIN · Mismatch ★★★ · win MIN 67.4% / PIT 32.6% · projected total 6.43",
      "puckDrop": "2027-01-01T23:00:00Z"
     },
     "lineup": {
@@ -66968,25 +66968,25 @@
     },
     "market": {
      "markets": [],
-     "moneyline": "MIN ML -225 (fanduel) / PIT ML +184 (fanduel)",
-     "puckLine": "MIN -1.5 +114 (fanduel) / PIT +1.5 -140 (fanduel)",
-     "total": "Over 6.5 -110 (fanduel) / Under 6.5 -110 (fanduel)",
+     "moneyline": "MIN ML -245 (fanduel) / PIT ML +198 (fanduel)",
+     "puckLine": "MIN -1.5 +108 (fanduel) / PIT +1.5 -132 (fanduel)",
+     "total": "Over 6.5 +100 (fanduel) / Under 6.5 -122 (fanduel)",
      "openVsCurrent": {
       "home_ml": [
-       "draftkings: +145 → +180",
-       "fanduel: +180 → +184"
+       "draftkings: +145 → +190",
+       "fanduel: +180 → +198"
       ],
       "home_pl": [
-       "draftkings: -148 → -135 (1.5)",
-       "fanduel: -142 → -140 (1.5)"
+       "draftkings: -148 → -130 (1.5)",
+       "fanduel: -142 → -132 (1.5)"
       ],
       "away_ml": [
-       "draftkings: -175 → -218",
-       "fanduel: -220 → -225"
+       "draftkings: -175 → -230",
+       "fanduel: -220 → -245"
       ],
       "away_pl": [
-       "draftkings: +124 → +114 (-1.5)",
-       "fanduel: +116 → +114 (-1.5)"
+       "draftkings: +124 → +110 (-1.5)",
+       "fanduel: +116 → +108 (-1.5)"
       ]
      }
     },
@@ -67020,12 +67020,73 @@
     },
     "ice": {
      "topProps": [
-      "LEAN: B. Rust (PIT) UNDER 0.5 Points -120 · EV +4.1%",
-      "LEAN: S. Crosby (PIT) UNDER 0.5 Assists -195 · EV +3.1%"
+      "LEAN: B. Brink (MIN) OVER 0.5 Points +150 · EV +5.6%",
+      "LEAN: M. Foligno (MIN) OVER 0.5 Points +270 · EV +5.0%",
+      "LEAN: S. Crosby (PIT) UNDER 0.5 Assists -180 · EV +4.3%"
      ],
      "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
      "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
      "players": [
+      {
+       "playerName": "B. Brink",
+       "playerId": "8481553",
+       "team": "MIN",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+150 (draftkings)",
+       "projection": 0.67,
+       "engineProbability": "42.2%",
+       "marketProbability": "36.2%",
+       "ev": "+5.6%",
+       "tier": "LEAN",
+       "cautions": "engine 53% vs market 36%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "M. Foligno",
+       "playerId": "8475220",
+       "team": "MIN",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+270 (draftkings)",
+       "projection": 0.46,
+       "engineProbability": "28.4%",
+       "marketProbability": "23.1%",
+       "ev": "+5.0%",
+       "tier": "LEAN",
+       "cautions": "engine 38% vs market 23%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "S. Crosby",
+       "playerId": "8471675",
+       "team": "PIT",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-180 (draftkings)",
+       "projection": 0.24,
+       "engineProbability": "67.1%",
+       "marketProbability": "61.3%",
+       "ev": "+4.3%",
+       "tier": "LEAN",
+       "cautions": "engine 78% vs market 61%: check news/role; opposing goalie not confirmed",
+       "research": "S. Crosby (PIT) Assists UNDER 0.5 -195: AGAINST. Official prop #5. DraftKings | proj 0.24 | engine 68% / mkt 63% | EV +3.1%. Crosby's first-line and PP1 deployment, Minnesota's recent penalty-kill struggles and second-opinion disagreement undermine the under. New Points and Assists Engine LEAN, DISAGREES: New engine 60%, Prop Machine 78%, Market 63%, Blend 62%. Remains AGAINST. Exact last-ten threshold results and final TOI not found. Sources: NHL.com, Daily Faceoff, RotoWire, Pensburgh."
+      },
+      {
+       "playerName": "S. Murashov",
+       "playerId": "8483703",
+       "team": "PIT",
+       "market": "Saves",
+       "selection": "OVER 25.5",
+       "price": "-102 (fanduel)",
+       "projection": 27.3,
+       "engineProbability": "52.2%",
+       "marketProbability": "49.3%",
+       "ev": "+3.4%",
+       "tier": "LEAN",
+       "cautions": "goalie not confirmed",
+       "research": null
+      },
       {
        "playerName": "B. Rust",
        "playerId": "8475810",
@@ -67034,32 +67095,47 @@
        "selection": "UNDER 0.5",
        "price": "-120 (draftkings)",
        "projection": 0.41,
-       "engineProbability": "56.8%",
+       "engineProbability": "56.3%",
        "marketProbability": "51.1%",
-       "ev": "+4.1%",
+       "ev": "+3.3%",
        "tier": "LEAN",
-       "cautions": "engine 67% vs market 51%: check news/role; opposing goalie not confirmed",
+       "cautions": "opposing goalie not confirmed",
        "research": "B. Rust (PIT) Points UNDER 0.5 -120: CAUTION. Official prop #4. DraftKings | proj 0.41 | engine 57% / mkt 51% | EV +4.1%. Minnesota's strong defensive profile and shot suppression support the under, but Rust's projected first-line role alongside Crosby and unresolved PP1 versus PP2 assignment create risk. Minnesota's reported last-nine penalty kill is 52.9%. New Points and Assists Engine LEAN, NEUTRAL: New engine 50%, Prop Machine 67%, Market 51%, Blend 51%. Downgraded from SUPPORT. Exact last-ten threshold results and final TOI not found. Sources: NHL.com, Daily Faceoff, RotoWire, Pensburgh."
       },
       {
-       "playerName": "S. Crosby",
-       "playerId": "8471675",
-       "team": "PIT",
-       "market": "Assists",
-       "selection": "UNDER 0.5",
-       "price": "-195 (draftkings)",
-       "projection": 0.24,
-       "engineProbability": "68.2%",
-       "marketProbability": "63.1%",
+       "playerName": "Q. Hughes",
+       "playerId": "8480800",
+       "team": "MIN",
+       "market": "Shots on goal",
+       "selection": "OVER 2.5",
+       "price": "+115 (draftkings)",
+       "projection": 2.0,
+       "engineProbability": "47.9%",
+       "marketProbability": "42.6%",
        "ev": "+3.1%",
        "tier": "LEAN",
+       "cautions": "engine 58% vs market 43%: check news/role; opposing goalie not confirmed",
+       "research": "REJECTED: Independent rank 2, Q. Hughes (MIN) Points UNDER 1.5 -240 DraftKings. Blended 69.0%, implied 70.6%, EV -2.3%, fair odds -222. PASS. Votes split 2/3."
+      },
+      {
+       "playerName": "R. McGroarty",
+       "playerId": "8483487",
+       "team": "PIT",
+       "market": "Shots on goal",
+       "selection": "UNDER 1.5",
+       "price": "-130 (draftkings)",
+       "projection": 1.0,
+       "engineProbability": "57.8%",
+       "marketProbability": "52.8%",
+       "ev": "+2.3%",
+       "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": "S. Crosby (PIT) Assists UNDER 0.5 -195: AGAINST. Official prop #5. DraftKings | proj 0.24 | engine 68% / mkt 63% | EV +3.1%. Crosby's first-line and PP1 deployment, Minnesota's recent penalty-kill struggles and second-opinion disagreement undermine the under. New Points and Assists Engine LEAN, DISAGREES: New engine 60%, Prop Machine 78%, Market 63%, Blend 62%. Remains AGAINST. Exact last-ten threshold results and final TOI not found. Sources: NHL.com, Daily Faceoff, RotoWire, Pensburgh."
+       "research": null
       }
      ]
     }
    },
-   "report": "MIN at PIT — S1-R pick MIN · Mismatch ★★★ · win MIN 66.0% / PIT 34.0% · projected total 6.43.\n\nResearch (SUPPORT):\nENGINE: Mismatch *** | pick MIN | total 6.43 | Final win %: MIN 66% / PIT 34% | S1-R's own: MIN 63% / PIT 37% | No official GAME selection.\nFIVE-ON-FIVE: Minnesota averages 3.44 goals per game and allows 2.71. Pittsburgh averages 3.03 goals per game and allows 3.62. Minnesota reportedly allows approximately 25 shots per game, among the league's lowest. Pittsburgh has surrendered 25 goals over its last four games while scoring 12.\nSPECIAL TEAMS: Minnesota's reported last-nine penalty kill is 52.9%, allowing eight goals in 17 opportunities. Pittsburgh's recent power play is 2-for-9. Earlier RotoWire projections placed Crosby, Kindel, Letang, McGroarty and Koivunen on PP1, with Rust, Malkin and Karlsson on PP2. Daily Faceoff previously projected Rust on PP1. Final assignments remain unresolved.\nGOALTENDING: MIN J. Wallstedt CONFIRMED in earlier research, PIT S. Murashov LIKELY. Wallstedt reportedly owns a .904 SV%, 2.43 GAA and 20-6-6 record. Murashov reportedly owns a 3.28 GAA and 6-9-2 record. Silovs reportedly started Pittsburgh's previous game.\nPERSONNEL: Kaprizov reported available. Minnesota reported absences include Trenin and Bogosian. Pittsburgh reported absences include Rakell, Graves, Chinakhov and Lizotte. Shabanov potentially replaces Hartman on Minnesota's PP1. Final deployment remains unconfirmed.\nRECENT FORM: Minnesota 25-9-7, 57 points. Pittsburgh 15-22-3, 33 points. Minnesota defeated Vegas 4-3 in overtime Monday, ending a three-game losing streak. Minnesota reported 4-4-1 over its last nine. Pittsburgh lost 6-3 to Ottawa yesterday and has a minus-13 goal differential over its last four games.\nREST AND TRAVEL: Minnesota has three days of rest. Pittsburgh is on the second night of a back-to-back, traveling home from Ottawa. Minnesota road record 14-5-3. Pittsburgh home record 9-10-2. Pittsburgh reportedly owns a 4-3 record on the second night of back-to-backs.\nTACTICAL BATTLE: Minnesota's defensive structure, rest advantage, shot suppression and stronger reported goaltending matchup provide the clearest game research support of the slate. Pittsburgh's best offensive opportunity may come through special teams against Minnesota's recently struggling penalty kill.\nPLAYERS TO WATCH: Kaprizov, Boldy, Eriksson Ek, Q. Hughes, Crosby, Rust, Karlsson, Letang and Kindel. Kaprizov reportedly owns 58 points and a five-game point streak. Letang reportedly owns 13 points in his last 13 games against Minnesota.\nRISKS: Minnesota's recent penalty-kill struggles create risk for Pittsburgh player unders. Crosby's L1 and PP1 deployment and Rust's conflicting power-play assignments remain significant prop considerations.\nVERDICT: SUPPORT - Minnesota's superior defensive profile, rest advantage and reported goaltending matchup support the engine direction.\nMinnesota possesses the strongest overall matchup profile on today's slate. Pittsburgh's recent defensive struggles and back-to-back scheduling create additional challenges. Minnesota's recent penalty-kill weakness remains an important concern, particularly for Pittsburgh player props. This is an informational SUPPORT verdict, not an official GAME selection."
+   "report": "MIN at PIT — S1-R pick MIN · Mismatch ★★★ · win MIN 67.4% / PIT 32.6% · projected total 6.43.\n\nResearch (SUPPORT):\nENGINE: Mismatch *** | pick MIN | total 6.43 | Final win %: MIN 66% / PIT 34% | S1-R's own: MIN 63% / PIT 37% | No official GAME selection.\nFIVE-ON-FIVE: Minnesota averages 3.44 goals per game and allows 2.71. Pittsburgh averages 3.03 goals per game and allows 3.62. Minnesota reportedly allows approximately 25 shots per game, among the league's lowest. Pittsburgh has surrendered 25 goals over its last four games while scoring 12.\nSPECIAL TEAMS: Minnesota's reported last-nine penalty kill is 52.9%, allowing eight goals in 17 opportunities. Pittsburgh's recent power play is 2-for-9. Earlier RotoWire projections placed Crosby, Kindel, Letang, McGroarty and Koivunen on PP1, with Rust, Malkin and Karlsson on PP2. Daily Faceoff previously projected Rust on PP1. Final assignments remain unresolved.\nGOALTENDING: MIN J. Wallstedt CONFIRMED in earlier research, PIT S. Murashov LIKELY. Wallstedt reportedly owns a .904 SV%, 2.43 GAA and 20-6-6 record. Murashov reportedly owns a 3.28 GAA and 6-9-2 record. Silovs reportedly started Pittsburgh's previous game.\nPERSONNEL: Kaprizov reported available. Minnesota reported absences include Trenin and Bogosian. Pittsburgh reported absences include Rakell, Graves, Chinakhov and Lizotte. Shabanov potentially replaces Hartman on Minnesota's PP1. Final deployment remains unconfirmed.\nRECENT FORM: Minnesota 25-9-7, 57 points. Pittsburgh 15-22-3, 33 points. Minnesota defeated Vegas 4-3 in overtime Monday, ending a three-game losing streak. Minnesota reported 4-4-1 over its last nine. Pittsburgh lost 6-3 to Ottawa yesterday and has a minus-13 goal differential over its last four games.\nREST AND TRAVEL: Minnesota has three days of rest. Pittsburgh is on the second night of a back-to-back, traveling home from Ottawa. Minnesota road record 14-5-3. Pittsburgh home record 9-10-2. Pittsburgh reportedly owns a 4-3 record on the second night of back-to-backs.\nTACTICAL BATTLE: Minnesota's defensive structure, rest advantage, shot suppression and stronger reported goaltending matchup provide the clearest game research support of the slate. Pittsburgh's best offensive opportunity may come through special teams against Minnesota's recently struggling penalty kill.\nPLAYERS TO WATCH: Kaprizov, Boldy, Eriksson Ek, Q. Hughes, Crosby, Rust, Karlsson, Letang and Kindel. Kaprizov reportedly owns 58 points and a five-game point streak. Letang reportedly owns 13 points in his last 13 games against Minnesota.\nRISKS: Minnesota's recent penalty-kill struggles create risk for Pittsburgh player unders. Crosby's L1 and PP1 deployment and Rust's conflicting power-play assignments remain significant prop considerations.\nVERDICT: SUPPORT - Minnesota's superior defensive profile, rest advantage and reported goaltending matchup support the engine direction.\nMinnesota possesses the strongest overall matchup profile on today's slate. Pittsburgh's recent defensive struggles and back-to-back scheduling create additional challenges. Minnesota's recent penalty-kill weakness remains an important concern, particularly for Pittsburgh player props. This is an informational SUPPORT verdict, not an official GAME selection."
   }
  ]
 }
