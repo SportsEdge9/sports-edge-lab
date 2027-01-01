@@ -66302,6 +66302,715 @@
     }
    },
    "report": "NYR at DAL — S1-R pick DAL · Strong Favourite ★★ · win NYR 44.8% / DAL 55.2% · projected total 6.46.\n\nResearch (AGAINST):\nENGINE: S1-R Strong Favourite ** | Pick DAL | Final NYR 41% / DAL 59% | S1-R own NYR 39% / DAL 61% | Total 6.46 | No official GAME selection.\nFIVE-ON-FIVE: Dallas enters 22-13-3 with a 13-7-0 home record. The Rangers enter 21-16-3 with a 7-10-2 road record.\nSPECIAL TEAMS: Dallas PP operates at 23.5% and New York at 24.1%. Dallas projects Miro Heiskanen, Wyatt Johnston, Roope Hintz, Jamie Benn and Justin Hryckowian on PP1. Adam Fox quarterbacks the Rangers PP1.\nGOALTENDING: Joonas Korpisalo UNCONFIRMED for New York instead of original projected starter Dylan Garand. Casey DeSmith was subsequently reported confirmed for Dallas instead of Jake Oettinger. Original goalie assumptions require review.\nPERSONNEL: Dallas missing Jason Robertson, Mikko Rantanen, Tyler Seguin, Matt Duchene and Radek Faksa. Jamie Benn has increased offensive responsibilities and power-play exposure.\nRECENT FORM: Dallas lost 5-2 to Ottawa Tuesday. New York defeated Detroit 5-4. Benn has five points over his last five games.\nREST AND TRAVEL: Both teams played Tuesday. Dallas holds home-ice advantage.\nTACTICAL BATTLE: Dallas must redistribute offensive responsibilities among Johnston, Hintz, Benn and Heiskanen. New York has opportunities to exploit Dallas' depleted forward depth and changed goaltending.\nPLAYERS TO WATCH: Wyatt Johnston, Miro Heiskanen, Jamie Benn, Roope Hintz, Adam Fox and Alexis Lafreniere.\nRISKS: Changed Dallas goalie input, potentially stale Rangers goalie input, significant Dallas injuries and concentrated offensive responsibilities.\nVERDICT: AGAINST - Goaltending changes and substantial Dallas personnel absences undermine the original engine inputs.\nDallas retains home-ice advantage but faces significant roster disruption. Benn's elevated usage increases the risk associated with his official assists and points unders. Adam Fox's shots under retains research support despite the broader game-level uncertainty."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020650",
+   "game_date": "2027-01-01",
+   "away": "FLA",
+   "home": "NSH",
+   "kickoff": "2027-01-01T19:00:00Z",
+   "as_of": "2027-01-01T12:36:11+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "FLA",
+    "pl": "NSH +1.5",
+    "win_probability": 0.5329,
+    "pl_probability": 0.6771,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261231)",
+     "rating": "Slight Edge",
+     "stars": 0,
+     "projectedTotal": 6.54,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.3229,
+       "engine_cover_prob": 0.3192
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.6771,
+       "engine_cover_prob": 0.6808
+      }
+     },
+     "fairMoneyline": "FLA -114",
+     "frozen": {
+      "asOf": "2027-01-01T12:36:11+00:00",
+      "awayWinProbability": 0.5329,
+      "winner": "FLA",
+      "projectedTotal": 6.54,
+      "fairMoneyline": "FLA -114",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick FLA · Slight Edge  · win FLA 53.3% / NSH 46.7% · projected total 6.54",
+     "puckDrop": "2027-01-01T19:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "FLA",
+       "playerName": "J. Markstrom",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "NSH",
+       "playerName": "J. Saros",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "FLA ML -126 (fanduel) / NSH ML +105 (fanduel)",
+     "puckLine": "FLA -1.5 +190 (fanduel) / NSH +1.5 -240 (fanduel)",
+     "total": "Over 6.5 +106 (fanduel) / Under 6.5 -130 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: +100 → +105",
+       "fanduel: +112 → +105"
+      ],
+      "home_pl": [
+       "draftkings: -245 → -238 (1.5)",
+       "fanduel: -230 → -240 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -120 → -125",
+       "fanduel: -134 → -126"
+      ],
+      "away_pl": [
+       "draftkings: +200 → +195 (-1.5)",
+       "fanduel: +184 → +190 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "FLA ML",
+     "pl": "NSH +1.5",
+     "bestEdge": "No priced edge · engine pick FLA",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261231))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: J. Marchessault (NSH) UNDER 0.5 Points -105 · EV +4.7%",
+      "LEAN: J. Marchessault (NSH) UNDER 0.5 Assists -215 · EV +4.1%",
+      "LEAN: S. Jones (FLA) OVER 0.5 Points +100 · EV +3.6%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "J. Marchessault",
+       "playerId": "8476539",
+       "team": "NSH",
+       "market": "Points",
+       "selection": "UNDER 0.5",
+       "price": "-105 (draftkings)",
+       "projection": 0.44,
+       "engineProbability": "53.6%",
+       "marketProbability": "47.8%",
+       "ev": "+4.7%",
+       "tier": "LEAN",
+       "cautions": "engine 65% vs market 48%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "J. Marchessault",
+       "playerId": "8476539",
+       "team": "NSH",
+       "market": "Assists",
+       "selection": "UNDER 0.5",
+       "price": "-215 (draftkings)",
+       "projection": 0.18,
+       "engineProbability": "71.1%",
+       "marketProbability": "65.1%",
+       "ev": "+4.1%",
+       "tier": "LEAN",
+       "cautions": "engine 82% vs market 65%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "S. Jones",
+       "playerId": "8477495",
+       "team": "FLA",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+100 (fanduel)",
+       "projection": 0.73,
+       "engineProbability": "51.8%",
+       "marketProbability": "47.2%",
+       "ev": "+3.6%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "S. Jones",
+       "playerId": "8477495",
+       "team": "FLA",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+142 (fanduel)",
+       "projection": 0.58,
+       "engineProbability": "42.4%",
+       "marketProbability": "40.4%",
+       "ev": "+2.6%",
+       "tier": "LEAN",
+       "cautions": "votes split 2/3; opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "FLA at NSH — S1-R pick FLA · Slight Edge  · win FLA 53.3% / NSH 46.7% · projected total 6.54."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020651",
+   "game_date": "2027-01-01",
+   "away": "BOS",
+   "home": "CHI",
+   "kickoff": "2027-01-01T20:00:00Z",
+   "as_of": "2027-01-01T12:36:11+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "CHI",
+    "pl": "CHI +1.5",
+    "win_probability": 0.4167,
+    "pl_probability": 0.6759,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261231)",
+     "rating": "Coin Flip",
+     "stars": 0,
+     "projectedTotal": 6.54,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.3241,
+       "engine_cover_prob": 0.2859
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.6759,
+       "engine_cover_prob": 0.7141
+      }
+     },
+     "fairMoneyline": "CHI +140",
+     "frozen": {
+      "asOf": "2027-01-01T12:36:11+00:00",
+      "awayWinProbability": 0.5833,
+      "winner": "CHI",
+      "projectedTotal": 6.54,
+      "fairMoneyline": "CHI +140",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick CHI · Coin Flip  · win BOS 58.3% / CHI 41.7% · projected total 6.54",
+     "puckDrop": "2027-01-01T20:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "BOS",
+       "playerName": "J. Swayman",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "CHI",
+       "playerName": "S. Knight",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "BOS ML -156 (fanduel) / CHI ML +130 (fanduel)",
+     "puckLine": "BOS -1.5 +158 (fanduel) / CHI +1.5 -196 (fanduel)",
+     "total": "Over 6.5 +106 (fanduel) / Under 6.5 -130 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: +136 → +130",
+       "fanduel: +134 → +130"
+      ],
+      "home_pl": [
+       "draftkings: -180 → -205 (1.5)",
+       "fanduel: -194 → -196 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -162 → -155",
+       "fanduel: -162 → -156"
+      ],
+      "away_pl": [
+       "draftkings: +150 → +170 (-1.5)",
+       "fanduel: +156 → +158 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "CHI ML",
+     "pl": "CHI +1.5",
+     "bestEdge": "No priced edge · engine pick CHI",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261231))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: J. Hagens (BOS) OVER 0.5 Points +155 · EV +2.9%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "J. Hagens",
+       "playerId": "8485395",
+       "team": "BOS",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+155 (draftkings)",
+       "projection": 0.63,
+       "engineProbability": "40.3%",
+       "marketProbability": "35.2%",
+       "ev": "+2.9%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "BOS at CHI — S1-R pick CHI · Coin Flip  · win BOS 58.3% / CHI 41.7% · projected total 6.54."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020652",
+   "game_date": "2027-01-01",
+   "away": "NJD",
+   "home": "ANA",
+   "kickoff": "2027-01-01T21:00:00Z",
+   "as_of": "2027-01-01T12:36:11+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "NJD",
+    "pl": "NJD +1.5",
+    "win_probability": 0.5728,
+    "pl_probability": 0.7675,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261231)",
+     "rating": "Strong Favourite",
+     "stars": 2,
+     "projectedTotal": 6.62,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.7675,
+       "engine_cover_prob": 0.7675
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.2325,
+       "engine_cover_prob": 0.2325
+      }
+     },
+     "fairMoneyline": "NJD -134",
+     "frozen": {
+      "asOf": "2027-01-01T12:36:11+00:00",
+      "awayWinProbability": 0.5728,
+      "winner": "NJD",
+      "projectedTotal": 6.62,
+      "fairMoneyline": "NJD -134",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick NJD · Strong Favourite ★★ · win NJD 57.3% / ANA 42.7% · projected total 6.62",
+     "puckDrop": "2027-01-01T21:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "NJD",
+       "playerName": "C. Hellebuyck",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "ANA",
+       "playerName": "L. Dostal",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": []
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "NJD ML",
+     "pl": "NJD +1.5",
+     "bestEdge": "No priced edge · engine pick NJD",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261231))"
+    }
+   },
+   "report": "NJD at ANA — S1-R pick NJD · Strong Favourite ★★ · win NJD 57.3% / ANA 42.7% · projected total 6.62."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020653",
+   "game_date": "2027-01-01",
+   "away": "PHI",
+   "home": "SJS",
+   "kickoff": "2027-01-01T21:00:00Z",
+   "as_of": "2027-01-01T12:36:11+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "SJS",
+    "pl": "PHI +1.5",
+    "win_probability": 0.4962,
+    "pl_probability": 0.6955,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261231)",
+     "rating": "Slight Edge",
+     "stars": 0,
+     "projectedTotal": 6.34,
+     "puckline": {
+      "away": {
+       "line": 1.5,
+       "cover_prob": 0.6955,
+       "engine_cover_prob": 0.6861
+      },
+      "home": {
+       "line": -1.5,
+       "cover_prob": 0.3045,
+       "engine_cover_prob": 0.3139
+      }
+     },
+     "fairMoneyline": "SJS +102",
+     "frozen": {
+      "asOf": "2027-01-01T12:36:11+00:00",
+      "awayWinProbability": 0.5038,
+      "winner": "SJS",
+      "projectedTotal": 6.34,
+      "fairMoneyline": "SJS +102",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick SJS · Slight Edge  · win PHI 50.4% / SJS 49.6% · projected total 6.34",
+     "puckDrop": "2027-01-01T21:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "PHI",
+       "playerName": "J. Woll",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "SJS",
+       "playerName": "A. Nedeljkovic",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "PHI ML -111 (fanduel) / SJS ML -108 (fanduel)",
+     "puckLine": "PHI -1.5 +225 (fanduel) / SJS +1.5 -290 (fanduel)",
+     "total": "Over 6.5 +108 (fanduel) / Under 6.5 -132 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: -118 → -108",
+       "fanduel: -105 → -108"
+      ],
+      "home_pl": [
+       "draftkings: +190 → +225 (-1.5)",
+       "fanduel: -265 → -290 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -102 → -112",
+       "fanduel: -114 → -111"
+      ],
+      "away_pl": [
+       "draftkings: -230 → -278 (1.5)",
+       "fanduel: +210 → +225 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "SJS ML",
+     "pl": "PHI +1.5",
+     "bestEdge": "No priced edge · engine pick SJS",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261231))"
+    },
+    "ice": {
+     "topProps": [
+      "LEAN: D. Barkey (PHI) OVER 0.5 Points +135 · EV +6.2%",
+      "LEAN: D. Barkey (PHI) OVER 0.5 Assists +240 · EV +3.9%"
+     ],
+     "methodology": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated): player projections from recent and season form, matched to DraftKings/FanDuel prices; engine probability blended with the market before EV.",
+     "market": "Prices as collected at the engine run; check the current price before acting. Opposing goalies are unconfirmed until announced.",
+     "players": [
+      {
+       "playerName": "D. Barkey",
+       "playerId": "8484142",
+       "team": "PHI",
+       "market": "Points",
+       "selection": "OVER 0.5",
+       "price": "+135 (draftkings)",
+       "projection": 0.75,
+       "engineProbability": "45.2%",
+       "marketProbability": "38.8%",
+       "ev": "+6.2%",
+       "tier": "LEAN",
+       "cautions": "engine 57% vs market 39%: check news/role; opposing goalie not confirmed",
+       "research": null
+      },
+      {
+       "playerName": "D. Barkey",
+       "playerId": "8484142",
+       "team": "PHI",
+       "market": "Assists",
+       "selection": "OVER 0.5",
+       "price": "+240 (draftkings)",
+       "projection": 0.48,
+       "engineProbability": "30.6%",
+       "marketProbability": "25.6%",
+       "ev": "+3.9%",
+       "tier": "LEAN",
+       "cautions": "opposing goalie not confirmed",
+       "research": null
+      }
+     ]
+    }
+   },
+   "report": "PHI at SJS — S1-R pick SJS · Slight Edge  · win PHI 50.4% / SJS 49.6% · projected total 6.34."
+  },
+  {
+   "sport": "NHL",
+   "phase": "final_review",
+   "embargo_released": true,
+   "synthetic": false,
+   "identity_verified": true,
+   "game_id": "2026020654",
+   "game_date": "2027-01-01",
+   "away": "MIN",
+   "home": "PIT",
+   "kickoff": "2027-01-01T23:00:00Z",
+   "as_of": "2027-01-01T12:36:11+00:00",
+   "paper_only": true,
+   "wager_gate_passed": false,
+   "source": "sel-daily",
+   "summary": {
+    "away_score": null,
+    "home_score": null,
+    "ml": "MIN",
+    "pl": "PIT +1.5",
+    "win_probability": 0.649,
+    "pl_probability": 0.5736,
+    "probability_status": "engine",
+    "decision": "PASS",
+    "units": 0,
+    "reason": "No priced edge today: engine pick shown for direction only."
+   },
+   "homepage": {
+    "featured": false,
+    "lock": false
+   },
+   "engines": {
+    "s1r": {
+     "status": "automated pipeline",
+     "engine": "S1-R v1.2 (data through 20261231)",
+     "rating": "Mismatch",
+     "stars": 3,
+     "projectedTotal": 6.43,
+     "puckline": {
+      "away": {
+       "line": -1.5,
+       "cover_prob": 0.4264,
+       "engine_cover_prob": 0.4184
+      },
+      "home": {
+       "line": 1.5,
+       "cover_prob": 0.5736,
+       "engine_cover_prob": 0.5816
+      }
+     },
+     "fairMoneyline": "MIN -185",
+     "frozen": {
+      "asOf": "2027-01-01T12:36:11+00:00",
+      "awayWinProbability": 0.649,
+      "winner": "MIN",
+      "projectedTotal": 6.43,
+      "fairMoneyline": "MIN -185",
+      "scope": "S1-R engine output"
+     }
+    }
+   },
+   "sections": {
+    "rink": {
+     "engine": "S1-R pick MIN · Mismatch ★★★ · win MIN 64.9% / PIT 35.1% · projected total 6.43",
+     "puckDrop": "2027-01-01T23:00:00Z"
+    },
+    "lineup": {
+     "goalies": [
+      {
+       "team": "MIN",
+       "playerName": "J. Wallstedt",
+       "status": "unconfirmed"
+      },
+      {
+       "team": "PIT",
+       "playerName": "S. Murashov",
+       "status": "unconfirmed"
+      }
+     ]
+    },
+    "market": {
+     "markets": [],
+     "moneyline": "MIN ML -215 (fanduel) / PIT ML +176 (fanduel)",
+     "puckLine": "MIN -1.5 +120 (fanduel) / PIT +1.5 -148 (fanduel)",
+     "total": "Over 6.5 -110 (fanduel) / Under 6.5 -110 (fanduel)",
+     "openVsCurrent": {
+      "home_ml": [
+       "draftkings: +145 → +170",
+       "fanduel: +180 → +176"
+      ],
+      "home_pl": [
+       "draftkings: -148 → -142 (1.5)",
+       "fanduel: -142 → -148 (1.5)"
+      ],
+      "away_ml": [
+       "draftkings: -175 → -205",
+       "fanduel: -220 → -215"
+      ],
+      "away_pl": [
+       "draftkings: +124 → +120 (-1.5)",
+       "fanduel: +116 → +120 (-1.5)"
+      ]
+     }
+    },
+    "chet": {
+     "decision": "PASS",
+     "units": 0,
+     "ml": "MIN ML",
+     "pl": "PIT +1.5",
+     "bestEdge": "No priced edge · engine pick MIN",
+     "reason": "No priced edge today: engine pick shown for direction only.",
+     "verdict": null
+    },
+    "audit": {
+     "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20261231))"
+    }
+   },
+   "report": "MIN at PIT — S1-R pick MIN · Mismatch ★★★ · win MIN 64.9% / PIT 35.1% · projected total 6.43."
   }
  ]
 }
