@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2026-12-31T15:00:58+00:00",
+ "generated_utc": "2027-01-01T11:46:00+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8,43 +8,43 @@
    "summary": [
     {
      "group": "MATRIX every game - ATS",
-     "bets": 35,
-     "wins": 16,
-     "losses": 18,
+     "bets": 39,
+     "wins": 17,
+     "losses": 21,
      "pushes": 1,
-     "units": -3.42,
-     "roi": -0.1006,
-     "hit_rate": 0.4706
+     "units": -5.51,
+     "roi": -0.145,
+     "hit_rate": 0.4474
     },
     {
      "group": "MATRIX every game - ML",
-     "bets": 34,
-     "wins": 23,
-     "losses": 11,
+     "bets": 38,
+     "wins": 26,
+     "losses": 12,
      "pushes": 0,
-     "units": 1.88,
-     "roi": 0.0553,
-     "hit_rate": 0.6765
+     "units": 2.87,
+     "roi": 0.0755,
+     "hit_rate": 0.6842
     },
     {
      "group": "Flagged plays",
-     "bets": 13,
-     "wins": 6,
-     "losses": 7,
+     "bets": 15,
+     "wins": 7,
+     "losses": 8,
      "pushes": 0,
-     "units": -1.13,
-     "roi": -0.0869,
-     "hit_rate": 0.4615
+     "units": -0.99,
+     "roi": -0.066,
+     "hit_rate": 0.4667
     },
     {
      "group": "LEAN",
-     "bets": 13,
-     "wins": 6,
-     "losses": 7,
+     "bets": 15,
+     "wins": 7,
+     "losses": 8,
      "pushes": 0,
-     "units": -1.13,
-     "roi": -0.0869,
-     "hit_rate": 0.4615
+     "units": -0.99,
+     "roi": -0.066,
+     "hit_rate": 0.4667
     },
     {
      "group": "Strength: EDGE 7-10",
@@ -58,23 +58,23 @@
     },
     {
      "group": "Strength: SHORT DOG",
-     "bets": 5,
-     "wins": 2,
-     "losses": 3,
+     "bets": 7,
+     "wins": 3,
+     "losses": 4,
      "pushes": 0,
-     "units": -0.7,
-     "roi": -0.14,
-     "hit_rate": 0.4
+     "units": -0.56,
+     "roi": -0.08,
+     "hit_rate": 0.4286
     },
     {
      "group": "Strength: BOWL",
-     "bets": 13,
-     "wins": 6,
-     "losses": 7,
+     "bets": 15,
+     "wins": 7,
+     "losses": 8,
      "pushes": 0,
-     "units": -1.13,
-     "roi": -0.0869,
-     "hit_rate": 0.4615
+     "units": -0.99,
+     "roi": -0.066,
+     "hit_rate": 0.4667
     },
     {
      "group": "EARLY Tuesday (SNIPER)",
@@ -88,6 +88,178 @@
     }
    ],
    "results": [
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-31",
+     "matchup": "FLA @ NEB",
+     "away": "FLA",
+     "home": "NEB",
+     "market": "ml",
+     "tier": "LEAN",
+     "pick": "Nebraska ML +114",
+     "result": "WIN",
+     "units": 1.14,
+     "cohort": "flag",
+     "flags": [
+      "SHORT DOG",
+      "BOWL"
+     ],
+     "game": "Florida @ Nebraska",
+     "away_team_id": 57.0,
+     "home_team_id": 158.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-31",
+     "matchup": "FLA @ NEB",
+     "away": "FLA",
+     "home": "NEB",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Nebraska +2.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Florida @ Nebraska",
+     "away_team_id": 57.0,
+     "home_team_id": 158.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-31",
+     "matchup": "FLA @ NEB",
+     "away": "FLA",
+     "home": "NEB",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Nebraska ML +114",
+     "result": "WIN",
+     "units": 1.14,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Florida @ Nebraska",
+     "away_team_id": 57.0,
+     "home_team_id": 158.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-31",
+     "matchup": "SMU @ UCLA",
+     "away": "SMU",
+     "home": "UCLA",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "SMU +10 -105",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "SMU @ UCLA",
+     "away_team_id": 2567.0,
+     "home_team_id": 26.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-31",
+     "matchup": "SMU @ UCLA",
+     "away": "SMU",
+     "home": "UCLA",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "UCLA ML -355",
+     "result": "WIN",
+     "units": 0.28,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "SMU @ UCLA",
+     "away_team_id": 2567.0,
+     "home_team_id": 26.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-31",
+     "matchup": "USC @ MISS",
+     "away": "USC",
+     "home": "MISS",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "USC +3.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "USC @ Ole Miss",
+     "away_team_id": 30.0,
+     "home_team_id": 145.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-31",
+     "matchup": "USC @ MISS",
+     "away": "USC",
+     "home": "MISS",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "USC ML +150",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "USC @ Ole Miss",
+     "away_team_id": 30.0,
+     "home_team_id": 145.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-31",
+     "matchup": "BAY @ MIZ",
+     "away": "BAY",
+     "home": "MIZ",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Missouri -3.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Baylor @ Missouri",
+     "away_team_id": 239.0,
+     "home_team_id": 142.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-31",
+     "matchup": "BAY @ MIZ",
+     "away": "BAY",
+     "home": "MIZ",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Missouri ML -175",
+     "result": "WIN",
+     "units": 0.57,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Baylor @ Missouri",
+     "away_team_id": 239.0,
+     "home_team_id": 142.0
+    },
     {
      "sport": "ncaaf",
      "date": "2026-12-30",
@@ -318,6 +490,26 @@
      "game": "Penn State @ Kentucky",
      "away_team_id": 213.0,
      "home_team_id": 96.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2026-12-29",
+     "matchup": "USC @ MISS",
+     "away": "USC",
+     "home": "MISS",
+     "market": "ml",
+     "tier": "LEAN",
+     "pick": "USC ML +114",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "flag",
+     "flags": [
+      "SHORT DOG",
+      "BOWL"
+     ],
+     "game": "USC @ Ole Miss",
+     "away_team_id": 30.0,
+     "home_team_id": 145.0
     },
     {
      "sport": "ncaaf",
