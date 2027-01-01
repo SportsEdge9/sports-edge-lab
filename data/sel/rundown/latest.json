@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2027-01-01T15:00:57+00:00",
+ "generated_utc": "2027-01-01T17:57:28+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -13437,56 +13437,101 @@
     },
     {
      "group": "All plays",
-     "bets": 82,
-     "wins": 47,
-     "losses": 35,
+     "bets": 85,
+     "wins": 49,
+     "losses": 36,
      "pushes": 0,
-     "units": 7.77,
-     "roi": 0.0948,
-     "hit_rate": 0.5732
+     "units": 8.59,
+     "roi": 0.1011,
+     "hit_rate": 0.5765
     },
     {
      "group": "ATS",
-     "bets": 82,
-     "wins": 47,
-     "losses": 35,
+     "bets": 85,
+     "wins": 49,
+     "losses": 36,
      "pushes": 0,
-     "units": 7.77,
-     "roi": 0.0948,
-     "hit_rate": 0.5732
+     "units": 8.59,
+     "roi": 0.1011,
+     "hit_rate": 0.5765
     },
     {
      "group": "WAGER",
-     "bets": 36,
-     "wins": 17,
+     "bets": 37,
+     "wins": 18,
      "losses": 19,
      "pushes": 0,
-     "units": -3.53,
-     "roi": -0.0981,
-     "hit_rate": 0.4722
+     "units": -2.62,
+     "roi": -0.0708,
+     "hit_rate": 0.4865
     },
     {
      "group": "LEAN",
-     "bets": 46,
-     "wins": 30,
-     "losses": 16,
+     "bets": 48,
+     "wins": 31,
+     "losses": 17,
      "pushes": 0,
-     "units": 11.3,
-     "roi": 0.2457,
-     "hit_rate": 0.6522
+     "units": 11.21,
+     "roi": 0.2335,
+     "hit_rate": 0.6458
     },
     {
      "group": "Totals (research only)",
-     "bets": 358,
-     "wins": 190,
-     "losses": 168,
+     "bets": 401,
+     "wins": 217,
+     "losses": 184,
      "pushes": 0,
-     "units": 4.9,
-     "roi": 0.0137,
-     "hit_rate": 0.5307
+     "units": 13.47,
+     "roi": 0.0336,
+     "hit_rate": 0.5411
     }
    ],
    "results": [
+    {
+     "sport": "ncaab",
+     "date": "2026-12-31",
+     "matchup": "DAV @ DUQ",
+     "away": "DAV",
+     "home": "DUQ",
+     "market": "spread",
+     "tier": "WAGER",
+     "pick": "DAV -3.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "cohort": "play",
+     "away_team_id": 2166,
+     "home_team_id": 2184
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-31",
+     "matchup": "GB @ OAK",
+     "away": "GB",
+     "home": "OAK",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "GB +3.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "cohort": "play",
+     "away_team_id": 2739,
+     "home_team_id": 2473
+    },
+    {
+     "sport": "ncaab",
+     "date": "2026-12-31",
+     "matchup": "STET @ LR",
+     "away": "STET",
+     "home": "LR",
+     "market": "spread",
+     "tier": "LEAN",
+     "pick": "STET +8.5 -110",
+     "result": "WIN",
+     "units": 0.91,
+     "cohort": "play",
+     "away_team_id": 56,
+     "home_team_id": 2031
+    },
     {
      "sport": "ncaab",
      "date": "2026-12-30",

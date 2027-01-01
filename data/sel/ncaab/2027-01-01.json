@@ -1,0 +1,2830 @@
+{
+ "schema": "SEL_SITE_NCAAB_V1",
+ "date": "2027-01-01",
+ "generated_utc": "2027-01-01T17:57:42+00:00",
+ "engines": {
+  "games": "SEL NCAAB v0.5",
+  "props": null
+ },
+ "notes": "Research card. Totals are research only (total_lean), never plays. plays[] = best 3, never filled with PASS.",
+ "games": [
+  {
+   "game_id": "401924865",
+   "matchup": "SPU @ QUIN",
+   "away": "SPU",
+   "home": "QUIN",
+   "away_name": "Saint Peter's Peacocks",
+   "home_name": "Quinnipiac Bobcats",
+   "away_team_id": "2612",
+   "home_team_id": "2514",
+   "tipoff_utc": "2027-01-01T19:00Z",
+   "kickoff_utc": "2027-01-01T19:00Z",
+   "neutral": false,
+   "engine_pick": "QUIN",
+   "home_win_prob": 0.559,
+   "projected_score": {
+    "away": 64.5,
+    "home": 66.4
+   },
+   "engine_home_spread": -2.0,
+   "market_home_spread": -3.5,
+   "engine_total": 130.9,
+   "market_total": 130.5,
+   "spread_edge": 1.6,
+   "ats_pick": "SPU +3.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.549,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "OVER 130.5",
+   "total_prob": 0.508,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 1.9,
+   "fair_home_ml": -127,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "3-9",
+   "home_record": "5-9",
+   "away_conf_record": "2-0",
+   "home_conf_record": "1-2",
+   "away_color": "004CC2",
+   "home_color": "041B43",
+   "venue": "M&T Bank Arena, Hamden CT",
+   "book": "DraftKings",
+   "away_school": "Saint Peter's",
+   "home_school": "Quinnipiac",
+   "away_mascot": "Peacocks",
+   "home_mascot": "Bobcats",
+   "center": {
+    "proj_poss": 65.1,
+    "tape": {
+     "away": {
+      "adj_off": 91.8,
+      "adj_def": 106.7,
+      "net": -14.9,
+      "rank_off": 347,
+      "rank_def": 195,
+      "rank_net": 316,
+      "games": 12,
+      "adj_tempo": 61.0,
+      "rank_tempo": 351
+     },
+     "home": {
+      "adj_off": 96.2,
+      "adj_def": 112.5,
+      "net": -16.3,
+      "rank_off": 306,
+      "rank_def": 312,
+      "rank_net": 326,
+      "games": 14,
+      "adj_tempo": 69.3,
+      "rank_tempo": 173
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4151,
+       "tov": 0.2124,
+       "orb": 0.3858,
+       "ftr": 0.3117,
+       "three_rate": 0.4431
+      },
+      "def": {
+       "efg": 0.489,
+       "tov": 0.1905,
+       "orb": 0.3134,
+       "ftr": 0.5253,
+       "three_rate": 0.3767
+      },
+      "games": 12,
+      "off_rank": {
+       "efg": 364,
+       "tov": 346,
+       "orb": 40,
+       "ftr": 270
+      },
+      "def_rank": {
+       "efg": 154,
+       "tov": 127,
+       "orb": 235,
+       "ftr": 364
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4513,
+       "tov": 0.1572,
+       "orb": 0.3234,
+       "ftr": 0.3224,
+       "three_rate": 0.4021
+      },
+      "def": {
+       "efg": 0.5373,
+       "tov": 0.1487,
+       "orb": 0.3013,
+       "ftr": 0.3814,
+       "three_rate": 0.3863
+      },
+      "games": 14,
+      "off_rank": {
+       "efg": 349,
+       "tov": 77,
+       "orb": 212,
+       "ftr": 239
+      },
+      "def_rank": {
+       "efg": 323,
+       "tov": 341,
+       "orb": 186,
+       "ftr": 279
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "3-2",
+      "last5_margin": 5.8,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "L",
+       "W"
+      ],
+      "home": "2-3",
+      "away": "1-6",
+      "neutral": "0-0",
+      "season": "3-9",
+      "avg_margin": -7.2,
+      "games": 12
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": -20.4,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "L",
+       "W"
+      ],
+      "home": "3-3",
+      "away": "2-6",
+      "neutral": "0-0",
+      "season": "5-9",
+      "avg_margin": -8.6,
+      "games": 14
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -3.5,
+      "total": 130.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": -3.5,
+      "total": 130.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 65.1 possessions. QUIN plays faster (69.3) than SPU (61.0)."
+     },
+     {
+      "key": "Free throws",
+      "text": "QUIN free-throw rate 32.2% on offense vs SPU allowing 52.5%."
+     },
+     {
+      "key": "Shooting",
+      "text": "SPU eFG% 41.5% on offense vs QUIN allowing 53.7%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "SPU offensive rebound rate 38.6% on offense vs QUIN allowing 30.1%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401924849",
+   "matchup": "NIA @ SHU",
+   "away": "NIA",
+   "home": "SHU",
+   "away_name": "Niagara Purple Eagles",
+   "home_name": "Sacred Heart Pioneers",
+   "away_team_id": "315",
+   "home_team_id": "2529",
+   "tipoff_utc": "2027-01-01T19:00Z",
+   "kickoff_utc": "2027-01-01T19:00Z",
+   "neutral": false,
+   "engine_pick": "SHU",
+   "home_win_prob": 0.712,
+   "projected_score": {
+    "away": 79.5,
+    "home": 86.7
+   },
+   "engine_home_spread": -7.0,
+   "market_home_spread": -5.5,
+   "engine_total": 166.2,
+   "market_total": 155.5,
+   "spread_edge": 1.7,
+   "ats_pick": "SHU -5.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.553,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "OVER 155.5",
+   "total_prob": 0.724,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 7.2,
+   "fair_home_ml": -248,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "6-7",
+   "home_record": "4-10",
+   "away_conf_record": "2-0",
+   "home_conf_record": "1-1",
+   "away_color": "69207E",
+   "home_color": "a40012",
+   "venue": "William H. Pitt Center, Fairfield CT",
+   "book": "DraftKings",
+   "away_school": "Niagara",
+   "home_school": "Sacred Heart",
+   "away_mascot": "Purple Eagles",
+   "home_mascot": "Pioneers",
+   "center": {
+    "proj_poss": 73.0,
+    "tape": {
+     "away": {
+      "adj_off": 96.3,
+      "adj_def": 115.8,
+      "net": -19.5,
+      "rank_off": 305,
+      "rank_def": 349,
+      "rank_net": 347,
+      "games": 13,
+      "adj_tempo": 74.4,
+      "rank_tempo": 68
+     },
+     "home": {
+      "adj_off": 103.9,
+      "adj_def": 117.8,
+      "net": -13.9,
+      "rank_off": 189,
+      "rank_def": 357,
+      "rank_net": 311,
+      "games": 14,
+      "adj_tempo": 71.7,
+      "rank_tempo": 120
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5344,
+       "tov": 0.1779,
+       "orb": 0.1972,
+       "ftr": 0.3293,
+       "three_rate": 0.4534
+      },
+      "def": {
+       "efg": 0.53,
+       "tov": 0.177,
+       "orb": 0.3186,
+       "ftr": 0.3287,
+       "three_rate": 0.4163
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 138,
+       "tov": 223,
+       "orb": 365,
+       "ftr": 223
+      },
+      "def_rank": {
+       "efg": 311,
+       "tov": 210,
+       "orb": 248,
+       "ftr": 155
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5046,
+       "tov": 0.1686,
+       "orb": 0.3223,
+       "ftr": 0.2953,
+       "three_rate": 0.4048
+      },
+      "def": {
+       "efg": 0.5524,
+       "tov": 0.1621,
+       "orb": 0.3057,
+       "ftr": 0.2762,
+       "three_rate": 0.4511
+      },
+      "games": 14,
+      "off_rank": {
+       "efg": 257,
+       "tov": 158,
+       "orb": 217,
+       "ftr": 298
+      },
+      "def_rank": {
+       "efg": 347,
+       "tov": 283,
+       "orb": 203,
+       "ftr": 48
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 6.4,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "L",
+       "W"
+      ],
+      "home": "3-2",
+      "away": "2-4",
+      "neutral": "1-1",
+      "season": "6-7",
+      "avg_margin": -5.9,
+      "games": 13
+     },
+     "home": {
+      "last5": "0-5",
+      "last5_margin": -14.8,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "2-4",
+      "away": "2-6",
+      "neutral": "0-0",
+      "season": "4-10",
+      "avg_margin": -4.4,
+      "games": 14
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -5.5,
+      "total": 155.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": -5.5,
+      "total": 155.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 73.0 possessions. NIA plays faster (74.4) than SHU (71.7)."
+     },
+     {
+      "key": "Rebounding",
+      "text": "NIA offensive rebound rate 19.7% on offense vs SHU allowing 30.6%."
+     },
+     {
+      "key": "Free throws",
+      "text": "NIA free-throw rate 32.9% on offense vs SHU allowing 27.6%."
+     },
+     {
+      "key": "Shooting",
+      "text": "SHU eFG% 50.5% on offense vs NIA allowing 53.0%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401924783",
+   "matchup": "MRMK @ MAN",
+   "away": "MRMK",
+   "home": "MAN",
+   "away_name": "Merrimack Warriors",
+   "home_name": "Manhattan Jaspers",
+   "away_team_id": "2771",
+   "home_team_id": "2363",
+   "tipoff_utc": "2027-01-01T19:00Z",
+   "kickoff_utc": "2027-01-01T19:00Z",
+   "neutral": false,
+   "engine_pick": "MRMK",
+   "home_win_prob": 0.408,
+   "projected_score": {
+    "away": 69.5,
+    "home": 66.5
+   },
+   "engine_home_spread": 3.0,
+   "market_home_spread": 4.5,
+   "engine_total": 136.0,
+   "market_total": 133.5,
+   "spread_edge": 1.5,
+   "ats_pick": "MAN +4.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.547,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "OVER 133.5",
+   "total_prob": 0.556,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": -3.0,
+   "fair_home_ml": 145,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "6-8",
+   "home_record": "7-7",
+   "away_conf_record": "2-1",
+   "home_conf_record": "0-2",
+   "away_color": "2f4f93",
+   "home_color": "4f8537",
+   "venue": "Draddy Gymnasium, Riverdale NY",
+   "book": "DraftKings",
+   "away_school": "Merrimack",
+   "home_school": "Manhattan",
+   "away_mascot": "Warriors",
+   "home_mascot": "Jaspers",
+   "center": {
+    "proj_poss": 62.9,
+    "tape": {
+     "away": {
+      "adj_off": 102.9,
+      "adj_def": 105.9,
+      "net": -3.0,
+      "rank_off": 215,
+      "rank_def": 173,
+      "rank_net": 189,
+      "games": 14,
+      "adj_tempo": 57.7,
+      "rank_tempo": 365
+     },
+     "home": {
+      "adj_off": 100.8,
+      "adj_def": 112.8,
+      "net": -12.0,
+      "rank_off": 253,
+      "rank_def": 318,
+      "rank_net": 288,
+      "games": 14,
+      "adj_tempo": 68.2,
+      "rank_tempo": 205
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5119,
+       "tov": 0.1634,
+       "orb": 0.2648,
+       "ftr": 0.2361,
+       "three_rate": 0.471
+      },
+      "def": {
+       "efg": 0.5083,
+       "tov": 0.2302,
+       "orb": 0.4391,
+       "ftr": 0.392,
+       "three_rate": 0.3878
+      },
+      "games": 14,
+      "off_rank": {
+       "efg": 235,
+       "tov": 111,
+       "orb": 335,
+       "ftr": 358
+      },
+      "def_rank": {
+       "efg": 235,
+       "tov": 22,
+       "orb": 365,
+       "ftr": 299
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4932,
+       "tov": 0.1796,
+       "orb": 0.3185,
+       "ftr": 0.3786,
+       "three_rate": 0.3611
+      },
+      "def": {
+       "efg": 0.5024,
+       "tov": 0.2036,
+       "orb": 0.3732,
+       "ftr": 0.3185,
+       "three_rate": 0.4041
+      },
+      "games": 14,
+      "off_rank": {
+       "efg": 288,
+       "tov": 240,
+       "orb": 230,
+       "ftr": 113
+      },
+      "def_rank": {
+       "efg": 210,
+       "tov": 72,
+       "orb": 351,
+       "ftr": 130
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "3-2",
+      "last5_margin": -2.4,
+      "last5_results": [
+       "W",
+       "L",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "2-3",
+      "away": "3-3",
+      "neutral": "1-2",
+      "season": "6-8",
+      "avg_margin": -2.7,
+      "games": 14
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 10.6,
+      "last5_results": [
+       "L",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "2-3",
+      "away": "5-4",
+      "neutral": "0-0",
+      "season": "7-7",
+      "avg_margin": -2.0,
+      "games": 14
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 4.5,
+      "total": 133.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": 4.5,
+      "total": 133.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 62.9 possessions. MAN plays faster (68.2) than MRMK (57.7)."
+     },
+     {
+      "key": "Rebounding",
+      "text": "MAN offensive rebound rate 31.9% on offense vs MRMK allowing 43.9%."
+     },
+     {
+      "key": "Free throws",
+      "text": "MRMK free-throw rate 23.6% on offense vs MAN allowing 31.9%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "MAN turnover rate 18.0% on offense vs MRMK allowing 23.0%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401924034",
+   "matchup": "UNCA @ UPST",
+   "away": "UNCA",
+   "home": "UPST",
+   "away_name": "UNC Asheville Bulldogs",
+   "home_name": "South Carolina Upstate Spartans",
+   "away_team_id": "2427",
+   "home_team_id": "2908",
+   "tipoff_utc": "2027-01-01T19:00Z",
+   "kickoff_utc": "2027-01-01T19:00Z",
+   "neutral": false,
+   "engine_pick": "UNCA",
+   "home_win_prob": 0.463,
+   "projected_score": {
+    "away": 71.9,
+    "home": 70.7
+   },
+   "engine_home_spread": 1.0,
+   "market_home_spread": 1.5,
+   "engine_total": 142.7,
+   "market_total": 143.5,
+   "spread_edge": 0.3,
+   "ats_pick": "UPST +1.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.509,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "UNDER 143.5",
+   "total_prob": 0.518,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": -1.2,
+   "fair_home_ml": 116,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "6-10",
+   "home_record": "5-10",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "003da5",
+   "home_color": "008545",
+   "venue": "G.B. Hodge Center, Spartanburg SC",
+   "book": "DraftKings",
+   "away_school": "UNC Asheville",
+   "home_school": "South Carolina Upstate",
+   "away_mascot": "Bulldogs",
+   "home_mascot": "Spartans",
+   "center": {
+    "proj_poss": 67.4,
+    "tape": {
+     "away": {
+      "adj_off": 100.3,
+      "adj_def": 111.2,
+      "net": -10.9,
+      "rank_off": 259,
+      "rank_def": 288,
+      "rank_net": 278,
+      "games": 16,
+      "adj_tempo": 66.7,
+      "rank_tempo": 258
+     },
+     "home": {
+      "adj_off": 94.7,
+      "adj_def": 111.7,
+      "net": -17.0,
+      "rank_off": 320,
+      "rank_def": 297,
+      "rank_net": 328,
+      "games": 15,
+      "adj_tempo": 68.2,
+      "rank_tempo": 207
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5595,
+       "tov": 0.2081,
+       "orb": 0.3315,
+       "ftr": 0.3546,
+       "three_rate": 0.4951
+      },
+      "def": {
+       "efg": 0.5145,
+       "tov": 0.1706,
+       "orb": 0.3357,
+       "ftr": 0.4461,
+       "three_rate": 0.3869
+      },
+      "games": 16,
+      "off_rank": {
+       "efg": 61,
+       "tov": 341,
+       "orb": 187,
+       "ftr": 159
+      },
+      "def_rank": {
+       "efg": 255,
+       "tov": 246,
+       "orb": 295,
+       "ftr": 344
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4854,
+       "tov": 0.1941,
+       "orb": 0.3158,
+       "ftr": 0.3113,
+       "three_rate": 0.3729
+      },
+      "def": {
+       "efg": 0.5077,
+       "tov": 0.1528,
+       "orb": 0.3129,
+       "ftr": 0.3395,
+       "three_rate": 0.3932
+      },
+      "games": 15,
+      "off_rank": {
+       "efg": 303,
+       "tov": 297,
+       "orb": 240,
+       "ftr": 272
+      },
+      "def_rank": {
+       "efg": 233,
+       "tov": 334,
+       "orb": 233,
+       "ftr": 183
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "1-4",
+      "last5_margin": -0.4,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "L",
+       "W"
+      ],
+      "home": "4-3",
+      "away": "2-7",
+      "neutral": "0-0",
+      "season": "6-10",
+      "avg_margin": 0.5,
+      "games": 16
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": -13.0,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "4-2",
+      "away": "1-8",
+      "neutral": "0-0",
+      "season": "5-10",
+      "avg_margin": -5.6,
+      "games": 15
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 1.5,
+      "total": 143.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": 1.5,
+      "total": 143.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 67.4 possessions. UPST plays faster (68.2) than UNCA (66.7)."
+     },
+     {
+      "key": "Free throws",
+      "text": "UPST free-throw rate 31.1% on offense vs UNCA allowing 44.6%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "UNCA turnover rate 20.8% on offense vs UPST allowing 15.3%."
+     },
+     {
+      "key": "Shooting",
+      "text": "UNCA eFG% 56.0% on offense vs UPST allowing 50.8%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401924032",
+   "matchup": "GWEB @ WIN",
+   "away": "GWEB",
+   "home": "WIN",
+   "away_name": "Gardner-Webb Runnin' Bulldogs",
+   "home_name": "Winthrop Eagles",
+   "away_team_id": "2241",
+   "home_team_id": "2737",
+   "tipoff_utc": "2027-01-01T19:00Z",
+   "kickoff_utc": "2027-01-01T19:00Z",
+   "neutral": false,
+   "engine_pick": "WIN",
+   "home_win_prob": 0.713,
+   "projected_score": {
+    "away": 79.0,
+    "home": 86.2
+   },
+   "engine_home_spread": -7.0,
+   "market_home_spread": -5.5,
+   "engine_total": 165.2,
+   "market_total": 154.5,
+   "spread_edge": 1.7,
+   "ats_pick": "WIN -5.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.554,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "OVER 154.5",
+   "total_prob": 0.723,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 7.2,
+   "fair_home_ml": -248,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "4-11",
+   "home_record": "5-11",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "c12535",
+   "home_color": "9e0b0e",
+   "venue": "Winthrop Coliseum, Rock Hill SC",
+   "book": "DraftKings",
+   "away_school": "Gardner-Webb",
+   "home_school": "Winthrop",
+   "away_mascot": "Runnin' Bulldogs",
+   "home_mascot": "Eagles",
+   "center": {
+    "proj_poss": 71.6,
+    "tape": {
+     "away": {
+      "adj_off": 97.7,
+      "adj_def": 115.1,
+      "net": -17.4,
+      "rank_off": 289,
+      "rank_def": 343,
+      "rank_net": 332,
+      "games": 15,
+      "adj_tempo": 64.7,
+      "rank_tempo": 307
+     },
+     "home": {
+      "adj_off": 106.3,
+      "adj_def": 117.8,
+      "net": -11.6,
+      "rank_off": 151,
+      "rank_def": 358,
+      "rank_net": 283,
+      "games": 16,
+      "adj_tempo": 78.5,
+      "rank_tempo": 19
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4893,
+       "tov": 0.2075,
+       "orb": 0.367,
+       "ftr": 0.3993,
+       "three_rate": 0.3945
+      },
+      "def": {
+       "efg": 0.5746,
+       "tov": 0.1842,
+       "orb": 0.2884,
+       "ftr": 0.463,
+       "three_rate": 0.4107
+      },
+      "games": 15,
+      "off_rank": {
+       "efg": 298,
+       "tov": 339,
+       "orb": 74,
+       "ftr": 79
+      },
+      "def_rank": {
+       "efg": 357,
+       "tov": 167,
+       "orb": 129,
+       "ftr": 354
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5479,
+       "tov": 0.1981,
+       "orb": 0.3788,
+       "ftr": 0.391,
+       "three_rate": 0.4418
+      },
+      "def": {
+       "efg": 0.5488,
+       "tov": 0.1525,
+       "orb": 0.2939,
+       "ftr": 0.3656,
+       "three_rate": 0.4159
+      },
+      "games": 16,
+      "off_rank": {
+       "efg": 102,
+       "tov": 311,
+       "orb": 53,
+       "ftr": 95
+      },
+      "def_rank": {
+       "efg": 340,
+       "tov": 335,
+       "orb": 151,
+       "ftr": 246
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "1-4",
+      "last5_margin": -8.2,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "4-3",
+      "away": "0-8",
+      "neutral": "0-0",
+      "season": "4-11",
+      "avg_margin": -8.3,
+      "games": 15
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": -0.8,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "W",
+       "W"
+      ],
+      "home": "4-3",
+      "away": "1-7",
+      "neutral": "0-1",
+      "season": "5-11",
+      "avg_margin": -0.4,
+      "games": 16
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -5.5,
+      "total": 154.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": -5.5,
+      "total": 154.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 71.6 possessions. WIN plays faster (78.5) than GWEB (64.7)."
+     },
+     {
+      "key": "Rebounding",
+      "text": "WIN offensive rebound rate 37.9% on offense vs GWEB allowing 28.8%."
+     },
+     {
+      "key": "Free throws",
+      "text": "WIN free-throw rate 39.1% on offense vs GWEB allowing 46.3%."
+     },
+     {
+      "key": "Shooting",
+      "text": "GWEB eFG% 48.9% on offense vs WIN allowing 54.9%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401920284",
+   "matchup": "CAN @ MRST",
+   "away": "CAN",
+   "home": "MRST",
+   "away_name": "Canisius Golden Griffins",
+   "home_name": "Marist Red Foxes",
+   "away_team_id": "2099",
+   "home_team_id": "2368",
+   "tipoff_utc": "2027-01-01T19:00Z",
+   "kickoff_utc": "2027-01-01T19:00Z",
+   "neutral": false,
+   "engine_pick": "MRST",
+   "home_win_prob": 0.821,
+   "projected_score": {
+    "away": 57.2,
+    "home": 69.1
+   },
+   "engine_home_spread": -12.0,
+   "market_home_spread": -13.5,
+   "engine_total": 126.3,
+   "market_total": 130.5,
+   "spread_edge": 1.7,
+   "ats_pick": "CAN +13.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.551,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "UNDER 130.5",
+   "total_prob": 0.592,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 11.8,
+   "fair_home_ml": -458,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "4-10",
+   "home_record": "4-9",
+   "away_conf_record": "0-2",
+   "home_conf_record": "0-3",
+   "away_color": "004a81",
+   "home_color": "e53730",
+   "venue": "McCann Arena, Poughkeepsie NY",
+   "book": "DraftKings",
+   "away_school": "Canisius",
+   "home_school": "Marist",
+   "away_mascot": "Golden Griffins",
+   "home_mascot": "Red Foxes",
+   "center": {
+    "proj_poss": 65.4,
+    "tape": {
+     "away": {
+      "adj_off": 89.8,
+      "adj_def": 117.3,
+      "net": -27.4,
+      "rank_off": 353,
+      "rank_def": 356,
+      "rank_net": 360,
+      "games": 14,
+      "adj_tempo": 68.9,
+      "rank_tempo": 184
+     },
+     "home": {
+      "adj_off": 89.4,
+      "adj_def": 103.0,
+      "net": -13.6,
+      "rank_off": 355,
+      "rank_def": 124,
+      "rank_net": 308,
+      "games": 13,
+      "adj_tempo": 61.8,
+      "rank_tempo": 347
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4882,
+       "tov": 0.1936,
+       "orb": 0.219,
+       "ftr": 0.325,
+       "three_rate": 0.4155
+      },
+      "def": {
+       "efg": 0.5349,
+       "tov": 0.159,
+       "orb": 0.3503,
+       "ftr": 0.3527,
+       "three_rate": 0.374
+      },
+      "games": 14,
+      "off_rank": {
+       "efg": 300,
+       "tov": 294,
+       "orb": 362,
+       "ftr": 229
+      },
+      "def_rank": {
+       "efg": 319,
+       "tov": 300,
+       "orb": 326,
+       "ftr": 213
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4547,
+       "tov": 0.1981,
+       "orb": 0.2573,
+       "ftr": 0.3421,
+       "three_rate": 0.3918
+      },
+      "def": {
+       "efg": 0.5,
+       "tov": 0.2044,
+       "orb": 0.2833,
+       "ftr": 0.4066,
+       "three_rate": 0.3464
+      },
+      "games": 13,
+      "off_rank": {
+       "efg": 347,
+       "tov": 309,
+       "orb": 349,
+       "ftr": 194
+      },
+      "def_rank": {
+       "efg": 198,
+       "tov": 68,
+       "orb": 111,
+       "ftr": 322
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-5",
+      "last5_margin": -25.2,
+      "last5_results": [
+       "L",
+       "L",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "3-4",
+      "away": "1-6",
+      "neutral": "0-0",
+      "season": "4-10",
+      "avg_margin": -13.4,
+      "games": 14
+     },
+     "home": {
+      "last5": "1-4",
+      "last5_margin": -5.2,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "3-2",
+      "away": "1-7",
+      "neutral": "0-0",
+      "season": "4-9",
+      "avg_margin": -5.2,
+      "games": 13
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -13.5,
+      "total": 130.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": -13.5,
+      "total": 130.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 65.4 possessions. CAN plays faster (68.9) than MRST (61.8)."
+     },
+     {
+      "key": "Rebounding",
+      "text": "MRST offensive rebound rate 25.7% on offense vs CAN allowing 35.0%."
+     },
+     {
+      "key": "Free throws",
+      "text": "CAN free-throw rate 32.5% on offense vs MRST allowing 40.7%."
+     },
+     {
+      "key": "Shooting",
+      "text": "MRST eFG% 45.5% on offense vs CAN allowing 53.5%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401921197",
+   "matchup": "IONA @ SIE",
+   "away": "IONA",
+   "home": "SIE",
+   "away_name": "Iona Gaels",
+   "home_name": "Siena Saints",
+   "away_team_id": "314",
+   "home_team_id": "2561",
+   "tipoff_utc": "2027-01-01T20:00Z",
+   "kickoff_utc": "2027-01-01T20:00Z",
+   "neutral": false,
+   "engine_pick": "SIE",
+   "home_win_prob": 0.777,
+   "projected_score": {
+    "away": 76.7,
+    "home": 86.6
+   },
+   "engine_home_spread": -10.0,
+   "market_home_spread": -7.5,
+   "engine_total": 163.3,
+   "market_total": 165.5,
+   "spread_edge": 2.3,
+   "ats_pick": "SIE -7.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.571,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "UNDER 165.5",
+   "total_prob": 0.549,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 9.8,
+   "fair_home_ml": -348,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "6-9",
+   "home_record": "11-4",
+   "away_conf_record": "2-1",
+   "home_conf_record": "3-0",
+   "away_color": "6f2c3e",
+   "home_color": "037961",
+   "venue": "MVP Arena, Albany NY",
+   "book": "DraftKings",
+   "away_school": "Iona",
+   "home_school": "Siena",
+   "away_mascot": "Gaels",
+   "home_mascot": "Saints",
+   "center": {
+    "proj_poss": 75.7,
+    "tape": {
+     "away": {
+      "adj_off": 97.4,
+      "adj_def": 104.2,
+      "net": -6.7,
+      "rank_off": 294,
+      "rank_def": 138,
+      "rank_net": 227,
+      "games": 15,
+      "adj_tempo": 66.5,
+      "rank_tempo": 261
+     },
+     "home": {
+      "adj_off": 111.1,
+      "adj_def": 109.2,
+      "net": 2.0,
+      "rank_off": 104,
+      "rank_def": 251,
+      "rank_net": 145,
+      "games": 15,
+      "adj_tempo": 84.9,
+      "rank_tempo": 3
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4715,
+       "tov": 0.2028,
+       "orb": 0.3192,
+       "ftr": 0.3151,
+       "three_rate": 0.4673
+      },
+      "def": {
+       "efg": 0.4856,
+       "tov": 0.1596,
+       "orb": 0.3005,
+       "ftr": 0.3023,
+       "three_rate": 0.4897
+      },
+      "games": 15,
+      "off_rank": {
+       "efg": 327,
+       "tov": 324,
+       "orb": 228,
+       "ftr": 257
+      },
+      "def_rank": {
+       "efg": 139,
+       "tov": 296,
+       "orb": 178,
+       "ftr": 88
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5233,
+       "tov": 0.1589,
+       "orb": 0.3023,
+       "ftr": 0.4413,
+       "three_rate": 0.4106
+      },
+      "def": {
+       "efg": 0.522,
+       "tov": 0.159,
+       "orb": 0.3285,
+       "ftr": 0.2533,
+       "three_rate": 0.4379
+      },
+      "games": 15,
+      "off_rank": {
+       "efg": 181,
+       "tov": 83,
+       "orb": 276,
+       "ftr": 28
+      },
+      "def_rank": {
+       "efg": 289,
+       "tov": 299,
+       "orb": 274,
+       "ftr": 22
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": -0.2,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "6-1",
+      "away": "0-8",
+      "neutral": "0-0",
+      "season": "6-9",
+      "avg_margin": -2.8,
+      "games": 15
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 4.4,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "L",
+       "W"
+      ],
+      "home": "5-0",
+      "away": "6-4",
+      "neutral": "0-0",
+      "season": "11-4",
+      "avg_margin": 2.4,
+      "games": 15
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -7.5,
+      "total": 165.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": -7.5,
+      "total": 165.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 75.7 possessions. SIE plays faster (84.9) than IONA (66.5)."
+     },
+     {
+      "key": "Free throws",
+      "text": "SIE free-throw rate 44.1% on offense vs IONA allowing 30.2%."
+     },
+     {
+      "key": "Shooting",
+      "text": "IONA eFG% 47.1% on offense vs SIE allowing 52.2%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "IONA turnover rate 20.3% on offense vs SIE allowing 15.9%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401929294",
+   "matchup": "WUUT @ USU",
+   "away": "WUUT",
+   "home": "USU",
+   "away_name": "Westminster (UT) Griffins",
+   "home_name": "Utah State Aggies",
+   "away_team_id": "224",
+   "home_team_id": "328",
+   "tipoff_utc": "2027-01-01T21:00Z",
+   "kickoff_utc": "2027-01-01T21:00Z",
+   "neutral": false,
+   "engine_pick": "USU",
+   "home_win_prob": 1.0,
+   "projected_score": {
+    "away": 46.3,
+    "home": 118.7
+   },
+   "engine_home_spread": -72.5,
+   "market_home_spread": null,
+   "engine_total": 165.0,
+   "market_total": null,
+   "spread_edge": null,
+   "ats_pick": null,
+   "ats_cover_prob": null,
+   "ats_tier": null,
+   "ats_engine_prob": null,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": null,
+   "total_prob": null,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": true,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 72.4,
+   "fair_home_ml": -999900,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": 17.0,
+   "away_record": null,
+   "home_record": "12-2",
+   "away_conf_record": null,
+   "home_conf_record": "0-0",
+   "away_color": null,
+   "home_color": "0f2439",
+   "venue": "Dee Glen Smith Spectrum, Logan UT",
+   "book": null,
+   "away_school": "Westminster (UT)",
+   "home_school": "Utah State",
+   "away_mascot": "Griffins",
+   "home_mascot": "Aggies",
+   "center": {
+    "proj_poss": 76.7,
+    "tape": {
+     "away": {},
+     "home": {
+      "adj_off": 124.7,
+      "adj_def": 92.3,
+      "net": 32.4,
+      "rank_off": 6,
+      "rank_def": 29,
+      "rank_net": 7,
+      "games": 14,
+      "adj_tempo": 73.2,
+      "rank_tempo": 84
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4397,
+       "tov": 0.1998,
+       "orb": 0.2778,
+       "ftr": 0.2931,
+       "three_rate": 0.2931
+      },
+      "def": {
+       "efg": 0.5156,
+       "tov": 0.0697,
+       "orb": 0.275,
+       "ftr": 0.4531,
+       "three_rate": 0.4531
+      },
+      "games": 1,
+      "off_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      },
+      "def_rank": {
+       "efg": null,
+       "tov": null,
+       "orb": null,
+       "ftr": null
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.6183,
+       "tov": 0.136,
+       "orb": 0.3427,
+       "ftr": 0.2613,
+       "three_rate": 0.378
+      },
+      "def": {
+       "efg": 0.4627,
+       "tov": 0.181,
+       "orb": 0.268,
+       "ftr": 0.256,
+       "three_rate": 0.4627
+      },
+      "games": 14,
+      "off_rank": {
+       "efg": 2,
+       "tov": 10,
+       "orb": 149,
+       "ftr": 343
+      },
+      "def_rank": {
+       "efg": 65,
+       "tov": 187,
+       "orb": 55,
+       "ftr": 26
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "0-1",
+      "last5_margin": -26.0,
+      "last5_results": [
+       "L"
+      ],
+      "home": "0-0",
+      "away": "0-1",
+      "neutral": "0-0",
+      "season": "0-1",
+      "avg_margin": -26.0,
+      "games": 1
+     },
+     "home": {
+      "last5": "4-1",
+      "last5_margin": 19.0,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "L",
+       "W"
+      ],
+      "home": "8-0",
+      "away": "1-1",
+      "neutral": "3-1",
+      "season": "12-2",
+      "avg_margin": 24.8,
+      "games": 14
+     }
+    },
+    "lines": {},
+    "notes": [
+     {
+      "key": "Free throws",
+      "text": "USU free-throw rate 26.1% on offense vs WUUT allowing 45.3%."
+     },
+     {
+      "key": "Shooting",
+      "text": "USU eFG% 61.8% on offense vs WUUT allowing 51.6%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "USU offensive rebound rate 34.3% on offense vs WUUT allowing 27.5%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401924033",
+   "matchup": "PRES @ RAD",
+   "away": "PRES",
+   "home": "RAD",
+   "away_name": "Presbyterian Blue Hose",
+   "home_name": "Radford Highlanders",
+   "away_team_id": "2506",
+   "home_team_id": "2515",
+   "tipoff_utc": "2027-01-01T21:00Z",
+   "kickoff_utc": "2027-01-01T21:00Z",
+   "neutral": false,
+   "engine_pick": "RAD",
+   "home_win_prob": 0.584,
+   "projected_score": {
+    "away": 71.1,
+    "home": 73.8
+   },
+   "engine_home_spread": -2.5,
+   "market_home_spread": -1.5,
+   "engine_total": 145.0,
+   "market_total": 139.5,
+   "spread_edge": 1.2,
+   "ats_pick": "RAD -1.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.538,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "OVER 139.5",
+   "total_prob": 0.619,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 2.7,
+   "fair_home_ml": -140,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "7-8",
+   "home_record": "7-9",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "194896",
+   "home_color": "BC1515",
+   "venue": "The Dedmon Center, Radford VA",
+   "book": "DraftKings",
+   "away_school": "Presbyterian",
+   "home_school": "Radford",
+   "away_mascot": "Blue Hose",
+   "home_mascot": "Highlanders",
+   "center": {
+    "proj_poss": 66.6,
+    "tape": {
+     "away": {
+      "adj_off": 105.9,
+      "adj_def": 109.4,
+      "net": -3.5,
+      "rank_off": 159,
+      "rank_def": 255,
+      "rank_net": 195,
+      "games": 15,
+      "adj_tempo": 66.3,
+      "rank_tempo": 267
+     },
+     "home": {
+      "adj_off": 102.5,
+      "adj_def": 106.1,
+      "net": -3.7,
+      "rank_off": 221,
+      "rank_def": 180,
+      "rank_net": 198,
+      "games": 16,
+      "adj_tempo": 66.9,
+      "rank_tempo": 253
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5343,
+       "tov": 0.1672,
+       "orb": 0.3433,
+       "ftr": 0.4495,
+       "three_rate": 0.374
+      },
+      "def": {
+       "efg": 0.5226,
+       "tov": 0.178,
+       "orb": 0.3091,
+       "ftr": 0.419,
+       "three_rate": 0.3476
+      },
+      "games": 15,
+      "off_rank": {
+       "efg": 139,
+       "tov": 144,
+       "orb": 148,
+       "ftr": 23
+      },
+      "def_rank": {
+       "efg": 292,
+       "tov": 203,
+       "orb": 222,
+       "ftr": 332
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5326,
+       "tov": 0.1865,
+       "orb": 0.3232,
+       "ftr": 0.318,
+       "three_rate": 0.4226
+      },
+      "def": {
+       "efg": 0.5122,
+       "tov": 0.1887,
+       "orb": 0.2698,
+       "ftr": 0.4016,
+       "three_rate": 0.4271
+      },
+      "games": 16,
+      "off_rank": {
+       "efg": 145,
+       "tov": 269,
+       "orb": 214,
+       "ftr": 247
+      },
+      "def_rank": {
+       "efg": 244,
+       "tov": 139,
+       "orb": 59,
+       "ftr": 316
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "4-1",
+      "last5_margin": 16.4,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "L",
+       "W"
+      ],
+      "home": "6-1",
+      "away": "1-7",
+      "neutral": "0-0",
+      "season": "7-8",
+      "avg_margin": 4.1,
+      "games": 15
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": -5.8,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "4-1",
+      "away": "1-8",
+      "neutral": "2-0",
+      "season": "7-9",
+      "avg_margin": 4.2,
+      "games": 16
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -1.5,
+      "total": 139.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": -1.5,
+      "total": 139.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 66.6 possessions. Both teams play at a similar pace (66.3-66.9)."
+     },
+     {
+      "key": "Free throws",
+      "text": "RAD free-throw rate 31.8% on offense vs PRES allowing 41.9%."
+     },
+     {
+      "key": "Rebounding",
+      "text": "PRES offensive rebound rate 34.3% on offense vs RAD allowing 27.0%."
+     },
+     {
+      "key": "Shooting",
+      "text": "PRES eFG% 53.4% on offense vs RAD allowing 51.2%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401922526",
+   "matchup": "DRKE @ MUR",
+   "away": "DRKE",
+   "home": "MUR",
+   "away_name": "Drake Bulldogs",
+   "home_name": "Murray State Racers",
+   "away_team_id": "2181",
+   "home_team_id": "93",
+   "tipoff_utc": "2027-01-01T21:00Z",
+   "kickoff_utc": "2027-01-01T21:00Z",
+   "neutral": false,
+   "engine_pick": "MUR",
+   "home_win_prob": 0.938,
+   "projected_score": {
+    "away": 67.7,
+    "home": 87.5
+   },
+   "engine_home_spread": -20.0,
+   "market_home_spread": -15.5,
+   "engine_total": 155.2,
+   "market_total": 155.5,
+   "spread_edge": 4.3,
+   "ats_pick": "MUR -15.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.632,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "UNDER 155.5",
+   "total_prob": 0.506,
+   "rating": "RESEARCH ONLY",
+   "stars": 1,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 19.8,
+   "fair_home_ml": -1514,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "8-7",
+   "home_record": "14-1",
+   "away_conf_record": "2-1",
+   "home_conf_record": "3-0",
+   "away_color": "005596",
+   "home_color": "002148",
+   "venue": "CFSB Center, Murray KY",
+   "book": "DraftKings",
+   "away_school": "Drake",
+   "home_school": "Murray State",
+   "away_mascot": "Bulldogs",
+   "home_mascot": "Racers",
+   "center": {
+    "proj_poss": 71.1,
+    "tape": {
+     "away": {
+      "adj_off": 105.4,
+      "adj_def": 106.3,
+      "net": -0.9,
+      "rank_off": 167,
+      "rank_def": 184,
+      "rank_net": 168,
+      "games": 15,
+      "adj_tempo": 64.0,
+      "rank_tempo": 318
+     },
+     "home": {
+      "adj_off": 117.8,
+      "adj_def": 95.1,
+      "net": 22.8,
+      "rank_off": 40,
+      "rank_def": 46,
+      "rank_net": 34,
+      "games": 15,
+      "adj_tempo": 78.1,
+      "rank_tempo": 22
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5108,
+       "tov": 0.1703,
+       "orb": 0.3479,
+       "ftr": 0.3568,
+       "three_rate": 0.3955
+      },
+      "def": {
+       "efg": 0.5251,
+       "tov": 0.2006,
+       "orb": 0.2781,
+       "ftr": 0.3672,
+       "three_rate": 0.4361
+      },
+      "games": 15,
+      "off_rank": {
+       "efg": 241,
+       "tov": 170,
+       "orb": 130,
+       "ftr": 155
+      },
+      "def_rank": {
+       "efg": 299,
+       "tov": 84,
+       "orb": 90,
+       "ftr": 248
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5569,
+       "tov": 0.176,
+       "orb": 0.4011,
+       "ftr": 0.395,
+       "three_rate": 0.4702
+      },
+      "def": {
+       "efg": 0.4862,
+       "tov": 0.2686,
+       "orb": 0.3058,
+       "ftr": 0.3681,
+       "three_rate": 0.3933
+      },
+      "games": 15,
+      "off_rank": {
+       "efg": 67,
+       "tov": 211,
+       "orb": 22,
+       "ftr": 86
+      },
+      "def_rank": {
+       "efg": 142,
+       "tov": 4,
+       "orb": 204,
+       "ftr": 250
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "3-2",
+      "last5_margin": 2.6,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "6-1",
+      "away": "1-3",
+      "neutral": "1-3",
+      "season": "8-7",
+      "avg_margin": 4.1,
+      "games": 15
+     },
+     "home": {
+      "last5": "5-0",
+      "last5_margin": 29.0,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "W",
+       "W"
+      ],
+      "home": "8-0",
+      "away": "1-0",
+      "neutral": "5-1",
+      "season": "14-1",
+      "avg_margin": 21.9,
+      "games": 15
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -15.5,
+      "total": 155.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": -15.5,
+      "total": 155.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 71.1 possessions. MUR plays faster (78.1) than DRKE (64.0)."
+     },
+     {
+      "key": "Rebounding",
+      "text": "MUR offensive rebound rate 40.1% on offense vs DRKE allowing 27.8%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "DRKE turnover rate 17.0% on offense vs MUR allowing 26.9%."
+     },
+     {
+      "key": "Shooting",
+      "text": "MUR eFG% 55.7% on offense vs DRKE allowing 52.5%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401924031",
+   "matchup": "CHSO @ LONG",
+   "away": "CHSO",
+   "home": "LONG",
+   "away_name": "Charleston Southern Buccaneers",
+   "home_name": "Longwood Lancers",
+   "away_team_id": "2127",
+   "home_team_id": "2344",
+   "tipoff_utc": "2027-01-01T22:00Z",
+   "kickoff_utc": "2027-01-01T22:00Z",
+   "neutral": false,
+   "engine_pick": "LONG",
+   "home_win_prob": 0.651,
+   "projected_score": {
+    "away": 80.4,
+    "home": 85.4
+   },
+   "engine_home_spread": -5.0,
+   "market_home_spread": -4.5,
+   "engine_total": 165.8,
+   "market_total": 162.5,
+   "spread_edge": 0.5,
+   "ats_pick": "LONG -4.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.515,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "OVER 162.5",
+   "total_prob": 0.573,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 5.0,
+   "fair_home_ml": -186,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "7-9",
+   "home_record": "9-7",
+   "away_conf_record": "0-0",
+   "home_conf_record": "0-0",
+   "away_color": "2e3192",
+   "home_color": "003273",
+   "venue": "Joan Perry Brock Center, Farmville VA",
+   "book": "DraftKings",
+   "away_school": "Charleston Southern",
+   "home_school": "Longwood",
+   "away_mascot": "Buccaneers",
+   "home_mascot": "Lancers",
+   "center": {
+    "proj_poss": 73.6,
+    "tape": {
+     "away": {
+      "adj_off": 103.6,
+      "adj_def": 111.6,
+      "net": -8.0,
+      "rank_off": 196,
+      "rank_def": 293,
+      "rank_net": 244,
+      "games": 16,
+      "adj_tempo": 71.7,
+      "rank_tempo": 116
+     },
+     "home": {
+      "adj_off": 105.5,
+      "adj_def": 111.0,
+      "net": -5.4,
+      "rank_off": 166,
+      "rank_def": 284,
+      "rank_net": 213,
+      "games": 16,
+      "adj_tempo": 75.4,
+      "rank_tempo": 47
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5317,
+       "tov": 0.2053,
+       "orb": 0.3862,
+       "ftr": 0.3354,
+       "three_rate": 0.5184
+      },
+      "def": {
+       "efg": 0.4746,
+       "tov": 0.1257,
+       "orb": 0.3308,
+       "ftr": 0.2641,
+       "three_rate": 0.3296
+      },
+      "games": 16,
+      "off_rank": {
+       "efg": 147,
+       "tov": 331,
+       "orb": 39,
+       "ftr": 208
+      },
+      "def_rank": {
+       "efg": 100,
+       "tov": 365,
+       "orb": 281,
+       "ftr": 33
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5451,
+       "tov": 0.1651,
+       "orb": 0.3398,
+       "ftr": 0.2963,
+       "three_rate": 0.4909
+      },
+      "def": {
+       "efg": 0.4891,
+       "tov": 0.1883,
+       "orb": 0.2987,
+       "ftr": 0.3732,
+       "three_rate": 0.4335
+      },
+      "games": 16,
+      "off_rank": {
+       "efg": 106,
+       "tov": 120,
+       "orb": 162,
+       "ftr": 295
+      },
+      "def_rank": {
+       "efg": 155,
+       "tov": 141,
+       "orb": 168,
+       "ftr": 267
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": 9.4,
+      "last5_results": [
+       "W",
+       "L",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "5-1",
+      "away": "1-8",
+      "neutral": "1-0",
+      "season": "7-9",
+      "avg_margin": 2.9,
+      "games": 16
+     },
+     "home": {
+      "last5": "2-3",
+      "last5_margin": 11.2,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "L",
+       "W"
+      ],
+      "home": "8-0",
+      "away": "1-7",
+      "neutral": "0-0",
+      "season": "9-7",
+      "avg_margin": 9.1,
+      "games": 16
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": -4.5,
+      "total": 162.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": -4.5,
+      "total": 162.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 73.6 possessions. LONG plays faster (75.4) than CHSO (71.7)."
+     },
+     {
+      "key": "Rebounding",
+      "text": "CHSO offensive rebound rate 38.6% on offense vs LONG allowing 29.9%."
+     },
+     {
+      "key": "Shooting",
+      "text": "LONG eFG% 54.5% on offense vs CHSO allowing 47.5%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "LONG turnover rate 16.5% on offense vs CHSO allowing 12.6%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401922527",
+   "matchup": "UIC @ BEL",
+   "away": "UIC",
+   "home": "BEL",
+   "away_name": "UIC Flames",
+   "home_name": "Belmont Bruins",
+   "away_team_id": "82",
+   "home_team_id": "2057",
+   "tipoff_utc": "2027-01-01T22:00Z",
+   "kickoff_utc": "2027-01-01T22:00Z",
+   "neutral": false,
+   "engine_pick": "UIC",
+   "home_win_prob": 0.5,
+   "projected_score": {
+    "away": 66.5,
+    "home": 66.5
+   },
+   "engine_home_spread": 0.0,
+   "market_home_spread": 1.5,
+   "engine_total": 132.9,
+   "market_total": 135.5,
+   "spread_edge": 1.5,
+   "ats_pick": "BEL +1.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.546,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "UNDER 135.5",
+   "total_prob": 0.557,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": 0.0,
+   "fair_home_ml": -100,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "10-5",
+   "home_record": "9-6",
+   "away_conf_record": "2-1",
+   "home_conf_record": "1-2",
+   "away_color": "001e62",
+   "home_color": "182142",
+   "venue": "Curb Event Center Arena, Nashville TN",
+   "book": "DraftKings",
+   "away_school": "UIC",
+   "home_school": "Belmont",
+   "away_mascot": "Flames",
+   "home_mascot": "Bruins",
+   "center": {
+    "proj_poss": 65.2,
+    "tape": {
+     "away": {
+      "adj_off": 103.9,
+      "adj_def": 101.7,
+      "net": 2.2,
+      "rank_off": 186,
+      "rank_def": 104,
+      "rank_net": 141,
+      "games": 15,
+      "adj_tempo": 66.4,
+      "rank_tempo": 265
+     },
+     "home": {
+      "adj_off": 101.1,
+      "adj_def": 103.2,
+      "net": -2.1,
+      "rank_off": 248,
+      "rank_def": 127,
+      "rank_net": 178,
+      "games": 15,
+      "adj_tempo": 64.1,
+      "rank_tempo": 315
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.5374,
+       "tov": 0.1856,
+       "orb": 0.3856,
+       "ftr": 0.3311,
+       "three_rate": 0.3526
+      },
+      "def": {
+       "efg": 0.4875,
+       "tov": 0.2505,
+       "orb": 0.3709,
+       "ftr": 0.2857,
+       "three_rate": 0.444
+      },
+      "games": 15,
+      "off_rank": {
+       "efg": 124,
+       "tov": 266,
+       "orb": 42,
+       "ftr": 218
+      },
+      "def_rank": {
+       "efg": 148,
+       "tov": 8,
+       "orb": 350,
+       "ftr": 59
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.5518,
+       "tov": 0.2238,
+       "orb": 0.3319,
+       "ftr": 0.3523,
+       "three_rate": 0.4028
+      },
+      "def": {
+       "efg": 0.4842,
+       "tov": 0.1817,
+       "orb": 0.2812,
+       "ftr": 0.2927,
+       "three_rate": 0.4614
+      },
+      "games": 15,
+      "off_rank": {
+       "efg": 83,
+       "tov": 355,
+       "orb": 185,
+       "ftr": 166
+      },
+      "def_rank": {
+       "efg": 131,
+       "tov": 181,
+       "orb": 107,
+       "ftr": 77
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "3-2",
+      "last5_margin": 0.2,
+      "last5_results": [
+       "W",
+       "W",
+       "L",
+       "W",
+       "L"
+      ],
+      "home": "8-1",
+      "away": "2-2",
+      "neutral": "0-2",
+      "season": "10-5",
+      "avg_margin": 11.1,
+      "games": 15
+     },
+     "home": {
+      "last5": "3-2",
+      "last5_margin": 0.2,
+      "last5_results": [
+       "W",
+       "W",
+       "W",
+       "L",
+       "L"
+      ],
+      "home": "6-1",
+      "away": "2-3",
+      "neutral": "1-2",
+      "season": "9-6",
+      "avg_margin": 4.3,
+      "games": 15
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 1.5,
+      "total": 135.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": 1.5,
+      "total": 135.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 65.2 possessions. UIC plays faster (66.4) than BEL (64.1)."
+     },
+     {
+      "key": "Rebounding",
+      "text": "UIC offensive rebound rate 38.6% on offense vs BEL allowing 28.1%."
+     },
+     {
+      "key": "Free throws",
+      "text": "BEL free-throw rate 35.2% on offense vs UIC allowing 28.6%."
+     },
+     {
+      "key": "Shooting",
+      "text": "BEL eFG% 55.2% on offense vs UIC allowing 48.8%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  },
+  {
+   "game_id": "401924768",
+   "matchup": "FAIR @ RID",
+   "away": "FAIR",
+   "home": "RID",
+   "away_name": "Fairfield Stags",
+   "home_name": "Rider Broncs",
+   "away_team_id": "2217",
+   "home_team_id": "2520",
+   "tipoff_utc": "2027-01-02T00:00Z",
+   "kickoff_utc": "2027-01-02T00:00Z",
+   "neutral": false,
+   "engine_pick": "FAIR",
+   "home_win_prob": 0.259,
+   "projected_score": {
+    "away": 74.1,
+    "home": 65.7
+   },
+   "engine_home_spread": 8.5,
+   "market_home_spread": 9.5,
+   "engine_total": 139.8,
+   "market_total": 138.5,
+   "spread_edge": 1.2,
+   "ats_pick": "RID +9.5",
+   "ats_cover_prob": null,
+   "ats_tier": "PAUSED",
+   "ats_engine_prob": 0.536,
+   "ats_market_prob": null,
+   "ml_pick": null,
+   "ml_prob": null,
+   "ml_tier": null,
+   "ml_engine_prob": null,
+   "ml_market_prob": null,
+   "ats_price": null,
+   "ml_price": null,
+   "total_lean": "OVER 138.5",
+   "total_prob": 0.529,
+   "rating": "RESEARCH ONLY",
+   "stars": 0,
+   "low_data": false,
+   "home_ml": null,
+   "away_ml": null,
+   "proj_margin": -8.3,
+   "fair_home_ml": 286,
+   "ats_value": null,
+   "ml_value": null,
+   "away_rank": null,
+   "home_rank": null,
+   "away_record": "9-5",
+   "home_record": "3-11",
+   "away_conf_record": "1-2",
+   "home_conf_record": "1-2",
+   "away_color": "000000",
+   "home_color": "a80532",
+   "venue": "Canastra Hammer Arena, Lawrenceville NJ",
+   "book": "DraftKings",
+   "away_school": "Fairfield",
+   "home_school": "Rider",
+   "away_mascot": "Stags",
+   "home_mascot": "Broncs",
+   "center": {
+    "proj_poss": 66.5,
+    "tape": {
+     "away": {
+      "adj_off": 98.3,
+      "adj_def": 106.8,
+      "net": -8.5,
+      "rank_off": 283,
+      "rank_def": 201,
+      "rank_net": 250,
+      "games": 14,
+      "adj_tempo": 67.0,
+      "rank_tempo": 248
+     },
+     "home": {
+      "adj_off": 92.9,
+      "adj_def": 118.3,
+      "net": -25.3,
+      "rank_off": 335,
+      "rank_def": 360,
+      "rank_net": 358,
+      "games": 14,
+      "adj_tempo": 66.1,
+      "rank_tempo": 272
+     }
+    },
+    "four_factors": {
+     "away": {
+      "off": {
+       "efg": 0.4619,
+       "tov": 0.1694,
+       "orb": 0.3462,
+       "ftr": 0.3072,
+       "three_rate": 0.354
+      },
+      "def": {
+       "efg": 0.4924,
+       "tov": 0.2017,
+       "orb": 0.3025,
+       "ftr": 0.3185,
+       "three_rate": 0.428
+      },
+      "games": 14,
+      "off_rank": {
+       "efg": 344,
+       "tov": 167,
+       "orb": 139,
+       "ftr": 279
+      },
+      "def_rank": {
+       "efg": 166,
+       "tov": 82,
+       "orb": 190,
+       "ftr": 129
+      }
+     },
+     "home": {
+      "off": {
+       "efg": 0.4495,
+       "tov": 0.1734,
+       "orb": 0.3019,
+       "ftr": 0.2804,
+       "three_rate": 0.3381
+      },
+      "def": {
+       "efg": 0.5335,
+       "tov": 0.1406,
+       "orb": 0.3619,
+       "ftr": 0.378,
+       "three_rate": 0.3337
+      },
+      "games": 14,
+      "off_rank": {
+       "efg": 350,
+       "tov": 188,
+       "orb": 277,
+       "ftr": 320
+      },
+      "def_rank": {
+       "efg": 316,
+       "tov": 355,
+       "orb": 344,
+       "ftr": 275
+      }
+     }
+    },
+    "form": {
+     "away": {
+      "last5": "2-3",
+      "last5_margin": -7.0,
+      "last5_results": [
+       "L",
+       "L",
+       "W",
+       "W",
+       "L"
+      ],
+      "home": "6-2",
+      "away": "3-3",
+      "neutral": "0-0",
+      "season": "9-5",
+      "avg_margin": 0.3,
+      "games": 14
+     },
+     "home": {
+      "last5": "1-4",
+      "last5_margin": -17.8,
+      "last5_results": [
+       "L",
+       "W",
+       "L",
+       "L",
+       "L"
+      ],
+      "home": "2-2",
+      "away": "1-9",
+      "neutral": "0-0",
+      "season": "3-11",
+      "avg_margin": -15.6,
+      "games": 14
+     }
+    },
+    "lines": {
+     "open": {
+      "spread": 9.5,
+      "total": 138.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     },
+     "current": {
+      "spread": 9.5,
+      "total": 138.5,
+      "home_ml": null,
+      "away_ml": null,
+      "seen_utc": "2027-01-01T17:57:41+00:00"
+     }
+    },
+    "notes": [
+     {
+      "key": "Tempo",
+      "text": "Projected 66.5 possessions. Both teams play at a similar pace (66.1-67.0)."
+     },
+     {
+      "key": "Shooting",
+      "text": "FAIR eFG% 46.2% on offense vs RID allowing 53.3%."
+     },
+     {
+      "key": "Free throws",
+      "text": "FAIR free-throw rate 30.7% on offense vs RID allowing 37.8%."
+     },
+     {
+      "key": "Turnovers",
+      "text": "FAIR turnover rate 16.9% on offense vs RID allowing 14.1%."
+     }
+    ],
+    "d1_teams": 366
+   }
+  }
+ ],
+ "plays": [],
+ "props": [],
+ "research_only": true,
+ "research_candidates": []
+}
