@@ -105,17 +105,21 @@ a{color:var(--teal)}
     root.innerHTML = '';
     if (!doc) { root.innerHTML = '<p class="rd-empty">Results are not available right now. Please try again shortly.</p>'; return; }
     const sports = sport === 'all' ? ORDER : [sport];
+    // NCAA BB is RESEARCH ONLY: its historical records used assumed -110 prices, so they are not shown here.
+    const live = sports.filter(s => s !== 'ncaab');
+    const ncaabNote = sports.includes('ncaab');
     // records
     const h = document.createElement('h2'); h.className = 'rd-sec'; h.innerHTML = 'RECORDS<small>' + (sport === 'all' ? 'headline record per sport' : esc(doc.sports[sport]?.engine || '')) + '</small>';
     root.append(h);
     const cards = document.createElement('div'); cards.className = 'rd-cards';
     let anyCard = false;
-    for (const s of sports) {
+    for (const s of live) {
       const x = doc.sports[s]; if (!x) continue;
       const list = sport === 'all' ? (x.summary || []).slice(0, 1).map(c => Object.assign({}, c, { group: x.label + ' · ' + c.group })) : (x.summary || []);
       list.forEach(c => { cards.insertAdjacentHTML('beforeend', card(c)); anyCard = true; });
     }
     root.append(anyCard ? cards : Object.assign(document.createElement('p'), { className: 'rd-empty', textContent: 'No graded results yet. Records appear the morning after the first games finish.' }));
+    if (ncaabNote) root.append(Object.assign(document.createElement('p'), { className: 'rd-empty', textContent: 'NCAA BB is RESEARCH ONLY. No official record or pick results are shown here.' }));
     // results list
     const h2 = document.createElement('h2'); h2.className = 'rd-sec'; h2.innerHTML = 'RESULTS<small>most recent first</small>'; root.append(h2);
     const f = document.createElement('div'); f.className = 'rd-filter'; f.setAttribute('role', 'group'); f.setAttribute('aria-label', 'Filter results');
@@ -125,7 +129,7 @@ a{color:var(--teal)}
     });
     root.append(f);
     let rows = [];
-    sports.forEach(s => (doc.sports[s]?.results || []).forEach(r => rows.push(r)));
+    live.forEach(s => (doc.sports[s]?.results || []).forEach(r => rows.push(r)));
     rows.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     if (filter !== 'all') rows = rows.filter(r => r.result === filter);
     const list = document.createElement('div'); list.className = 'rd-list';
