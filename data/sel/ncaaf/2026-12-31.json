@@ -2,103 +2,12 @@
  "schema": "SEL_SITE_NCAAF_V1",
  "sport": "NCAAF",
  "date": "2026-12-31",
- "generated_utc": "2026-12-31T21:36:48+00:00",
+ "generated_utc": "2027-01-01T02:38:19+00:00",
  "engines": {
   "games": "THE MATRIX (A92/C63/D, original)",
   "props": null
  },
  "games": [
-  {
-   "game_id": 401874431,
-   "matchup": "BAY @ MIZ",
-   "away": "BAY",
-   "home": "MIZ",
-   "away_name": "Baylor",
-   "home_name": "Missouri",
-   "away_team_id": 239,
-   "home_team_id": 142,
-   "kickoff_utc": "2027-01-01T00:30:00Z",
-   "bowl": "Kinder's Texas Bowl",
-   "engine_pick": "MIZ",
-   "home_win_prob": 0.638,
-   "final_home_win_prob": 0.6055,
-   "engine_home_spread": -5.5,
-   "market_home_spread": -3.5,
-   "engine_total": 49.2,
-   "market_total": null,
-   "market": {
-    "home_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": -175
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": -170
-     }
-    ],
-    "away_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": 145
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": 140
-     }
-    ],
-    "home_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": -3.5,
-      "odds": -110
-     },
-     {
-      "book": "FD",
-      "line": -3.5,
-      "odds": -110
-     }
-    ],
-    "away_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": 3.5,
-      "odds": -110
-     },
-     {
-      "book": "FD",
-      "line": 3.5,
-      "odds": -110
-     }
-    ]
-   },
-   "market_home_ml": -170,
-   "market_away_ml": 145,
-   "venue": "Reliant Stadium, Houston, TX",
-   "away_record": "6-6",
-   "home_record": "7-5",
-   "away_rank": null,
-   "home_rank": null,
-   "edge": 2.0,
-   "e1_vs_line": "disagrees",
-   "e1_margin": 3.33,
-   "projected_score": "Missouri 27-22 Baylor",
-   "pick_text": "Missouri by 5.5",
-   "rating": "Clear Favourite",
-   "stars": 0,
-   "strength": [],
-   "flags": [
-    "BOWL"
-   ],
-   "qb": "QBs (led last game): DJ Lagway / Austin Simmons",
-   "qb_flags": [
-    "QB CHECK: confirm both starters: BAY DJ Lagway, MIZ Austin Simmons"
-   ]
-  },
   {
    "game_id": 401874320,
    "matchup": "IOWA @ ND",
@@ -112,7 +21,7 @@
    "bowl": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic",
    "engine_pick": "ND",
    "home_win_prob": 0.76,
-   "final_home_win_prob": 0.7636,
+   "final_home_win_prob": 0.765,
    "engine_home_spread": -11.0,
    "market_home_spread": -10.5,
    "engine_total": 48.5,
@@ -203,7 +112,7 @@
    "bowl": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl",
    "engine_pick": "UGA",
    "home_win_prob": 0.805,
-   "final_home_win_prob": 0.8627,
+   "final_home_win_prob": 0.863,
    "engine_home_spread": -13.4,
    "market_home_spread": -17.5,
    "engine_total": 48.9,
@@ -237,7 +146,7 @@
      {
       "book": "DK (ESPN)",
       "line": -17.5,
-      "odds": -105
+      "odds": -112
      },
      {
       "book": "FD",
@@ -249,7 +158,7 @@
      {
       "book": "DK (ESPN)",
       "line": 17.5,
-      "odds": -115
+      "odds": -108
      },
      {
       "book": "FD",
@@ -294,7 +203,7 @@
    "bowl": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
    "engine_pick": "TEX",
    "home_win_prob": 0.237,
-   "final_home_win_prob": 0.3911,
+   "final_home_win_prob": 0.3901,
    "engine_home_spread": 11.2,
    "market_home_spread": 3.5,
    "engine_total": 52.9,
@@ -309,7 +218,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 140
+      "odds": 138
      }
     ],
     "away_ml": [
@@ -321,7 +230,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -170
+      "odds": -166
      }
     ],
     "home_sp": [
@@ -350,7 +259,7 @@
     ]
    },
    "market_home_ml": 145,
-   "market_away_ml": -170,
+   "market_away_ml": -166,
    "venue": "Rose Bowl, Pasadena, CA",
    "away_record": "11-3",
    "home_record": "12-1",
@@ -390,7 +299,7 @@
    "bowl": "Ethos Citrus Bowl",
    "engine_pick": "OU",
    "home_win_prob": 0.392,
-   "final_home_win_prob": 0.445,
+   "final_home_win_prob": 0.4509,
    "engine_home_spread": 4.3,
    "market_home_spread": 2.5,
    "engine_total": 41.2,
@@ -481,7 +390,7 @@
    "bowl": "SERVPRO First Responder Bowl",
    "engine_pick": "MEM",
    "home_win_prob": 0.378,
-   "final_home_win_prob": 0.223,
+   "final_home_win_prob": 0.2216,
    "engine_home_spread": 4.8,
    "market_home_spread": 10.5,
    "engine_total": 55.2,
@@ -587,7 +496,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -385
+      "odds": -365
      }
     ],
     "away_ml": [
@@ -599,7 +508,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 300
+      "odds": 285
      }
     ],
     "home_sp": [
@@ -627,7 +536,7 @@
      }
     ]
    },
-   "market_home_ml": -385,
+   "market_home_ml": -365,
    "market_away_ml": 310,
    "venue": "Casino Del Sol Stadium, Tucson, AZ",
    "away_record": "8-4",
@@ -678,7 +587,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": -265
+      "odds": -260
      }
     ],
     "away_ml": [
@@ -690,7 +599,7 @@
      {
       "book": "FD",
       "line": null,
-      "odds": 215
+      "odds": 210
      }
     ],
     "home_sp": [
@@ -718,7 +627,7 @@
      }
     ]
    },
-   "market_home_ml": -265,
+   "market_home_ml": -260,
    "market_away_ml": 225,
    "venue": "Simmons Bank Liberty Stadium, Memphis, TN",
    "away_record": "6-6",
