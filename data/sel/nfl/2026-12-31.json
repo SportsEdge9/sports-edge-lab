@@ -3,7 +3,7 @@
  "sport": "NFL",
  "date": "2026-12-31",
  "week": 17,
- "generated_utc": "2026-12-31T12:01:11+00:00",
+ "generated_utc": "2027-01-01T01:08:59+00:00",
  "engines": {
   "games": "model NFL-G1 v1.1 (b2a52ff7), data through 2026-12-28",
   "props": "SEL Prop Machine v1.2.1 (personal build, NHL recalibrated)"
@@ -17,27 +17,27 @@
    "kickoff_utc": "2027-01-01T01:15:00Z",
    "engine_pick": "CIN",
    "home_win_prob": 0.768,
-   "final_home_win_prob": 0.8339,
+   "final_home_win_prob": 0.8295,
    "engine_home_spread": -9.0,
    "market_home_spread": -10.5,
-   "engine_total": 49.8,
-   "market_total": 51.5,
+   "engine_total": 49.7,
+   "market_total": 52.5,
    "qb": "Jacoby Brissett @ Joe Burrow",
    "qb_flags": [],
-   "wind_mph": 1.6,
+   "wind_mph": 1.8,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": -582,
+      "odds": -591,
       "line": null,
       "open_odds": -130,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -750,
+      "odds": -670,
       "line": null,
       "open_odds": -390,
       "open_line": null
@@ -46,14 +46,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": 435,
+      "odds": 440,
       "line": null,
       "open_odds": 110,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 530,
+      "odds": 490,
       "line": null,
       "open_odds": 310,
       "open_line": null
@@ -62,15 +62,15 @@
     "total_over": [
      {
       "book": "draftkings",
-      "odds": -112,
-      "line": 51.5,
+      "odds": -105,
+      "line": 52.5,
       "open_odds": -110,
       "open_line": 51.5
      },
      {
       "book": "fanduel",
-      "odds": -115,
-      "line": 51.5,
+      "odds": -105,
+      "line": 52.5,
       "open_odds": -110,
       "open_line": 51.5
      }
@@ -78,15 +78,15 @@
     "total_under": [
      {
       "book": "draftkings",
-      "odds": -107,
-      "line": 51.5,
+      "odds": -115,
+      "line": 52.5,
       "open_odds": -110,
       "open_line": 51.5
      },
      {
       "book": "fanduel",
-      "odds": -105,
-      "line": 51.5,
+      "odds": -115,
+      "line": 52.5,
       "open_odds": -110,
       "open_line": 51.5
      }
@@ -94,14 +94,14 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -107,
+      "odds": -104,
       "line": -11.5,
       "open_odds": -115,
       "open_line": -1.5
      },
      {
       "book": "fanduel",
-      "odds": -115,
+      "odds": -120,
       "line": -10.5,
       "open_odds": -115,
       "open_line": -7.0
@@ -110,14 +110,14 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -112,
+      "odds": -115,
       "line": 11.5,
       "open_odds": -105,
       "open_line": 1.5
      },
      {
       "book": "fanduel",
-      "odds": -105,
+      "odds": 100,
       "line": 10.5,
       "open_odds": -105,
       "open_line": 7.0
@@ -133,20 +133,20 @@
    "kickoff_utc": "2027-01-02T21:30:00Z",
    "engine_pick": "JAX",
    "home_win_prob": 0.748,
-   "final_home_win_prob": 0.7241,
+   "final_home_win_prob": 0.7249,
    "engine_home_spread": -8.2,
    "market_home_spread": -6.5,
-   "engine_total": 44.2,
+   "engine_total": 44.3,
    "market_total": 43.5,
    "qb": "Jayden Daniels @ Trevor Lawrence",
    "qb_flags": [],
-   "wind_mph": 4.9,
+   "wind_mph": 4.6,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": -310,
+      "odds": -313,
       "line": null,
       "open_odds": -424,
       "open_line": null
@@ -162,7 +162,7 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": 252,
+      "odds": 254,
       "line": null,
       "open_odds": 333,
       "open_line": null
@@ -178,7 +178,7 @@
     "total_over": [
      {
       "book": "draftkings",
-      "odds": -111,
+      "odds": -107,
       "line": 43.5,
       "open_odds": -110,
       "open_line": 46.5
@@ -194,7 +194,7 @@
     "total_under": [
      {
       "book": "draftkings",
-      "odds": -108,
+      "odds": -112,
       "line": 43.5,
       "open_odds": -110,
       "open_line": 46.5
@@ -249,7 +249,7 @@
    "kickoff_utc": "2027-01-03T01:00:00Z",
    "engine_pick": "KC",
    "home_win_prob": 0.268,
-   "final_home_win_prob": 0.2274,
+   "final_home_win_prob": 0.2252,
    "engine_home_spread": 7.7,
    "market_home_spread": 7.5,
    "engine_total": 42.6,
@@ -262,7 +262,7 @@
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": 316,
+      "odds": 324,
       "line": null,
       "open_odds": 344,
       "open_line": null
@@ -278,7 +278,7 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": -399,
+      "odds": -411,
       "line": null,
       "open_odds": -440,
       "open_line": null
@@ -294,7 +294,7 @@
     "total_over": [
      {
       "book": "draftkings",
-      "odds": -110,
+      "odds": -123,
       "line": 43.5,
       "open_odds": -110,
       "open_line": 45.5
@@ -310,7 +310,7 @@
     "total_under": [
      {
       "book": "draftkings",
-      "odds": -109,
+      "odds": 102,
       "line": 43.5,
       "open_odds": -110,
       "open_line": 45.5
@@ -326,7 +326,7 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -113,
+      "odds": -117,
       "line": 7.5,
       "open_odds": -110,
       "open_line": 7.5
@@ -342,7 +342,7 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -106,
+      "odds": -103,
       "line": -7.5,
       "open_odds": -110,
       "open_line": -7.5
@@ -365,27 +365,27 @@
    "kickoff_utc": "2027-01-03T18:00:00Z",
    "engine_pick": "NO",
    "home_win_prob": 0.435,
-   "final_home_win_prob": 0.4419,
+   "final_home_win_prob": 0.4513,
    "engine_home_spread": 2.0,
    "market_home_spread": 2.5,
-   "engine_total": 43.3,
+   "engine_total": 43.0,
    "market_total": 45.5,
    "qb": "Spencer Rattler @ Daniel Jones",
    "qb_flags": [],
-   "wind_mph": 8.8,
+   "wind_mph": 9.8,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": 119,
+      "odds": 112,
       "line": null,
       "open_odds": -125,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 116,
+      "odds": 114,
       "line": null,
       "open_odds": -124,
       "open_line": null
@@ -394,14 +394,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": -141,
+      "odds": -132,
       "line": null,
       "open_odds": 105,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -136,
+      "odds": -134,
       "line": null,
       "open_odds": 106,
       "open_line": null
@@ -442,7 +442,7 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -106,
+      "odds": -115,
       "line": 2.5,
       "open_odds": -110,
       "open_line": -1.5
@@ -458,7 +458,7 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -113,
+      "odds": -104,
       "line": -2.5,
       "open_odds": -110,
       "open_line": 1.5
@@ -481,27 +481,27 @@
    "kickoff_utc": "2027-01-03T18:00:00Z",
    "engine_pick": "SEA",
    "home_win_prob": 0.494,
-   "final_home_win_prob": 0.3675,
+   "final_home_win_prob": 0.3613,
    "engine_home_spread": 0.2,
    "market_home_spread": 3.5,
-   "engine_total": 47.4,
+   "engine_total": 47.5,
    "market_total": 45.5,
    "qb": "Sam Darnold @ Bryce Young",
    "qb_flags": [],
-   "wind_mph": 4.9,
+   "wind_mph": 4.4,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": 163,
+      "odds": 159,
       "line": null,
       "open_odds": 195,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 160,
+      "odds": 172,
       "line": null,
       "open_odds": 172,
       "open_line": null
@@ -510,14 +510,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": -195,
+      "odds": -190,
       "line": null,
       "open_odds": -238,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -190,
+      "odds": -210,
       "line": null,
       "open_odds": -205,
       "open_line": null
@@ -558,14 +558,14 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -110,
+      "odds": -108,
       "line": 3.5,
       "open_odds": -110,
       "open_line": 5.5
      },
      {
       "book": "fanduel",
-      "odds": -115,
+      "odds": -110,
       "line": 3.5,
       "open_odds": -105,
       "open_line": 3.5
@@ -574,14 +574,14 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -109,
+      "odds": -111,
       "line": -3.5,
       "open_odds": -110,
       "open_line": -5.5
      },
      {
       "book": "fanduel",
-      "odds": -105,
+      "odds": -110,
       "line": -3.5,
       "open_odds": -115,
       "open_line": -3.5
@@ -597,27 +597,27 @@
    "kickoff_utc": "2027-01-03T18:00:00Z",
    "engine_pick": "CLE",
    "home_win_prob": 0.605,
-   "final_home_win_prob": 0.7118,
+   "final_home_win_prob": 0.7221,
    "engine_home_spread": -3.3,
-   "market_home_spread": -5.5,
+   "market_home_spread": -6.5,
    "engine_total": 42.3,
    "market_total": 41.5,
    "qb": "Anthony Richardson @ Shedeur Sanders",
    "qb_flags": [],
-   "wind_mph": 5.7,
+   "wind_mph": 5.4,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": -277,
+      "odds": -303,
       "line": null,
       "open_odds": 114,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -295,
+      "odds": -300,
       "line": null,
       "open_odds": -240,
       "open_line": null
@@ -626,14 +626,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": 227,
+      "odds": 247,
       "line": null,
       "open_odds": -135,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 240,
+      "odds": 245,
       "line": null,
       "open_odds": 194,
       "open_line": null
@@ -642,7 +642,7 @@
     "total_over": [
      {
       "book": "draftkings",
-      "odds": -103,
+      "odds": -110,
       "line": 41.5,
       "open_odds": -110,
       "open_line": 43.5
@@ -658,7 +658,7 @@
     "total_under": [
      {
       "book": "draftkings",
-      "odds": -117,
+      "odds": -109,
       "line": 41.5,
       "open_odds": -110,
       "open_line": 43.5
@@ -674,15 +674,15 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -110,
-      "line": -6.0,
+      "odds": -109,
+      "line": -6.5,
       "open_odds": -110,
       "open_line": 2.5
      },
      {
       "book": "fanduel",
-      "odds": -120,
-      "line": -5.5,
+      "odds": -105,
+      "line": -6.5,
       "open_odds": -115,
       "open_line": -4.5
      }
@@ -690,15 +690,15 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -109,
-      "line": 6.0,
+      "odds": -110,
+      "line": 6.5,
       "open_odds": -110,
       "open_line": -2.5
      },
      {
       "book": "fanduel",
-      "odds": 100,
-      "line": 5.5,
+      "odds": -115,
+      "line": 6.5,
       "open_odds": -105,
       "open_line": 4.5
      }
@@ -713,22 +713,22 @@
    "kickoff_utc": "2027-01-03T18:00:00Z",
    "engine_pick": "DAL",
    "home_win_prob": 0.677,
-   "final_home_win_prob": 0.5852,
+   "final_home_win_prob": 0.5887,
    "engine_home_spread": -5.8,
    "market_home_spread": -2.5,
-   "engine_total": 49.5,
+   "engine_total": 49.7,
    "market_total": 53.5,
    "qb": "J.J. McCarthy @ Dak Prescott",
    "qb_flags": [
     "J.J. McCarthy (NYG) did not practice, thumb"
    ],
-   "wind_mph": 12.4,
+   "wind_mph": 11.7,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": -158,
+      "odds": -163,
       "line": null,
       "open_odds": -218,
       "open_line": null
@@ -744,7 +744,7 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": 133,
+      "odds": 137,
       "line": null,
       "open_odds": 180,
       "open_line": null
@@ -792,7 +792,7 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -101,
+      "odds": -106,
       "line": -3.0,
       "open_odds": -110,
       "open_line": -4.5
@@ -808,7 +808,7 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -119,
+      "odds": -113,
       "line": 3.0,
       "open_odds": -110,
       "open_line": 4.5
@@ -831,20 +831,20 @@
    "kickoff_utc": "2027-01-03T18:00:00Z",
    "engine_pick": "BUF",
    "home_win_prob": 0.087,
-   "final_home_win_prob": 0.0912,
+   "final_home_win_prob": 0.0897,
    "engine_home_spread": 15.7,
    "market_home_spread": 16.5,
    "engine_total": 44.8,
-   "market_total": 43.5,
+   "market_total": 44.5,
    "qb": "Josh Allen @ Kyle McCord",
    "qb_flags": [],
-   "wind_mph": 10.8,
+   "wind_mph": 10.6,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": 880,
+      "odds": 910,
       "line": null,
       "open_odds": 270,
       "open_line": null
@@ -860,7 +860,7 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": -1520,
+      "odds": -1620,
       "line": null,
       "open_odds": -340,
       "open_line": null
@@ -876,8 +876,8 @@
     "total_over": [
      {
       "book": "draftkings",
-      "odds": -111,
-      "line": 43.5,
+      "odds": -105,
+      "line": 44.5,
       "open_odds": -110,
       "open_line": 47.5
      },
@@ -892,8 +892,8 @@
     "total_under": [
      {
       "book": "draftkings",
-      "odds": -108,
-      "line": 43.5,
+      "odds": -114,
+      "line": 44.5,
       "open_odds": -110,
       "open_line": 47.5
      },
@@ -908,8 +908,8 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -106,
-      "line": 15.5,
+      "odds": -114,
+      "line": 16.5,
       "open_odds": -110,
       "open_line": 7.5
      },
@@ -924,8 +924,8 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -113,
-      "line": -15.5,
+      "odds": -105,
+      "line": -16.5,
       "open_odds": -110,
       "open_line": -7.5
      },
@@ -947,7 +947,7 @@
    "kickoff_utc": "2027-01-03T18:00:00Z",
    "engine_pick": "NYJ",
    "home_win_prob": 0.533,
-   "final_home_win_prob": 0.3607,
+   "final_home_win_prob": 0.3635,
    "engine_home_spread": -1.0,
    "market_home_spread": 4.5,
    "engine_total": 39.2,
@@ -962,14 +962,14 @@
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": 165,
+      "odds": 163,
       "line": null,
       "open_odds": 154,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 168,
+      "odds": 166,
       "line": null,
       "open_odds": 164,
       "open_line": null
@@ -978,14 +978,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": -197,
+      "odds": -194,
       "line": null,
       "open_odds": -185,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -200,
+      "odds": -198,
       "line": null,
       "open_odds": -196,
       "open_line": null
@@ -1026,8 +1026,8 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -120,
-      "line": 4.5,
+      "odds": -104,
+      "line": 3.5,
       "open_odds": -110,
       "open_line": 3.5
      },
@@ -1042,8 +1042,8 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": 100,
-      "line": -4.5,
+      "odds": -115,
+      "line": -3.5,
       "open_odds": -110,
       "open_line": -3.5
      },
@@ -1065,27 +1065,27 @@
    "kickoff_utc": "2027-01-03T18:00:00Z",
    "engine_pick": "LA",
    "home_win_prob": 0.465,
-   "final_home_win_prob": 0.3594,
+   "final_home_win_prob": 0.3641,
    "engine_home_spread": 1.0,
    "market_home_spread": 3.5,
    "engine_total": 42.7,
    "market_total": 40.5,
    "qb": "Matthew Stafford @ Baker Mayfield",
    "qb_flags": [],
-   "wind_mph": 7.8,
+   "wind_mph": 8.0,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": 163,
+      "odds": 162,
       "line": null,
       "open_odds": 180,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 172,
+      "odds": 166,
       "line": null,
       "open_odds": 190,
       "open_line": null
@@ -1094,14 +1094,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": -195,
+      "odds": -193,
       "line": null,
       "open_odds": -216,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -205,
+      "odds": -198,
       "line": null,
       "open_odds": -230,
       "open_line": null
@@ -1181,22 +1181,22 @@
    "kickoff_utc": "2027-01-03T18:00:00Z",
    "engine_pick": "TEN",
    "home_win_prob": 0.585,
-   "final_home_win_prob": 0.4451,
+   "final_home_win_prob": 0.436,
    "engine_home_spread": -2.7,
    "market_home_spread": 2.5,
-   "engine_total": 42.3,
+   "engine_total": 41.8,
    "market_total": 38.5,
    "qb": "Will Howard @ Cam Ward",
    "qb_flags": [
     "PIT QB downgrade"
    ],
-   "wind_mph": 5.9,
+   "wind_mph": 7.7,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": 114,
+      "odds": 123,
       "line": null,
       "open_odds": 105,
       "open_line": null
@@ -1212,7 +1212,7 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": -135,
+      "odds": -146,
       "line": null,
       "open_odds": -125,
       "open_line": null
@@ -1260,7 +1260,7 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -109,
+      "odds": -102,
       "line": 2.5,
       "open_odds": -110,
       "open_line": 1.5
@@ -1276,7 +1276,7 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -110,
+      "odds": -118,
       "line": -2.5,
       "open_odds": -110,
       "open_line": -1.5
@@ -1299,29 +1299,29 @@
    "kickoff_utc": "2027-01-03T21:05:00Z",
    "engine_pick": "LV",
    "home_win_prob": 0.38,
-   "final_home_win_prob": 0.2975,
+   "final_home_win_prob": 0.3223,
    "engine_home_spread": 3.9,
-   "market_home_spread": 6.0,
-   "engine_total": 49.8,
+   "market_home_spread": 5.5,
+   "engine_total": 50.2,
    "market_total": 46.5,
    "qb": "Fernando Mendoza @ Kedon Slovis",
    "qb_flags": [
     "Kedon Slovis (ARI) did not practice, chest"
    ],
-   "wind_mph": 4.3,
+   "wind_mph": 3.1,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": 221,
+      "odds": 198,
       "line": null,
       "open_odds": 105,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 225,
+      "odds": 198,
       "line": null,
       "open_odds": 130,
       "open_line": null
@@ -1330,14 +1330,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": -269,
+      "odds": -239,
       "line": null,
       "open_odds": -125,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -275,
+      "odds": -240,
       "line": null,
       "open_odds": -154,
       "open_line": null
@@ -1378,14 +1378,14 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -112,
-      "line": 6.0,
+      "odds": -105,
+      "line": 4.5,
       "open_odds": -110,
       "open_line": 1.5
      },
      {
       "book": "fanduel",
-      "odds": -108,
+      "odds": -120,
       "line": 5.5,
       "open_odds": -115,
       "open_line": 3.0
@@ -1394,14 +1394,14 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -107,
-      "line": -6.0,
+      "odds": -114,
+      "line": -4.5,
       "open_odds": -110,
       "open_line": -1.5
      },
      {
       "book": "fanduel",
-      "odds": -112,
+      "odds": 100,
       "line": -5.5,
       "open_odds": -105,
       "open_line": -3.0
@@ -1417,27 +1417,27 @@
    "kickoff_utc": "2027-01-03T21:25:00Z",
    "engine_pick": "CHI",
    "home_win_prob": 0.542,
-   "final_home_win_prob": 0.6816,
+   "final_home_win_prob": 0.6882,
    "engine_home_spread": -1.2,
    "market_home_spread": -5.5,
    "engine_total": 45.7,
-   "market_total": 50.5,
+   "market_total": 49.5,
    "qb": "Jared Goff @ Caleb Williams",
    "qb_flags": [],
-   "wind_mph": 11.6,
+   "wind_mph": 11.3,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": -234,
+      "odds": -237,
       "line": null,
       "open_odds": -122,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -255,
+      "odds": -270,
       "line": null,
       "open_odds": -210,
       "open_line": null
@@ -1446,14 +1446,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": 194,
+      "odds": 197,
       "line": null,
       "open_odds": 102,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 210,
+      "odds": 220,
       "line": null,
       "open_odds": 176,
       "open_line": null
@@ -1462,15 +1462,15 @@
     "total_over": [
      {
       "book": "draftkings",
-      "odds": -103,
-      "line": 50.5,
+      "odds": -104,
+      "line": 49.5,
       "open_odds": -110,
       "open_line": 49.5
      },
      {
       "book": "fanduel",
       "odds": -105,
-      "line": 50.5,
+      "line": 49.5,
       "open_odds": -110,
       "open_line": 53.5
      }
@@ -1478,15 +1478,15 @@
     "total_under": [
      {
       "book": "draftkings",
-      "odds": -117,
-      "line": 50.5,
+      "odds": -115,
+      "line": 49.5,
       "open_odds": -110,
       "open_line": 49.5
      },
      {
       "book": "fanduel",
       "odds": -115,
-      "line": 50.5,
+      "line": 49.5,
       "open_odds": -110,
       "open_line": 53.5
      }
@@ -1494,14 +1494,14 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -113,
+      "odds": -114,
       "line": -5.5,
       "open_odds": -110,
       "open_line": -1.5
      },
      {
       "book": "fanduel",
-      "odds": -114,
+      "odds": -116,
       "line": -5.5,
       "open_odds": -115,
       "open_line": -3.5
@@ -1510,14 +1510,14 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -106,
+      "odds": -105,
       "line": 5.5,
       "open_odds": -110,
       "open_line": 1.5
      },
      {
       "book": "fanduel",
-      "odds": -106,
+      "odds": -104,
       "line": 5.5,
       "open_odds": -105,
       "open_line": 3.5
@@ -1533,27 +1533,27 @@
    "kickoff_utc": "2027-01-03T21:25:00Z",
    "engine_pick": "SF",
    "home_win_prob": 0.924,
-   "final_home_win_prob": 0.915,
+   "final_home_win_prob": 0.9051,
    "engine_home_spread": -16.7,
-   "market_home_spread": -16.5,
-   "engine_total": 47.6,
-   "market_total": 41.5,
+   "market_home_spread": -15.5,
+   "engine_total": 47.4,
+   "market_total": 39.5,
    "qb": "Joe Milton III @ Brock Purdy",
    "qb_flags": [],
-   "wind_mph": 5.1,
+   "wind_mph": 6.0,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": -1780,
+      "odds": -1360,
       "line": null,
       "open_odds": -125,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -2200,
+      "odds": -2000,
       "line": null,
       "open_odds": -1800,
       "open_line": null
@@ -1562,14 +1562,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": 970,
+      "odds": 810,
       "line": null,
       "open_odds": 105,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 1100,
+      "odds": 1040,
       "line": null,
       "open_odds": 980,
       "open_line": null
@@ -1578,15 +1578,15 @@
     "total_over": [
      {
       "book": "draftkings",
-      "odds": -107,
-      "line": 41.5,
+      "odds": -109,
+      "line": 39.5,
       "open_odds": -110,
       "open_line": 45.5
      },
      {
       "book": "fanduel",
-      "odds": -120,
-      "line": 40.5,
+      "odds": -105,
+      "line": 39.5,
       "open_odds": -110,
       "open_line": 45.5
      }
@@ -1594,15 +1594,15 @@
     "total_under": [
      {
       "book": "draftkings",
-      "odds": -112,
-      "line": 41.5,
+      "odds": -110,
+      "line": 39.5,
       "open_odds": -110,
       "open_line": 45.5
      },
      {
       "book": "fanduel",
-      "odds": 100,
-      "line": 40.5,
+      "odds": -115,
+      "line": 39.5,
       "open_odds": -110,
       "open_line": 45.5
      }
@@ -1610,15 +1610,15 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -114,
-      "line": -16.5,
+      "odds": -112,
+      "line": -15.5,
       "open_odds": -110,
       "open_line": -1.5
      },
      {
       "book": "fanduel",
-      "odds": 100,
-      "line": -17.5,
+      "odds": -110,
+      "line": -16.5,
       "open_odds": -120,
       "open_line": -15.5
      }
@@ -1626,15 +1626,15 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -106,
-      "line": 16.5,
+      "odds": -107,
+      "line": 15.5,
       "open_odds": -110,
       "open_line": 1.5
      },
      {
       "book": "fanduel",
-      "odds": -120,
-      "line": 17.5,
+      "odds": -110,
+      "line": 16.5,
       "open_odds": 100,
       "open_line": 15.5
      }
@@ -1648,31 +1648,31 @@
    "matchup": "DEN @ NE",
    "kickoff_utc": "2027-01-04T01:20:00Z",
    "engine_pick": "DEN",
-   "home_win_prob": 0.352,
-   "final_home_win_prob": 0.429,
+   "home_win_prob": 0.353,
+   "final_home_win_prob": 0.4329,
    "engine_home_spread": 4.8,
-   "market_home_spread": 3.0,
-   "engine_total": 45.4,
+   "market_home_spread": 2.5,
+   "engine_total": 46.1,
    "market_total": 38.5,
    "qb": "Bo Nix @ Tommy DeVito",
    "qb_flags": [
     "NE QB downgrade",
     "Tommy DeVito (NE) limited in practice, chest"
    ],
-   "wind_mph": 7.3,
+   "wind_mph": 4.9,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": 122,
+      "odds": 120,
       "line": null,
       "open_odds": 145,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 126,
+      "odds": 124,
       "line": null,
       "open_odds": 148,
       "open_line": null
@@ -1681,14 +1681,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": -145,
+      "odds": -142,
       "line": null,
       "open_odds": -172,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -148,
+      "odds": -146,
       "line": null,
       "open_odds": -176,
       "open_line": null
@@ -1697,7 +1697,7 @@
     "total_over": [
      {
       "book": "draftkings",
-      "odds": -114,
+      "odds": -119,
       "line": 38.5,
       "open_odds": -110,
       "open_line": 39.5
@@ -1713,7 +1713,7 @@
     "total_under": [
      {
       "book": "draftkings",
-      "odds": -105,
+      "odds": -101,
       "line": 38.5,
       "open_odds": -110,
       "open_line": 39.5
@@ -1729,15 +1729,15 @@
     "home_sp": [
      {
       "book": "draftkings",
-      "odds": -104,
+      "odds": -102,
       "line": 2.5,
       "open_odds": -115,
       "open_line": 3.5
      },
      {
       "book": "fanduel",
-      "odds": -120,
-      "line": 3.0,
+      "odds": -105,
+      "line": 2.5,
       "open_odds": -120,
       "open_line": 3.5
      }
@@ -1745,15 +1745,15 @@
     "away_sp": [
      {
       "book": "draftkings",
-      "odds": -115,
+      "odds": -117,
       "line": -2.5,
       "open_odds": -104,
       "open_line": -3.5
      },
      {
       "book": "fanduel",
-      "odds": 100,
-      "line": -3.0,
+      "odds": -115,
+      "line": -2.5,
       "open_odds": 100,
       "open_line": -3.5
      }
@@ -1768,27 +1768,27 @@
    "kickoff_utc": "2027-01-05T01:15:00Z",
    "engine_pick": "GB",
    "home_win_prob": 0.662,
-   "final_home_win_prob": 0.6227,
+   "final_home_win_prob": 0.6256,
    "engine_home_spread": -5.3,
    "market_home_spread": -3.5,
-   "engine_total": 41.1,
+   "engine_total": 41.6,
    "market_total": 41.5,
    "qb": "C.J. Stroud @ Jordan Love",
    "qb_flags": [],
-   "wind_mph": 19.6,
+   "wind_mph": 17.8,
    "dome": false,
    "market": {
     "home_ml": [
      {
       "book": "draftkings",
-      "odds": -173,
+      "odds": -176,
       "line": null,
       "open_odds": -135,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": -196,
+      "odds": -198,
       "line": null,
       "open_odds": -215,
       "open_line": null
@@ -1797,14 +1797,14 @@
     "away_ml": [
      {
       "book": "draftkings",
-      "odds": 146,
+      "odds": 148,
       "line": null,
       "open_odds": 114,
       "open_line": null
      },
      {
       "book": "fanduel",
-      "odds": 164,
+      "odds": 166,
       "line": null,
       "open_odds": 180,
       "open_line": null
@@ -1813,8 +1813,8 @@
     "total_over": [
      {
       "book": "draftkings",
-      "odds": -105,
-      "line": 41.5,
+      "odds": -117,
+      "line": 40.5,
       "open_odds": -110,
       "open_line": 42.5
      },
@@ -1829,8 +1829,8 @@
     "total_under": [
      {
       "book": "draftkings",
-      "odds": -114,
-      "line": 41.5,
+      "odds": -103,
+      "line": 40.5,
       "open_odds": -110,
       "open_line": 42.5
      },
@@ -1889,11 +1889,11 @@
    "line": 53.5,
    "price": -110,
    "book": "fanduel",
-   "model_prob": 0.6416,
+   "model_prob": 0.6364,
    "market_prob": null,
    "ev": null,
    "tier": "AUDIT",
-   "reason": "WIND UNDER (engine mean 49.5 vs market mean 54.1)"
+   "reason": "WIND UNDER (engine mean 49.7 vs market mean 54.1)"
   },
   {
    "game_id": "2026_17_BUF_MIA",
@@ -1901,14 +1901,14 @@
    "market": "total",
    "side": "under",
    "team": null,
-   "line": 43.5,
-   "price": 100,
-   "book": "fanduel",
-   "model_prob": 0.4825,
+   "line": 44.5,
+   "price": -114,
+   "book": "draftkings",
+   "model_prob": 0.5183,
    "market_prob": null,
    "ev": null,
    "tier": "AUDIT",
-   "reason": "WIND UNDER (engine mean 44.8 vs market mean 44.6)"
+   "reason": "WIND UNDER (engine mean 44.8 vs market mean 45.0)"
   },
   {
    "game_id": "2026_17_MIN_NYJ",
@@ -1931,14 +1931,14 @@
    "market": "total",
    "side": "under",
    "team": null,
-   "line": 50.5,
+   "line": 49.5,
    "price": -115,
-   "book": "fanduel",
-   "model_prob": 0.6556,
+   "book": "draftkings",
+   "model_prob": 0.627,
    "market_prob": null,
    "ev": null,
    "tier": "AUDIT",
-   "reason": "WIND UNDER (engine mean 45.7 vs market mean 50.7)"
+   "reason": "WIND UNDER (engine mean 45.7 vs market mean 49.9)"
   },
   {
    "game_id": "2026_17_PHI_SF",
@@ -1946,14 +1946,14 @@
    "market": "total",
    "side": "over",
    "team": null,
-   "line": 40.5,
-   "price": -120,
+   "line": 39.5,
+   "price": -105,
    "book": "fanduel",
-   "model_prob": 0.696,
+   "model_prob": 0.7167,
    "market_prob": null,
    "ev": null,
    "tier": "AUDIT",
-   "reason": "MODEL GAP (engine mean 47.6 vs market mean 41.9)"
+   "reason": "MODEL GAP (engine mean 47.4 vs market mean 39.5)"
   },
   {
    "game_id": "2026_17_DEN_NE",
@@ -1962,13 +1962,13 @@
    "side": "over",
    "team": null,
    "line": 38.5,
-   "price": -114,
-   "book": "draftkings",
-   "model_prob": 0.6846,
+   "price": -115,
+   "book": "fanduel",
+   "model_prob": 0.7012,
    "market_prob": null,
    "ev": null,
    "tier": "AUDIT",
-   "reason": "MODEL GAP (engine mean 45.4 vs market mean 39.2)"
+   "reason": "MODEL GAP (engine mean 46.1 vs market mean 39.4)"
   },
   {
    "game_id": "2026_17_HOU_GB",
@@ -1979,32 +1979,32 @@
    "line": 41.5,
    "price": -110,
    "book": "fanduel",
-   "model_prob": 0.5372,
+   "model_prob": 0.5233,
    "market_prob": null,
    "ev": null,
    "tier": "AUDIT",
-   "reason": "WIND UNDER (engine mean 41.1 vs market mean 42.2)"
+   "reason": "WIND UNDER (engine mean 41.6 vs market mean 41.9)"
   }
  ],
  "props": [
   {
    "game_id": "2026_17_BAL_CIN",
-   "player": "Ja'Kobi Lane",
-   "player_id": "00-0040870",
-   "team": "BAL",
-   "market": "rec_yds",
-   "line": 50.5,
+   "player": "Joe Burrow",
+   "player_id": "00-0036442",
+   "team": "CIN",
+   "market": "pass_yds",
+   "line": 285.5,
    "side": "under",
    "price": -113,
-   "book": "fanduel",
-   "projection": 29.0,
-   "model_prob": 0.5646,
-   "market_prob": 0.5,
-   "ev": 0.0642,
-   "fair_odds": -130,
+   "book": "draftkings",
+   "projection": 234.0,
+   "model_prob": 0.5602,
+   "market_prob": 0.5023,
+   "ev": 0.0559,
+   "fair_odds": -127,
    "tier": "LEAN",
    "cautions": [
-    "engine 68% vs market 50%: check news/role"
+    "engine 67% vs market 50%: check news/role"
    ],
    "kickoff_utc": "2027-01-01T01:15Z"
   },
@@ -2013,19 +2013,18 @@
    "player": "Joe Burrow",
    "player_id": "00-0036442",
    "team": "CIN",
-   "market": "pass_yds",
-   "line": 281.5,
+   "market": "pass_comp",
+   "line": 24.5,
    "side": "under",
-   "price": -112,
+   "price": -109,
    "book": "draftkings",
-   "projection": 234.0,
-   "model_prob": 0.5549,
-   "market_prob": 0.5,
-   "ev": 0.0504,
-   "fair_odds": -125,
+   "projection": 22.0,
+   "model_prob": 0.5465,
+   "market_prob": 0.5033,
+   "ev": 0.048,
+   "fair_odds": -121,
    "tier": "LEAN",
    "cautions": [
-    "engine 66% vs market 50%: check news/role",
     "line moved against this side"
    ],
    "kickoff_utc": "2027-01-01T01:15Z"
@@ -2036,15 +2035,15 @@
    "player_id": "00-0036410",
    "team": "CIN",
    "market": "rec_yds",
-   "line": 70.5,
+   "line": 69.5,
    "side": "under",
-   "price": -113,
-   "book": "fanduel",
+   "price": -111,
+   "book": "draftkings",
    "projection": 50.0,
-   "model_prob": 0.5539,
-   "market_prob": 0.5,
-   "ev": 0.044,
-   "fair_odds": -124,
+   "model_prob": 0.5502,
+   "market_prob": 0.4977,
+   "ev": 0.0459,
+   "fair_odds": -122,
    "tier": "LEAN",
    "cautions": [
     "engine 65% vs market 50%: check news/role"
@@ -2053,19 +2052,38 @@
   },
   {
    "game_id": "2026_17_BAL_CIN",
-   "player": "Joe Burrow",
-   "player_id": "00-0036442",
+   "player": "Tee Higgins",
+   "player_id": "00-0036410",
    "team": "CIN",
-   "market": "pass_comp",
-   "line": 25.5,
+   "market": "receptions",
+   "line": 4.5,
    "side": "under",
-   "price": -132,
+   "price": 100,
    "book": "draftkings",
-   "projection": 22.0,
-   "model_prob": 0.5839,
-   "market_prob": 0.5394,
-   "ev": 0.0262,
-   "fair_odds": -140,
+   "projection": 4.0,
+   "model_prob": 0.518,
+   "market_prob": 0.4768,
+   "ev": 0.036,
+   "fair_odds": -107,
+   "tier": "LEAN",
+   "cautions": [],
+   "kickoff_utc": "2027-01-01T01:15Z"
+  },
+  {
+   "game_id": "2026_17_BAL_CIN",
+   "player": "Mark Andrews",
+   "player_id": "00-0034753",
+   "team": "BAL",
+   "market": "receptions",
+   "line": 3.5,
+   "side": "over",
+   "price": 124,
+   "book": "fanduel",
+   "projection": 4.0,
+   "model_prob": 0.4586,
+   "market_prob": 0.4259,
+   "ev": 0.0273,
+   "fair_odds": 118,
    "tier": "LEAN",
    "cautions": [],
    "kickoff_utc": "2027-01-01T01:15Z"

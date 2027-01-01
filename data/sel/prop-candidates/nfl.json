@@ -1,0 +1,233 @@
+{
+ "schema": "SEL_SITE_PROP_CANDIDATES_V1",
+ "sport": "NFL",
+ "date": "2026-12-31",
+ "generated_utc": "2027-01-01T01:10:18+00:00",
+ "count": 5,
+ "min_final": 0.55,
+ "official_picks": false,
+ "selections": [
+  {
+   "player": "Jacoby Brissett",
+   "market": "pass_td",
+   "side": "under",
+   "threshold": 1.5,
+   "sportsbook": "draftkings",
+   "odds": -154
+  },
+  {
+   "player": "Ja'Kobi Lane",
+   "market": "rec_yds",
+   "side": "under",
+   "threshold": 52.5,
+   "sportsbook": "draftkings",
+   "odds": -114
+  },
+  {
+   "player": "Joe Burrow",
+   "market": "pass_yds",
+   "side": "under",
+   "threshold": 285.5,
+   "sportsbook": "draftkings",
+   "odds": -113
+  },
+  {
+   "player": "Ja'Kobi Lane",
+   "market": "receptions",
+   "side": "under",
+   "threshold": 3.5,
+   "sportsbook": "draftkings",
+   "odds": 106
+  },
+  {
+   "player": "Tee Higgins",
+   "market": "rec_yds",
+   "side": "under",
+   "threshold": 69.5,
+   "sportsbook": "draftkings",
+   "odds": -111
+  }
+ ],
+ "detail": [
+  {
+   "player": "Jacoby Brissett",
+   "team": "BAL",
+   "market": "pass_td",
+   "side": "under",
+   "line": 1.5,
+   "best_book": "draftkings",
+   "best_price": -154,
+   "final_p": 0.6223,
+   "ev": 0.0265,
+   "tier": "PASS",
+   "cautions": [],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "season": [
+     10,
+     14
+    ]
+   },
+   "matchup": {
+    "opponent": "CIN",
+    "allowed_per_game": 1.4,
+    "league_per_game": 1.48,
+    "vs_league": 0.95
+   },
+   "game_id": "2026_17_BAL_CIN"
+  },
+  {
+   "player": "Ja'Kobi Lane",
+   "team": "BAL",
+   "market": "rec_yds",
+   "side": "under",
+   "line": 52.5,
+   "best_book": "draftkings",
+   "best_price": -114,
+   "final_p": 0.5727,
+   "ev": 0.075,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 70% vs market 50%: check news/role",
+    "capped to LEAN (NFL rule): market not centred on this slate, engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     1,
+     5
+    ],
+    "l10": [
+     5,
+     9
+    ],
+    "season": [
+     5,
+     9
+    ]
+   },
+   "matchup": {
+    "opponent": "CIN",
+    "allowed_per_game": 245.67,
+    "league_per_game": 232.36,
+    "vs_league": 1.06
+   },
+   "game_id": "2026_17_BAL_CIN"
+  },
+  {
+   "player": "Joe Burrow",
+   "team": "CIN",
+   "market": "pass_yds",
+   "side": "under",
+   "line": 285.5,
+   "best_book": "draftkings",
+   "best_price": -113,
+   "final_p": 0.5602,
+   "ev": 0.0559,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 67% vs market 50%: check news/role"
+   ],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     5,
+     10
+    ],
+    "season": [
+     9,
+     15
+    ]
+   },
+   "matchup": {
+    "opponent": "BAL",
+    "allowed_per_game": 243.53,
+    "league_per_game": 232.36,
+    "vs_league": 1.05
+   },
+   "game_id": "2026_17_BAL_CIN"
+  },
+  {
+   "player": "Ja'Kobi Lane",
+   "team": "BAL",
+   "market": "receptions",
+   "side": "under",
+   "line": 3.5,
+   "best_book": "draftkings",
+   "best_price": 106,
+   "final_p": 0.5518,
+   "ev": 0.1367,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 71% vs market 47%: check news/role",
+    "capped to LEAN (NFL rule): market not centred on this slate, engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     6,
+     9
+    ],
+    "season": [
+     6,
+     9
+    ]
+   },
+   "matchup": {
+    "opponent": "CIN",
+    "allowed_per_game": 20.6,
+    "league_per_game": 20.75,
+    "vs_league": 0.99
+   },
+   "game_id": "2026_17_BAL_CIN"
+  },
+  {
+   "player": "Tee Higgins",
+   "team": "CIN",
+   "market": "rec_yds",
+   "side": "under",
+   "line": 69.5,
+   "best_book": "draftkings",
+   "best_price": -111,
+   "final_p": 0.5502,
+   "ev": 0.0459,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 65% vs market 50%: check news/role"
+   ],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     6,
+     10
+    ],
+    "season": [
+     7,
+     13
+    ]
+   },
+   "matchup": {
+    "opponent": "BAL",
+    "allowed_per_game": 243.53,
+    "league_per_game": 232.36,
+    "vs_league": 1.05
+   },
+   "game_id": "2026_17_BAL_CIN"
+  }
+ ]
+}
