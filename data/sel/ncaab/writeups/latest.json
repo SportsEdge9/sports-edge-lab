@@ -1,111 +1,125 @@
 {
  "schema": "SEL_SITE_WRITEUP_V1",
  "sport": "NCAAB",
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "source": "ChatGPT research (WEBSITE COPY); does not change engine numbers",
- "saved_utc": "2027-01-01T21:06:10+00:00",
+ "saved_utc": "2027-01-02T16:30:50+00:00",
  "games": [
   {
-   "matchup": "DRKE @ MUR",
-   "away": "DRKE",
-   "home": "MUR",
+   "matchup": "BCU @ FAMU",
+   "away": "BCU",
+   "home": "FAMU",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. This is the only game meeting the 3+ point spread closer-look threshold, with a 4.5-point differential. MUR carries a 63.2% raw engine cover probability at -15.5 against a model fair spread of -20. Reduced tempo, scoring efficiency and late-game rotations remain potential counterarguments."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — final personnel availability remains unconfirmed. Bethune-Cookman possesses the stronger reported offensive profile, but its 1–12 record and road performance create uncertainty surrounding the projected margin. SEL projects BCU -24 against ESPN -15.5, an 8.5-point differential with a 73.9% engine cover probability. Conflicting public spread and moneyline movement prevents stronger independent corroboration."
   },
   {
-   "matchup": "IONA @ SIE",
-   "away": "IONA",
-   "home": "SIE",
+   "matchup": "UTAH @ UCF",
+   "away": "UTAH",
+   "home": "UCF",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research identifies the second-largest spread differential at 2.5 points, below the closer-look threshold. SIE projects to win 86.6–76.7 with a 57.1% raw engine cover probability at -7.5."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — Arturo Dean is questionable, David Katoa is listed out, and Utah's Babacar Faye was reportedly removed from the injury report. UCF possesses advantages in guard scoring, possession security, perimeter matchups, recent rebounding and home court, led by Dior Johnson's 25.6 points per game. SEL projects UCF -18.5 against ESPN -10.5, an 8.0-point differential with a 72.6% engine cover probability. Dean's uncertain availability and opposing market movement result in a downgrade from SUPPORT to CAUTION."
   },
   {
-   "matchup": "GWEB @ WIN",
-   "away": "GWEB",
-   "home": "WIN",
+   "matchup": "TROY @ JMU",
+   "away": "TROY",
+   "home": "JMU",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects WIN to win 86.2–79.0, with a 55.4% raw engine cover probability at -5.5. The projected total of 165.2 exceeds ESPN's 154.5 by 10.7 points, warranting further tempo and efficiency validation."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — current personnel and adjusted efficiency statistics remain insufficiently verified. SEL projects JMU -17 against ESPN -9.5, a 7.5-point differential with a 71.4% engine cover probability. Conference familiarity and Troy's potential possession control could reduce the projected margin. Independent matchup confirmation remains incomplete."
   },
   {
-   "matchup": "NIA @ SHU",
-   "away": "NIA",
-   "home": "SHU",
+   "matchup": "DSU @ COPP",
+   "away": "DSU",
+   "home": "COPP",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects SHU to win 86.7–79.5, with a 55.3% raw engine cover probability at -5.5. The projected total of 166.2 exceeds ESPN's 155.5 by 10.7 points, tied for the largest total discrepancy on the slate."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — guard availability and rotation information remain unconfirmed. SEL projects Coppin State -10 against ESPN -2.5, a 7.5-point differential with a 71.6% engine cover probability. The projected total of 135.0 closely matches ESPN's 134.5, indicating that the primary disagreement concerns scoring distribution rather than overall scoring. Turnover creation, defensive rebounding and second-chance opportunities require further verification."
   },
   {
-   "matchup": "CAN @ MRST",
-   "away": "CAN",
-   "home": "MRST",
+   "matchup": "UCSD @ LBSU",
+   "away": "UCSD",
+   "home": "LBSU",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects MRST to win 69.1–57.2, while CAN carries a 55.1% raw engine cover probability at +13.5. The projected total of 126.3 is 4.2 points below ESPN's 130.5."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — UC San Diego confirms Camp Wagner is out for the season, while Long Beach has received roster reinforcement through Yohann Sissoko's return and the debuts of Kaleb Smith and Blake Bahr. SEL projects LBSU -5 against ESPN +1.5, a 6.5-point differential with a 69.7% engine cover probability. Long Beach possesses perimeter matchup opportunities, home-court advantages and favorable scheduling circumstances following UCSD's overtime contest and extended road stretch. However, UCSD's superior recent scoring, rebounding and perimeter production prevent the initial SUPPORT classification from being retained."
   },
   {
-   "matchup": "SPU @ QUIN",
-   "away": "SPU",
-   "home": "QUIN",
+   "matchup": "UTSA @ TEM",
+   "away": "UTSA",
+   "home": "TEM",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects QUIN to win 66.4–64.5 with a 55.9% outright win probability. SPU carries a 54.9% raw engine cover probability at +3.5, but the narrow projected margin creates considerable uncertainty."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — current guard rotations and personnel availability remain unverified. SEL projects Temple -17 against ESPN -10.5, a 6.5-point differential with a 69.1% engine cover probability. Temple's projected 86.1 points represent the primary research hypothesis, but independent offensive efficiency confirmation remains incomplete."
   },
   {
-   "matchup": "MRMK @ MAN",
-   "away": "MRMK",
-   "home": "MAN",
+   "matchup": "NCCU @ NORF",
+   "away": "NCCU",
+   "home": "NORF",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects MRMK to win 69.5–66.5. MAN carries a 54.7% raw engine cover probability at +4.5, with only 1.5 points of spread separation."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — guard availability and rotation information remain unconfirmed. SEL projects Norfolk State -1.5 against ESPN -7.5, a 6.0-point differential with a 67.8% engine cover probability. The model anticipates a competitive conference contest, although Norfolk State's home advantage and late-game fouling could increase the final margin."
   },
   {
-   "matchup": "UIC @ BEL",
-   "away": "UIC",
-   "home": "BEL",
+   "matchup": "USA @ APP",
+   "away": "USA",
+   "home": "APP",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects a virtual tie at 66.5 points apiece. BEL carries a 54.6% raw engine cover probability at +1.5, but neither team holds a projected outright advantage."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — final personnel availability and defensive efficiency remain unverified. SEL projects App State -11 against ESPN -5.5, a 5.5-point differential with a 66.5% engine cover probability. Home court provides some corroboration for the projected defensive advantage, but App State's reported consecutive losses and weakening public moneyline introduce uncertainty."
   },
   {
-   "matchup": "PRES @ RAD",
-   "away": "PRES",
-   "home": "RAD",
+   "matchup": "UTU @ EWU",
+   "away": "UTU",
+   "home": "EWU",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects RAD to win 73.8–71.1, with a 53.8% raw engine cover probability at -1.5. The projected total of 145.0 exceeds ESPN's 139.5 by 5.5 points."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — current personnel and adjusted tempo remain unverified. SEL projects an even spread against ESPN EWU -5.5, a 5.5-point differential with a 66.1% engine cover probability. The projected total of 165.9 closely matches ESPN's 165.5, while perimeter shooting variance, transition defense and possession security remain significant variables."
   },
   {
-   "matchup": "FAIR @ RID",
-   "away": "FAIR",
-   "home": "RID",
+   "matchup": "MVSU @ ALST",
+   "away": "MVSU",
+   "home": "ALST",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects FAIR to win 74.1–65.7. RID carries a 53.6% raw engine cover probability at +9.5, with only a one-point spread differential."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — final personnel availability remains unverified. SEL projects MVSU -3 against ESPN ALST -2.5, a 5.5-point differential with a 65.9% engine cover probability. An independent projection anticipates Alabama State winning 73–72, supporting the competitive-game hypothesis without corroborating SEL's projected winner. A newer public spread snapshot increases the model-market disagreement."
   },
   {
-   "matchup": "CHSO @ LONG",
-   "away": "CHSO",
-   "home": "LONG",
+   "matchup": "HALL @ XAV",
+   "away": "HALL",
+   "home": "XAV",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects LONG to win 85.4–80.4, with a 51.5% raw engine cover probability at -4.5. The half-point spread differential provides minimal model separation."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — previously reported absences include Mike Nwoko, Kalek House and Harrison Aligbe for Xavier, along with Simeon Wilcher for Seton Hall; Terry Copeland and Theo Airhienbuwa are questionable. SEL projects Xavier -2.5 against ESPN -7.5, a 5.0-point differential with a 65.8% engine cover probability. Seton Hall's reported defensive averages of 62.7 points allowed and 27.8% opponent three-point shooting provide credible evidence supporting a competitive contest. Xavier's 8–1 home record, offensive production and Seton Hall's unresolved rotation concerns prevent a stronger verdict."
   },
   {
-   "matchup": "UNCA @ UPST",
-   "away": "UNCA",
-   "home": "UPST",
+   "matchup": "DREX @ HAMP",
+   "away": "DREX",
+   "home": "HAMP",
    "verdict": "CAUTION",
-   "text": "Research verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects UNCA to win 71.9–70.7. UPST carries a 50.9% raw engine cover probability at +1.5, the lowest among the 12 available spread comparisons."
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — RotoWire reports no listed injuries, although complete rotation availability remains unconfirmed. SEL projects Drexel -6.5 against ESPN -1.5, a 5.0-point differential with a 65.0% engine cover probability. An independent projection anticipates Drexel winning 68.3–67.3, suggesting a more competitive contest than SEL projects. Defensive rebounding, guard efficiency and turnover control require further confirmation."
+  },
+  {
+   "matchup": "EMU @ M-OH",
+   "away": "EMU",
+   "home": "M-OH",
+   "verdict": "CAUTION",
+   "text": "Research verdict: CAUTION\n\nCloser-look flag — current rotation availability and adjusted efficiency remain unverified. SEL projects Miami -3 against ESPN -7.5, a 4.5-point differential with a 63.2% engine cover probability. Eastern Michigan's possession security and perimeter defense are essential to the competitive-game hypothesis, while Miami's home offensive efficiency could justify the larger public spread."
+  },
+  {
+   "matchup": "USI @ SEMO",
+   "away": "USI",
+   "home": "SEMO",
+   "verdict": "AGAINST",
+   "text": "Research verdict: AGAINST\n\nCloser-look flag — final personnel availability remains unconfirmed. SEL projects SEMO -3 against ESPN -7.5, a 4.5-point differential with a 64.3% engine cover probability. SEMO's official January 1 preview identifies four consecutive victories, seven consecutive victories against Southern Indiana and a 6–1 home record, compared with Southern Indiana's 1–7 road record and conference-low 42.8% field-goal percentage. These findings provide the strongest independently documented evidence challenging the original model hypothesis among the 14 researched matchups."
   }
  ],
  "market_movers": [
-  "DRKE @ MUR: no sourced movement.",
-  "IONA @ SIE: no sourced movement.",
-  "GWEB @ WIN: no sourced movement.",
-  "NIA @ SHU: no sourced movement.",
-  "CAN @ MRST: no sourced movement.",
-  "SPU @ QUIN: no sourced movement.",
-  "MRMK @ MAN: no sourced movement.",
-  "UIC @ BEL: no sourced movement.",
-  "PRES @ RAD: no sourced movement.",
-  "FAIR @ RID: no sourced movement.",
-  "CHSO @ LONG: no sourced movement.",
-  "UNCA @ UPST: no sourced movement.",
-  "WUUT @ USU: no sourced movement.",
-  "WUUT @ USU remains LOW DATA and is excluded from comparative research and individual verdict reports because of insufficient data and missing public lines."
+  "BCU @ FAMU: Public line, not SEL — BCU -16.5 to -15.5, moneyline -1260 to -1440 and total 141.5 to 142.5; conflicting market signals. Source: Bang The Book, January 2, 5:02 AM ET.",
+  "UTAH @ UCF: Public line, not SEL — UCF -12.5 to -10.5, moneyline -780 to -595 and total 148.5 to 149.5; spread and moneyline movement oppose the model. Source: Leans.ai, January 2, 4:04 AM ET.",
+  "TROY @ JMU: No sourced movement. Cross-book moneyline differences remain unverified.",
+  "DSU @ COPP: No sourced movement.",
+  "UCSD @ LBSU: Public line, not SEL — LBSU +2.5 to +1.5, UCSD moneyline unchanged at -123 and total 143.5 to 145.5. Source: VegasInsider, January 2, exact time unavailable; opening spread sources conflict. BetMGM snapshot published January 2, 9:57 AM ET.",
+  "UTSA @ TEM: No sourced movement.",
+  "NCCU @ NORF: No sourced movement.",
+  "USA @ APP: Public line, not SEL — APP -5.5 unchanged, moneyline -259 to -247. January 1, 8:01 PM ET snapshot; source name unavailable.",
+  "UTU @ EWU: No sourced movement.",
+  "MVSU @ ALST: Public line, not SEL — ESPN MVSU +2.5 compared with Bleacher Nation +3.5 on January 2; exact observation time unavailable and same-book movement unconfirmed.",
+  "HALL @ XAV: Public line, not SEL — XAV -7.5 consistent across reported sources. January 2, 3:21 AM ET snapshot compared with CBS Sports; moneyline differences do not establish confirmed movement.",
+  "DREX @ HAMP: No sourced movement.",
+  "EMU @ M-OH: No sourced movement.",
+  "USI @ SEMO: No sourced movement."
  ],
  "prop_notes": [],
- "raw_text": "WEBSITE COPY\n\nRESEARCH ONLY. Official WAGER and LEAN classifications are paused. Nothing enters the official record.\n\nGAME REPORTS\n\nDRKE @ MUR\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. This is the only game meeting the 3+ point spread closer-look threshold, with a 4.5-point differential. MUR carries a 63.2% raw engine cover probability at -15.5 against a model fair spread of -20. Reduced tempo, scoring efficiency and late-game rotations remain potential counterarguments.\n\nIONA @ SIE\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research identifies the second-largest spread differential at 2.5 points, below the closer-look threshold. SIE projects to win 86.6–76.7 with a 57.1% raw engine cover probability at -7.5.\n\nGWEB @ WIN\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects WIN to win 86.2–79.0, with a 55.4% raw engine cover probability at -5.5. The projected total of 165.2 exceeds ESPN's 154.5 by 10.7 points, warranting further tempo and efficiency validation.\n\nNIA @ SHU\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects SHU to win 86.7–79.5, with a 55.3% raw engine cover probability at -5.5. The projected total of 166.2 exceeds ESPN's 155.5 by 10.7 points, tied for the largest total discrepancy on the slate.\n\nCAN @ MRST\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects MRST to win 69.1–57.2, while CAN carries a 55.1% raw engine cover probability at +13.5. The projected total of 126.3 is 4.2 points below ESPN's 130.5.\n\nSPU @ QUIN\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects QUIN to win 66.4–64.5 with a 55.9% outright win probability. SPU carries a 54.9% raw engine cover probability at +3.5, but the narrow projected margin creates considerable uncertainty.\n\nMRMK @ MAN\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects MRMK to win 69.5–66.5. MAN carries a 54.7% raw engine cover probability at +4.5, with only 1.5 points of spread separation.\n\nUIC @ BEL\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects a virtual tie at 66.5 points apiece. BEL carries a 54.6% raw engine cover probability at +1.5, but neither team holds a projected outright advantage.\n\nPRES @ RAD\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects RAD to win 73.8–71.1, with a 53.8% raw engine cover probability at -1.5. The projected total of 145.0 exceeds ESPN's 139.5 by 5.5 points.\n\nFAIR @ RID\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects FAIR to win 74.1–65.7. RID carries a 53.6% raw engine cover probability at +9.5, with only a one-point spread differential.\n\nCHSO @ LONG\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects LONG to win 85.4–80.4, with a 51.5% raw engine cover probability at -4.5. The half-point spread differential provides minimal model separation.\n\nUNCA @ UPST\nResearch verdict: CAUTION\n\nPersonnel availability remains unverified. Expanded research projects UNCA to win 71.9–70.7. UPST carries a 50.9% raw engine cover probability at +1.5, the lowest among the 12 available spread comparisons.\n\nMARKET MOVERS\n\n- DRKE @ MUR: no sourced movement.\n- IONA @ SIE: no sourced movement.\n- GWEB @ WIN: no sourced movement.\n- NIA @ SHU: no sourced movement.\n- CAN @ MRST: no sourced movement.\n- SPU @ QUIN: no sourced movement.\n- MRMK @ MAN: no sourced movement.\n- UIC @ BEL: no sourced movement.\n- PRES @ RAD: no sourced movement.\n- FAIR @ RID: no sourced movement.\n- CHSO @ LONG: no sourced movement.\n- UNCA @ UPST: no sourced movement.\n- WUUT @ USU: no sourced movement.\n\nAll supplied ESPN spreads and totals are public lines, not SEL. Posting times and ATS prices are unavailable.\n\nFull slate reviewed: 13/13.\nResearch candidates: 0.\nSUPPORT: 0.\nCAUTION: 12.\nAGAINST: 0.\nLOW DATA: 1.\n\nWUUT @ USU remains LOW DATA and is excluded from comparative research and individual verdict reports because of insufficient data and missing public lines.\n\nResearch status: Packet-only analysis. Independent personnel, schedule and market verification remain outstanding. All original engine projections, probabilities, classifications and research verdicts remain unchanged. Totals are research only.\n\nPROP NOTES"
+ "raw_text": "WEBSITE COPY\n\nRESEARCH ONLY. Official WAGER and LEAN picks are paused. Nothing here is a pick.\n\nGAME REPORTS\n\nBCU @ FAMU\nResearch verdict: CAUTION\n\nCloser-look flag — final personnel availability remains unconfirmed. Bethune-Cookman possesses the stronger reported offensive profile, but its 1–12 record and road performance create uncertainty surrounding the projected margin. SEL projects BCU -24 against ESPN -15.5, an 8.5-point differential with a 73.9% engine cover probability. Conflicting public spread and moneyline movement prevents stronger independent corroboration.\n\nUTAH @ UCF\nResearch verdict: CAUTION\n\nCloser-look flag — Arturo Dean is questionable, David Katoa is listed out, and Utah's Babacar Faye was reportedly removed from the injury report. UCF possesses advantages in guard scoring, possession security, perimeter matchups, recent rebounding and home court, led by Dior Johnson's 25.6 points per game. SEL projects UCF -18.5 against ESPN -10.5, an 8.0-point differential with a 72.6% engine cover probability. Dean's uncertain availability and opposing market movement result in a downgrade from SUPPORT to CAUTION.\n\nTROY @ JMU\nResearch verdict: CAUTION\n\nCloser-look flag — current personnel and adjusted efficiency statistics remain insufficiently verified. SEL projects JMU -17 against ESPN -9.5, a 7.5-point differential with a 71.4% engine cover probability. Conference familiarity and Troy's potential possession control could reduce the projected margin. Independent matchup confirmation remains incomplete.\n\nDSU @ COPP\nResearch verdict: CAUTION\n\nCloser-look flag — guard availability and rotation information remain unconfirmed. SEL projects Coppin State -10 against ESPN -2.5, a 7.5-point differential with a 71.6% engine cover probability. The projected total of 135.0 closely matches ESPN's 134.5, indicating that the primary disagreement concerns scoring distribution rather than overall scoring. Turnover creation, defensive rebounding and second-chance opportunities require further verification.\n\nUCSD @ LBSU\nResearch verdict: CAUTION\n\nCloser-look flag — UC San Diego confirms Camp Wagner is out for the season, while Long Beach has received roster reinforcement through Yohann Sissoko's return and the debuts of Kaleb Smith and Blake Bahr. SEL projects LBSU -5 against ESPN +1.5, a 6.5-point differential with a 69.7% engine cover probability. Long Beach possesses perimeter matchup opportunities, home-court advantages and favorable scheduling circumstances following UCSD's overtime contest and extended road stretch. However, UCSD's superior recent scoring, rebounding and perimeter production prevent the initial SUPPORT classification from being retained.\n\nUTSA @ TEM\nResearch verdict: CAUTION\n\nCloser-look flag — current guard rotations and personnel availability remain unverified. SEL projects Temple -17 against ESPN -10.5, a 6.5-point differential with a 69.1% engine cover probability. Temple's projected 86.1 points represent the primary research hypothesis, but independent offensive efficiency confirmation remains incomplete.\n\nNCCU @ NORF\nResearch verdict: CAUTION\n\nCloser-look flag — guard availability and rotation information remain unconfirmed. SEL projects Norfolk State -1.5 against ESPN -7.5, a 6.0-point differential with a 67.8% engine cover probability. The model anticipates a competitive conference contest, although Norfolk State's home advantage and late-game fouling could increase the final margin.\n\nUSA @ APP\nResearch verdict: CAUTION\n\nCloser-look flag — final personnel availability and defensive efficiency remain unverified. SEL projects App State -11 against ESPN -5.5, a 5.5-point differential with a 66.5% engine cover probability. Home court provides some corroboration for the projected defensive advantage, but App State's reported consecutive losses and weakening public moneyline introduce uncertainty.\n\nUTU @ EWU\nResearch verdict: CAUTION\n\nCloser-look flag — current personnel and adjusted tempo remain unverified. SEL projects an even spread against ESPN EWU -5.5, a 5.5-point differential with a 66.1% engine cover probability. The projected total of 165.9 closely matches ESPN's 165.5, while perimeter shooting variance, transition defense and possession security remain significant variables.\n\nMVSU @ ALST\nResearch verdict: CAUTION\n\nCloser-look flag — final personnel availability remains unverified. SEL projects MVSU -3 against ESPN ALST -2.5, a 5.5-point differential with a 65.9% engine cover probability. An independent projection anticipates Alabama State winning 73–72, supporting the competitive-game hypothesis without corroborating SEL's projected winner. A newer public spread snapshot increases the model-market disagreement.\n\nHALL @ XAV\nResearch verdict: CAUTION\n\nCloser-look flag — previously reported absences include Mike Nwoko, Kalek House and Harrison Aligbe for Xavier, along with Simeon Wilcher for Seton Hall; Terry Copeland and Theo Airhienbuwa are questionable. SEL projects Xavier -2.5 against ESPN -7.5, a 5.0-point differential with a 65.8% engine cover probability. Seton Hall's reported defensive averages of 62.7 points allowed and 27.8% opponent three-point shooting provide credible evidence supporting a competitive contest. Xavier's 8–1 home record, offensive production and Seton Hall's unresolved rotation concerns prevent a stronger verdict.\n\nDREX @ HAMP\nResearch verdict: CAUTION\n\nCloser-look flag — RotoWire reports no listed injuries, although complete rotation availability remains unconfirmed. SEL projects Drexel -6.5 against ESPN -1.5, a 5.0-point differential with a 65.0% engine cover probability. An independent projection anticipates Drexel winning 68.3–67.3, suggesting a more competitive contest than SEL projects. Defensive rebounding, guard efficiency and turnover control require further confirmation.\n\nEMU @ M-OH\nResearch verdict: CAUTION\n\nCloser-look flag — current rotation availability and adjusted efficiency remain unverified. SEL projects Miami -3 against ESPN -7.5, a 4.5-point differential with a 63.2% engine cover probability. Eastern Michigan's possession security and perimeter defense are essential to the competitive-game hypothesis, while Miami's home offensive efficiency could justify the larger public spread.\n\nUSI @ SEMO\nResearch verdict: AGAINST\n\nCloser-look flag — final personnel availability remains unconfirmed. SEL projects SEMO -3 against ESPN -7.5, a 4.5-point differential with a 64.3% engine cover probability. SEMO's official January 1 preview identifies four consecutive victories, seven consecutive victories against Southern Indiana and a 6–1 home record, compared with Southern Indiana's 1–7 road record and conference-low 42.8% field-goal percentage. These findings provide the strongest independently documented evidence challenging the original model hypothesis among the 14 researched matchups.\n\nMARKET MOVERS\n\n- BCU @ FAMU: Public line, not SEL — BCU -16.5 to -15.5, moneyline -1260 to -1440 and total 141.5 to 142.5; conflicting market signals. Source: Bang The Book, January 2, 5:02 AM ET.\n- UTAH @ UCF: Public line, not SEL — UCF -12.5 to -10.5, moneyline -780 to -595 and total 148.5 to 149.5; spread and moneyline movement oppose the model. Source: Leans.ai, January 2, 4:04 AM ET.\n- TROY @ JMU: No sourced movement. Cross-book moneyline differences remain unverified.\n- DSU @ COPP: No sourced movement.\n- UCSD @ LBSU: Public line, not SEL — LBSU +2.5 to +1.5, UCSD moneyline unchanged at -123 and total 143.5 to 145.5. Source: VegasInsider, January 2, exact time unavailable; opening spread sources conflict. BetMGM snapshot published January 2, 9:57 AM ET.\n- UTSA @ TEM: No sourced movement.\n- NCCU @ NORF: No sourced movement.\n- USA @ APP: Public line, not SEL — APP -5.5 unchanged, moneyline -259 to -247. January 1, 8:01 PM ET snapshot; source name unavailable.\n- UTU @ EWU: No sourced movement.\n- MVSU @ ALST: Public line, not SEL — ESPN MVSU +2.5 compared with Bleacher Nation +3.5 on January 2; exact observation time unavailable and same-book movement unconfirmed.\n- HALL @ XAV: Public line, not SEL — XAV -7.5 consistent across reported sources. January 2, 3:21 AM ET snapshot compared with CBS Sports; moneyline differences do not establish confirmed movement.\n- DREX @ HAMP: No sourced movement.\n- EMU @ M-OH: No sourced movement.\n- USI @ SEMO: No sourced movement.\n\nPROP NOTES"
 }
