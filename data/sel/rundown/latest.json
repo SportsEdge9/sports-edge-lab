@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2027-01-02T12:01:41+00:00",
+ "generated_utc": "2027-01-02T12:51:10+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -13603,13 +13603,13 @@
    "summary": [
     {
      "group": "Every game - ATS (engine side, -110)",
-     "bets": 394,
-     "wins": 207,
-     "losses": 187,
+     "bets": 406,
+     "wins": 216,
+     "losses": 190,
      "pushes": 0,
      "units": 1.37,
-     "roi": 0.0035,
-     "hit_rate": 0.5254
+     "roi": 0.0034,
+     "hit_rate": 0.532
     },
     {
      "group": "All plays",
@@ -13663,6 +13663,258 @@
     }
    ],
    "results": [
+    {
+     "sport": "ncaab",
+     "date": "2027-01-02",
+     "matchup": "FAIR @ RID",
+     "away": "FAIR",
+     "home": "RID",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "RID +9.5",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "87-67 (away-home)",
+     "away_team_id": "2217",
+     "home_team_id": "2520"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "CAN @ MRST",
+     "away": "CAN",
+     "home": "MRST",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "CAN +13.5",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "54-82 (away-home)",
+     "away_team_id": "2099",
+     "home_team_id": "2368"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "GWEB @ WIN",
+     "away": "GWEB",
+     "home": "WIN",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "WIN -5.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "72-90 (away-home)",
+     "away_team_id": "2241",
+     "home_team_id": "2737"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "UNCA @ UPST",
+     "away": "UNCA",
+     "home": "UPST",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "UPST +1.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "68-76 (away-home)",
+     "away_team_id": "2427",
+     "home_team_id": "2908"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "MRMK @ MAN",
+     "away": "MRMK",
+     "home": "MAN",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "MAN +4.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "72-68 (away-home)",
+     "away_team_id": "2771",
+     "home_team_id": "2363"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "NIA @ SHU",
+     "away": "NIA",
+     "home": "SHU",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "SHU -5.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "72-89 (away-home)",
+     "away_team_id": "315",
+     "home_team_id": "2529"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "SPU @ QUIN",
+     "away": "SPU",
+     "home": "QUIN",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "SPU +3.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "60-61 (away-home)",
+     "away_team_id": "2612",
+     "home_team_id": "2514"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "IONA @ SIE",
+     "away": "IONA",
+     "home": "SIE",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "SIE -7.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "71-84 (away-home)",
+     "away_team_id": "314",
+     "home_team_id": "2561"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "DRKE @ MUR",
+     "away": "DRKE",
+     "home": "MUR",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "MUR -15.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "67-88 (away-home)",
+     "away_team_id": "2181",
+     "home_team_id": "93"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "PRES @ RAD",
+     "away": "PRES",
+     "home": "RAD",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "RAD -1.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "69-77 (away-home)",
+     "away_team_id": "2506",
+     "home_team_id": "2515"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "UIC @ BEL",
+     "away": "UIC",
+     "home": "BEL",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "BEL +1.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "66-78 (away-home)",
+     "away_team_id": "82",
+     "home_team_id": "2057"
+    },
+    {
+     "sport": "ncaab",
+     "date": "2027-01-01",
+     "matchup": "CHSO @ LONG",
+     "away": "CHSO",
+     "home": "LONG",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "LONG -4.5",
+     "result": "LOSS",
+     "units": null,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "NO PRICE"
+     ],
+     "actual": "75-71 (away-home)",
+     "away_team_id": "2127",
+     "home_team_id": "2344"
+    },
     {
      "sport": "ncaab",
      "date": "2026-12-31",
@@ -23220,26 +23472,278 @@
    "summary": [
     {
      "group": "Every game - ATS (engine side)",
-     "bets": 71,
-     "wins": 29,
-     "losses": 42,
+     "bets": 77,
+     "wins": 30,
+     "losses": 47,
      "pushes": 0,
-     "units": -16.02,
-     "roi": -0.2256,
-     "hit_rate": 0.4085
+     "units": -20.13,
+     "roi": -0.2614,
+     "hit_rate": 0.3896
     },
     {
      "group": "Every game - ML (engine's winner)",
-     "bets": 71,
-     "wins": 47,
-     "losses": 24,
+     "bets": 77,
+     "wins": 52,
+     "losses": 25,
      "pushes": 0,
-     "units": -3.39,
-     "roi": -0.0477,
-     "hit_rate": 0.662
+     "units": -3.1,
+     "roi": -0.0403,
+     "hit_rate": 0.6753
     }
    ],
    "results": [
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "SA @ WSH",
+     "away": "SA",
+     "home": "WSH",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "SA ML -740",
+     "result": "WIN",
+     "units": 0.14,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "120-101 (away-home)",
+     "away_team_id": "24",
+     "home_team_id": "27"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "SA @ WSH",
+     "away": "SA",
+     "home": "WSH",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "WSH +12.5 -105",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "120-101 (away-home)",
+     "away_team_id": "24",
+     "home_team_id": "27"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "ORL @ DET",
+     "away": "ORL",
+     "home": "DET",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "DET ML -259",
+     "result": "WIN",
+     "units": 0.39,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "104-119 (away-home)",
+     "away_team_id": "19",
+     "home_team_id": "8"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "ORL @ DET",
+     "away": "ORL",
+     "home": "DET",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "ORL +6.5 -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "104-119 (away-home)",
+     "away_team_id": "19",
+     "home_team_id": "8"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "LAC @ TOR",
+     "away": "LAC",
+     "home": "TOR",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "TOR ML -382",
+     "result": "WIN",
+     "units": 0.26,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "95-130 (away-home)",
+     "away_team_id": "12",
+     "home_team_id": "28"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "LAC @ TOR",
+     "away": "LAC",
+     "home": "TOR",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "LAC +9.5 -108",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "95-130 (away-home)",
+     "away_team_id": "12",
+     "home_team_id": "28"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "PHI @ MIL",
+     "away": "PHI",
+     "home": "MIL",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "PHI ML -545",
+     "result": "WIN",
+     "units": 0.18,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "113-101 (away-home)",
+     "away_team_id": "20",
+     "home_team_id": "15"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "PHI @ MIL",
+     "away": "PHI",
+     "home": "MIL",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "MIL +11.5 -110",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "113-101 (away-home)",
+     "away_team_id": "20",
+     "home_team_id": "15"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "DAL @ HOU",
+     "away": "DAL",
+     "home": "HOU",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "HOU ML -710",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "114-104 (away-home)",
+     "away_team_id": "6",
+     "home_team_id": "10"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "DAL @ HOU",
+     "away": "DAL",
+     "home": "HOU",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "DAL +13.5 -112",
+     "result": "WIN",
+     "units": 0.89,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "114-104 (away-home)",
+     "away_team_id": "6",
+     "home_team_id": "10"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "BOS @ UTAH",
+     "away": "BOS",
+     "home": "UTAH",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "BOS ML -309",
+     "result": "WIN",
+     "units": 0.32,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "121-107 (away-home)",
+     "away_team_id": "2",
+     "home_team_id": "26"
+    },
+    {
+     "sport": "nba",
+     "date": "2027-01-01",
+     "matchup": "BOS @ UTAH",
+     "away": "BOS",
+     "home": "UTAH",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "UTAH +8.5 -114",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "cohort": "all",
+     "flags": [
+      "every game",
+      "PASS"
+     ],
+     "actual": "121-107 (away-home)",
+     "away_team_id": "2",
+     "home_team_id": "26"
+    },
     {
      "sport": "nba",
      "date": "2026-12-31",
