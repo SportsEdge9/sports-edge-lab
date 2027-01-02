@@ -1,8 +1,8 @@
 {
  "schema": "SEL_SITE_CLV_V1",
- "generated_utc": "2027-01-01T21:31:57Z",
- "total_graded_picks": 373,
- "weighted_beat_close_rate": 0.472,
+ "generated_utc": "2027-01-02T15:01:05Z",
+ "total_graded_picks": 387,
+ "weighted_beat_close_rate": 0.486,
  "markets_tracked": 5,
  "cards": [
   {
@@ -24,17 +24,17 @@
   {
    "name": "NHL Props",
    "units": "prob_pts",
-   "n": 212,
-   "mean_clv": 0.777,
-   "beat_close_rate": 0.505,
+   "n": 221,
+   "mean_clv": 0.838,
+   "beat_close_rate": 0.52,
    "status": "PRELIMINARY"
   },
   {
    "name": "NCAA Moneyline",
    "units": "prob_pts",
-   "n": 154,
-   "mean_clv": 0.05,
-   "beat_close_rate": 0.435,
+   "n": 159,
+   "mean_clv": 0.025,
+   "beat_close_rate": 0.447,
    "status": "PRELIMINARY"
   },
   {

@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2027-01-02T12:51:10+00:00",
+ "generated_utc": "2027-01-02T15:00:59+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -9219,23 +9219,23 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 116,
-     "wins": 72,
+     "bets": 120,
+     "wins": 76,
      "losses": 44,
      "pushes": 0,
-     "units": 5.44,
-     "roi": 0.0469,
-     "hit_rate": 0.6207
+     "units": 8.07,
+     "roi": 0.0673,
+     "hit_rate": 0.6333
     },
     {
      "group": "Every game - ML (engine's winner)",
-     "bets": 149,
-     "wins": 78,
-     "losses": 71,
+     "bets": 153,
+     "wins": 80,
+     "losses": 73,
      "pushes": 0,
-     "units": -23.23,
-     "roi": -0.1559,
-     "hit_rate": 0.5235
+     "units": -23.58,
+     "roi": -0.1541,
+     "hit_rate": 0.5229
     },
     {
      "group": "WAGER",
@@ -9249,13 +9249,13 @@
     },
     {
      "group": "LEAN",
-     "bets": 109,
-     "wins": 67,
+     "bets": 113,
+     "wins": 71,
      "losses": 42,
      "pushes": 0,
-     "units": 2.42,
-     "roi": 0.0222,
-     "hit_rate": 0.6147
+     "units": 5.05,
+     "roi": 0.0447,
+     "hit_rate": 0.6283
     },
     {
      "group": "ML plays (WAGER/LEAN)",
@@ -9279,16 +9279,144 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 103,
-     "wins": 68,
+     "bets": 107,
+     "wins": 72,
      "losses": 35,
      "pushes": 0,
-     "units": 8.67,
-     "roi": 0.0842,
-     "hit_rate": 0.6602
+     "units": 11.3,
+     "roi": 0.1056,
+     "hit_rate": 0.6729
     }
    ],
    "results": [
+    {
+     "sport": "nhl",
+     "date": "2027-01-01",
+     "matchup": "FLA @ NSH",
+     "away": "FLA",
+     "home": "NSH",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "FLA ML -140",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "3-4 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2027-01-01",
+     "matchup": "BOS @ CHI",
+     "away": "BOS",
+     "home": "CHI",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "CHI ML +122",
+     "result": "WIN",
+     "units": 1.22,
+     "kind": "game",
+     "actual": "2-3 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2027-01-01",
+     "matchup": "PHI @ SJS",
+     "away": "PHI",
+     "home": "SJS",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "SJS ML -118",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "game",
+     "actual": "2-1 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2027-01-01",
+     "matchup": "MIN @ PIT",
+     "away": "MIN",
+     "home": "PIT",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "MIN ML -230",
+     "result": "WIN",
+     "units": 0.43,
+     "kind": "game",
+     "actual": "5-2 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nhl",
+     "date": "2027-01-01",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "assists",
+     "tier": "LEAN",
+     "pick": "S. Crosby assists under 0.5 -180",
+     "result": "WIN",
+     "units": 0.56,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2027-01-01",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "points",
+     "tier": "LEAN",
+     "pick": "B. Rust points under 0.5 -120",
+     "result": "WIN",
+     "units": 0.83,
+     "kind": "prop",
+     "actual": 0.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2027-01-01",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "sog",
+     "tier": "LEAN",
+     "pick": "R. McGroarty sog under 1.5 -130",
+     "result": "WIN",
+     "units": 0.77,
+     "kind": "prop",
+     "actual": 1.0
+    },
+    {
+     "sport": "nhl",
+     "date": "2027-01-01",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "assists",
+     "tier": "LEAN",
+     "pick": "J. Marchessault assists under 0.5 -215",
+     "result": "WIN",
+     "units": 0.47,
+     "kind": "prop",
+     "actual": 0.0
+    },
     {
      "sport": "nhl",
      "date": "2026-12-31",
