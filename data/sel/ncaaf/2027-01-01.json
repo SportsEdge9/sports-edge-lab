@@ -2,108 +2,12 @@
  "schema": "SEL_SITE_NCAAF_V1",
  "sport": "NCAAF",
  "date": "2027-01-01",
- "generated_utc": "2027-01-01T21:54:32+00:00",
+ "generated_utc": "2027-01-02T02:32:57+00:00",
  "engines": {
   "games": "THE MATRIX (A92/C63/D, original)",
   "props": null
  },
  "games": [
-  {
-   "game_id": 401874321,
-   "matchup": "TEX @ WAKE",
-   "away": "TEX",
-   "home": "WAKE",
-   "away_name": "Texas",
-   "home_name": "Wake Forest",
-   "away_team_id": 251,
-   "home_team_id": 154,
-   "kickoff_utc": "2027-01-02T01:00:00Z",
-   "bowl": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
-   "engine_pick": "TEX",
-   "home_win_prob": 0.237,
-   "final_home_win_prob": 0.3945,
-   "engine_home_spread": 11.2,
-   "market_home_spread": 3.5,
-   "engine_total": 52.9,
-   "market_total": null,
-   "market": {
-    "home_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": 142
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": 134
-     }
-    ],
-    "away_ml": [
-     {
-      "book": "DK (ESPN)",
-      "line": null,
-      "odds": -170
-     },
-     {
-      "book": "FD",
-      "line": null,
-      "odds": -162
-     }
-    ],
-    "home_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": 3.5,
-      "odds": -120
-     },
-     {
-      "book": "FD",
-      "line": 3.5,
-      "odds": -122
-     }
-    ],
-    "away_sp": [
-     {
-      "book": "DK (ESPN)",
-      "line": -3.5,
-      "odds": 100
-     },
-     {
-      "book": "FD",
-      "line": -3.5,
-      "odds": 102
-     }
-    ]
-   },
-   "market_home_ml": 142,
-   "market_away_ml": -162,
-   "venue": "Rose Bowl, Pasadena, CA",
-   "away_record": "11-3",
-   "home_record": "12-1",
-   "away_rank": 5.0,
-   "home_rank": 4.0,
-   "edge": 7.7,
-   "e1_vs_line": "disagrees",
-   "e1_margin": -0.22,
-   "projected_score": "Wake Forest 21-32 Texas",
-   "pick_text": "Texas by 11.2",
-   "rating": "Strong Favourite",
-   "stars": 1,
-   "strength": [
-    "ATS 7-10 ZONE"
-   ],
-   "flags": [
-    "EDGE 7-10",
-    "BOWL"
-   ],
-   "qb": "QBs (led last game): Arch Manning / Gio Lopez",
-   "qb_flags": [
-    "STRENGTH: ATS 7-10 ZONE",
-    "stars *",
-    "QB CHECK: confirm both starters: TEX Arch Manning, WAKE Gio Lopez"
-   ]
-  },
   {
    "game_id": 401874432,
    "matchup": "OU @ WIS",
@@ -117,7 +21,7 @@
    "bowl": "Ethos Citrus Bowl",
    "engine_pick": "OU",
    "home_win_prob": 0.392,
-   "final_home_win_prob": 0.4624,
+   "final_home_win_prob": 0.4761,
    "engine_home_spread": 4.3,
    "market_home_spread": 1.5,
    "engine_total": 41.2,
@@ -127,53 +31,53 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 110
+      "odds": 105
      },
      {
       "book": "FD",
       "line": null,
-      "odds": 104
+      "odds": -104
      }
     ],
     "away_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -130
+      "odds": -125
      },
      {
       "book": "FD",
       "line": null,
-      "odds": -125
+      "odds": -115
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
       "line": 1.5,
-      "odds": -105
+      "odds": -108
      },
      {
       "book": "FD",
-      "line": 2.5,
-      "odds": -115
+      "line": 1.5,
+      "odds": -112
      }
     ],
     "away_sp": [
      {
       "book": "DK (ESPN)",
       "line": -1.5,
-      "odds": -115
+      "odds": -112
      },
      {
       "book": "FD",
-      "line": -2.5,
-      "odds": -105
+      "line": -1.5,
+      "odds": -108
      }
     ]
    },
-   "market_home_ml": 110,
-   "market_away_ml": -125,
+   "market_home_ml": 105,
+   "market_away_ml": -115,
    "venue": "Camping World Stadium, Orlando, FL",
    "away_record": "8-4",
    "home_record": "8-4",
@@ -208,9 +112,9 @@
    "bowl": "SERVPRO First Responder Bowl",
    "engine_pick": "MEM",
    "home_win_prob": 0.378,
-   "final_home_win_prob": 0.2183,
+   "final_home_win_prob": 0.2027,
    "engine_home_spread": 4.8,
-   "market_home_spread": 11.5,
+   "market_home_spread": 12.5,
    "engine_total": 55.2,
    "market_total": null,
    "market": {
@@ -218,7 +122,7 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 340
+      "odds": 360
      },
      {
       "book": "FD",
@@ -230,7 +134,7 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -440
+      "odds": -470
      },
      {
       "book": "FD",
@@ -241,8 +145,8 @@
     "home_sp": [
      {
       "book": "DK (ESPN)",
-      "line": 11.5,
-      "odds": -112
+      "line": 12.5,
+      "odds": -108
      },
      {
       "book": "FD",
@@ -253,8 +157,8 @@
     "away_sp": [
      {
       "book": "DK (ESPN)",
-      "line": -11.5,
-      "odds": -108
+      "line": -12.5,
+      "odds": -112
      },
      {
       "book": "FD",
@@ -264,25 +168,30 @@
     ]
    },
    "market_home_ml": 365,
-   "market_away_ml": -440,
+   "market_away_ml": -470,
    "venue": "Gerald J. Ford Stadium, Dallas, TX",
    "away_record": "8-4",
    "home_record": "9-4",
    "away_rank": null,
    "home_rank": null,
-   "edge": 6.7,
+   "edge": 7.7,
    "e1_vs_line": "agrees",
    "e1_margin": 4.37,
    "projected_score": "Louisiana Tech 25-30 Memphis",
    "pick_text": "Memphis by 4.8",
    "rating": "Clear Favourite",
-   "stars": 0,
-   "strength": [],
+   "stars": 1,
+   "strength": [
+    "ATS 7-10 ZONE"
+   ],
    "flags": [
+    "EDGE 7-10",
     "BOWL"
    ],
    "qb": "QBs (led last game): Marcus Stokes / Blake Baker",
    "qb_flags": [
+    "STRENGTH: ATS 7-10 ZONE",
+    "stars *",
     "QB CHECK: confirm both starters: MEM Marcus Stokes, LT Blake Baker"
    ]
   },
@@ -299,7 +208,7 @@
    "bowl": "Snoop Dogg Arizona Bowl",
    "engine_pick": "NDSU",
    "home_win_prob": 0.703,
-   "final_home_win_prob": 0.7664,
+   "final_home_win_prob": 0.7677,
    "engine_home_spread": -8.3,
    "market_home_spread": -10.0,
    "engine_total": 45.6,
@@ -333,7 +242,7 @@
      {
       "book": "DK (ESPN)",
       "line": -10.0,
-      "odds": -110
+      "odds": -112
      },
      {
       "book": "FD",
@@ -345,7 +254,7 @@
      {
       "book": "DK (ESPN)",
       "line": 10.0,
-      "odds": -110
+      "odds": -108
      },
      {
       "book": "FD",
@@ -390,9 +299,9 @@
    "bowl": "AutoZone Liberty Bowl",
    "engine_pick": "LSU",
    "home_win_prob": 0.849,
-   "final_home_win_prob": 0.7013,
+   "final_home_win_prob": 0.6927,
    "engine_home_spread": -16.1,
-   "market_home_spread": -7.0,
+   "market_home_spread": -6.5,
    "engine_total": 55.1,
    "market_total": null,
    "market": {
@@ -400,59 +309,59 @@
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": -278
+      "odds": -258
      },
      {
       "book": "FD",
       "line": null,
-      "odds": -265
+      "odds": -245
      }
     ],
     "away_ml": [
      {
       "book": "DK (ESPN)",
       "line": null,
-      "odds": 225
+      "odds": 210
      },
      {
       "book": "FD",
       "line": null,
-      "odds": 215
+      "odds": 198
      }
     ],
     "home_sp": [
      {
       "book": "DK (ESPN)",
-      "line": -7.0,
-      "odds": -105
+      "line": -6.5,
+      "odds": -112
      },
      {
       "book": "FD",
       "line": -6.5,
-      "odds": -122
+      "odds": -115
      }
     ],
     "away_sp": [
      {
       "book": "DK (ESPN)",
-      "line": 7.0,
-      "odds": -115
+      "line": 6.5,
+      "odds": -108
      },
      {
       "book": "FD",
       "line": 6.5,
-      "odds": 102
+      "odds": -105
      }
     ]
    },
-   "market_home_ml": -265,
-   "market_away_ml": 225,
+   "market_home_ml": -245,
+   "market_away_ml": 210,
    "venue": "Simmons Bank Liberty Stadium, Memphis, TN",
    "away_record": "6-6",
    "home_record": "7-5",
    "away_rank": null,
    "home_rank": null,
-   "edge": 9.1,
+   "edge": 9.6,
    "e1_vs_line": "agrees",
    "e1_margin": 19.08,
    "projected_score": "LSU 36-19 Iowa State",
@@ -476,34 +385,34 @@
  ],
  "plays": [
   {
+   "game_id": 401874433,
+   "matchup": "MEM @ LT",
+   "market": "spread",
+   "side": null,
+   "team": "LT",
+   "line": 12.5,
+   "price": -108,
+   "book": "DK (ESPN)",
+   "model_prob": null,
+   "market_prob": null,
+   "ev": null,
+   "tier": "LEAN",
+   "reason": "EDGE 7-10, BOWL | QB CHECK: Blake Baker must start for Louisiana Tech; if not, no bet"
+  },
+  {
    "game_id": 401874395,
    "matchup": "ISU @ LSU",
    "market": "spread",
    "side": null,
    "team": "LSU",
    "line": -6.5,
-   "price": -122,
-   "book": "FD",
+   "price": -112,
+   "book": "DK (ESPN)",
    "model_prob": null,
    "market_prob": null,
    "ev": null,
    "tier": "LEAN",
    "reason": "EDGE 7-10, BOWL | QB CHECK: Sam Leavitt must start for LSU; if not, no bet"
-  },
-  {
-   "game_id": 401874321,
-   "matchup": "TEX @ WAKE",
-   "market": "spread",
-   "side": null,
-   "team": "TEX",
-   "line": -3.5,
-   "price": 102,
-   "book": "FD",
-   "model_prob": null,
-   "market_prob": null,
-   "ev": null,
-   "tier": "LEAN",
-   "reason": "EDGE 7-10, BOWL | QB CHECK: Arch Manning must start for Texas; if not, no bet"
   }
  ],
  "early": [],
