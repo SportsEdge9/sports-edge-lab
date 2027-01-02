@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2027-01-01T18:34:01+00:00",
+ "generated_utc": "2027-01-02T11:46:11+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -8,23 +8,23 @@
    "summary": [
     {
      "group": "MATRIX every game - ATS",
-     "bets": 39,
-     "wins": 17,
+     "bets": 41,
+     "wins": 19,
      "losses": 21,
      "pushes": 1,
-     "units": -5.51,
-     "roi": -0.145,
-     "hit_rate": 0.4474
+     "units": -3.63,
+     "roi": -0.0907,
+     "hit_rate": 0.475
     },
     {
      "group": "MATRIX every game - ML",
-     "bets": 38,
-     "wins": 26,
+     "bets": 40,
+     "wins": 28,
      "losses": 12,
      "pushes": 0,
-     "units": 2.87,
-     "roi": 0.0755,
-     "hit_rate": 0.6842
+     "units": 3.23,
+     "roi": 0.0808,
+     "hit_rate": 0.7
     },
     {
      "group": "Flagged plays",
@@ -88,6 +88,82 @@
     }
    ],
    "results": [
+    {
+     "sport": "ncaaf",
+     "date": "2027-01-01",
+     "matchup": "IOWA @ ND",
+     "away": "IOWA",
+     "home": "ND",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "Notre Dame -10.5 -105",
+     "result": "WIN",
+     "units": 0.95,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Iowa @ Notre Dame",
+     "away_team_id": 2294.0,
+     "home_team_id": 87.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2027-01-01",
+     "matchup": "IOWA @ ND",
+     "away": "IOWA",
+     "home": "ND",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Notre Dame ML -395",
+     "result": "WIN",
+     "units": 0.25,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "Iowa @ Notre Dame",
+     "away_team_id": 2294.0,
+     "home_team_id": 87.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2027-01-01",
+     "matchup": "BYU @ UGA",
+     "away": "BYU",
+     "home": "UGA",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "BYU +17.5 -108",
+     "result": "WIN",
+     "units": 0.93,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "BYU @ Georgia",
+     "away_team_id": 252.0,
+     "home_team_id": 61.0
+    },
+    {
+     "sport": "ncaaf",
+     "date": "2027-01-01",
+     "matchup": "BYU @ UGA",
+     "away": "BYU",
+     "home": "UGA",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "Georgia ML -900",
+     "result": "WIN",
+     "units": 0.11,
+     "cohort": "all",
+     "flags": [
+      "BOWL"
+     ],
+     "game": "BYU @ Georgia",
+     "away_team_id": 252.0,
+     "home_team_id": 61.0
+    },
     {
      "sport": "ncaaf",
      "date": "2026-12-31",
