@@ -67248,13 +67248,29 @@
      "pl": "DET +1.5",
      "bestEdge": "No priced edge · engine pick EDM",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "Edmonton's projected top-line offensive talent provides a potential territorial and scoring advantage. Current comparative five-on-five statistics not found.",
+     "specialTeams": "Edmonton's expected PP1 includes Bouchard, McDavid, Draisaitl, Nugent-Hopkins and Kapanen. Detroit's expected unit includes Seider, DeBrincat, Raymond, Finnie and Faulk. Game-time assignments remain unconfirmed.",
+     "goaltendingAnalysis": "EDM D. Levi UNCONFIRMED; DET M. Postava CONFIRMED through Helene St. James via Daily Faceoff. Both names match the original engine projections.",
+     "personnel": "Edmonton's last-game combinations featured Podkolzin alongside McDavid and Draisaitl, with Nugent-Hopkins centering the second line. Current scratches and final combinations remain pending.",
+     "form": "Complete comparative last-10 team statistics not found.",
+     "rest": "Edmonton plays on the road. Complete comparative recovery and travel information not verified.",
+     "gameWithinGame": {
+      "advantage": "Detroit must limit Edmonton's controlled entries, protect the middle of the ice and prevent extended offensive-zone possession. Edmonton must avoid defensive turnovers that create transition opportunities."
+     },
+     "playersToWatch": "Connor McDavid, Leon Draisaitl, Lucas Raymond, Alex DeBrincat and Michal Postava.",
+     "risks": "Edmonton's starting goalie remains unconfirmed. The final 56% probability indicates a competitive matchup despite the Strong Favourite designation.",
+     "recommendation": "CAUTION - Edmonton's offensive personnel supports the selected side, but unresolved goaltending limits confidence.",
+     "verdict": "CAUTION",
+     "matchup": "Edmonton possesses the offensive talent to control this matchup, particularly through its projected first line. Detroit's confirmed starter and home offensive threats provide a legitimate counterargument. The engine favors Edmonton, but this remains an informational matchup assessment rather than an official selection."
     }
    },
-   "report": "EDM at DET — S1-R pick EDM · Strong Favourite ★★ · win EDM 56.4% / DET 43.6% · projected total 6.49."
+   "report": "EDM at DET — S1-R pick EDM · Strong Favourite ★★ · win EDM 56.4% / DET 43.6% · projected total 6.49.\n\nResearch (CAUTION):\nENGINE: Strong Favourite ** | pick EDM | total 6.49 | final win %: EDM 56% / DET 44% | S1-R's own: EDM 58% / DET 42%\nFIVE-ON-FIVE: Edmonton's projected top-line offensive talent provides a potential territorial and scoring advantage. Current comparative five-on-five statistics not found.\nSPECIAL TEAMS: Edmonton's expected PP1 includes Bouchard, McDavid, Draisaitl, Nugent-Hopkins and Kapanen. Detroit's expected unit includes Seider, DeBrincat, Raymond, Finnie and Faulk. Game-time assignments remain unconfirmed.\nGOALTENDING: EDM D. Levi UNCONFIRMED; DET M. Postava CONFIRMED through Helene St. James via Daily Faceoff. Both names match the original engine projections.\nPERSONNEL: Edmonton's last-game combinations featured Podkolzin alongside McDavid and Draisaitl, with Nugent-Hopkins centering the second line. Current scratches and final combinations remain pending.\nRECENT FORM: Complete comparative last-10 team statistics not found.\nREST AND TRAVEL: Edmonton plays on the road. Complete comparative recovery and travel information not verified.\nTACTICAL BATTLE: Detroit must limit Edmonton's controlled entries, protect the middle of the ice and prevent extended offensive-zone possession. Edmonton must avoid defensive turnovers that create transition opportunities.\nPLAYERS TO WATCH: Connor McDavid, Leon Draisaitl, Lucas Raymond, Alex DeBrincat and Michal Postava.\nRISKS: Edmonton's starting goalie remains unconfirmed. The final 56% probability indicates a competitive matchup despite the Strong Favourite designation.\nVERDICT: CAUTION - Edmonton's offensive personnel supports the selected side, but unresolved goaltending limits confidence.\nEdmonton possesses the offensive talent to control this matchup, particularly through its projected first line. Detroit's confirmed starter and home offensive threats provide a legitimate counterargument. The engine favors Edmonton, but this remains an informational matchup assessment rather than an official selection."
   },
   {
    "sport": "NHL",
@@ -67367,10 +67383,26 @@
      "pl": "MTL +1.5",
      "bestEdge": "No priced edge · engine pick FLA",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "Florida's projected scoring depth and Montreal's reported personnel losses provide a potential matchup advantage. Complete comparative five-on-five statistics not found.",
+     "specialTeams": "Florida's projected PP1 includes Barkov, both Tkachuks, Reinhart and Seth Jones. Montreal's projected PP1 changes include Alex Newhook replacing Chris Kreider, with Zachary Bolduc retaining offensive responsibilities. Final deployment remains unconfirmed.",
+     "goaltendingAnalysis": "MTL J. Fowler UNCONFIRMED; FLA J. Markstrom CONFIRMED through David Dwork via Daily Faceoff. Markstrom's reported record is 17-5-2 with a 2.57 GAA and .902 save percentage. Both names match the original engine projections.",
+     "personnel": "Montreal's reported absences include Slafkovsky, Demidov, Guhle and Larkin. Florida projects Matthew Tkachuk and Verhaeghe alongside Bennett, with Marchand in a more limited third-line role. Final combinations remain pending.",
+     "form": "Florida lost 5-4 in a shootout against Nashville yesterday. Complete comparative last-10 statistics not found.",
+     "rest": "Florida faces a short turnaround after yesterday's game against Nashville.",
+     "gameWithinGame": {
+      "advantage": "Florida can use its projected scoring depth and first-unit power play to pressure Montreal's depleted lineup. Montreal's best counter is quick transition offense against a potentially fatigued Florida team."
+     },
+     "playersToWatch": "Matthew Tkachuk, Seth Jones, Carter Verhaeghe, Aleksander Barkov, Zachary Bolduc and Jacob Markstrom.",
+     "risks": "Florida's back-to-back, Montreal's unresolved starting goalie and revised power-play deployment create uncertainty.",
+     "recommendation": "CAUTION - Florida's personnel advantage is offset by scheduling and lineup uncertainty.",
+     "verdict": "CAUTION",
+     "matchup": "Florida has multiple offensive paths to success against Montreal. Its projected special-teams personnel supports several official Florida point props. However, the short turnaround prevents a stronger game-level verdict."
     },
     "ice": {
      "topProps": [
@@ -67393,7 +67425,7 @@
        "ev": "+3.7%",
        "tier": "LEAN",
        "cautions": "engine 59% vs market 43%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "research": "Z. Bolduc (MTL) Shots on Goal UNDER 1.5 +120: CAUTION. Official #25, DraftKings, projection 1, engine 47%, market 41%, EV +3.2%. NEW SHOTS ENGINE 56%, PM 57%, MKT 41%, expected 1.5 SOG, AGREES. NEW shots projected TOI 15.1 minutes. The points engine projects 15.6 TOI and 2.3 PP minutes. Projected first-line and PP1 deployment creates significant risk for the under despite second-engine support."
       },
       {
        "playerName": "B. Marchand",
@@ -67408,12 +67440,12 @@
        "ev": "+2.7%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "B. Marchand (FLA) Assists OVER 0.5 +265: CAUTION. Official #2, DraftKings, projection 0.45, engine 30%, market 23%, EV +8.5%. NEW 27%, PM 41%, MKT 23%, BLD 24%, AGREES. Projected third-line and PP2 deployment limits individual assist opportunities despite Montreal's reported personnel losses. Fowler remains unconfirmed."
       }
      ]
     }
    },
-   "report": "MTL at FLA — S1-R pick FLA · Slight Edge  · win MTL 43.1% / FLA 56.9% · projected total 6.29."
+   "report": "MTL at FLA — S1-R pick FLA · Slight Edge  · win MTL 43.1% / FLA 56.9% · projected total 6.29.\n\nResearch (CAUTION):\nENGINE: Slight Edge | pick FLA | total 6.29 | final win %: MTL 44% / FLA 56% | S1-R's own: MTL 47% / FLA 53%\nFIVE-ON-FIVE: Florida's projected scoring depth and Montreal's reported personnel losses provide a potential matchup advantage. Complete comparative five-on-five statistics not found.\nSPECIAL TEAMS: Florida's projected PP1 includes Barkov, both Tkachuks, Reinhart and Seth Jones. Montreal's projected PP1 changes include Alex Newhook replacing Chris Kreider, with Zachary Bolduc retaining offensive responsibilities. Final deployment remains unconfirmed.\nGOALTENDING: MTL J. Fowler UNCONFIRMED; FLA J. Markstrom CONFIRMED through David Dwork via Daily Faceoff. Markstrom's reported record is 17-5-2 with a 2.57 GAA and .902 save percentage. Both names match the original engine projections.\nPERSONNEL: Montreal's reported absences include Slafkovsky, Demidov, Guhle and Larkin. Florida projects Matthew Tkachuk and Verhaeghe alongside Bennett, with Marchand in a more limited third-line role. Final combinations remain pending.\nRECENT FORM: Florida lost 5-4 in a shootout against Nashville yesterday. Complete comparative last-10 statistics not found.\nREST AND TRAVEL: Florida faces a short turnaround after yesterday's game against Nashville.\nTACTICAL BATTLE: Florida can use its projected scoring depth and first-unit power play to pressure Montreal's depleted lineup. Montreal's best counter is quick transition offense against a potentially fatigued Florida team.\nPLAYERS TO WATCH: Matthew Tkachuk, Seth Jones, Carter Verhaeghe, Aleksander Barkov, Zachary Bolduc and Jacob Markstrom.\nRISKS: Florida's back-to-back, Montreal's unresolved starting goalie and revised power-play deployment create uncertainty.\nVERDICT: CAUTION - Florida's personnel advantage is offset by scheduling and lineup uncertainty.\nFlorida has multiple offensive paths to success against Montreal. Its projected special-teams personnel supports several official Florida point props. However, the short turnaround prevents a stronger game-level verdict."
   },
   {
    "sport": "NHL",
@@ -67526,10 +67558,26 @@
      "pl": "BUF +1.5",
      "bestEdge": "No priced edge · engine pick TBL",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "The engine indicates minimal separation between these teams. Complete comparative five-on-five statistics not found.",
+     "specialTeams": "Buffalo's expected PP1 includes Benson, Dahlin, Thompson, Doan and Power. Tampa Bay's expected unit includes Point, Carlson, Guentzel, Cirelli and Goncalves. Final assignments remain unconfirmed.",
+     "goaltendingAnalysis": "BUF C. Ellis UNCONFIRMED; TBL A. Vasilevskiy LIKELY in the earlier research. Buffalo has conflicting projections involving Ellis, Lyon and Luukkonen. No confirmed engine replacement established.",
+     "personnel": "Complete current scratches, injuries and forward combinations remain unverified.",
+     "form": "Comparative last-10 team statistics not found.",
+     "rest": "Tampa Bay has home ice. Complete comparative rest information not verified.",
+     "gameWithinGame": {
+      "advantage": "Tampa Bay must limit Buffalo's offensive transition opportunities while establishing possession through its projected scoring personnel. Buffalo can counter through Thompson and its puck-moving defensemen."
+     },
+     "playersToWatch": "Tage Thompson, Rasmus Dahlin, Brayden Point, Jake Guentzel and Andrei Vasilevskiy.",
+     "risks": "Buffalo's unresolved goalie situation and the narrow engine advantage create considerable uncertainty.",
+     "recommendation": "CAUTION - Minimal separation between the teams and unresolved Buffalo goaltending.",
+     "verdict": "CAUTION",
+     "matchup": "Tampa Bay receives a narrow preference from both engine outputs. Buffalo has enough offensive personnel to challenge that assessment. This matchup remains a coin flip without an official game selection."
     },
     "ice": {
      "topProps": [
@@ -67556,7 +67604,7 @@
      ]
     }
    },
-   "report": "BUF at TBL — S1-R pick TBL · Coin Flip  · win BUF 49.5% / TBL 50.5% · projected total 6.61."
+   "report": "BUF at TBL — S1-R pick TBL · Coin Flip  · win BUF 49.5% / TBL 50.5% · projected total 6.61.\n\nResearch (CAUTION):\nENGINE: Coin Flip | pick TBL | total 6.61 | final win %: BUF 48% / TBL 52% | S1-R's own: BUF 49% / TBL 51%\nFIVE-ON-FIVE: The engine indicates minimal separation between these teams. Complete comparative five-on-five statistics not found.\nSPECIAL TEAMS: Buffalo's expected PP1 includes Benson, Dahlin, Thompson, Doan and Power. Tampa Bay's expected unit includes Point, Carlson, Guentzel, Cirelli and Goncalves. Final assignments remain unconfirmed.\nGOALTENDING: BUF C. Ellis UNCONFIRMED; TBL A. Vasilevskiy LIKELY in the earlier research. Buffalo has conflicting projections involving Ellis, Lyon and Luukkonen. No confirmed engine replacement established.\nPERSONNEL: Complete current scratches, injuries and forward combinations remain unverified.\nRECENT FORM: Comparative last-10 team statistics not found.\nREST AND TRAVEL: Tampa Bay has home ice. Complete comparative rest information not verified.\nTACTICAL BATTLE: Tampa Bay must limit Buffalo's offensive transition opportunities while establishing possession through its projected scoring personnel. Buffalo can counter through Thompson and its puck-moving defensemen.\nPLAYERS TO WATCH: Tage Thompson, Rasmus Dahlin, Brayden Point, Jake Guentzel and Andrei Vasilevskiy.\nRISKS: Buffalo's unresolved goalie situation and the narrow engine advantage create considerable uncertainty.\nVERDICT: CAUTION - Minimal separation between the teams and unresolved Buffalo goaltending.\nTampa Bay receives a narrow preference from both engine outputs. Buffalo has enough offensive personnel to challenge that assessment. This matchup remains a coin flip without an official game selection."
   },
   {
    "sport": "NHL",
@@ -67669,10 +67717,26 @@
      "pl": "OTT +1.5",
      "bestEdge": "No priced edge · engine pick WSH",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "Washington's home matchup provides a possible territorial advantage, but current comparative five-on-five statistics not found.",
+     "specialTeams": "Ottawa's expected PP1 includes Sanderson, Stutzle, Batherson, Cozens and Burakovsky. Washington's expected unit includes C. Hutson, Tuch, Dubois, Leonard and I. Protas. Game-time units remain unconfirmed.",
+     "goaltendingAnalysis": "OTT L. Ullmark LIKELY in earlier research; WSH L. Thompson UNCONFIRMED. Washington also has a conflicting Lindgren projection. No confirmed replacement established.",
+     "personnel": "Daily Faceoff's January 2 Ottawa update listed Zetterlund, Stutzle and Cozens together, with Burakovsky, Pinto and Batherson on the second line. Final scratches remain pending.",
+     "form": "Complete comparative last-10 statistics not found.",
+     "rest": "Washington has home ice. Comparative recovery information not verified.",
+     "gameWithinGame": {
+      "advantage": "Washington must contain Ottawa's offensive depth and prevent its projected top two lines from creating sustained pressure. Ottawa can challenge Washington through transition offense and special teams."
+     },
+     "playersToWatch": "Tim Stutzle, Dylan Cozens, Jake Sanderson, Alex Tuch and Logan Thompson.",
+     "risks": "Washington's unresolved goalie situation and Ottawa's offensive personnel could erase the modest engine advantage.",
+     "recommendation": "CAUTION - Washington's projected edge is narrow and its starting goalie remains unresolved.",
+     "verdict": "CAUTION",
+     "matchup": "Washington receives consistent directional support from the engine and available market snapshots. Ottawa's projected offensive depth provides a credible upset path. Goaltending confirmation remains important before treating the matchup as fully validated."
     },
     "ice": {
      "topProps": [
@@ -67731,7 +67795,7 @@
      ]
     }
    },
-   "report": "OTT at WSH — S1-R pick WSH · Slight Edge  · win OTT 44.1% / WSH 55.9% · projected total 6.39."
+   "report": "OTT at WSH — S1-R pick WSH · Slight Edge  · win OTT 44.1% / WSH 55.9% · projected total 6.39.\n\nResearch (CAUTION):\nENGINE: Slight Edge | pick WSH | total 6.39 | final win %: OTT 45% / WSH 55% | S1-R's own: OTT 47% / WSH 53%\nFIVE-ON-FIVE: Washington's home matchup provides a possible territorial advantage, but current comparative five-on-five statistics not found.\nSPECIAL TEAMS: Ottawa's expected PP1 includes Sanderson, Stutzle, Batherson, Cozens and Burakovsky. Washington's expected unit includes C. Hutson, Tuch, Dubois, Leonard and I. Protas. Game-time units remain unconfirmed.\nGOALTENDING: OTT L. Ullmark LIKELY in earlier research; WSH L. Thompson UNCONFIRMED. Washington also has a conflicting Lindgren projection. No confirmed replacement established.\nPERSONNEL: Daily Faceoff's January 2 Ottawa update listed Zetterlund, Stutzle and Cozens together, with Burakovsky, Pinto and Batherson on the second line. Final scratches remain pending.\nRECENT FORM: Complete comparative last-10 statistics not found.\nREST AND TRAVEL: Washington has home ice. Comparative recovery information not verified.\nTACTICAL BATTLE: Washington must contain Ottawa's offensive depth and prevent its projected top two lines from creating sustained pressure. Ottawa can challenge Washington through transition offense and special teams.\nPLAYERS TO WATCH: Tim Stutzle, Dylan Cozens, Jake Sanderson, Alex Tuch and Logan Thompson.\nRISKS: Washington's unresolved goalie situation and Ottawa's offensive personnel could erase the modest engine advantage.\nVERDICT: CAUTION - Washington's projected edge is narrow and its starting goalie remains unresolved.\nWashington receives consistent directional support from the engine and available market snapshots. Ottawa's projected offensive depth provides a credible upset path. Goaltending confirmation remains important before treating the matchup as fully validated."
   },
   {
    "sport": "NHL",
@@ -67844,10 +67908,26 @@
      "pl": "CAR -1.5",
      "bestEdge": "No priced edge · engine pick CAR",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "SUPPORT"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "Carolina's stronger reported record, home ice and rest advantage support sustained territorial pressure. Complete comparative five-on-five statistical rates not found.",
+     "specialTeams": "Carolina's expected PP1 includes Blake, Gostisbehere, Svechnikov, Aho and Jarvis. Nashville's projected changes include Shane Wright moving to PP1 and Alexander Kerfoot moving down. Final units remain unconfirmed.",
+     "goaltendingAnalysis": "NSH J. Saros UNCONFIRMED; CAR P. Kochetkov LIKELY in earlier research. Both match the original projected names, but neither is confirmed.",
+     "personnel": "Nashville's last-game combinations featured Kerfoot, Stamkos and Marchessault together, with Forsberg, Wright and Hoglander on the second line. Carolina's projected scoring-line deployment supports Blake, Stankoven and Hall.",
+     "form": "Carolina's reported record is 31-6-3 with 65 points. Nashville's reported record is 22-10-9 with 51 points. Carolina defeated Detroit 5-3 on December 31. Nashville defeated Florida 5-4 in a shootout yesterday.",
+     "rest": "Carolina has the recovery advantage. Nashville travels from Florida following yesterday's shootout victory.",
+     "gameWithinGame": {
+      "advantage": "Carolina can pressure Nashville through sustained offensive-zone possession, aggressive forechecking and repeated defensive-zone shifts. Nashville must protect the middle and rely on efficient transition opportunities."
+     },
+     "playersToWatch": "Sebastian Aho, Seth Jarvis, Jackson Blake, Logan Stankoven, Taylor Hall, Jonathan Marchessault and Juuse Saros.",
+     "risks": "Nashville has experienced scoring personnel and a competitive overall record. A strong Saros performance could neutralize Carolina's territorial advantage.",
+     "recommendation": "SUPPORT - Carolina's reported record, home matchup, rest advantage and market direction reinforce the engine assessment.",
+     "verdict": "SUPPORT",
+     "matchup": "Carolina presents the strongest supported matchup advantage on today's slate. Nashville's short turnaround provides an additional reason to expect sustained Carolina pressure. The research also supports several Carolina scoring props, although there is no official game selection."
     },
     "ice": {
      "topProps": [
@@ -67871,7 +67951,7 @@
        "ev": "+5.4%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "T. Hall (CAR) Assists OVER 0.5 +172: CAUTION. Official #5, FanDuel, projection 0.5, engine 39%, market 36%, EV +5.7%. NEW 34%, PM 44%, MKT 36%, BLD 35%, NEUTRAL. Carolina's favorable matchup supports offensive production, but Hall's assist-specific opportunity receives limited second-engine reinforcement."
       },
       {
        "playerName": "T. Hall",
@@ -67886,7 +67966,7 @@
        "ev": "+5.1%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "T. Hall (CAR) Assists OVER 0.5 +172: CAUTION. Official #5, FanDuel, projection 0.5, engine 39%, market 36%, EV +5.7%. NEW 34%, PM 44%, MKT 36%, BLD 35%, NEUTRAL. Carolina's favorable matchup supports offensive production, but Hall's assist-specific opportunity receives limited second-engine reinforcement."
       },
       {
        "playerName": "L. Stankoven",
@@ -67901,7 +67981,7 @@
        "ev": "+5.0%",
        "tier": "LEAN",
        "cautions": "engine 68% vs market 50%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "research": "L. Stankoven (CAR) Points OVER 0.5 -120: SUPPORT. Official #14, DraftKings, projection 0.9, engine 57%, market 51%, EV +4.4%. NEW 55%, PM 68%, MKT 51%, BLD 52%, AGREES. Carolina's projected scoring-line deployment, favorable home matchup and rest advantage support point production against Nashville."
       },
       {
        "playerName": "J. Marchessault",
@@ -67916,7 +67996,7 @@
        "ev": "+3.9%",
        "tier": "LEAN",
        "cautions": "engine 75% vs market 59%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "research": "J. Marchessault (NSH) Points UNDER 0.5 -140: CAUTION. Official #11, DraftKings, projection 0.3, engine 61%, market 54%, EV +4.6%. NEW 61%, PM 73%, MKT 54%, BLD 55%, AGREES. Carolina's favorable matchup supports suppression, but Marchessault's reported deployment alongside Stamkos and Kerfoot creates increased scoring opportunity. Retain the downgraded CAUTION verdict."
       },
       {
        "playerName": "J. Blake",
@@ -67931,7 +68011,7 @@
        "ev": "+3.3%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "J. Blake (CAR) Assists OVER 0.5 +132: SUPPORT. Official #6, FanDuel, projection 0.61, engine 45%, market 43%, EV +5.5%. NEW 44%, PM 51%, MKT 43%, BLD 43%, NEUTRAL. Expected PP1 exposure and Nashville's short turnaround support the supplied verdict. Saros remains unconfirmed. Second-engine agreement is not required for this research-supported assessment."
       },
       {
        "playerName": "L. Stankoven",
@@ -67946,7 +68026,7 @@
        "ev": "+2.7%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "L. Stankoven (CAR) Points OVER 0.5 -120: SUPPORT. Official #14, DraftKings, projection 0.9, engine 57%, market 51%, EV +4.4%. NEW 55%, PM 68%, MKT 51%, BLD 52%, AGREES. Carolina's projected scoring-line deployment, favorable home matchup and rest advantage support point production against Nashville."
       },
       {
        "playerName": "J. Marchessault",
@@ -67961,7 +68041,7 @@
        "ev": "+2.5%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "J. Marchessault (NSH) Points UNDER 0.5 -140: CAUTION. Official #11, DraftKings, projection 0.3, engine 61%, market 54%, EV +4.6%. NEW 61%, PM 73%, MKT 54%, BLD 55%, AGREES. Carolina's favorable matchup supports suppression, but Marchessault's reported deployment alongside Stamkos and Kerfoot creates increased scoring opportunity. Retain the downgraded CAUTION verdict."
       },
       {
        "playerName": "P. Kochetkov",
@@ -67996,7 +68076,7 @@
      ]
     }
    },
-   "report": "NSH at CAR — S1-R pick CAR · Mismatch ★★★ · win NSH 23.8% / CAR 76.2% · projected total 6.55."
+   "report": "NSH at CAR — S1-R pick CAR · Mismatch ★★★ · win NSH 23.8% / CAR 76.2% · projected total 6.55.\n\nResearch (SUPPORT):\nENGINE: Mismatch *** | pick CAR | total 6.55 | final win %: NSH 24% / CAR 76% | S1-R's own: NSH 33% / CAR 67%\nFIVE-ON-FIVE: Carolina's stronger reported record, home ice and rest advantage support sustained territorial pressure. Complete comparative five-on-five statistical rates not found.\nSPECIAL TEAMS: Carolina's expected PP1 includes Blake, Gostisbehere, Svechnikov, Aho and Jarvis. Nashville's projected changes include Shane Wright moving to PP1 and Alexander Kerfoot moving down. Final units remain unconfirmed.\nGOALTENDING: NSH J. Saros UNCONFIRMED; CAR P. Kochetkov LIKELY in earlier research. Both match the original projected names, but neither is confirmed.\nPERSONNEL: Nashville's last-game combinations featured Kerfoot, Stamkos and Marchessault together, with Forsberg, Wright and Hoglander on the second line. Carolina's projected scoring-line deployment supports Blake, Stankoven and Hall.\nRECENT FORM: Carolina's reported record is 31-6-3 with 65 points. Nashville's reported record is 22-10-9 with 51 points. Carolina defeated Detroit 5-3 on December 31. Nashville defeated Florida 5-4 in a shootout yesterday.\nREST AND TRAVEL: Carolina has the recovery advantage. Nashville travels from Florida following yesterday's shootout victory.\nTACTICAL BATTLE: Carolina can pressure Nashville through sustained offensive-zone possession, aggressive forechecking and repeated defensive-zone shifts. Nashville must protect the middle and rely on efficient transition opportunities.\nPLAYERS TO WATCH: Sebastian Aho, Seth Jarvis, Jackson Blake, Logan Stankoven, Taylor Hall, Jonathan Marchessault and Juuse Saros.\nRISKS: Nashville has experienced scoring personnel and a competitive overall record. A strong Saros performance could neutralize Carolina's territorial advantage.\nVERDICT: SUPPORT - Carolina's reported record, home matchup, rest advantage and market direction reinforce the engine assessment.\nCarolina presents the strongest supported matchup advantage on today's slate. Nashville's short turnaround provides an additional reason to expect sustained Carolina pressure. The research also supports several Carolina scoring props, although there is no official game selection."
   },
   {
    "sport": "NHL",
@@ -68109,10 +68189,26 @@
      "pl": "BOS +1.5",
      "bestEdge": "No priced edge · engine pick CBJ",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "Columbus has a potential scheduling and territorial advantage against Boston. Current comparative five-on-five statistics not found.",
+     "specialTeams": "Boston's expected PP1 includes Pastrnak, Geekie, Zacha, McAvoy and Peterka. Columbus' complete current PP deployment remains unverified.",
+     "goaltendingAnalysis": "BOS M. DiPietro LIKELY through NHL.com and Daily Faceoff; CBJ J. Greaves UNCONFIRMED. Squawka projects Cam Talbot instead of Greaves. Potential engine input discrepancy remains unresolved.",
+     "personnel": "Boston's projected offensive deployment retains Pastrnak in a prominent role. Current Columbus scoring combinations and complete scratches remain pending.",
+     "form": "Complete comparative last-10 team statistics not found.",
+     "rest": "Boston played Chicago yesterday before traveling to Columbus.",
+     "gameWithinGame": {
+      "advantage": "Columbus can exploit Boston's short recovery period by establishing an aggressive forecheck and forcing extended defensive shifts. Boston's counter is efficient finishing through its top offensive personnel."
+     },
+     "playersToWatch": "David Pastrnak, Charlie McAvoy, Kent Johnson, Valeri Nichushkin and Michael DiPietro.",
+     "risks": "Columbus' unresolved starting goalie and Pastrnak's individual scoring ability introduce significant uncertainty.",
+     "recommendation": "CAUTION - Columbus has favorable scheduling circumstances, but its goalie discrepancy remains unresolved.",
+     "verdict": "CAUTION",
+     "matchup": "Columbus receives a modest engine advantage supported by the reported market direction. Boston's short turnaround strengthens the matchup case. However, its elite offensive personnel and Columbus' unresolved goalie prevent a stronger verdict."
     },
     "ice": {
      "topProps": [
@@ -68135,7 +68231,7 @@
        "ev": "+5.2%",
        "tier": "LEAN",
        "cautions": "engine 81% vs market 62%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "research": "D. Pastrnak (BOS) Points UNDER 1.5 -185: CAUTION. Official #8, DraftKings, projection 0.83, engine 68%, market 62%, EV +5.1%. NEW 66%, PM 80%, MKT 62%, BLD 62%, AGREES. Boston's short turnaround supports the under, but Pastrnak's projected PP1 responsibilities and Columbus' unresolved starting goalie create multi-point upside."
       },
       {
        "playerName": "C. Garland",
@@ -68155,7 +68251,7 @@
      ]
     }
    },
-   "report": "BOS at CBJ — S1-R pick CBJ · Clear Favourite ★ · win BOS 43.8% / CBJ 56.2% · projected total 6.69."
+   "report": "BOS at CBJ — S1-R pick CBJ · Clear Favourite ★ · win BOS 43.8% / CBJ 56.2% · projected total 6.69.\n\nResearch (CAUTION):\nENGINE: Clear Favourite * | pick CBJ | total 6.69 | final win %: BOS 43% / CBJ 57% | S1-R's own: BOS 45% / CBJ 55%\nFIVE-ON-FIVE: Columbus has a potential scheduling and territorial advantage against Boston. Current comparative five-on-five statistics not found.\nSPECIAL TEAMS: Boston's expected PP1 includes Pastrnak, Geekie, Zacha, McAvoy and Peterka. Columbus' complete current PP deployment remains unverified.\nGOALTENDING: BOS M. DiPietro LIKELY through NHL.com and Daily Faceoff; CBJ J. Greaves UNCONFIRMED. Squawka projects Cam Talbot instead of Greaves. Potential engine input discrepancy remains unresolved.\nPERSONNEL: Boston's projected offensive deployment retains Pastrnak in a prominent role. Current Columbus scoring combinations and complete scratches remain pending.\nRECENT FORM: Complete comparative last-10 team statistics not found.\nREST AND TRAVEL: Boston played Chicago yesterday before traveling to Columbus.\nTACTICAL BATTLE: Columbus can exploit Boston's short recovery period by establishing an aggressive forecheck and forcing extended defensive shifts. Boston's counter is efficient finishing through its top offensive personnel.\nPLAYERS TO WATCH: David Pastrnak, Charlie McAvoy, Kent Johnson, Valeri Nichushkin and Michael DiPietro.\nRISKS: Columbus' unresolved starting goalie and Pastrnak's individual scoring ability introduce significant uncertainty.\nVERDICT: CAUTION - Columbus has favorable scheduling circumstances, but its goalie discrepancy remains unresolved.\nColumbus receives a modest engine advantage supported by the reported market direction. Boston's short turnaround strengthens the matchup case. However, its elite offensive personnel and Columbus' unresolved goalie prevent a stronger verdict."
   },
   {
    "sport": "NHL",
@@ -68268,10 +68364,26 @@
      "pl": "STL +1.5",
      "bestEdge": "No priced edge · engine pick MIN",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "Minnesota's projected puck-moving defensemen provide a potential possession and offensive-zone advantage. Complete comparative five-on-five statistics not found.",
+     "specialTeams": "Brock Faber and Quinn Hughes have favorable projected offensive responsibilities. Complete game-time PP units remain unverified.",
+     "goaltendingAnalysis": "STL J. Hofer UNCONFIRMED; MIN F. Gustavsson CONFIRMED through Kevin Falness via Daily Faceoff. St. Louis also has a conflicting Binnington projection.",
+     "personnel": "Minnesota's projected defensive deployment supports offensive involvement from Faber and Quinn Hughes. Complete defensive pairings and scratches remain pending.",
+     "form": "Complete comparative last-10 statistics not found.",
+     "rest": "Minnesota played Pittsburgh yesterday before returning home.",
+     "gameWithinGame": {
+      "advantage": "Minnesota can generate offense through controlled exits, puck movement and blue-line involvement. St. Louis can challenge fatigued defenders through sustained forechecking."
+     },
+     "playersToWatch": "Brock Faber, Quinn Hughes, Filip Gustavsson and Joel Hofer.",
+     "risks": "Minnesota's short turnaround and St. Louis' unresolved starting goalie reduce confidence in the projected advantage.",
+     "recommendation": "CAUTION - Minnesota's personnel supports the engine direction, but fatigue and goalie uncertainty remain.",
+     "verdict": "CAUTION",
+     "matchup": "Minnesota's offensive defensive personnel creates a plausible matchup advantage. Gustavsson's confirmation removes uncertainty on Minnesota's side of the goalie matchup. The short turnaround remains the primary reason for caution."
     },
     "ice": {
      "topProps": [
@@ -68325,7 +68437,7 @@
        "ev": "+3.9%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "B. Faber (MIN) Shots on Goal OVER 1.5 -150: SUPPORT. Official #10, DraftKings, projection 2, engine 63%, market 57%, EV +4.6%. NEW SHOTS ENGINE 65%, PM 73%, MKT 57%, expected 2.2 SOG, AGREES. Minnesota's projected offensive defensive deployment supports blue-line shot generation. St. Louis' Hofer/Binnington goalie discrepancy remains unresolved."
       },
       {
        "playerName": "R. Hartman",
@@ -68355,12 +68467,12 @@
        "ev": "+3.0%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "Q. Hughes (MIN) Shots on Goal OVER 2.5 +100: SUPPORT. Official #36, FanDuel, projection 3, engine 51%, market 46%, EV +2.6%. NEW SHOTS ENGINE 50%, PM 60%, MKT 46%, expected 2.7 SOG, AGREES. Minnesota's projected offensive defensive deployment supports shot volume. St. Louis' starting goalie remains unresolved."
       }
      ]
     }
    },
-   "report": "STL at MIN — S1-R pick MIN · Strong Favourite ★★ · win STL 41.7% / MIN 58.3% · projected total 6.53."
+   "report": "STL at MIN — S1-R pick MIN · Strong Favourite ★★ · win STL 41.7% / MIN 58.3% · projected total 6.53.\n\nResearch (CAUTION):\nENGINE: Strong Favourite ** | pick MIN | total 6.53 | final win %: STL 42% / MIN 58% | S1-R's own: STL 39% / MIN 61%\nFIVE-ON-FIVE: Minnesota's projected puck-moving defensemen provide a potential possession and offensive-zone advantage. Complete comparative five-on-five statistics not found.\nSPECIAL TEAMS: Brock Faber and Quinn Hughes have favorable projected offensive responsibilities. Complete game-time PP units remain unverified.\nGOALTENDING: STL J. Hofer UNCONFIRMED; MIN F. Gustavsson CONFIRMED through Kevin Falness via Daily Faceoff. St. Louis also has a conflicting Binnington projection.\nPERSONNEL: Minnesota's projected defensive deployment supports offensive involvement from Faber and Quinn Hughes. Complete defensive pairings and scratches remain pending.\nRECENT FORM: Complete comparative last-10 statistics not found.\nREST AND TRAVEL: Minnesota played Pittsburgh yesterday before returning home.\nTACTICAL BATTLE: Minnesota can generate offense through controlled exits, puck movement and blue-line involvement. St. Louis can challenge fatigued defenders through sustained forechecking.\nPLAYERS TO WATCH: Brock Faber, Quinn Hughes, Filip Gustavsson and Joel Hofer.\nRISKS: Minnesota's short turnaround and St. Louis' unresolved starting goalie reduce confidence in the projected advantage.\nVERDICT: CAUTION - Minnesota's personnel supports the engine direction, but fatigue and goalie uncertainty remain.\nMinnesota's offensive defensive personnel creates a plausible matchup advantage. Gustavsson's confirmation removes uncertainty on Minnesota's side of the goalie matchup. The short turnaround remains the primary reason for caution."
   },
   {
    "sport": "NHL",
@@ -68473,10 +68585,26 @@
      "pl": "CGY +1.5",
      "bestEdge": "No priced edge · engine pick WPG",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "Winnipeg's home matchup and projected offensive personnel provide a plausible advantage. Complete comparative five-on-five statistics not found.",
+     "specialTeams": "Current game-time power-play and penalty-kill assignments not independently verified.",
+     "goaltendingAnalysis": "CGY D. Wolf UNCONFIRMED; WPG S. Skinner LIKELY in earlier research. Both names match the engine projections.",
+     "personnel": "Complete current lines, scratches and injury updates remain pending.",
+     "form": "Comparative last-10 team statistics not found.",
+     "rest": "Winnipeg has home ice. Complete comparative rest information not verified.",
+     "gameWithinGame": {
+      "advantage": "Winnipeg can attack through its offensive personnel and create scoring opportunities through the middle of the ice. Calgary must limit dangerous chances and capitalize on defensive breakdowns."
+     },
+     "playersToWatch": "Mark Scheifele, Dustin Wolf and Stuart Skinner.",
+     "risks": "A strong performance from Wolf could neutralize Winnipeg's projected offensive advantage. The projected scoring environment leaves room for a competitive game.",
+     "recommendation": "CAUTION - Engine and market agree directionally, but current personnel verification remains incomplete.",
+     "verdict": "CAUTION",
+     "matchup": "Winnipeg receives consistent directional support from both engine outputs. Calgary's projected goaltending provides a credible counterargument. Additional lineup confirmation is needed before strengthening the research verdict."
     },
     "ice": {
      "topProps": [
@@ -68503,7 +68631,7 @@
      ]
     }
    },
-   "report": "CGY at WPG — S1-R pick WPG · Clear Favourite ★ · win CGY 39.5% / WPG 60.6% · projected total 6.74."
+   "report": "CGY at WPG — S1-R pick WPG · Clear Favourite ★ · win CGY 39.5% / WPG 60.6% · projected total 6.74.\n\nResearch (CAUTION):\nENGINE: Clear Favourite * | pick WPG | total 6.74 | final win %: CGY 39% / WPG 61% | S1-R's own: CGY 44% / WPG 56%\nFIVE-ON-FIVE: Winnipeg's home matchup and projected offensive personnel provide a plausible advantage. Complete comparative five-on-five statistics not found.\nSPECIAL TEAMS: Current game-time power-play and penalty-kill assignments not independently verified.\nGOALTENDING: CGY D. Wolf UNCONFIRMED; WPG S. Skinner LIKELY in earlier research. Both names match the engine projections.\nPERSONNEL: Complete current lines, scratches and injury updates remain pending.\nRECENT FORM: Comparative last-10 team statistics not found.\nREST AND TRAVEL: Winnipeg has home ice. Complete comparative rest information not verified.\nTACTICAL BATTLE: Winnipeg can attack through its offensive personnel and create scoring opportunities through the middle of the ice. Calgary must limit dangerous chances and capitalize on defensive breakdowns.\nPLAYERS TO WATCH: Mark Scheifele, Dustin Wolf and Stuart Skinner.\nRISKS: A strong performance from Wolf could neutralize Winnipeg's projected offensive advantage. The projected scoring environment leaves room for a competitive game.\nVERDICT: CAUTION - Engine and market agree directionally, but current personnel verification remains incomplete.\nWinnipeg receives consistent directional support from both engine outputs. Calgary's projected goaltending provides a credible counterargument. Additional lineup confirmation is needed before strengthening the research verdict."
   },
   {
    "sport": "NHL",
@@ -68616,10 +68744,26 @@
      "pl": "SJS +1.5",
      "bestEdge": "No priced edge · engine pick SJS",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "San Jose's stronger reported overall record and home matchup support the standalone engine preference. Toronto's reorganized scoring lines could improve offensive production. Complete comparative five-on-five statistics not found.",
+     "specialTeams": "John Tavares is projected on PP2 in the supplied research. Toronto's current combinations and complete special-teams assignments remain unsettled.",
+     "goaltendingAnalysis": "TOR A. Stolarz UNCONFIRMED; SJS Y. Askarov UNCONFIRMED. Alternative projections include Bobrovsky and Nedeljkovic. Askarov was reportedly activated from injured reserve.",
+     "personnel": "Toronto's reported coaching change has produced revised combinations. Easton Cowan is projected alongside Matthews and Nylander. Marchenko is projected with Tavares, while Roslovic has conflicting line assignments.",
+     "form": "Toronto's reported record is 13-22-7 with 33 points. San Jose's reported record is 21-20-3 with 45 points and an 11-8-1 home record. Toronto recently ended a seven-game losing streak. San Jose has lost consecutive games following seven straight victories.",
+     "rest": "San Jose played yesterday. Toronto has the reported recovery advantage.",
+     "gameWithinGame": {
+      "advantage": "San Jose can exploit home ice and Toronto's unsettled combinations. Toronto can counter through its reorganized first line and additional recovery time."
+     },
+     "playersToWatch": "Auston Matthews, William Nylander, Easton Cowan, John Tavares, Jack Roslovic and Yaroslav Askarov.",
+     "risks": "ENGINE OUTPUT CONFLICT. The selected side is SJS, but the final probability favors TOR 57% to 43%. DraftKings and FanDuel snapshots favor Toronto, with observed movement toward Toronto. Both goalies remain unresolved.",
+     "recommendation": "CAUTION - The standalone engine supports San Jose, but the final probability and market favor Toronto.",
+     "verdict": "CAUTION",
+     "matchup": "San Jose's reported record and home performance support the original standalone engine preference. Toronto's revised offensive deployment and rest advantage provide a credible opposing case. Preserve SJS as the engine-selected side while prominently displaying the conflicting final probability."
     },
     "ice": {
      "topProps": [
@@ -68643,7 +68787,7 @@
        "ev": "+7.6%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "K. Marchenko (TOR) Assists OVER 0.5 +158: SUPPORT. Official #4, FanDuel, projection 0.51, engine 42%, market 40%, EV +7.3%. NEW 44%, PM 45%, MKT 40%, BLD 41%, AGREES. Projected second-line deployment alongside Tavares provides a credible assist opportunity against San Jose. Askarov remains unconfirmed. Support is directional rather than a high absolute probability assessment."
       },
       {
        "playerName": "J. Tavares",
@@ -68658,7 +68802,7 @@
        "ev": "+6.2%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "J. Tavares (TOR) Points OVER 0.5 -104: CAUTION. Official #13, FanDuel, projection 0.78, engine 53%, market 48%, EV +4.4%. NEW 45%, PM 62%, MKT 48%, BLD 48%, DISAGREES. Revised linemates and projected PP2 deployment introduce uncertainty. The second engine rates the selected side below the market."
       },
       {
        "playerName": "J. Roslovic",
@@ -68673,7 +68817,7 @@
        "ev": "+5.5%",
        "tier": "LEAN",
        "cautions": "engine 59% vs market 42%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "research": "J. Roslovic (TOR) Points OVER 0.5 +116: CAUTION. Official #9, FanDuel, projection 0.75, engine 49%, market 42%, EV +4.9%. NEW 49%, PM 60%, MKT 42%, BLD 43%, AGREES. Toronto's revised combinations produce conflicting first-line and third-line projections. Actual deployment remains essential to the points assessment."
       },
       {
        "playerName": "J. Tavares",
@@ -68688,7 +68832,7 @@
        "ev": "+4.5%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "J. Tavares (TOR) Points OVER 0.5 -104: CAUTION. Official #13, FanDuel, projection 0.78, engine 53%, market 48%, EV +4.4%. NEW 45%, PM 62%, MKT 48%, BLD 48%, DISAGREES. Revised linemates and projected PP2 deployment introduce uncertainty. The second engine rates the selected side below the market."
       },
       {
        "playerName": "J. Roslovic",
@@ -68703,12 +68847,12 @@
        "ev": "+2.8%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "J. Roslovic (TOR) Points OVER 0.5 +116: CAUTION. Official #9, FanDuel, projection 0.75, engine 49%, market 42%, EV +4.9%. NEW 49%, PM 60%, MKT 42%, BLD 43%, AGREES. Toronto's revised combinations produce conflicting first-line and third-line projections. Actual deployment remains essential to the points assessment."
       }
      ]
     }
    },
-   "report": "TOR at SJS — S1-R pick SJS · Slight Edge  · win TOR 57.5% / SJS 42.5% · projected total 6.38."
+   "report": "TOR at SJS — S1-R pick SJS · Slight Edge  · win TOR 57.5% / SJS 42.5% · projected total 6.38.\n\nResearch (CAUTION):\nENGINE: Slight Edge | pick SJS | total 6.38 | final win %: TOR 57% / SJS 43% | S1-R's own: TOR 46% / SJS 54%\nFIVE-ON-FIVE: San Jose's stronger reported overall record and home matchup support the standalone engine preference. Toronto's reorganized scoring lines could improve offensive production. Complete comparative five-on-five statistics not found.\nSPECIAL TEAMS: John Tavares is projected on PP2 in the supplied research. Toronto's current combinations and complete special-teams assignments remain unsettled.\nGOALTENDING: TOR A. Stolarz UNCONFIRMED; SJS Y. Askarov UNCONFIRMED. Alternative projections include Bobrovsky and Nedeljkovic. Askarov was reportedly activated from injured reserve.\nPERSONNEL: Toronto's reported coaching change has produced revised combinations. Easton Cowan is projected alongside Matthews and Nylander. Marchenko is projected with Tavares, while Roslovic has conflicting line assignments.\nRECENT FORM: Toronto's reported record is 13-22-7 with 33 points. San Jose's reported record is 21-20-3 with 45 points and an 11-8-1 home record. Toronto recently ended a seven-game losing streak. San Jose has lost consecutive games following seven straight victories.\nREST AND TRAVEL: San Jose played yesterday. Toronto has the reported recovery advantage.\nTACTICAL BATTLE: San Jose can exploit home ice and Toronto's unsettled combinations. Toronto can counter through its reorganized first line and additional recovery time.\nPLAYERS TO WATCH: Auston Matthews, William Nylander, Easton Cowan, John Tavares, Jack Roslovic and Yaroslav Askarov.\nRISKS: ENGINE OUTPUT CONFLICT. The selected side is SJS, but the final probability favors TOR 57% to 43%. DraftKings and FanDuel snapshots favor Toronto, with observed movement toward Toronto. Both goalies remain unresolved.\nVERDICT: CAUTION - The standalone engine supports San Jose, but the final probability and market favor Toronto.\nSan Jose's reported record and home performance support the original standalone engine preference. Toronto's revised offensive deployment and rest advantage provide a credible opposing case. Preserve SJS as the engine-selected side while prominently displaying the conflicting final probability."
   },
   {
    "sport": "NHL",
@@ -68821,10 +68965,26 @@
      "pl": "CHI +1.5",
      "bestEdge": "No priced edge · engine pick DAL",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "SUPPORT"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "Dallas has a favorable home matchup and potential territorial advantage against Chicago on consecutive playing days. Complete comparative five-on-five statistics not found.",
+     "specialTeams": "Current Dallas and Chicago game-time PP units remain unverified.",
+     "goaltendingAnalysis": "CHI S. Knight UNCONFIRMED; DAL J. Oettinger UNCONFIRMED. Squawka projects Casey DeSmith instead of Oettinger. Potential engine input discrepancy remains unresolved.",
+     "personnel": "Connor Bedard's reported injury may increase offensive responsibilities for Frank Nazar and other Chicago forwards. Complete Dallas combinations and Chicago scratches remain pending.",
+     "form": "Complete comparative last-10 team statistics not found.",
+     "rest": "Chicago played Boston yesterday before traveling to Dallas.",
+     "gameWithinGame": {
+      "advantage": "Dallas can establish sustained offensive-zone pressure and force Chicago into extended defensive shifts. Chicago must generate efficient transition opportunities while avoiding defensive breakdowns."
+     },
+     "playersToWatch": "Frank Nazar, Tyler Bertuzzi, Sam Rinzel, Spencer Knight and Jake Oettinger.",
+     "risks": "A Dallas goalie change could affect the expected defensive performance. Chicago's younger offensive personnel can create transition scoring opportunities.",
+     "recommendation": "SUPPORT - Dallas' scheduling advantage, home matchup and market direction support the engine assessment.",
+     "verdict": "SUPPORT",
+     "matchup": "Dallas joins Carolina as one of the two strongest research-supported game matchups. Chicago's short turnaround provides a credible territorial advantage for Dallas. The unresolved Dallas starting goalie remains the primary concern."
     },
     "ice": {
      "topProps": [
@@ -68848,7 +69008,7 @@
        "ev": "+4.2%",
        "tier": "LEAN",
        "cautions": "engine 71% vs market 54%: check news/role; opposing goalie not confirmed",
-       "research": null
+       "research": "T. Bertuzzi (CHI) Points UNDER 0.5 -140: CAUTION. Official #18, DraftKings, projection 0.33, engine 61%, market 55%, EV +4.0%. NEW 57%, PM 71%, MKT 55%, BLD 55%, AGREES. Dallas' projected territorial advantage supports the under, but approximately 18 projected minutes and increased offensive responsibilities create risk. Dallas' goalie remains unresolved."
       },
       {
        "playerName": "T. Bertuzzi",
@@ -68863,7 +69023,7 @@
        "ev": "+2.5%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "T. Bertuzzi (CHI) Points UNDER 0.5 -140: CAUTION. Official #18, DraftKings, projection 0.33, engine 61%, market 55%, EV +4.0%. NEW 57%, PM 71%, MKT 55%, BLD 55%, AGREES. Dallas' projected territorial advantage supports the under, but approximately 18 projected minutes and increased offensive responsibilities create risk. Dallas' goalie remains unresolved."
       },
       {
        "playerName": "F. Nazar",
@@ -68878,12 +69038,12 @@
        "ev": "+2.2%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "F. Nazar (CHI) Shots on Goal UNDER 1.5 +136: CAUTION. Official #17, FanDuel, projection 1, engine 44%, market 40%, EV +4.2%. NEW SHOTS ENGINE 44%, PM 51%, MKT 40%, expected 1.9 SOG, AGREES. Dallas' favorable matchup supports suppression, but approximately 21 projected minutes and Bedard's reported injury could increase Nazar's offensive responsibilities."
       }
      ]
     }
    },
-   "report": "CHI at DAL — S1-R pick DAL · Mismatch ★★★ · win CHI 28.6% / DAL 71.4% · projected total 6.46."
+   "report": "CHI at DAL — S1-R pick DAL · Mismatch ★★★ · win CHI 28.6% / DAL 71.4% · projected total 6.46.\n\nResearch (SUPPORT):\nENGINE: Mismatch *** | pick DAL | total 6.46 | final win %: CHI 28% / DAL 72% | S1-R's own: CHI 36% / DAL 64%\nFIVE-ON-FIVE: Dallas has a favorable home matchup and potential territorial advantage against Chicago on consecutive playing days. Complete comparative five-on-five statistics not found.\nSPECIAL TEAMS: Current Dallas and Chicago game-time PP units remain unverified.\nGOALTENDING: CHI S. Knight UNCONFIRMED; DAL J. Oettinger UNCONFIRMED. Squawka projects Casey DeSmith instead of Oettinger. Potential engine input discrepancy remains unresolved.\nPERSONNEL: Connor Bedard's reported injury may increase offensive responsibilities for Frank Nazar and other Chicago forwards. Complete Dallas combinations and Chicago scratches remain pending.\nRECENT FORM: Complete comparative last-10 team statistics not found.\nREST AND TRAVEL: Chicago played Boston yesterday before traveling to Dallas.\nTACTICAL BATTLE: Dallas can establish sustained offensive-zone pressure and force Chicago into extended defensive shifts. Chicago must generate efficient transition opportunities while avoiding defensive breakdowns.\nPLAYERS TO WATCH: Frank Nazar, Tyler Bertuzzi, Sam Rinzel, Spencer Knight and Jake Oettinger.\nRISKS: A Dallas goalie change could affect the expected defensive performance. Chicago's younger offensive personnel can create transition scoring opportunities.\nVERDICT: SUPPORT - Dallas' scheduling advantage, home matchup and market direction support the engine assessment.\nDallas joins Carolina as one of the two strongest research-supported game matchups. Chicago's short turnaround provides a credible territorial advantage for Dallas. The unresolved Dallas starting goalie remains the primary concern."
   },
   {
    "sport": "NHL",
@@ -68996,10 +69156,26 @@
      "pl": "NJD +1.5",
      "bestEdge": "No priced edge · engine pick NJD",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "New Jersey's projected transition offense provides a possible matchup advantage, but complete comparative five-on-five statistics not found.",
+     "specialTeams": "Current game-time PP assignments for both teams remain unverified.",
+     "goaltendingAnalysis": "NJD J. Allen UNCONFIRMED; LAK A. Forsberg UNCONFIRMED. Alternative projections include Hellebuyck and Kuemper. Squawka projects Kuemper for Los Angeles.",
+     "personnel": "Yesterday's reported New Jersey combinations placed Bratt on the third line and Evangelista on the second line. Today's combinations and scratches remain pending.",
+     "form": "Complete comparative last-10 team statistics not found.",
+     "rest": "New Jersey played Anaheim yesterday before traveling to Los Angeles. The short trip does not eliminate the back-to-back disadvantage.",
+     "gameWithinGame": {
+      "advantage": "New Jersey must create transition opportunities and avoid extended defensive shifts. Los Angeles can exploit home ice and the recovery advantage through sustained possession."
+     },
+     "playersToWatch": "Jesper Bratt, Luke Evangelista, Jake Allen and Darcy Kuemper.",
+     "risks": "ENGINE OUTPUT CONFLICT. The selected side is NJD, while the final probability favors LAK 51% to 49%. Both starting goalies remain unresolved.",
+     "recommendation": "CAUTION - Conflicting engine outputs, goalie uncertainty and New Jersey's short turnaround prevent stronger support.",
+     "verdict": "CAUTION",
+     "matchup": "The standalone engine gives New Jersey a narrow preference. The final probability instead favors Los Angeles, which also has the reported scheduling advantage. Preserve the original NJD selection and identify the conflict without changing the engine."
     },
     "ice": {
      "topProps": [
@@ -69038,7 +69214,7 @@
        "ev": "+3.9%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "L. Evangelista (NJD) Shots on Goal OVER 1.5 -144: CAUTION. Official #35, FanDuel, projection 2, engine 61%, market 60%, EV +2.7%. NEW SHOTS ENGINE 60%, PM 62%, MKT 60%, expected 2.1 SOG, NEUTRAL. Yesterday's reported second-line deployment supports opportunity, but today's role and opposing goalie require verification. The second engine provides no additional market advantage."
       },
       {
        "playerName": "L. Evangelista",
@@ -69053,7 +69229,7 @@
        "ev": "+3.8%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "L. Evangelista (NJD) Shots on Goal OVER 1.5 -144: CAUTION. Official #35, FanDuel, projection 2, engine 61%, market 60%, EV +2.7%. NEW SHOTS ENGINE 60%, PM 62%, MKT 60%, expected 2.1 SOG, NEUTRAL. Yesterday's reported second-line deployment supports opportunity, but today's role and opposing goalie require verification. The second engine provides no additional market advantage."
       },
       {
        "playerName": "J. Hughes",
@@ -69088,7 +69264,7 @@
      ]
     }
    },
-   "report": "NJD at LAK — S1-R pick NJD · Coin Flip  · win NJD 50.0% / LAK 50.0% · projected total 6.4."
+   "report": "NJD at LAK — S1-R pick NJD · Coin Flip  · win NJD 50.0% / LAK 50.0% · projected total 6.4.\n\nResearch (CAUTION):\nENGINE: Coin Flip | pick NJD | total 6.4 | final win %: NJD 49% / LAK 51% | S1-R's own: NJD 52% / LAK 48%\nFIVE-ON-FIVE: New Jersey's projected transition offense provides a possible matchup advantage, but complete comparative five-on-five statistics not found.\nSPECIAL TEAMS: Current game-time PP assignments for both teams remain unverified.\nGOALTENDING: NJD J. Allen UNCONFIRMED; LAK A. Forsberg UNCONFIRMED. Alternative projections include Hellebuyck and Kuemper. Squawka projects Kuemper for Los Angeles.\nPERSONNEL: Yesterday's reported New Jersey combinations placed Bratt on the third line and Evangelista on the second line. Today's combinations and scratches remain pending.\nRECENT FORM: Complete comparative last-10 team statistics not found.\nREST AND TRAVEL: New Jersey played Anaheim yesterday before traveling to Los Angeles. The short trip does not eliminate the back-to-back disadvantage.\nTACTICAL BATTLE: New Jersey must create transition opportunities and avoid extended defensive shifts. Los Angeles can exploit home ice and the recovery advantage through sustained possession.\nPLAYERS TO WATCH: Jesper Bratt, Luke Evangelista, Jake Allen and Darcy Kuemper.\nRISKS: ENGINE OUTPUT CONFLICT. The selected side is NJD, while the final probability favors LAK 51% to 49%. Both starting goalies remain unresolved.\nVERDICT: CAUTION - Conflicting engine outputs, goalie uncertainty and New Jersey's short turnaround prevent stronger support.\nThe standalone engine gives New Jersey a narrow preference. The final probability instead favors Los Angeles, which also has the reported scheduling advantage. Preserve the original NJD selection and identify the conflict without changing the engine."
   },
   {
    "sport": "NHL",
@@ -69180,13 +69356,29 @@
      "pl": "VAN +1.5",
      "bestEdge": "No priced edge · engine pick UTA",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "Utah's reported recent form and home matchup provide support for the standalone engine assessment. Complete comparative five-on-five statistics not found.",
+     "specialTeams": "Current game-time PP and penalty-kill assignments not independently verified.",
+     "goaltendingAnalysis": "VAN L. Merilainen LIKELY in earlier research; UTA K. Vejmelka UNCONFIRMED. Utah also has a conflicting Cossa projection.",
+     "personnel": "Complete current combinations, scratches and injury updates remain pending.",
+     "form": "NHL.com's reported slate preview indicates Utah enters seeking to extend its point streak to ten games.",
+     "rest": "Utah has home ice. Complete comparative rest information not verified.",
+     "gameWithinGame": {
+      "advantage": "Utah can exploit its recent momentum and home matchup through sustained possession. Vancouver must limit defensive-zone pressure and capitalize on transition opportunities."
+     },
+     "playersToWatch": "Karel Vejmelka, Sebastian Cossa and Leevi Merilainen.",
+     "risks": "ENGINE DATA INCOMPLETE. The final blended probability is missing. Utah's starting goalie remains unresolved. The standalone 68% probability must not be represented as the final probability.",
+     "recommendation": "CAUTION - Recent form and market direction support Utah, but the missing final engine probability prevents complete validation.",
+     "verdict": "CAUTION",
+     "matchup": "Utah has favorable reported form and strong directional market support. The standalone engine identifies a significant matchup advantage. However, the missing final probability and unresolved goalie situation require caution."
     }
    },
-   "report": "VAN at UTA — S1-R pick UTA · Mismatch ★★★ · win VAN 31.8% / UTA 68.2% · projected total 6.39."
+   "report": "VAN at UTA — S1-R pick UTA · Mismatch ★★★ · win VAN 31.8% / UTA 68.2% · projected total 6.39.\n\nResearch (CAUTION):\nENGINE: Mismatch *** | pick UTA | total 6.39 | S1-R's own: VAN 32% / UTA 68% | final win %: not on page\nFIVE-ON-FIVE: Utah's reported recent form and home matchup provide support for the standalone engine assessment. Complete comparative five-on-five statistics not found.\nSPECIAL TEAMS: Current game-time PP and penalty-kill assignments not independently verified.\nGOALTENDING: VAN L. Merilainen LIKELY in earlier research; UTA K. Vejmelka UNCONFIRMED. Utah also has a conflicting Cossa projection.\nPERSONNEL: Complete current combinations, scratches and injury updates remain pending.\nRECENT FORM: NHL.com's reported slate preview indicates Utah enters seeking to extend its point streak to ten games.\nREST AND TRAVEL: Utah has home ice. Complete comparative rest information not verified.\nTACTICAL BATTLE: Utah can exploit its recent momentum and home matchup through sustained possession. Vancouver must limit defensive-zone pressure and capitalize on transition opportunities.\nPLAYERS TO WATCH: Karel Vejmelka, Sebastian Cossa and Leevi Merilainen.\nRISKS: ENGINE DATA INCOMPLETE. The final blended probability is missing. Utah's starting goalie remains unresolved. The standalone 68% probability must not be represented as the final probability.\nVERDICT: CAUTION - Recent form and market direction support Utah, but the missing final engine probability prevents complete validation.\nUtah has favorable reported form and strong directional market support. The standalone engine identifies a significant matchup advantage. However, the missing final probability and unresolved goalie situation require caution."
   },
   {
    "sport": "NHL",
@@ -69299,10 +69491,26 @@
      "pl": "VGK +1.5",
      "bestEdge": "No priced edge · engine pick COL",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "Colorado's projected first-line offensive talent provides a potential transition and scoring advantage. Complete comparative five-on-five statistics not found.",
+     "specialTeams": "Colorado's projected offensive deployment supports several scoring opportunities, but complete game-time PP assignments remain unverified.",
+     "goaltendingAnalysis": "COL I. Nabokov UNCONFIRMED; VGK C. Hart UNCONFIRMED. Squawka projects Scott Wedgewood for Colorado. Vegas also has a conflicting Hill projection. Both engine goalie inputs require verification.",
+     "personnel": "Artturi Lehkonen is projected alongside Nathan MacKinnon and Martin Necas on Colorado's first line, with approximately 20 projected minutes in earlier research.",
+     "form": "Complete comparative last-10 team statistics not found.",
+     "rest": "Colorado plays on the road. Complete comparative recovery information not verified.",
+     "gameWithinGame": {
+      "advantage": "Colorado can challenge Vegas through speed, controlled entries and first-line offensive creativity. Vegas can counter through experienced offensive personnel and home-ice matchups."
+     },
+     "playersToWatch": "Nathan MacKinnon, Martin Necas, Artturi Lehkonen, Brock Nelson and Tomas Hertl.",
+     "risks": "Both starting-goalie projections remain disputed. Vegas has enough offensive personnel to erase Colorado's modest final probability advantage.",
+     "recommendation": "CAUTION - Colorado's offensive deployment supports the selected side, but unresolved goalie discrepancies remain significant.",
+     "verdict": "CAUTION",
+     "matchup": "Colorado's projected first line creates a credible matchup advantage and supports the Lehkonen shots research. Vegas presents a legitimate home-ice counterargument. Both starting goalies require confirmation before strengthening the verdict."
     },
     "ice": {
      "topProps": [
@@ -69341,7 +69549,7 @@
        "ev": "+2.9%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "A. Lehkonen (COL) Shots on Goal OVER 1.5 -135: SUPPORT. Official #29, DraftKings, projection 2, engine 59%, market 55%, EV +3.1%. NEW SHOTS ENGINE 59%, PM 67%, MKT 55%, expected 2.0 SOG, AGREES. Projected first-line deployment alongside MacKinnon and Necas, plus approximately 20 projected minutes, reinforces the upgraded research verdict."
       },
       {
        "playerName": "I. Barbashev",
@@ -69361,7 +69569,7 @@
      ]
     }
    },
-   "report": "COL at VGK — S1-R pick COL · Strong Favourite ★★ · win COL 55.2% / VGK 44.8% · projected total 6.4."
+   "report": "COL at VGK — S1-R pick COL · Strong Favourite ★★ · win COL 55.2% / VGK 44.8% · projected total 6.4.\n\nResearch (CAUTION):\nENGINE: Strong Favourite ** | pick COL | total 6.4 | final win %: COL 55% / VGK 45% | S1-R's own: COL 58% / VGK 42%\nFIVE-ON-FIVE: Colorado's projected first-line offensive talent provides a potential transition and scoring advantage. Complete comparative five-on-five statistics not found.\nSPECIAL TEAMS: Colorado's projected offensive deployment supports several scoring opportunities, but complete game-time PP assignments remain unverified.\nGOALTENDING: COL I. Nabokov UNCONFIRMED; VGK C. Hart UNCONFIRMED. Squawka projects Scott Wedgewood for Colorado. Vegas also has a conflicting Hill projection. Both engine goalie inputs require verification.\nPERSONNEL: Artturi Lehkonen is projected alongside Nathan MacKinnon and Martin Necas on Colorado's first line, with approximately 20 projected minutes in earlier research.\nRECENT FORM: Complete comparative last-10 team statistics not found.\nREST AND TRAVEL: Colorado plays on the road. Complete comparative recovery information not verified.\nTACTICAL BATTLE: Colorado can challenge Vegas through speed, controlled entries and first-line offensive creativity. Vegas can counter through experienced offensive personnel and home-ice matchups.\nPLAYERS TO WATCH: Nathan MacKinnon, Martin Necas, Artturi Lehkonen, Brock Nelson and Tomas Hertl.\nRISKS: Both starting-goalie projections remain disputed. Vegas has enough offensive personnel to erase Colorado's modest final probability advantage.\nVERDICT: CAUTION - Colorado's offensive deployment supports the selected side, but unresolved goalie discrepancies remain significant.\nColorado's projected first line creates a credible matchup advantage and supports the Lehkonen shots research. Vegas presents a legitimate home-ice counterargument. Both starting goalies require confirmation before strengthening the verdict."
   },
   {
    "sport": "NHL",
@@ -69474,10 +69682,26 @@
      "pl": "SEA +1.5",
      "bestEdge": "No priced edge · engine pick NYI",
      "reason": "No priced edge today: engine pick shown for direction only.",
-     "verdict": null
+     "verdict": "CAUTION"
     },
     "audit": {
      "status": "Engine output from the automated pipeline (S1-R v1.2 (data through 20270101))"
+    },
+    "bowman": {
+     "fiveOnFive": "The Islanders receive a narrow engine preference, potentially supported by their projected goaltending. Complete comparative five-on-five statistics not found.",
+     "specialTeams": "Liam Foudy reportedly practiced on PP1. Matthew Schaefer retains projected offensive responsibilities. The displaced PP1 player and final assignments remain unconfirmed.",
+     "goaltendingAnalysis": "NYI I. Sorokin LIKELY through Andrew Gross via Daily Faceoff; SEA P. Grubauer UNCONFIRMED. Seattle also has a conflicting Daccord projection.",
+     "personnel": "Foudy's reported power-play promotion and Schaefer's offensive responsibilities remain important. Complete current combinations and scratches remain pending.",
+     "form": "Complete comparative last-10 team statistics not found.",
+     "rest": "Seattle has home ice. Complete comparative rest and travel information not verified.",
+     "gameWithinGame": {
+      "advantage": "The Islanders can rely on projected goaltending and structured defensive play while seeking efficient scoring opportunities. Seattle can challenge through home-ice pressure and offensive-zone possession."
+     },
+     "playersToWatch": "Ilya Sorokin, Matthew Schaefer, Liam Foudy, Philipp Grubauer and Joey Daccord.",
+     "risks": "Seattle's unresolved starting goalie and the Islanders' revised power-play deployment could alter the narrow matchup advantage.",
+     "recommendation": "CAUTION - Consistent engine direction, but unresolved personnel and goalie information limit confidence.",
+     "verdict": "CAUTION",
+     "matchup": "Both engine outputs favor the Islanders by the same narrow margin. Sorokin's projected presence provides a plausible defensive advantage. Seattle's home matchup and unsettled personnel prevent a stronger verdict."
     },
     "ice": {
      "topProps": [
@@ -69499,12 +69723,12 @@
        "ev": "+3.4%",
        "tier": "LEAN",
        "cautions": "opposing goalie not confirmed",
-       "research": null
+       "research": "M. Schaefer (NYI) Shots on Goal OVER 3.5 +100: CAUTION. Official #16, FanDuel, projection 3, engine 52%, market 49%, EV +4.3%. NEW SHOTS ENGINE 46%, PM 57%, MKT 49%, expected 3.5 SOG, DISAGREES. Projected PP1 and injury-related offensive responsibilities support volume, but the four-shot threshold remains demanding. Seattle's starting goalie remains unresolved."
       }
      ]
     }
    },
-   "report": "NYI at SEA — S1-R pick NYI · Slight Edge  · win NYI 54.4% / SEA 45.6% · projected total 6.52."
+   "report": "NYI at SEA — S1-R pick NYI · Slight Edge  · win NYI 54.4% / SEA 45.6% · projected total 6.52.\n\nResearch (CAUTION):\nENGINE: Slight Edge | pick NYI | total 6.52 | final win %: NYI 54% / SEA 46% | S1-R's own: NYI 54% / SEA 46%\nFIVE-ON-FIVE: The Islanders receive a narrow engine preference, potentially supported by their projected goaltending. Complete comparative five-on-five statistics not found.\nSPECIAL TEAMS: Liam Foudy reportedly practiced on PP1. Matthew Schaefer retains projected offensive responsibilities. The displaced PP1 player and final assignments remain unconfirmed.\nGOALTENDING: NYI I. Sorokin LIKELY through Andrew Gross via Daily Faceoff; SEA P. Grubauer UNCONFIRMED. Seattle also has a conflicting Daccord projection.\nPERSONNEL: Foudy's reported power-play promotion and Schaefer's offensive responsibilities remain important. Complete current combinations and scratches remain pending.\nRECENT FORM: Complete comparative last-10 team statistics not found.\nREST AND TRAVEL: Seattle has home ice. Complete comparative rest and travel information not verified.\nTACTICAL BATTLE: The Islanders can rely on projected goaltending and structured defensive play while seeking efficient scoring opportunities. Seattle can challenge through home-ice pressure and offensive-zone possession.\nPLAYERS TO WATCH: Ilya Sorokin, Matthew Schaefer, Liam Foudy, Philipp Grubauer and Joey Daccord.\nRISKS: Seattle's unresolved starting goalie and the Islanders' revised power-play deployment could alter the narrow matchup advantage.\nVERDICT: CAUTION - Consistent engine direction, but unresolved personnel and goalie information limit confidence.\nBoth engine outputs favor the Islanders by the same narrow margin. Sorokin's projected presence provides a plausible defensive advantage. Seattle's home matchup and unsettled personnel prevent a stronger verdict."
   }
  ]
 }
