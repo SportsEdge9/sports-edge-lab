@@ -1,35 +1,19 @@
 {
  "schema": "SEL_SITE_PROP_CANDIDATES_V1",
  "sport": "NHL",
- "date": "2027-01-01",
- "generated_utc": "2027-01-01T22:03:56+00:00",
- "count": 14,
+ "date": "2027-01-02",
+ "generated_utc": "2027-01-02T12:39:08+00:00",
+ "count": 30,
  "min_final": 0.55,
  "official_picks": false,
  "selections": [
   {
-   "player": "T. Novak",
+   "player": "A. Burakovsky",
    "market": "assists",
    "side": "under",
    "threshold": 0.5,
    "sportsbook": "draftkings",
-   "odds": -255
-  },
-  {
-   "player": "K. Letang",
-   "market": "assists",
-   "side": "under",
-   "threshold": 0.5,
-   "sportsbook": "draftkings",
-   "odds": -250
-  },
-  {
-   "player": "T. Bertuzzi",
-   "market": "assists",
-   "side": "under",
-   "threshold": 0.5,
-   "sportsbook": "draftkings",
-   "odds": -245
+   "odds": -330
   },
   {
    "player": "J. Marchessault",
@@ -37,7 +21,103 @@
    "side": "under",
    "threshold": 0.5,
    "sportsbook": "draftkings",
+   "odds": -290
+  },
+  {
+   "player": "T. Bertuzzi",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -300
+  },
+  {
+   "player": "N. Hanifin",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -275
+  },
+  {
+   "player": "Z. Bolduc",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -255
+  },
+  {
+   "player": "J. Eichel",
+   "market": "points",
+   "side": "under",
+   "threshold": 1.5,
+   "sportsbook": "draftkings",
+   "odds": -240
+  },
+  {
+   "player": "E. Lindell",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -225
+  },
+  {
+   "player": "G. Goncalves",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -230
+  },
+  {
+   "player": "N. Hanifin",
+   "market": "points",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -220
+  },
+  {
+   "player": "S. Theodore",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -210
+  },
+  {
+   "player": "J. Hughes",
+   "market": "points",
+   "side": "under",
+   "threshold": 1.5,
+   "sportsbook": "draftkings",
+   "odds": -210
+  },
+  {
+   "player": "L. Cagnoni",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
    "odds": -215
+  },
+  {
+   "player": "S. Rinzel",
+   "market": "assists",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -215
+  },
+  {
+   "player": "A. Matthews",
+   "market": "points",
+   "side": "under",
+   "threshold": 1.5,
+   "sportsbook": "draftkings",
+   "odds": -210
   },
   {
    "player": "D. Pastrnak",
@@ -45,23 +125,55 @@
    "side": "under",
    "threshold": 1.5,
    "sportsbook": "draftkings",
-   "odds": -205
+   "odds": -185
   },
   {
-   "player": "K. Letang",
+   "player": "A. Burakovsky",
    "market": "points",
    "side": "under",
    "threshold": 0.5,
    "sportsbook": "draftkings",
-   "odds": -205
+   "odds": -200
   },
   {
-   "player": "S. Crosby",
-   "market": "assists",
+   "player": "E. Lindell",
+   "market": "points",
    "side": "under",
    "threshold": 0.5,
    "sportsbook": "draftkings",
+   "odds": -190
+  },
+  {
+   "player": "J. Blake",
+   "market": "points",
+   "side": "over",
+   "threshold": 0.5,
+   "sportsbook": "fanduel",
    "odds": -180
+  },
+  {
+   "player": "M. Tkachuk",
+   "market": "points",
+   "side": "over",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -170
+  },
+  {
+   "player": "P. Kane",
+   "market": "sog",
+   "side": "under",
+   "threshold": 2.5,
+   "sportsbook": "draftkings",
+   "odds": -170
+  },
+  {
+   "player": "L. Cagnoni",
+   "market": "points",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -170
   },
   {
    "player": "B. Faber",
@@ -69,15 +181,55 @@
    "side": "over",
    "threshold": 1.5,
    "sportsbook": "draftkings",
-   "odds": -180
+   "odds": -150
   },
   {
-   "player": "E. Karlsson",
-   "market": "assists",
+   "player": "A. Laferriere",
+   "market": "points",
+   "side": "over",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -165
+  },
+  {
+   "player": "J. Roslovic",
+   "market": "sog",
+   "side": "over",
+   "threshold": 1.5,
+   "sportsbook": "draftkings",
+   "odds": -150
+  },
+  {
+   "player": "S. Theodore",
+   "market": "points",
    "side": "under",
    "threshold": 0.5,
    "sportsbook": "draftkings",
-   "odds": -145
+   "odds": -155
+  },
+  {
+   "player": "J. Marchessault",
+   "market": "points",
+   "side": "under",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -140
+  },
+  {
+   "player": "J. Eberle",
+   "market": "sog",
+   "side": "over",
+   "threshold": 1.5,
+   "sportsbook": "fanduel",
+   "odds": -154
+  },
+  {
+   "player": "A. Lundell",
+   "market": "sog",
+   "side": "over",
+   "threshold": 1.5,
+   "sportsbook": "draftkings",
+   "odds": -155
   },
   {
    "player": "S. Jones",
@@ -85,53 +237,65 @@
    "side": "over",
    "threshold": 1.5,
    "sportsbook": "fanduel",
-   "odds": -148
+   "odds": -154
   },
   {
-   "player": "R. McGroarty",
-   "market": "sog",
-   "side": "under",
-   "threshold": 1.5,
-   "sportsbook": "draftkings",
-   "odds": -130
-  },
-  {
-   "player": "J. Wallstedt",
-   "market": "saves",
-   "side": "under",
-   "threshold": 23.5,
-   "sportsbook": "fanduel",
-   "odds": -130
-  },
-  {
-   "player": "T. Novak",
+   "player": "T. Bertuzzi",
    "market": "points",
    "side": "under",
    "threshold": 0.5,
    "sportsbook": "draftkings",
-   "odds": -130
-  },
-  {
-   "player": "B. Rust",
-   "market": "points",
-   "side": "under",
-   "threshold": 0.5,
-   "sportsbook": "draftkings",
-   "odds": -120
+   "odds": -140
   }
  ],
  "detail": [
   {
-   "player": "T. Novak",
-   "team": "PIT",
+   "player": "A. Burakovsky",
+   "team": "OTT",
    "market": "assists",
    "side": "under",
    "line": 0.5,
    "best_book": "draftkings",
-   "best_price": -255,
-   "final_p": 0.7291,
-   "ev": 0.015,
+   "best_price": -330,
+   "final_p": 0.7789,
+   "ev": 0.0149,
    "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     21,
+     22
+    ]
+   },
+   "matchup": {
+    "opponent": "WSH",
+    "allowed_per_game": 2.89,
+    "league_per_game": 2.95,
+    "vs_league": 0.98
+   },
+   "game_id": "2026020658"
+  },
+  {
+   "player": "J. Marchessault",
+   "team": "NSH",
+   "market": "assists",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -290,
+   "final_p": 0.768,
+   "ev": 0.0328,
+   "tier": "LEAN",
    "cautions": [
     "opposing goalie not confirmed"
    ],
@@ -141,57 +305,21 @@
      5
     ],
     "l10": [
-     8,
-     10
-    ],
-    "season": [
-     30,
-     40
-    ]
-   },
-   "matchup": {
-    "opponent": "MIN",
-    "allowed_per_game": 2.68,
-    "league_per_game": 2.96,
-    "vs_league": 0.91
-   },
-   "game_id": "2026020654"
-  },
-  {
-   "player": "K. Letang",
-   "team": "PIT",
-   "market": "assists",
-   "side": "under",
-   "line": 0.5,
-   "best_book": "draftkings",
-   "best_price": -250,
-   "final_p": 0.7212,
-   "ev": 0.0096,
-   "tier": "PASS",
-   "cautions": [
-    "opposing goalie not confirmed"
-   ],
-   "hits": {
-    "l5": [
-     3,
-     5
-    ],
-    "l10": [
-     7,
+     9,
      10
     ],
     "season": [
      29,
-     40
+     34
     ]
    },
    "matchup": {
-    "opponent": "MIN",
-    "allowed_per_game": 2.68,
-    "league_per_game": 2.96,
-    "vs_league": 0.91
+    "opponent": "CAR",
+    "allowed_per_game": 2.12,
+    "league_per_game": 2.95,
+    "vs_league": 0.72
    },
-   "game_id": "2026020654"
+   "game_id": "2026020659"
   },
   {
    "player": "T. Bertuzzi",
@@ -200,9 +328,9 @@
    "side": "under",
    "line": 0.5,
    "best_book": "draftkings",
-   "best_price": -245,
-   "final_p": 0.7141,
-   "ev": 0.0055,
+   "best_price": -300,
+   "final_p": 0.7625,
+   "ev": 0.0166,
    "tier": "PASS",
    "cautions": [
     "opposing goalie not confirmed"
@@ -217,125 +345,30 @@
      10
     ],
     "season": [
-     27,
-     34
-    ]
-   },
-   "matchup": null,
-   "game_id": "2026020651"
-  },
-  {
-   "player": "J. Marchessault",
-   "team": "NSH",
-   "market": "assists",
-   "side": "under",
-   "line": 0.5,
-   "best_book": "draftkings",
-   "best_price": -215,
-   "final_p": 0.7122,
-   "ev": 0.0435,
-   "tier": "LEAN",
-   "cautions": [
-    "engine 83% vs market 65%: check news/role",
-    "opposing goalie not confirmed"
-   ],
-   "hits": {
-    "l5": [
-     4,
-     5
-    ],
-    "l10": [
-     9,
-     10
-    ],
-    "season": [
      28,
-     33
-    ]
-   },
-   "matchup": null,
-   "game_id": "2026020650"
-  },
-  {
-   "player": "D. Pastrnak",
-   "team": "BOS",
-   "market": "points",
-   "side": "under",
-   "line": 1.5,
-   "best_book": "draftkings",
-   "best_price": -205,
-   "final_p": 0.6869,
-   "ev": 0.022,
-   "tier": "PASS",
-   "cautions": [
-    "opposing goalie not confirmed"
-   ],
-   "hits": {
-    "l5": [
-     4,
-     5
-    ],
-    "l10": [
-     9,
-     10
-    ],
-    "season": [
-     23,
-     34
-    ]
-   },
-   "matchup": null,
-   "game_id": "2026020651"
-  },
-  {
-   "player": "K. Letang",
-   "team": "PIT",
-   "market": "points",
-   "side": "under",
-   "line": 0.5,
-   "best_book": "draftkings",
-   "best_price": -205,
-   "final_p": 0.6761,
-   "ev": 0.006,
-   "tier": "PASS",
-   "cautions": [
-    "opposing goalie not confirmed"
-   ],
-   "hits": {
-    "l5": [
-     3,
-     5
-    ],
-    "l10": [
-     7,
-     10
-    ],
-    "season": [
-     26,
-     40
+     35
     ]
    },
    "matchup": {
-    "opponent": "MIN",
-    "allowed_per_game": 2.68,
-    "league_per_game": 2.96,
-    "vs_league": 0.91
+    "opponent": "DAL",
+    "allowed_per_game": 2.56,
+    "league_per_game": 2.95,
+    "vs_league": 0.87
    },
-   "game_id": "2026020654"
+   "game_id": "2026020664"
   },
   {
-   "player": "S. Crosby",
-   "team": "PIT",
+   "player": "N. Hanifin",
+   "team": "VGK",
    "market": "assists",
    "side": "under",
    "line": 0.5,
    "best_book": "draftkings",
-   "best_price": -180,
-   "final_p": 0.6707,
-   "ev": 0.0433,
-   "tier": "LEAN",
+   "best_price": -275,
+   "final_p": 0.7491,
+   "ev": 0.0215,
+   "tier": "PASS",
    "cautions": [
-    "engine 78% vs market 61%: check news/role",
     "opposing goalie not confirmed"
    ],
    "hits": {
@@ -344,32 +377,32 @@
      5
     ],
     "l10": [
-     9,
+     10,
      10
     ],
     "season": [
-     28,
-     40
+     26,
+     30
     ]
    },
    "matchup": {
-    "opponent": "MIN",
-    "allowed_per_game": 2.68,
-    "league_per_game": 2.96,
-    "vs_league": 0.91
+    "opponent": "COL",
+    "allowed_per_game": 2.72,
+    "league_per_game": 2.95,
+    "vs_league": 0.92
    },
-   "game_id": "2026020654"
+   "game_id": "2026020667"
   },
   {
-   "player": "B. Faber",
-   "team": "MIN",
-   "market": "sog",
-   "side": "over",
-   "line": 1.5,
+   "player": "Z. Bolduc",
+   "team": "MTL",
+   "market": "assists",
+   "side": "under",
+   "line": 0.5,
    "best_book": "draftkings",
-   "best_price": -180,
-   "final_p": 0.6526,
-   "ev": 0.0152,
+   "best_price": -255,
+   "final_p": 0.7257,
+   "ev": 0.0103,
    "tier": "PASS",
    "cautions": [
     "opposing goalie not confirmed"
@@ -384,28 +417,172 @@
      10
     ],
     "season": [
-     15,
-     20
+     30,
+     35
     ]
    },
    "matchup": {
-    "opponent": "PIT",
-    "allowed_per_game": 27.77,
-    "league_per_game": 27.36,
-    "vs_league": 1.02
+    "opponent": "FLA",
+    "allowed_per_game": 2.71,
+    "league_per_game": 2.95,
+    "vs_league": 0.92
    },
-   "game_id": "2026020654"
+   "game_id": "2026020656"
   },
   {
-   "player": "E. Karlsson",
-   "team": "PIT",
+   "player": "J. Eichel",
+   "team": "VGK",
+   "market": "points",
+   "side": "under",
+   "line": 1.5,
+   "best_book": "draftkings",
+   "best_price": -240,
+   "final_p": 0.72,
+   "ev": 0.02,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     10,
+     10
+    ],
+    "season": [
+     30,
+     42
+    ]
+   },
+   "matchup": {
+    "opponent": "COL",
+    "allowed_per_game": 2.72,
+    "league_per_game": 2.95,
+    "vs_league": 0.92
+   },
+   "game_id": "2026020667"
+  },
+  {
+   "player": "E. Lindell",
+   "team": "DAL",
    "market": "assists",
    "side": "under",
    "line": 0.5,
    "best_book": "draftkings",
-   "best_price": -145,
-   "final_p": 0.6023,
-   "ev": 0.0176,
+   "best_price": -225,
+   "final_p": 0.7095,
+   "ev": 0.0248,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     30,
+     34
+    ]
+   },
+   "matchup": {
+    "opponent": "CHI",
+    "allowed_per_game": 3.38,
+    "league_per_game": 2.95,
+    "vs_league": 1.15
+   },
+   "game_id": "2026020664"
+  },
+  {
+   "player": "G. Goncalves",
+   "team": "TBL",
+   "market": "assists",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -230,
+   "final_p": 0.7035,
+   "ev": 0.0094,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     34,
+     38
+    ]
+   },
+   "matchup": {
+    "opponent": "BUF",
+    "allowed_per_game": 3.1,
+    "league_per_game": 2.95,
+    "vs_league": 1.05
+   },
+   "game_id": "2026020657"
+  },
+  {
+   "player": "N. Hanifin",
+   "team": "VGK",
+   "market": "points",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -220,
+   "final_p": 0.6989,
+   "ev": 0.0166,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     23,
+     30
+    ]
+   },
+   "matchup": {
+    "opponent": "COL",
+    "allowed_per_game": 2.72,
+    "league_per_game": 2.95,
+    "vs_league": 0.92
+   },
+   "game_id": "2026020667"
+  },
+  {
+   "player": "S. Theodore",
+   "team": "VGK",
+   "market": "assists",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -210,
+   "final_p": 0.691,
+   "ev": 0.0201,
    "tier": "PASS",
    "cautions": [
     "opposing goalie not confirmed"
@@ -416,32 +593,104 @@
      5
     ],
     "l10": [
-     6,
+     8,
      10
     ],
     "season": [
-     17,
-     40
+     34,
+     42
     ]
    },
    "matchup": {
-    "opponent": "MIN",
-    "allowed_per_game": 2.68,
-    "league_per_game": 2.96,
-    "vs_league": 0.91
+    "opponent": "COL",
+    "allowed_per_game": 2.72,
+    "league_per_game": 2.95,
+    "vs_league": 0.92
    },
-   "game_id": "2026020654"
+   "game_id": "2026020667"
   },
   {
-   "player": "S. Jones",
-   "team": "FLA",
-   "market": "sog",
-   "side": "over",
+   "player": "J. Hughes",
+   "team": "NJD",
+   "market": "points",
+   "side": "under",
    "line": 1.5,
-   "best_book": "fanduel",
-   "best_price": -148,
-   "final_p": 0.598,
-   "ev": 0.002,
+   "best_book": "draftkings",
+   "best_price": -210,
+   "final_p": 0.6905,
+   "ev": 0.0194,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     26,
+     42
+    ]
+   },
+   "matchup": {
+    "opponent": "LAK",
+    "allowed_per_game": 2.84,
+    "league_per_game": 2.95,
+    "vs_league": 0.96
+   },
+   "game_id": "2026020665"
+  },
+  {
+   "player": "L. Cagnoni",
+   "team": "SJS",
+   "market": "assists",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -215,
+   "final_p": 0.6885,
+   "ev": 0.0087,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "season": [
+     20,
+     26
+    ]
+   },
+   "matchup": {
+    "opponent": "TOR",
+    "allowed_per_game": 3.1,
+    "league_per_game": 2.95,
+    "vs_league": 1.05
+   },
+   "game_id": "2026020663"
+  },
+  {
+   "player": "S. Rinzel",
+   "team": "CHI",
+   "market": "assists",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -215,
+   "final_p": 0.6858,
+   "ev": 0.0048,
    "tier": "PASS",
    "cautions": [
     "opposing goalie not confirmed"
@@ -457,23 +706,101 @@
     ],
     "season": [
      26,
-     40
+     38
     ]
    },
-   "matchup": null,
-   "game_id": "2026020650"
+   "matchup": {
+    "opponent": "DAL",
+    "allowed_per_game": 2.56,
+    "league_per_game": 2.95,
+    "vs_league": 0.87
+   },
+   "game_id": "2026020664"
   },
   {
-   "player": "R. McGroarty",
-   "team": "PIT",
-   "market": "sog",
+   "player": "A. Matthews",
+   "team": "TOR",
+   "market": "points",
    "side": "under",
    "line": 1.5,
    "best_book": "draftkings",
-   "best_price": -130,
-   "final_p": 0.5781,
-   "ev": 0.0229,
+   "best_price": -210,
+   "final_p": 0.6832,
+   "ev": 0.0086,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     32,
+     42
+    ]
+   },
+   "matchup": {
+    "opponent": "SJS",
+    "allowed_per_game": 3.32,
+    "league_per_game": 2.95,
+    "vs_league": 1.12
+   },
+   "game_id": "2026020663"
+  },
+  {
+   "player": "D. Pastrnak",
+   "team": "BOS",
+   "market": "points",
+   "side": "under",
+   "line": 1.5,
+   "best_book": "draftkings",
+   "best_price": -185,
+   "final_p": 0.6822,
+   "ev": 0.0509,
    "tier": "LEAN",
+   "cautions": [
+    "engine 80% vs market 62%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     24,
+     35
+    ]
+   },
+   "matchup": {
+    "opponent": "CBJ",
+    "allowed_per_game": 3.25,
+    "league_per_game": 2.95,
+    "vs_league": 1.1
+   },
+   "game_id": "2026020660"
+  },
+  {
+   "player": "A. Burakovsky",
+   "team": "OTT",
+   "market": "points",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -200,
+   "final_p": 0.6678,
+   "ev": 0.0016,
+   "tier": "PASS",
    "cautions": [
     "opposing goalie not confirmed"
    ],
@@ -487,31 +814,67 @@
      10
     ],
     "season": [
-     14,
-     24
+     17,
+     22
     ]
    },
    "matchup": {
-    "opponent": "MIN",
-    "allowed_per_game": 24.8,
-    "league_per_game": 27.36,
-    "vs_league": 0.91
+    "opponent": "WSH",
+    "allowed_per_game": 2.89,
+    "league_per_game": 2.95,
+    "vs_league": 0.98
    },
-   "game_id": "2026020654"
+   "game_id": "2026020658"
   },
   {
-   "player": "J. Wallstedt",
-   "team": "MIN",
-   "market": "saves",
+   "player": "E. Lindell",
+   "team": "DAL",
+   "market": "points",
    "side": "under",
-   "line": 23.5,
-   "best_book": "fanduel",
-   "best_price": -130,
-   "final_p": 0.5757,
-   "ev": 0.0186,
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -190,
+   "final_p": 0.6672,
+   "ev": 0.0184,
    "tier": "PASS",
    "cautions": [
-    "goalie not confirmed"
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     30,
+     34
+    ]
+   },
+   "matchup": {
+    "opponent": "CHI",
+    "allowed_per_game": 3.38,
+    "league_per_game": 2.95,
+    "vs_league": 1.15
+   },
+   "game_id": "2026020664"
+  },
+  {
+   "player": "J. Blake",
+   "team": "CAR",
+   "market": "points",
+   "side": "over",
+   "line": 0.5,
+   "best_book": "fanduel",
+   "best_price": -180,
+   "final_p": 0.6488,
+   "ev": 0.0093,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
    ],
    "hits": {
     "l5": [
@@ -523,28 +886,100 @@
      10
     ],
     "season": [
-     18,
-     32
+     32,
+     40
     ]
    },
    "matchup": {
-    "opponent": "PIT",
-    "allowed_per_game": 27.77,
-    "league_per_game": 27.36,
-    "vs_league": 1.02
+    "opponent": "NSH",
+    "allowed_per_game": 2.85,
+    "league_per_game": 2.95,
+    "vs_league": 0.97
    },
-   "game_id": "2026020654"
+   "game_id": "2026020659"
   },
   {
-   "player": "T. Novak",
-   "team": "PIT",
+   "player": "M. Tkachuk",
+   "team": "FLA",
+   "market": "points",
+   "side": "over",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -170,
+   "final_p": 0.6483,
+   "ev": 0.0296,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     6,
+     10
+    ],
+    "season": [
+     30,
+     39
+    ]
+   },
+   "matchup": {
+    "opponent": "MTL",
+    "allowed_per_game": 2.81,
+    "league_per_game": 2.95,
+    "vs_league": 0.95
+   },
+   "game_id": "2026020656"
+  },
+  {
+   "player": "P. Kane",
+   "team": "CHI",
+   "market": "sog",
+   "side": "under",
+   "line": 2.5,
+   "best_book": "draftkings",
+   "best_price": -170,
+   "final_p": 0.641,
+   "ev": 0.0181,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     1,
+     5
+    ],
+    "l10": [
+     4,
+     10
+    ],
+    "season": [
+     14,
+     24
+    ]
+   },
+   "matchup": {
+    "opponent": "DAL",
+    "allowed_per_game": 24.31,
+    "league_per_game": 27.37,
+    "vs_league": 0.89
+   },
+   "game_id": "2026020664"
+  },
+  {
+   "player": "L. Cagnoni",
+   "team": "SJS",
    "market": "points",
    "side": "under",
    "line": 0.5,
    "best_book": "draftkings",
-   "best_price": -130,
-   "final_p": 0.5666,
-   "ev": 0.0025,
+   "best_price": -170,
+   "final_p": 0.63,
+   "ev": 0.0005,
    "tier": "PASS",
    "cautions": [
     "opposing goalie not confirmed"
@@ -559,29 +994,66 @@
      10
     ],
     "season": [
-     23,
-     40
+     19,
+     26
     ]
    },
    "matchup": {
-    "opponent": "MIN",
-    "allowed_per_game": 2.68,
-    "league_per_game": 2.96,
-    "vs_league": 0.91
+    "opponent": "TOR",
+    "allowed_per_game": 3.1,
+    "league_per_game": 2.95,
+    "vs_league": 1.05
    },
-   "game_id": "2026020654"
+   "game_id": "2026020663"
   },
   {
-   "player": "B. Rust",
-   "team": "PIT",
+   "player": "B. Faber",
+   "team": "MIN",
+   "market": "sog",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "draftkings",
+   "best_price": -150,
+   "final_p": 0.6278,
+   "ev": 0.0463,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 73% vs market 57%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "season": [
+     15,
+     21
+    ]
+   },
+   "matchup": {
+    "opponent": "STL",
+    "allowed_per_game": 29.88,
+    "league_per_game": 27.37,
+    "vs_league": 1.09
+   },
+   "game_id": "2026020661"
+  },
+  {
+   "player": "A. Laferriere",
+   "team": "LAK",
    "market": "points",
-   "side": "under",
+   "side": "over",
    "line": 0.5,
    "best_book": "draftkings",
-   "best_price": -120,
-   "final_p": 0.5633,
-   "ev": 0.0327,
-   "tier": "LEAN",
+   "best_price": -165,
+   "final_p": 0.6262,
+   "ev": 0.0058,
+   "tier": "PASS",
    "cautions": [
     "opposing goalie not confirmed"
    ],
@@ -591,21 +1063,276 @@
      5
     ],
     "l10": [
+     7,
+     10
+    ],
+    "season": [
+     21,
+     38
+    ]
+   },
+   "matchup": {
+    "opponent": "NJD",
+    "allowed_per_game": 2.83,
+    "league_per_game": 2.95,
+    "vs_league": 0.96
+   },
+   "game_id": "2026020665"
+  },
+  {
+   "player": "J. Roslovic",
+   "team": "TOR",
+   "market": "sog",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "draftkings",
+   "best_price": -150,
+   "final_p": 0.6147,
+   "ev": 0.0244,
+   "tier": "LEAN",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
      6,
      10
     ],
     "season": [
-     12,
-     21
+     26,
+     39
     ]
    },
    "matchup": {
-    "opponent": "MIN",
-    "allowed_per_game": 2.68,
-    "league_per_game": 2.96,
-    "vs_league": 0.91
+    "opponent": "SJS",
+    "allowed_per_game": 29.73,
+    "league_per_game": 27.37,
+    "vs_league": 1.09
    },
-   "game_id": "2026020654"
+   "game_id": "2026020663"
+  },
+  {
+   "player": "S. Theodore",
+   "team": "VGK",
+   "market": "points",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -155,
+   "final_p": 0.6113,
+   "ev": 0.0057,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "season": [
+     30,
+     42
+    ]
+   },
+   "matchup": {
+    "opponent": "COL",
+    "allowed_per_game": 2.72,
+    "league_per_game": 2.95,
+    "vs_league": 0.92
+   },
+   "game_id": "2026020667"
+  },
+  {
+   "player": "J. Marchessault",
+   "team": "NSH",
+   "market": "points",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -140,
+   "final_p": 0.61,
+   "ev": 0.0457,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 73% vs market 54%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "season": [
+     21,
+     34
+    ]
+   },
+   "matchup": {
+    "opponent": "CAR",
+    "allowed_per_game": 2.12,
+    "league_per_game": 2.95,
+    "vs_league": 0.72
+   },
+   "game_id": "2026020659"
+  },
+  {
+   "player": "J. Eberle",
+   "team": "SEA",
+   "market": "sog",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "fanduel",
+   "best_price": -154,
+   "final_p": 0.6095,
+   "ev": 0.0053,
+   "tier": "PASS",
+   "cautions": [
+    "votes split 1/3",
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "season": [
+     22,
+     38
+    ]
+   },
+   "matchup": {
+    "opponent": "NYI",
+    "allowed_per_game": 29.27,
+    "league_per_game": 27.37,
+    "vs_league": 1.07
+   },
+   "game_id": "2026020668"
+  },
+  {
+   "player": "A. Lundell",
+   "team": "FLA",
+   "market": "sog",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "draftkings",
+   "best_price": -155,
+   "final_p": 0.609,
+   "ev": 0.0019,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     25,
+     40
+    ]
+   },
+   "matchup": {
+    "opponent": "MTL",
+    "allowed_per_game": 27.12,
+    "league_per_game": 27.37,
+    "vs_league": 0.99
+   },
+   "game_id": "2026020656"
+  },
+  {
+   "player": "S. Jones",
+   "team": "FLA",
+   "market": "sog",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "fanduel",
+   "best_price": -154,
+   "final_p": 0.6087,
+   "ev": 0.004,
+   "tier": "PASS",
+   "cautions": [
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "season": [
+     26,
+     41
+    ]
+   },
+   "matchup": {
+    "opponent": "MTL",
+    "allowed_per_game": 27.12,
+    "league_per_game": 27.37,
+    "vs_league": 0.99
+   },
+   "game_id": "2026020656"
+  },
+  {
+   "player": "T. Bertuzzi",
+   "team": "CHI",
+   "market": "points",
+   "side": "under",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -140,
+   "final_p": 0.6065,
+   "ev": 0.0397,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 71% vs market 55%: check news/role",
+    "opposing goalie not confirmed"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "season": [
+     23,
+     35
+    ]
+   },
+   "matchup": {
+    "opponent": "DAL",
+    "allowed_per_game": 2.56,
+    "league_per_game": 2.95,
+    "vs_league": 0.87
+   },
+   "game_id": "2026020664"
   }
  ]
 }
