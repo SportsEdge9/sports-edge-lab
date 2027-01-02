@@ -1,6 +1,6 @@
 {
  "schema": "SEL_SITE_RUNDOWN_V1",
- "generated_utc": "2027-01-02T11:46:11+00:00",
+ "generated_utc": "2027-01-02T12:01:41+00:00",
  "sports": {
   "ncaaf": {
    "label": "NCAA Football",
@@ -1969,33 +1969,33 @@
    "summary": [
     {
      "group": "Plays (games + 55%+ props)",
-     "bets": 330,
-     "wins": 184,
-     "losses": 146,
+     "bets": 334,
+     "wins": 186,
+     "losses": 148,
      "pushes": 0,
-     "units": 11.91,
-     "roi": 0.0361,
-     "hit_rate": 0.5576
+     "units": 11.85,
+     "roi": 0.0355,
+     "hit_rate": 0.5569
     },
     {
      "group": "Every game - winner (engine)",
-     "bets": 47,
-     "wins": 35,
+     "bets": 48,
+     "wins": 36,
      "losses": 11,
      "pushes": 1,
      "units": null,
      "roi": null,
-     "hit_rate": 0.7609
+     "hit_rate": 0.766
     },
     {
      "group": "Every game - ATS (engine)",
-     "bets": 47,
-     "wins": 25,
+     "bets": 48,
+     "wins": 26,
      "losses": 21,
      "pushes": 1,
      "units": null,
      "roi": null,
-     "hit_rate": 0.5435
+     "hit_rate": 0.5532
     },
     {
      "group": "WAGER",
@@ -2009,13 +2009,13 @@
     },
     {
      "group": "LEAN",
-     "bets": 285,
-     "wins": 161,
-     "losses": 124,
+     "bets": 289,
+     "wins": 163,
+     "losses": 126,
      "pushes": 0,
-     "units": 14.74,
-     "roi": 0.0517,
-     "hit_rate": 0.5649
+     "units": 14.68,
+     "roi": 0.0508,
+     "hit_rate": 0.564
     },
     {
      "group": "EARLY (SNIPER)",
@@ -2049,16 +2049,116 @@
     },
     {
      "group": "Props (55%+)",
-     "bets": 329,
-     "wins": 184,
-     "losses": 145,
+     "bets": 333,
+     "wins": 186,
+     "losses": 147,
      "pushes": 0,
-     "units": 12.91,
-     "roi": 0.0392,
-     "hit_rate": 0.5593
+     "units": 12.85,
+     "roi": 0.0386,
+     "hit_rate": 0.5586
     }
    ],
    "results": [
+    {
+     "sport": "nfl",
+     "date": "2026-12-31",
+     "matchup": "BAL @ CIN",
+     "away": "BAL",
+     "home": "CIN",
+     "market": "ml",
+     "tier": "PICK",
+     "pick": "CIN to win",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "30-37 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-31",
+     "matchup": "BAL @ CIN",
+     "away": "BAL",
+     "home": "CIN",
+     "market": "spread",
+     "tier": "PICK",
+     "pick": "BAL +10.5",
+     "result": "WIN",
+     "units": null,
+     "kind": "game",
+     "actual": "30-37 (away-home)",
+     "cohort": "all",
+     "flags": [
+      "every game"
+     ]
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-31",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "receptions",
+     "tier": "LEAN",
+     "pick": "Ja'Kobi Lane receptions under 3.5 +106",
+     "result": "WIN",
+     "units": 1.06,
+     "kind": "prop",
+     "actual": 2.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-31",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "rec_yds",
+     "tier": "LEAN",
+     "pick": "Ja'Kobi Lane rec_yds under 52.5 -114",
+     "result": "WIN",
+     "units": 0.88,
+     "kind": "prop",
+     "actual": 26.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-31",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "pass_yds",
+     "tier": "LEAN",
+     "pick": "Joe Burrow pass_yds under 285.5 -113",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 410.0,
+     "clv_pts": null,
+     "baseline": null
+    },
+    {
+     "sport": "nfl",
+     "date": "2026-12-31",
+     "matchup": null,
+     "away": null,
+     "home": null,
+     "market": "rec_yds",
+     "tier": "LEAN",
+     "pick": "Tee Higgins rec_yds under 69.5 -111",
+     "result": "LOSS",
+     "units": -1.0,
+     "kind": "prop",
+     "actual": 106.0,
+     "clv_pts": null,
+     "baseline": null
+    },
     {
      "sport": "nfl",
      "date": "2026-12-28",

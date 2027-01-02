@@ -1,64 +1,552 @@
 {
  "schema": "SEL_SITE_PROP_CANDIDATES_V1",
  "sport": "NFL",
- "date": "2026-12-31",
- "generated_utc": "2027-01-01T01:10:18+00:00",
- "count": 5,
+ "date": "2027-01-02",
+ "generated_utc": "2027-01-02T12:02:36+00:00",
+ "count": 30,
  "min_final": 0.55,
  "official_picks": false,
  "selections": [
   {
-   "player": "Jacoby Brissett",
+   "player": "Justin Herbert",
    "market": "pass_td",
    "side": "under",
    "threshold": 1.5,
    "sportsbook": "draftkings",
+   "odds": -204
+  },
+  {
+   "player": "Roman Wilson",
+   "market": "receptions",
+   "side": "over",
+   "threshold": 0.5,
+   "sportsbook": "fanduel",
+   "odds": -192
+  },
+  {
+   "player": "Rachaad White",
+   "market": "receptions",
+   "side": "over",
+   "threshold": 0.5,
+   "sportsbook": "draftkings",
+   "odds": -178
+  },
+  {
+   "player": "George Kittle",
+   "market": "receptions",
+   "side": "under",
+   "threshold": 5.5,
+   "sportsbook": "draftkings",
+   "odds": -151
+  },
+  {
+   "player": "Kaelon Black",
+   "market": "rush_att",
+   "side": "under",
+   "threshold": 18.5,
+   "sportsbook": "draftkings",
+   "odds": -126
+  },
+  {
+   "player": "Tank Bigsby",
+   "market": "rush_att",
+   "side": "under",
+   "threshold": 10.5,
+   "sportsbook": "draftkings",
+   "odds": -107
+  },
+  {
+   "player": "Jeremiyah Love",
+   "market": "receptions",
+   "side": "under",
+   "threshold": 2.5,
+   "sportsbook": "fanduel",
    "odds": -154
   },
   {
-   "player": "Ja'Kobi Lane",
+   "player": "Emanuel Wilson",
+   "market": "rush_att",
+   "side": "over",
+   "threshold": 7.5,
+   "sportsbook": "fanduel",
+   "odds": -122
+  },
+  {
+   "player": "DeMario Douglas",
+   "market": "receptions",
+   "side": "over",
+   "threshold": 1.5,
+   "sportsbook": "draftkings",
+   "odds": -168
+  },
+  {
+   "player": "Pat Bryant",
+   "market": "receptions",
+   "side": "under",
+   "threshold": 5.5,
+   "sportsbook": "fanduel",
+   "odds": -160
+  },
+  {
+   "player": "Jahan Dotson",
+   "market": "receptions",
+   "side": "over",
+   "threshold": 1.5,
+   "sportsbook": "fanduel",
+   "odds": -160
+  },
+  {
+   "player": "Tommy Tremble",
+   "market": "receptions",
+   "side": "under",
+   "threshold": 4.5,
+   "sportsbook": "fanduel",
+   "odds": -160
+  },
+  {
+   "player": "Ashton Jeanty",
+   "market": "rush_att",
+   "side": "under",
+   "threshold": 20.5,
+   "sportsbook": "fanduel",
+   "odds": -140
+  },
+  {
+   "player": "Kyren Williams",
+   "market": "rush_att",
+   "side": "over",
+   "threshold": 5.5,
+   "sportsbook": "draftkings",
+   "odds": -110
+  },
+  {
+   "player": "Konata Mumpfield",
+   "market": "receptions",
+   "side": "under",
+   "threshold": 4.5,
+   "sportsbook": "draftkings",
+   "odds": -126
+  },
+  {
+   "player": "Adonai Mitchell",
+   "market": "receptions",
+   "side": "over",
+   "threshold": 1.5,
+   "sportsbook": "draftkings",
+   "odds": -138
+  },
+  {
+   "player": "Emanuel Wilson",
+   "market": "rush_yds",
+   "side": "over",
+   "threshold": 30.5,
+   "sportsbook": "draftkings",
+   "odds": -111
+  },
+  {
+   "player": "Khalil Shakir",
+   "market": "receptions",
+   "side": "under",
+   "threshold": 5.5,
+   "sportsbook": "draftkings",
+   "odds": -123
+  },
+  {
+   "player": "George Kittle",
    "market": "rec_yds",
    "side": "under",
-   "threshold": 52.5,
+   "threshold": 64.5,
    "sportsbook": "draftkings",
    "odds": -114
   },
   {
-   "player": "Joe Burrow",
-   "market": "pass_yds",
+   "player": "Kaelon Black",
+   "market": "rush_yds",
    "side": "under",
-   "threshold": 285.5,
-   "sportsbook": "draftkings",
-   "odds": -113
+   "threshold": 74.5,
+   "sportsbook": "fanduel",
+   "odds": -114
   },
   {
-   "player": "Ja'Kobi Lane",
+   "player": "Jonah Coleman",
+   "market": "receptions",
+   "side": "over",
+   "threshold": 1.5,
+   "sportsbook": "fanduel",
+   "odds": -148
+  },
+  {
+   "player": "Brock Bowers",
+   "market": "receptions",
+   "side": "under",
+   "threshold": 7.5,
+   "sportsbook": "draftkings",
+   "odds": -128
+  },
+  {
+   "player": "Rhamondre Stevenson",
+   "market": "rush_att",
+   "side": "under",
+   "threshold": 16.5,
+   "sportsbook": "draftkings",
+   "odds": -123
+  },
+  {
+   "player": "Tank Bigsby",
+   "market": "rush_yds",
+   "side": "under",
+   "threshold": 35.5,
+   "sportsbook": "draftkings",
+   "odds": -110
+  },
+  {
+   "player": "Ollie Gordon II",
+   "market": "rush_att",
+   "side": "under",
+   "threshold": 13.5,
+   "sportsbook": "draftkings",
+   "odds": -122
+  },
+  {
+   "player": "Tommy DeVito",
+   "market": "pass_comp",
+   "side": "under",
+   "threshold": 17.5,
+   "sportsbook": "draftkings",
+   "odds": -123
+  },
+  {
+   "player": "D'Andre Swift",
+   "market": "receptions",
+   "side": "under",
+   "threshold": 3.5,
+   "sportsbook": "fanduel",
+   "odds": -136
+  },
+  {
+   "player": "Laquon Treadwell",
+   "market": "receptions",
+   "side": "over",
+   "threshold": 1.5,
+   "sportsbook": "draftkings",
+   "odds": -134
+  },
+  {
+   "player": "Gunnar Helm",
    "market": "receptions",
    "side": "under",
    "threshold": 3.5,
    "sportsbook": "draftkings",
-   "odds": 106
+   "odds": -111
   },
   {
-   "player": "Tee Higgins",
-   "market": "rec_yds",
+   "player": "Tommy DeVito",
+   "market": "pass_att",
    "side": "under",
-   "threshold": 69.5,
-   "sportsbook": "draftkings",
-   "odds": -111
+   "threshold": 28.5,
+   "sportsbook": "fanduel",
+   "odds": -108
   }
  ],
  "detail": [
   {
-   "player": "Jacoby Brissett",
-   "team": "BAL",
+   "player": "Justin Herbert",
+   "team": "LAC",
    "market": "pass_td",
    "side": "under",
    "line": 1.5,
    "best_book": "draftkings",
+   "best_price": -204,
+   "final_p": 0.6937,
+   "ev": 0.0337,
+   "tier": "LEAN",
+   "cautions": [],
+   "hits": {
+    "l5": [
+     2,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "season": [
+     11,
+     14
+    ]
+   },
+   "matchup": {
+    "opponent": "KC",
+    "allowed_per_game": 0.73,
+    "league_per_game": 1.48,
+    "vs_league": 0.5
+   },
+   "game_id": "2026_17_KC_LAC"
+  },
+  {
+   "player": "Roman Wilson",
+   "team": "PIT",
+   "market": "receptions",
+   "side": "over",
+   "line": 0.5,
+   "best_book": "fanduel",
+   "best_price": -192,
+   "final_p": 0.6889,
+   "ev": 0.0477,
+   "tier": "LEAN",
+   "cautions": [],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "season": [
+     9,
+     11
+    ]
+   },
+   "matchup": {
+    "opponent": "TEN",
+    "allowed_per_game": 23.8,
+    "league_per_game": 20.75,
+    "vs_league": 1.15
+   },
+   "game_id": "2026_17_PIT_TEN"
+  },
+  {
+   "player": "Rachaad White",
+   "team": "WAS",
+   "market": "receptions",
+   "side": "over",
+   "line": 0.5,
+   "best_book": "draftkings",
+   "best_price": -178,
+   "final_p": 0.6722,
+   "ev": 0.0499,
+   "tier": "LEAN",
+   "cautions": [],
+   "hits": {
+    "l5": [
+     4,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "season": [
+     12,
+     14
+    ]
+   },
+   "matchup": {
+    "opponent": "JAX",
+    "allowed_per_game": 22.27,
+    "league_per_game": 20.75,
+    "vs_league": 1.07
+   },
+   "game_id": "2026_17_WAS_JAX"
+  },
+  {
+   "player": "George Kittle",
+   "team": "SF",
+   "market": "receptions",
+   "side": "under",
+   "line": 5.5,
+   "best_book": "draftkings",
+   "best_price": -151,
+   "final_p": 0.6705,
+   "ev": 0.1145,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 85% vs market 57%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "season": [
+     12,
+     15
+    ]
+   },
+   "matchup": {
+    "opponent": "PHI",
+    "allowed_per_game": 20.2,
+    "league_per_game": 20.75,
+    "vs_league": 0.97
+   },
+   "game_id": "2026_17_PHI_SF"
+  },
+  {
+   "player": "Kaelon Black",
+   "team": "SF",
+   "market": "rush_att",
+   "side": "under",
+   "line": 18.5,
+   "best_book": "draftkings",
+   "best_price": -126,
+   "final_p": 0.6688,
+   "ev": 0.1996,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 93% vs market 53%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     10,
+     10
+    ],
+    "season": [
+     15,
+     15
+    ]
+   },
+   "matchup": {
+    "opponent": "PHI",
+    "allowed_per_game": 32.0,
+    "league_per_game": 27.19,
+    "vs_league": 1.18
+   },
+   "game_id": "2026_17_PHI_SF"
+  },
+  {
+   "player": "Tank Bigsby",
+   "team": "PHI",
+   "market": "rush_att",
+   "side": "under",
+   "line": 10.5,
+   "best_book": "draftkings",
+   "best_price": -107,
+   "final_p": 0.6497,
+   "ev": 0.2569,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 94% vs market 49%: check news/role",
+    "line moved against this side",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     4,
+     7
+    ],
+    "season": [
+     4,
+     7
+    ]
+   },
+   "matchup": {
+    "opponent": "SF",
+    "allowed_per_game": 23.33,
+    "league_per_game": 27.19,
+    "vs_league": 0.86
+   },
+   "game_id": "2026_17_PHI_SF"
+  },
+  {
+   "player": "Jeremiyah Love",
+   "team": "ARI",
+   "market": "receptions",
+   "side": "under",
+   "line": 2.5,
+   "best_book": "fanduel",
    "best_price": -154,
-   "final_p": 0.6223,
-   "ev": 0.0265,
+   "final_p": 0.6433,
+   "ev": 0.061,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 75% vs market 58%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     4,
+     7
+    ],
+    "season": [
+     4,
+     7
+    ]
+   },
+   "matchup": {
+    "opponent": "LV",
+    "allowed_per_game": 20.53,
+    "league_per_game": 20.75,
+    "vs_league": 0.99
+   },
+   "game_id": "2026_17_LV_ARI"
+  },
+  {
+   "player": "Emanuel Wilson",
+   "team": "SEA",
+   "market": "rush_att",
+   "side": "over",
+   "line": 7.5,
+   "best_book": "fanduel",
+   "best_price": -122,
+   "final_p": 0.6423,
+   "ev": 0.1687,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 85% vs market 53%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     10,
+     10
+    ],
+    "season": [
+     10,
+     11
+    ]
+   },
+   "matchup": {
+    "opponent": "CAR",
+    "allowed_per_game": 25.87,
+    "league_per_game": 27.19,
+    "vs_league": 0.95
+   },
+   "game_id": "2026_17_SEA_CAR"
+  },
+  {
+   "player": "DeMario Douglas",
+   "team": "NE",
+   "market": "receptions",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "draftkings",
+   "best_price": -168,
+   "final_p": 0.6329,
+   "ev": 0.0097,
    "tier": "PASS",
    "cautions": [],
    "hits": {
@@ -71,105 +559,171 @@
      10
     ],
     "season": [
-     10,
-     14
+     11,
+     15
     ]
    },
    "matchup": {
-    "opponent": "CIN",
-    "allowed_per_game": 1.4,
-    "league_per_game": 1.48,
-    "vs_league": 0.95
+    "opponent": "DEN",
+    "allowed_per_game": 20.8,
+    "league_per_game": 20.75,
+    "vs_league": 1.0
    },
-   "game_id": "2026_17_BAL_CIN"
+   "game_id": "2026_17_DEN_NE"
   },
   {
-   "player": "Ja'Kobi Lane",
-   "team": "BAL",
-   "market": "rec_yds",
+   "player": "Pat Bryant",
+   "team": "DEN",
+   "market": "receptions",
    "side": "under",
-   "line": 52.5,
-   "best_book": "draftkings",
-   "best_price": -114,
-   "final_p": 0.5727,
-   "ev": 0.075,
+   "line": 5.5,
+   "best_book": "fanduel",
+   "best_price": -160,
+   "final_p": 0.6313,
+   "ev": 0.0258,
    "tier": "LEAN",
-   "cautions": [
-    "engine 70% vs market 50%: check news/role",
-    "capped to LEAN (NFL rule): market not centred on this slate, engine 10+ pts off market"
-   ],
+   "cautions": [],
    "hits": {
     "l5": [
-     1,
+     2,
      5
     ],
     "l10": [
-     5,
-     9
+     7,
+     10
     ],
     "season": [
-     5,
-     9
+     8,
+     11
     ]
    },
    "matchup": {
-    "opponent": "CIN",
-    "allowed_per_game": 245.67,
-    "league_per_game": 232.36,
-    "vs_league": 1.06
+    "opponent": "NE",
+    "allowed_per_game": 20.33,
+    "league_per_game": 20.75,
+    "vs_league": 0.98
    },
-   "game_id": "2026_17_BAL_CIN"
+   "game_id": "2026_17_DEN_NE"
   },
   {
-   "player": "Joe Burrow",
-   "team": "CIN",
-   "market": "pass_yds",
-   "side": "under",
-   "line": 285.5,
-   "best_book": "draftkings",
-   "best_price": -113,
-   "final_p": 0.5602,
-   "ev": 0.0559,
-   "tier": "LEAN",
-   "cautions": [
-    "engine 67% vs market 50%: check news/role"
-   ],
+   "player": "Jahan Dotson",
+   "team": "ATL",
+   "market": "receptions",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "fanduel",
+   "best_price": -160,
+   "final_p": 0.6244,
+   "ev": 0.0147,
+   "tier": "PASS",
+   "cautions": [],
    "hits": {
     "l5": [
      4,
      5
     ],
     "l10": [
-     5,
+     8,
      10
     ],
     "season": [
      9,
+     13
+    ]
+   },
+   "matchup": {
+    "opponent": "NO",
+    "allowed_per_game": 19.2,
+    "league_per_game": 20.75,
+    "vs_league": 0.93
+   },
+   "game_id": "2026_17_NO_ATL"
+  },
+  {
+   "player": "Tommy Tremble",
+   "team": "CAR",
+   "market": "receptions",
+   "side": "under",
+   "line": 4.5,
+   "best_book": "fanduel",
+   "best_price": -160,
+   "final_p": 0.6199,
+   "ev": 0.0074,
+   "tier": "PASS",
+   "cautions": [],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "season": [
+     13,
      15
     ]
    },
    "matchup": {
-    "opponent": "BAL",
-    "allowed_per_game": 243.53,
-    "league_per_game": 232.36,
-    "vs_league": 1.05
+    "opponent": "SEA",
+    "allowed_per_game": 19.33,
+    "league_per_game": 20.75,
+    "vs_league": 0.93
    },
-   "game_id": "2026_17_BAL_CIN"
+   "game_id": "2026_17_SEA_CAR"
   },
   {
-   "player": "Ja'Kobi Lane",
-   "team": "BAL",
-   "market": "receptions",
+   "player": "Ashton Jeanty",
+   "team": "LV",
+   "market": "rush_att",
    "side": "under",
-   "line": 3.5,
-   "best_book": "draftkings",
-   "best_price": 106,
-   "final_p": 0.5518,
-   "ev": 0.1367,
+   "line": 20.5,
+   "best_book": "fanduel",
+   "best_price": -140,
+   "final_p": 0.6197,
+   "ev": 0.0624,
    "tier": "LEAN",
    "cautions": [
-    "engine 71% vs market 47%: check news/role",
-    "capped to LEAN (NFL rule): market not centred on this slate, engine 10+ pts off market"
+    "engine 75% vs market 55%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     10,
+     10
+    ],
+    "season": [
+     13,
+     15
+    ]
+   },
+   "matchup": {
+    "opponent": "ARI",
+    "allowed_per_game": 31.0,
+    "league_per_game": 27.19,
+    "vs_league": 1.14
+   },
+   "game_id": "2026_17_LV_ARI"
+  },
+  {
+   "player": "Kyren Williams",
+   "team": "LA",
+   "market": "rush_att",
+   "side": "over",
+   "line": 5.5,
+   "best_book": "draftkings",
+   "best_price": -110,
+   "final_p": 0.6152,
+   "ev": 0.1746,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 82% vs market 51%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
    ],
    "hits": {
     "l5": [
@@ -177,39 +731,74 @@
      5
     ],
     "l10": [
-     6,
-     9
+     8,
+     10
     ],
     "season": [
-     6,
-     9
+     13,
+     15
     ]
    },
    "matchup": {
-    "opponent": "CIN",
-    "allowed_per_game": 20.6,
-    "league_per_game": 20.75,
-    "vs_league": 0.99
+    "opponent": "TB",
+    "allowed_per_game": 22.53,
+    "league_per_game": 27.19,
+    "vs_league": 0.83
    },
-   "game_id": "2026_17_BAL_CIN"
+   "game_id": "2026_17_LA_TB"
   },
   {
-   "player": "Tee Higgins",
-   "team": "CIN",
-   "market": "rec_yds",
+   "player": "Konata Mumpfield",
+   "team": "LA",
+   "market": "receptions",
    "side": "under",
-   "line": 69.5,
+   "line": 4.5,
    "best_book": "draftkings",
-   "best_price": -111,
-   "final_p": 0.5502,
-   "ev": 0.0459,
+   "best_price": -126,
+   "final_p": 0.6136,
+   "ev": 0.1006,
    "tier": "LEAN",
    "cautions": [
-    "engine 65% vs market 50%: check news/role"
+    "engine 76% vs market 54%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
    ],
    "hits": {
     "l5": [
-     4,
+     2,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "season": [
+     11,
+     14
+    ]
+   },
+   "matchup": {
+    "opponent": "TB",
+    "allowed_per_game": 20.8,
+    "league_per_game": 20.75,
+    "vs_league": 1.0
+   },
+   "game_id": "2026_17_LA_TB"
+  },
+  {
+   "player": "Adonai Mitchell",
+   "team": "NYJ",
+   "market": "receptions",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "draftkings",
+   "best_price": -138,
+   "final_p": 0.6116,
+   "ev": 0.0548,
+   "tier": "LEAN",
+   "cautions": [],
+   "hits": {
+    "l5": [
+     3,
      5
     ],
     "l10": [
@@ -218,16 +807,527 @@
     ],
     "season": [
      7,
-     13
+     11
     ]
    },
    "matchup": {
-    "opponent": "BAL",
-    "allowed_per_game": 243.53,
-    "league_per_game": 232.36,
-    "vs_league": 1.05
+    "opponent": "MIN",
+    "allowed_per_game": 17.33,
+    "league_per_game": 20.75,
+    "vs_league": 0.84
    },
-   "game_id": "2026_17_BAL_CIN"
+   "game_id": "2026_17_MIN_NYJ"
+  },
+  {
+   "player": "Emanuel Wilson",
+   "team": "SEA",
+   "market": "rush_yds",
+   "side": "over",
+   "line": 30.5,
+   "best_book": "draftkings",
+   "best_price": -111,
+   "final_p": 0.6056,
+   "ev": 0.1513,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 80% vs market 50%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     9,
+     10
+    ],
+    "season": [
+     9,
+     11
+    ]
+   },
+   "matchup": {
+    "opponent": "CAR",
+    "allowed_per_game": 118.53,
+    "league_per_game": 113.52,
+    "vs_league": 1.04
+   },
+   "game_id": "2026_17_SEA_CAR"
+  },
+  {
+   "player": "Khalil Shakir",
+   "team": "BUF",
+   "market": "receptions",
+   "side": "under",
+   "line": 5.5,
+   "best_book": "draftkings",
+   "best_price": -123,
+   "final_p": 0.6053,
+   "ev": 0.0974,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 73% vs market 54%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "season": [
+     12,
+     15
+    ]
+   },
+   "matchup": {
+    "opponent": "MIA",
+    "allowed_per_game": 20.07,
+    "league_per_game": 20.75,
+    "vs_league": 0.97
+   },
+   "game_id": "2026_17_BUF_MIA"
+  },
+  {
+   "player": "George Kittle",
+   "team": "SF",
+   "market": "rec_yds",
+   "side": "under",
+   "line": 64.5,
+   "best_book": "draftkings",
+   "best_price": -114,
+   "final_p": 0.6015,
+   "ev": 0.1292,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 78% vs market 50%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "season": [
+     9,
+     15
+    ]
+   },
+   "matchup": {
+    "opponent": "PHI",
+    "allowed_per_game": 235.2,
+    "league_per_game": 232.36,
+    "vs_league": 1.01
+   },
+   "game_id": "2026_17_PHI_SF"
+  },
+  {
+   "player": "Kaelon Black",
+   "team": "SF",
+   "market": "rush_yds",
+   "side": "under",
+   "line": 74.5,
+   "best_book": "fanduel",
+   "best_price": -114,
+   "final_p": 0.601,
+   "ev": 0.1282,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 78% vs market 50%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     5,
+     5
+    ],
+    "l10": [
+     10,
+     10
+    ],
+    "season": [
+     15,
+     15
+    ]
+   },
+   "matchup": {
+    "opponent": "PHI",
+    "allowed_per_game": 132.87,
+    "league_per_game": 113.52,
+    "vs_league": 1.17
+   },
+   "game_id": "2026_17_PHI_SF"
+  },
+  {
+   "player": "Jonah Coleman",
+   "team": "DEN",
+   "market": "receptions",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "fanduel",
+   "best_price": -148,
+   "final_p": 0.5974,
+   "ev": 0.001,
+   "tier": "PASS",
+   "cautions": [
+    "votes split 2/3"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     8,
+     10
+    ],
+    "season": [
+     8,
+     11
+    ]
+   },
+   "matchup": {
+    "opponent": "NE",
+    "allowed_per_game": 20.33,
+    "league_per_game": 20.75,
+    "vs_league": 0.98
+   },
+   "game_id": "2026_17_DEN_NE"
+  },
+  {
+   "player": "Brock Bowers",
+   "team": "LV",
+   "market": "receptions",
+   "side": "under",
+   "line": 7.5,
+   "best_book": "draftkings",
+   "best_price": -128,
+   "final_p": 0.5972,
+   "ev": 0.0637,
+   "tier": "WAGER",
+   "cautions": [],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     7,
+     10
+    ],
+    "season": [
+     7,
+     11
+    ]
+   },
+   "matchup": {
+    "opponent": "ARI",
+    "allowed_per_game": 19.0,
+    "league_per_game": 20.75,
+    "vs_league": 0.92
+   },
+   "game_id": "2026_17_LV_ARI"
+  },
+  {
+   "player": "Rhamondre Stevenson",
+   "team": "NE",
+   "market": "rush_att",
+   "side": "under",
+   "line": 16.5,
+   "best_book": "draftkings",
+   "best_price": -123,
+   "final_p": 0.5966,
+   "ev": 0.0817,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 74% vs market 52%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     2,
+     5
+    ],
+    "l10": [
+     6,
+     10
+    ],
+    "season": [
+     10,
+     15
+    ]
+   },
+   "matchup": {
+    "opponent": "DEN",
+    "allowed_per_game": 26.93,
+    "league_per_game": 27.19,
+    "vs_league": 0.99
+   },
+   "game_id": "2026_17_DEN_NE"
+  },
+  {
+   "player": "Tank Bigsby",
+   "team": "PHI",
+   "market": "rush_yds",
+   "side": "under",
+   "line": 35.5,
+   "best_book": "draftkings",
+   "best_price": -110,
+   "final_p": 0.5948,
+   "ev": 0.1355,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 78% vs market 50%: check news/role",
+    "line moved against this side",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     5,
+     7
+    ],
+    "season": [
+     5,
+     7
+    ]
+   },
+   "matchup": {
+    "opponent": "SF",
+    "allowed_per_game": 84.67,
+    "league_per_game": 113.52,
+    "vs_league": 0.75
+   },
+   "game_id": "2026_17_PHI_SF"
+  },
+  {
+   "player": "Ollie Gordon II",
+   "team": "MIA",
+   "market": "rush_att",
+   "side": "under",
+   "line": 13.5,
+   "best_book": "draftkings",
+   "best_price": -122,
+   "final_p": 0.5941,
+   "ev": 0.081,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 72% vs market 53%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     2,
+     5
+    ],
+    "l10": [
+     3,
+     10
+    ],
+    "season": [
+     4,
+     12
+    ]
+   },
+   "matchup": {
+    "opponent": "BUF",
+    "allowed_per_game": 23.33,
+    "league_per_game": 27.19,
+    "vs_league": 0.86
+   },
+   "game_id": "2026_17_BUF_MIA"
+  },
+  {
+   "player": "Tommy DeVito",
+   "team": "NE",
+   "market": "pass_comp",
+   "side": "under",
+   "line": 17.5,
+   "best_book": "draftkings",
+   "best_price": -123,
+   "final_p": 0.5921,
+   "ev": 0.0734,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 70% vs market 53%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     6,
+     8
+    ],
+    "season": [
+     6,
+     8
+    ]
+   },
+   "matchup": {
+    "opponent": "DEN",
+    "allowed_per_game": 20.8,
+    "league_per_game": 20.75,
+    "vs_league": 1.0
+   },
+   "game_id": "2026_17_DEN_NE"
+  },
+  {
+   "player": "D'Andre Swift",
+   "team": "CHI",
+   "market": "receptions",
+   "side": "under",
+   "line": 3.5,
+   "best_book": "fanduel",
+   "best_price": -136,
+   "final_p": 0.5915,
+   "ev": 0.0264,
+   "tier": "LEAN",
+   "cautions": [
+    "wind 16.0 mph"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     5,
+     10
+    ],
+    "season": [
+     8,
+     14
+    ]
+   },
+   "matchup": {
+    "opponent": "DET",
+    "allowed_per_game": 24.87,
+    "league_per_game": 20.75,
+    "vs_league": 1.2
+   },
+   "game_id": "2026_17_DET_CHI"
+  },
+  {
+   "player": "Laquon Treadwell",
+   "team": "IND",
+   "market": "receptions",
+   "side": "over",
+   "line": 1.5,
+   "best_book": "draftkings",
+   "best_price": -134,
+   "final_p": 0.5854,
+   "ev": 0.0223,
+   "tier": "LEAN",
+   "cautions": [],
+   "hits": {
+    "l5": [
+     2,
+     5
+    ],
+    "l10": [
+     5,
+     10
+    ],
+    "season": [
+     8,
+     15
+    ]
+   },
+   "matchup": {
+    "opponent": "CLE",
+    "allowed_per_game": 19.27,
+    "league_per_game": 20.75,
+    "vs_league": 0.93
+   },
+   "game_id": "2026_17_IND_CLE"
+  },
+  {
+   "player": "Gunnar Helm",
+   "team": "TEN",
+   "market": "receptions",
+   "side": "under",
+   "line": 3.5,
+   "best_book": "draftkings",
+   "best_price": -111,
+   "final_p": 0.5848,
+   "ev": 0.1116,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 75% vs market 49%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     6,
+     10
+    ],
+    "season": [
+     9,
+     14
+    ]
+   },
+   "matchup": {
+    "opponent": "PIT",
+    "allowed_per_game": 22.27,
+    "league_per_game": 20.75,
+    "vs_league": 1.07
+   },
+   "game_id": "2026_17_PIT_TEN"
+  },
+  {
+   "player": "Tommy DeVito",
+   "team": "NE",
+   "market": "pass_att",
+   "side": "under",
+   "line": 28.5,
+   "best_book": "fanduel",
+   "best_price": -108,
+   "final_p": 0.5818,
+   "ev": 0.1205,
+   "tier": "LEAN",
+   "cautions": [
+    "engine 73% vs market 50%: check news/role",
+    "capped to LEAN (NFL rule): engine 10+ pts off market"
+   ],
+   "hits": {
+    "l5": [
+     3,
+     5
+    ],
+    "l10": [
+     6,
+     8
+    ],
+    "season": [
+     6,
+     8
+    ]
+   },
+   "matchup": {
+    "opponent": "DEN",
+    "allowed_per_game": 34.87,
+    "league_per_game": 32.52,
+    "vs_league": 1.07
+   },
+   "game_id": "2026_17_DEN_NE"
   }
  ]
 }
